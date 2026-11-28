@@ -3789,10 +3789,10 @@ const run=(cb)=>{if(!P())return;try{A.init()}catch(e){}const nm=(P().name||'新�
         setTimeout(()=>{$('rhogB').onclick=()=>{$('rhogB').onclick=null;aluIn();say(AL,'欸～新來的，本宮看你順眼，賜你一枚學院徽章。\n（轉頭）下一位——',()=>say(AL,nm+'，歡迎來到火格華茲。\n終極試煉在 12 月 20 日開始，別遲到。',()=>finish(h)))}},900)})));
       return}
     const q=QS[S.qi];ask(HAT,'第 '+(S.qi+1)+' 題：'+q[0],q[1],i=>{S.sc[i]++;S.qi++;quiz()})};
-  $('rhogB').innerHTML='';setTimeout(()=>{if(!S)return;say('信',`親愛的 ${nm}：\n\n恭喜你錄取火格華茲魔法學院。\n終極試煉：12 月 20 日。`,()=>
+  $('rhogB').innerHTML='';setTimeout(()=>{if(!S)return;say('信',`親愛的 ${nm}：\n\n恭喜你錄取火格華茲魔法學院，現在開始為期 20 日的魔法考驗。\n終極試煉於 12 月 20 日開始。`,()=>
   say('分類帽','（一頂歪歪的帽子飛到你頭上）\n嗯？又一個新生。\n我先問你 5 個問題，別緊張。',quiz))},450)};
 $('rhogK').onclick=()=>{if(!S)return;if(S.raf)clearInterval(S.raf);const p=P();if(p&&!(p.hog&&p.hog.house)){finish(pickHouse([0,0,0,0]))}else back()};
-try{(window.lunDlg=window.lunDlg||[]).push({id:'ch0.hat',chap:'序章 分類帽',title:'錄取通知＋分類帽',bg:'night',names:{x:'信',h:'分類帽',a:'鄧布嚕多校長'},portrait:{},lines:[['x','親愛的 倫：\n\n恭喜你錄取火格華茲魔法學院。\n終極試煉：12 月 20 日。'],['h','（一頂歪歪的帽子飛到你頭上）\n嗯？又一個新生。\n我先問你 5 個問題，別緊張。']].concat(QS.map((q,i)=>['h','第 '+(i+1)+' 題：'+q[0],Array.isArray(q[1])?'選項：'+q[1].join('／'):'']),[['h','嗯……我看看。……你的答案偏向「（學院）」……'],['h','但是。（停頓）\n\n我是分類帽，我說了算。'],['h','『（學院）』！'],['a','欸～新來的，本宮看你順眼，賜你一枚學院徽章。\n（轉頭）下一位——'],['a','倫，歡迎來到火格華茲。\n終極試煉在 12 月 20 日開始，別遲到。']])})}catch(e){}
+try{(window.lunDlg=window.lunDlg||[]).push({id:'ch0.hat',chap:'序章 分類帽',title:'錄取通知＋分類帽',bg:'night',names:{x:'信',h:'分類帽',a:'鄧布嚕多校長'},portrait:{},lines:[['x','親愛的 倫：\n\n恭喜你錄取火格華茲魔法學院，現在開始為期 20 日的魔法考驗。\n終極試煉於 12 月 20 日開始。'],['h','（一頂歪歪的帽子飛到你頭上）\n嗯？又一個新生。\n我先問你 5 個問題，別緊張。']].concat(QS.map((q,i)=>['h','第 '+(i+1)+' 題：'+q[0],Array.isArray(q[1])?'選項：'+q[1].join('／'):'']),[['h','嗯……我看看。……你的答案偏向「（學院）」……'],['h','但是。（停頓）\n\n我是分類帽，我說了算。'],['h','『（學院）』！'],['a','欸～新來的，本宮看你順眼，賜你一枚學院徽章。\n（轉頭）下一位——'],['a','倫，歡迎來到火格華茲。\n終極試煉在 12 月 20 日開始，別遲到。']])})}catch(e){}
 window.lunHogOpen=run;
 /* 選完倫的樣子後接這段（只跑一次） */
 const lk=()=>setTimeout(()=>{const p=P();if(p&&!(p.hog&&p.hog.house)&&!S)run()},450);
