@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鄧布嚕多 預覽</title>
+<style>body{margin:0;background:#140a2c;color:#fff;font-family:DotGothic16,"Noto Sans TC",sans-serif;padding:12px;text-align:center}h1{font-size:18px;color:#ffe9a8}p{font-size:13px;color:#d8cff0;line-height:1.7}.r{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.c{background:#26124a;border:3px solid #ffe9a8;padding:8px;width:210px;font-size:12px;color:#c9b88a}canvas{width:100%;image-rendering:pixelated;background:#3a2a58;display:block;margin-bottom:6px}b{color:#ffe9a8;font-size:16px;display:block}</style></head><body>
+<h1>鄧布嚕多　造型預覽</h1><p>A＝改之前的大圖（細節多）。B＝我上一版畫的小圖（細節掉光）。C＝新畫的小圖：保留帽子彎度與羽毛、長鬍子、眨眼、白袍金邊、木杖。<br>回答：用 A（只有他維持大圖）、或 C、或哪裡要改。</p>
+<div class="r"><div class="c"><b>A 原本大圖</b><canvas id="a" width="10" height="10"></canvas>42×66 格</div><div class="c"><b>B 上一版小圖</b><canvas id="b" width="10" height="10"></canvas>22×24 格</div><div class="c"><b>C 新畫小圖</b><canvas id="c" width="10" height="10"></canvas>28×34 格（比其他小人稍高）</div></div>
+<script>
+const J={"grid":["....................AAAAAA..............","...................IDOOOOOA.............",".................ALTBBBBBBNAA...........","...............AINBBBBBBBBBBBA..........","..............ANKBBBBBBBKBBBBKOA........",".............AGBBBBBBBBBEEEBBBBNA.......","............AIBBBBBBBBBBBELEENBBKIA.....","............DKBBBBBBBBBNKKTOOGGGGIA.....","...........ANBBBBBBBBBBBKKEAAAAAAAA.....","...........LBBBBBBBBBBBBENETGA..........","...........TBBKKKNNKKNNEEENELI..........",".........AIBCCCWWWCWWCWWCCCEND..........","........AAXXJFFFJFFJWFFWFJFXXRA.........","........AIJWJWCCCCCCCCCCCCWWWCI.........","......AAAXCUUNBBBBBBBBBBBBUUUXIAA.......",".....AADNBBBBBBBBBBBBBBBBBBBBBNEAAA.....","...AAABBBBBBBKNEEEEEEEEEEEBBBBBBEIAA....",".AAGTKKNNLLLLLGJJJJJJJJJGGLLLLENNKKGIA..","AOLLLLLOITTGMMMMMMMMMMMMMMMGTTIALLLLLEA.","AOLLLLADTTTGMQQQQQQQQQQQQQHGLTLLAOLLGGA.",".AADDDATKKTMQQQQQQQQQQQQQQQHOKEEODDDIA..",".....ATKKKLQELLNQQQQQQQQLLGQHTBKNIA.....",".....ATKBKLTGLLGLQQQQQQTGEEEQLBKNIA.....",".....ATBBKLQQQQQKQQQQQNVSSJQQLKBKIA.....",".....GBKKGQQQQMHHQQQQQQAAADQQTEKKTAA....",".....TBNGLQQQAAAMQQQQQQLAAEQQEGEBEAA....","....DBKTTOQQDQQNTENTENTEDOKQQEGTEBTA....","....OKELTOQHHHHOBTNMQOBTMMHHQEGKLKBA....","....OKENEOQHHHHQGNQQQQGEHHHHHEGKEEBA....","...AOKGKTOLHHHHHELLLLLLNQHHHEGGTEEBA....","...AOKGNEOELQQELNNEKNEBEVQQLETGETNBA....","...AOKGKNONKOOTBKMPPPHEBEOOKKTLKLNBA....","...ADKKBNTGKKEKBLNQNQNEKNTKKEGLKTKEA....","....IDKKNLLEKLBLNKENEKKTBNENGLEKKDI.....",".....AKNNLLTKLKGEEKKKTKLBKTEOLEEKIA.....","....DBKETLLGOEKGKNKKKKKTBKGGLLEEEEAA....","...ADBKLLOJELTNLKEKNKKNEKNLEESGTENOA....","...ADBKLLDWKKTTTKTKEKTKNEOEKUVGLTKTA....","..AATTKLLAOJKELEEKLKTKKEGENUODGLTTKGA...","...ADTETDOKLSUTOLNKGTNEGTUJLETDLTTDIA...","....ALTEIEBBTSUEGEKLKETLJNGBBKILLLAA....",".....ALOLBBBBLJNETCWWEONNONBBBTALIA.....",".....ADDEBBKGEVUETNWNEONVLTKBBNDDIA.....","......ADKBBEANLWNTKKKEOUOBOEBBBTA.......",".....AAUKBBEANNOKOEKNEOLEBOTBBBFGA......",".....AWKNUKEANBLJLENEONVBBOEBUUBUI......",".....AIVFKNEANBEGLGELOKLBBOEUKUUDA......","......AISWUIEBBBNSOEGOWKBBKAKWJDA.......","......AOJSVIEBBNBSJGLOWKBBKASVVQA.......","......AOQMVAEBBWKLKLNOONBBKAAMQQA.......","........AAAGBBBBJLBLNTOKBBBTAAAA........","........AAATBBBUJLKTNTOUBKBEIAAA........","..........IEBKKBJEKLNEONBEBNLA..........",".........AIKBKKBOKULUKETBNBBEA..........",".........ADKBNBUOKULNKEVKBKBEI..........","........AANBBNKUONULNKEVKBKBBOA.........","........ATBBEKNOENKLNUELKWKBBKI.........","........IEBKKUKOEKKLNKNLKBUNBKDA........","........GKKUNKWOEKULUKKLWUKUUKTA........","........CWUKBKSJUJJLUUUEDFBBKWWA........","........AOOOOOIAAAAAAAAAAOOOOOAA........",".............AIIIA...AIIIAA.............","............AIIIAA...AAIIDA.............","............AAAAAA...AAAAAA............."],"pal":{"A":"#050505","B":"#e3e3e2","C":"#ac935e","D":"#4a494b","E":"#b6b3b5","F":"#dac282","G":"#7c7b81","H":"#f6b9b2","I":"#262524","J":"#b29f88","K":"#d4d3d1","L":"#8f8d92","M":"#d8ac9f","N":"#c8c4c0","O":"#656368","P":"#a97266","Q":"#f6d9ca","R":"#5b4726","S":"#83786b","T":"#a09ea2","U":"#ccbd9a","V":"#988a77","W":"#cdb375","X":"#9b7b37"}};
+const fill=(cv,rows,pal)=>{const H=rows.length,W=Math.max(...rows.map(r=>r.length));cv.width=W+2;cv.height=H+2;const g=cv.getContext('2d');const fl=(i,j)=>i>=0&&i<W&&j>=0&&j<H&&rows[j][i]&&rows[j][i]!=='.';g.fillStyle='#1a121e';for(let j=-1;j<=H;j++)for(let i=-1;i<=W;i++){if(fl(i,j))continue;if(fl(i+1,j)||fl(i-1,j)||fl(i,j+1)||fl(i,j-1))g.fillRect(i+1,j+1,1,1)}for(let j=0;j<H;j++)for(let i=0;i<W;i++){const ch=rows[j][i];if(!ch||ch==='.')continue;g.fillStyle=pal[ch]||'#f0f';g.fillRect(i+1,j+1,1,1)}};
+fill(document.getElementById('a'),J.grid,J.pal);
+/* B：上一版（22×24 的白鬍子、紫帽）*/
+const Brows=[".........UU.........","........UUUU........",".......UUUUUU.......","......UUUUUUUU......",".....UUUUUUUUUUF....","...uuuuuuuuuuuuuuF..","...HHHSSSSSSSSHHH...","..HHHSSSSSSSSSHHH...","..HHSSSSSSSSSSSHH...","..HHSSSSSSSSSSEEH...","..HHSSSSSSSSSSSSH...","..HHSSSSSSSSSSSSH...","..HHSSSSSMMSSSSHH...","...HHWWWWWWWWWHH....","...HHWWWWWWWWWHH....","...HHWWWWWWWWWHH....","...HHWWWWWWWWWHH....","...HHWWWWWWWWWHH....","...HHRRWWWWWRRHH....","...HHRRRRRRRRRHH....","......SS....SS......","......KK....KK......"];
+fill(document.getElementById('b'),Brows,{U:'#6a3aa0',u:'#4a2478',F:'#f4d36a',H:'#c8c8dc',S:'#f0c8a8',E:'#2a1a2a',M:'#c08068',W:'#ffffff',R:'#f4f0ff',K:'#3a2a3a'});
+/* C：新畫 28×34 */
+const W=28,H=34,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+const U='#6a3aa0',U2='#4a2478',U3='#8a5ad0',GD='#e0b84a',SK='#f4cfae',SH='#d8a888',WH='#ffffff',SV='#d0d0e4',SV2='#a8a8c4',RB='#f4f0ff',RB2='#cfc8e6',BR='#8a5a30';
+/* 帽子：高、尖端往右彎、有帽簷與金色星星、金羽毛 */
+R(12,0,3,1,U);R(11,1,4,1,U);R(10,2,5,1,U);R(9,3,7,1,U);R(8,4,9,2,U);R(7,6,11,2,U);R(6,8,13,2,U);R(5,10,15,1,U2);
+R(14,1,3,1,U);R(16,0,3,2,U3);R(17,2,2,1,U);R(18,3,1,1,U);/* 彎尖 */
+R(8,5,1,1,U3);R(10,7,1,1,U3);R(11,3,1,2,U3);R(13,5,1,1,GD);R(12,6,1,1,GD);R(14,6,1,1,GD);R(13,7,1,1,GD);/* 星 */
+R(3,11,22,2,U2);R(3,11,22,1,U3);R(8,11,12,1,GD);/* 帽簷＋金帶 */
+R(20,5,1,6,'#f4d36a');R(21,4,1,5,'#f4d36a');R(22,3,1,4,'#fff0b0');/* 羽毛 */
+/* 長髮 */
+R(5,13,3,10,SV);R(20,13,3,10,SV);R(4,15,2,9,SV2);R(22,15,2,9,SV2);
+/* 臉 */
+R(8,13,12,9,SK);R(9,22,10,1,SK);R(8,20,12,2,SH);R(13,16,2,3,SH);/* 鼻 */
+R(8,13,2,1,SV);R(18,13,2,1,SV);/* 眉 */R(9,14,4,1,SV);R(15,14,4,1,SV);
+R(10,16,3,2,'#3a2a2a');R(10,16,1,1,'#fff');R(15,17,4,1,'#3a2a2a');R(15,16,1,1,'#3a2a2a');R(18,16,1,1,'#3a2a2a');/* 左眼睜、右眼眨 */
+R(8,18,2,1,'#f0a0a0');R(18,18,2,1,'#f0a0a0');
+/* 長白鬍 */
+R(8,21,12,3,WH);R(9,24,10,3,WH);R(11,27,6,2,WH);R(12,29,4,1,SV);R(12,22,4,1,'#d89080');
+/* 袍子 */
+R(6,24,3,8,RB);R(19,24,3,8,RB);R(6,31,16,2,RB);R(6,31,16,1,GD);R(7,32,14,1,RB2);R(9,29,10,3,RB);R(13,28,2,5,GD);/* 金邊中線 */
+R(5,24,1,8,GD);R(22,24,1,8,GD);
+R(10,33,3,1,'#3a2a3a');R(15,33,3,1,'#3a2a3a');
+/* 木杖（右手）*/
+R(24,16,1,17,BR);R(23,16,3,1,BR);R(23,14,3,2,'#e0e8ff');R(24,13,1,1,'#fff');
+const o=document.getElementById('c');o.width=W+2;o.height=H+2;const og=o.getContext('2d');
+const d=g.getImageData(0,0,W,H),px=d.data;const A=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&px[(y*W+x)*4+3]>0;og.fillStyle='#1a121e';for(let y=-1;y<=H;y++)for(let x=-1;x<=W;x++){if(A(x,y))continue;if(A(x+1,y)||A(x-1,y)||A(x,y+1)||A(x,y-1))og.fillRect(x+1,y+1,1,1)}og.drawImage(cv,1,1);
+</script></body></html>
