@@ -3083,6 +3083,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>#kdQ{width:100%;box-sizing:
 const startBattle=id=>window.lunSpellFight(id);
 const rideCanvas=(id,look,eq,t)=>id==='broom'&&window.lunBroomRide?window.lunBroomRide(t):id==='sedan'&&window.lunSedanRide?window.lunSedanRide(t):rideCanvas0(id,look,eq,t);
 window.LUN_DEV=true;
+window.LUN_SPEED=true;
 /* ===== v18.0（2026-11-25）：存檔代碼（換手機搬家）＋三天大目標＋補玩規則＋生日祝福框架 =====
    存檔代碼：存在 Supabase game_saves.code，找回用 rpc redeem_save（把那一列轉給目前的匿名帳號）。
    大目標：依「玩了幾天」（p.gd，不重複日期）決定目前第幾個，不依日曆；落後（日曆天數 > 玩的天數）時獎勵加倍。
