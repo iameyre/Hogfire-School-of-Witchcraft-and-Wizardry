@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>倫的小人 A／B 預覽</title>
+<style>body{margin:0;background:#140a2c;color:#fff;font-family:DotGothic16,"Noto Sans TC",sans-serif;padding:12px;text-align:center}h1{font-size:18px;color:#ffe9a8;letter-spacing:.1em}p{font-size:13px;color:#d8cff0;line-height:1.7;margin:4px 0 10px}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin:0 auto}.c{background:#26124a;border:3px solid #ffe9a8;padding:6px}.c b{display:block;font-size:20px;color:#ffe9a8}.c small{display:block;color:#c9b88a;font-size:12px;margin:2px 0 6px;line-height:1.5}canvas{width:100%;image-rendering:pixelated;background:#000;display:block;margin:0 0 6px}.t{font-size:12px;color:#9fd0ff;text-align:left}</style></head><body>
+<h1>倫的小人　A／B 預覽</h1><p>A＝大圖自動縮小的小倫（現在遊戲裡「手繪之前」那版）。B＝Claude 畫的長髮倫 20×22（rpg36）。<br>每一格都是遊戲裡實際大小（斜角巷、主畫面、戰鬥背面）。回答：選 A 還是 B。</p>
+<div class="g"><div class="c"><b>A</b><small>大圖自動縮小（臉比較簡化，眼睛小）</small><canvas id="a1" width="150" height="150"></canvas><div class="t">斜角巷走路</div><canvas id="a2" width="150" height="150"></canvas><div class="t">主畫面站著</div><canvas id="a3" width="150" height="150"></canvas><div class="t">戰鬥（背面）</div></div>
+<div class="c"><b>B</b><small>長髮倫 20×22（跟其他 NPC 同一格數）</small><canvas id="b1" width="150" height="150"></canvas><div class="t">斜角巷走路</div><canvas id="b2" width="150" height="150"></canvas><div class="t">主畫面站著</div><canvas id="b3" width="150" height="150"></canvas><div class="t">戰鬥（背面）</div></div></div>
+<script>
+const J={"grid":["...........BBBBBBBBBBBBB..............",".........BBCCCCCCABAAAAABB............","........BBBCCCCCCCCAAAAABBB...........","......BBBCCCCCCCCCCCAAAAAABBB.........",".....BACCCCCCCCAAAACCAAACCCCAB........","...BBACCCCCAAAACCACCCAAAACCCCABB......","..BBBCCCCCAAAAACAACCCAAAAACCCAABB.....","..BBACCCCCACCCCCAACCCCCCCAACCCABB.....","..BADCCCAACCCCCCDAACCCCCCCAACCCAB.....","..BADCCACDCCCCCCDCACDAACCCCCACCAB.....",".BDDDCACCDCCCCACBBACDAACCCDDACCAAB....",".BDDDCADDDCDCCACBAAADAADCCDDCACCAB....",".BDDDDADDCCDCCACBADBDAADDCDDCBACCB....",".BCDDDADDADDAADBHLBCABBADDDDBTABCB....","BCCCCACCAADABBAHEEEMBAAACDABTOABCCB...","BCCAACCAACABBBBHEEEEPABACBRUOABACCB...","BCCAACCAAABBACCFEEEEMKCBABROUBAACCB...","BCCAACACABBBPMMEEEEEEEVBBBROABCCCCB...","BCAAACABDHFFFFEEEEEEEFFFFHDBBCAACCB...","BAAAACBAAAAAACFEEEEEEKAAAAAABCAACCB...","ABAAACBADAPAADEEEEEEEKDPAADABCAACCB...",".BCAACBAKAIAADEEEEEEEKDIAAJCBCAACCB...",".BCAACBFIAAACLEEEEEEELCACAFEBCAACCB...",".BCBBCBEICQCQLEEEEEEELQCSCEEBCBBCCB...",".BCBBCBFIICCCFEEEEEEEEDCCEIEBCBBCCB...",".BCBBCBGGGGEEEEEEEEEEEEEGGGGBCBBCCB...",".BCBBCBHGGGEEEEEEEEEEEEEGGGGBABBCCB...",".BAABCABDHEEEEEEEEEEEEEEEMKBADBBDAB...","BACDCADBBBHFFFFFFFFFFFFFHBBBDBAACDCAB.","BACDCADBBADDDDDDDDDDDDDDDABBDBAACDCAB.","BACDCACBBABBBBBBBBBBBBBBBAABCBAACDCAB.","BACDCABCABBAAAAABBBAAAAABBADBACACDCAB.","BACDCAABBBAAAAAABBAAAAAAABBBAACACDCAB.","BACDCAAABAAAAAAABBAACCAAAABAAACACDCAB.","BACDCAAABAAAAAAABBACSNCAAABAAAAACDCAB.","BACDCAAABAABAAAABBASNNQBAABAADAACDCAB.","BACDCAABAAABAAAABBAANNABAAABACAACDCAB.","BACDCABAAABBAAAABBAAAAABBAAABADACDCAB.","BACDCABAAABAAAAABBAAAAAABAAABBDACDCAB.","BACDCABAAABAAAAABBAAAAAABAAABBCACDCAB.","BACDCABAAABAAAAABBAAAAAABAAABAAACDCAB.","BACDCAFAAABAAAAABBAAAAAABAABFBAACDCAB.","BACDCAFFJBBAAAAABBAAAAAABBJFFBAACDCAB.","BACDCAJJCBBAAAAABBAAAAAABBAJJAAACDCAB.","BACDCABBBBAAAAAABBAAAAAAABBBBAAACDCAB.","BBBBBBABBBAAAAAABBAAAAAAABBBAAABBBBBB.",".....BBABAAAAAAABBAAAAAAAABABBBB......",".......BBAAAAAAABBAAAAAAAABB..........",".......BBAAAAAAABBAAAAAAAAAB..........",".......BAAAAAAAABBAAAAAAAAAB..........",".......BAAAAAAAABBAAAAAAAAAB..........",".......AAAAAAAAABBAAAAAAAAAA..........",".......BBBAAAAAABBAAAAAAABBB..........",".......AAAABBBABBAABBABBAAAA..........","...........BAAAB...BAAAB..............","...........BAAAB...BAAAB..............","...........BBBBB...BBBBB.............."],"pal":{"A":"#2e2626","B":"#0b0a09","C":"#463232","D":"#584443","E":"#f4d2c2","F":"#e7c8b8","G":"#f59398","H":"#db9f91","I":"#eddfd9","J":"#77635f","K":"#68514e","L":"#875751","M":"#e8ad9c","N":"#9f632e","O":"#dabb51","P":"#a48580","Q":"#8c4234","R":"#796937","S":"#bc7351","T":"#e3d26d","U":"#b49844","V":"#ac9d98"}};const ROWS=`...........HH.......
+.......HHHHH.H......
+.....HHHHHHHHHH.....
+....HHHhhHHHHYYHH...
+...HHHhhHHHHHHHHH...
+...HHHHHHHHHHHHHH...
+..HHHHSHHHHHHSHHHH..
+..HHHSSSHHHHSSSHHH..
+..HHSSSSSSSSSSSSHH..
+..HHEEESSSSSSEEEHH..
+..HHEeISSSSSSIeEHH..
+..HHEIISSSSSSIIEHH..
+..HHPPSSSMMSSSPPHH..
+...HHSSSSSSSSSSHH...
+...HH.SSSSSSSS.HH...
+...HH.WWWRRWWW.HH...
+...HHRRRYRRYRRRHH...
+...HSRRRRRRRRRRSH...
+...HHRRRRRRRRRRHH...
+...HHrrrrrrrrrrHH...
+......SS....SS......
+......KK....KK......`.split('\n');const PAL={H:'#3b2a26',h:'#7a5444',S:'#ffe1cc',E:'#2a1a2a',e:'#ffffff',I:'#8a3a4a',P:'#ff9ab0',M:'#e06a80',R:'#e0102e',r:'#a00a22',Y:'#ffd56a',W:'#ffffff',K:'#3a2a3a'};
+const gridCanvas=(rows0,pal0,outline)=>{const W=rows0[0].length,H=rows0.length,c=document.createElement('canvas');c.width=W+2;c.height=H+2;const g=c.getContext('2d');const fl=(i,j)=>i>=0&&i<W&&j>=0&&j<H&&rows0[j][i]!=='.';
+ if(outline){g.fillStyle='#1a121e';for(let j=-1;j<=H;j++)for(let i=-1;i<=W;i++){if(fl(i,j))continue;if(fl(i+1,j)||fl(i-1,j)||fl(i,j+1)||fl(i,j-1))g.fillRect(i+1,j+1,1,1)}}
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){const ch=rows0[j][i];if(ch==='.')continue;g.fillStyle=pal0[ch];g.fillRect(i+1,j+1,1,1)}return c};
+const BIG=gridCanvas(J.grid,J.pal,true);
+const modeDown=(src,w,h)=>{const tmp=document.createElement('canvas');tmp.width=src.width;tmp.height=src.height;const tg=tmp.getContext('2d');tg.drawImage(src,0,0);const d=tg.getImageData(0,0,src.width,src.height).data,out=document.createElement('canvas');out.width=w;out.height=h;const og=out.getContext('2d'),img=og.createImageData(w,h);
+ for(let ty=0;ty<h;ty++)for(let tx=0;tx<w;tx++){const x0=Math.floor(tx*src.width/w),x1=Math.max(x0+1,Math.ceil((tx+1)*src.width/w)),y0=Math.floor(ty*src.height/h),y1=Math.max(y0+1,Math.ceil((ty+1)*src.height/h));const cnt={};let n=0,dark=0,tot=0;
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=(y*src.width+x)*4,a=d[i+3];tot++;if(a<128)continue;n++;const r=d[i],g=d[i+1],b=d[i+2];if(r+g+b<110)dark++;const k=((r>>4)<<8)|((g>>4)<<4)|(b>>4);const e=cnt[k]||(cnt[k]=[0,0,0,0]);e[0]++;e[1]+=r;e[2]+=g;e[3]+=b}
+  const o=(ty*w+tx)*4;if(n<tot*.45){img.data[o+3]=0;continue}if(dark>=tot*.35){img.data[o]=26;img.data[o+1]=18;img.data[o+2]=30;img.data[o+3]=255;continue}
+  let best=null;for(const k in cnt)if(!best||cnt[k][0]>best[0])best=cnt[k];img.data[o]=best[1]/best[0];img.data[o+1]=best[2]/best[0];img.data[o+2]=best[3]/best[0];img.data[o+3]=255}
+ og.putImageData(img,0,0);return out};
+const A=modeDown(BIG,Math.round(BIG.width*22/BIG.height),22);
+const B=gridCanvas(ROWS,PAL,true);
+/* 背面：把臉（膚色、眼睛、腮紅）整塊換成頭髮色 */
+const back=(cv,hair)=>{const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const g=c.getContext('2d');g.drawImage(cv,0,0);const d=g.getImageData(0,0,c.width,c.height),px=d.data;
+ const hr=hair;let y1=Math.round(c.height*.62);for(let y=0;y<y1;y++)for(let x=0;x<c.width;x++){const i=(y*c.width+x)*4;if(px[i+3]<128)continue;const r=px[i],gg=px[i+1],b=px[i+2];const skin=r>190&&gg>150&&b>120&&r>b;const eye=r+gg+b<330&&!(Math.abs(r-hr[0])<40&&Math.abs(gg-hr[1])<40&&Math.abs(b-hr[2])<40);const pink=r>200&&gg<190&&b>130&&b<210&&r-gg>40;
+  if(skin||pink||eye){px[i]=hr[0];px[i+1]=hr[1];px[i+2]=hr[2]}}g.putImageData(d,0,0);return c};
+const hairA=[58,42,38],hairB=[59,42,38];
+const AB=back(A,hairA),BB=back(B,hairB);
+const street=(g,W,H)=>{g.fillStyle='#4a4a5a';g.fillRect(0,0,W,H);for(let y=0;y<H;y+=16)for(let x=((y/16)&1)?-8:0;x<W;x+=16){g.fillStyle='#55556a';g.fillRect(x+1,y+1,14,14)}g.fillStyle='#2a1648';g.fillRect(0,0,26,H);g.fillRect(W-26,0,26,H);g.fillStyle='#ffd56a';for(let y=10;y<H;y+=28){g.fillRect(8,y,8,10);g.fillRect(W-16,y,8,10)}};
+const home=(g,W,H)=>{g.fillStyle='#2e2540';g.fillRect(0,0,W,H);g.fillStyle='#4b3424';g.fillRect(0,H*.7,W,H*.3);g.fillStyle='#140c10';g.fillRect(W*.35,H*.35,W*.3,H*.35);g.fillStyle='#ff7a1a';g.fillRect(W*.42,H*.58,10,12)};
+const bat=(g,W,H)=>{const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#1a1040');gr.addColorStop(1,'#3a2a58');g.fillStyle=gr;g.fillRect(0,0,W,H);g.fillStyle='#2a1a48';g.fillRect(0,H*.74,W,H*.26)};
+const put=(id,bgf,img,sc,yBase)=>{const cv=document.getElementById(id),g=cv.getContext('2d');g.imageSmoothingEnabled=false;bgf(g,cv.width,cv.height);const w=img.width*sc,h=img.height*sc;g.drawImage(img,Math.round((cv.width-w)/2),Math.round(yBase-h),w,h)};
+put('a1',street,A,2,110);put('b1',street,B,2,110);
+put('a2',home,BIG,2,125);put('b2',home,B,3,125);
+put('a3',bat,AB,3,112);put('b3',bat,BB,3,112);
+</script></body></html>
