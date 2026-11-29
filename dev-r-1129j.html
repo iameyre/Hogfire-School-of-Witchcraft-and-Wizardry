@@ -7601,33 +7601,61 @@ g1=gen('#8a6a3a','#a06a30','#6a4220','#a06a30',true);setSpr('gwiz2',g1[0],g1[1])
 window.lunSmallCast=true;
 })();
 
-/* ===== v55.0 複審：獲得掃帚畫面（3）、註冊引導（13）=====
-   3：買到掃帚後先不騎，等離開斜角巷、回到主畫面時先跳「獲得掃帚」畫面，按「騎上去」才開始騎。p.broomShown 記已看過；舊存檔已有掃帚的不重播。
-   13：序章結束、第一次進主畫面時跳「新生任務」說明去郵局收信註冊；「地圖」磚閃動，直到註冊完成。 */
+/* ===== v55.1 主畫面引導與提示（雅雲 2026-11-29 複審）=====
+   ・第 1 章通關：買到掃帚後先出「結算畫面」（在斜角巷地圖上），按鈕回到斜角巷才騎上掃帚（p.broomShown）。
+   ・註冊引導：序章後跳「新生任務」；「斜角巷」磚只有在有任務時才閃（沒任務不閃）。
+   ・主畫面最下面一條跑馬燈提醒（有信、下一章要買什麼、註冊）。
+   ・第一次按主畫面每個按鈕，先跳這個按鈕是做什麼的說明。
+   ・主畫面宿舍框左上顯示星塵數。
+   ・斜角巷：店家按鈕下面（外面）新增「回宿舍」。商店名稱不換行。 */
 (()=>{
 const G=id=>document.getElementById(id);
 document.head.insertAdjacentHTML('beforeend',`<style id="rp55css">
-#bs55,#gd55{position:fixed;inset:0;z-index:310;background:#000c;display:none;align-items:center;justify-content:center;font-family:DotGothic16,sans-serif;color:#fff;padding:18px}
-#bs55.on,#gd55.on{display:flex}
-#bs55 .bx,#gd55 .bx{width:min(92vw,360px);background:#140a2cf8;border:3px solid #ffe9a8;box-shadow:0 0 0 3px #b3182f;padding:18px 16px;text-align:center}
-#bs55 h3,#gd55 h3{margin:0 0 8px;font:400 22px DotGothic16,sans-serif;letter-spacing:.2em;color:#ffe9a8}
+#bs55,#gd55,#tp55{position:fixed;inset:0;z-index:310;background:#000c;display:none;align-items:center;justify-content:center;font-family:DotGothic16,sans-serif;color:#fff;padding:18px}
+#bs55.on,#gd55.on,#tp55.on{display:flex}
+#bs55 .bx,#gd55 .bx,#tp55 .bx{width:min(92vw,360px);background:#140a2cf8;border:3px solid #ffe9a8;box-shadow:0 0 0 3px #b3182f;padding:18px 16px;text-align:center}
+#bs55 h3,#gd55 h3,#tp55 h3{margin:0 0 8px;font:400 22px DotGothic16,sans-serif;letter-spacing:.2em;color:#ffe9a8}
 #bs55 canvas{width:180px;image-rendering:pixelated;display:block;margin:6px auto;animation:bs55f 1.6s ease-in-out infinite}
 @keyframes bs55f{50%{transform:translateY(-6px) rotate(-2deg)}}
-#bs55 p,#gd55 p{margin:6px 0;font-size:14px;line-height:1.8;color:#e8e0f8;word-break:keep-all;overflow-wrap:anywhere}
-#bs55 button,#gd55 button{margin-top:10px;width:100%;min-height:50px;border:3px solid #fff;background:linear-gradient(180deg,#ff3a5a,#b3182f);color:#fff;font:400 18px DotGothic16,sans-serif;letter-spacing:.3em;border-radius:0;box-shadow:0 4px 0 #5a0c1c}
+#bs55 p,#gd55 p,#tp55 p{margin:6px 0;font-size:14px;line-height:1.8;color:#e8e0f8;word-break:keep-all;overflow-wrap:anywhere}
+#bs55 button,#gd55 button,#tp55 button{margin-top:10px;width:100%;min-height:50px;border:3px solid #fff;background:linear-gradient(180deg,#ff3a5a,#b3182f);color:#fff;font:400 18px DotGothic16,sans-serif;letter-spacing:.3em;border-radius:0;box-shadow:0 4px 0 #5a0c1c}
 .hm33 [data-r="alley"].pg55{animation:pg55 1.1s ease-in-out infinite}
 @keyframes pg55{50%{box-shadow:0 0 0 3px #ffe9a8,0 0 14px #ffd56a;background:#3a1a5a}}
 #shop21 .shname,#shName{white-space:nowrap!important;letter-spacing:.2em!important;max-width:none!important;font-size:clamp(14px,4.2vw,20px)!important}
+#al19 .ah55{position:absolute;right:14px;bottom:calc(var(--sb,0px) + 24px);width:calc(100vw - 256px);max-width:150px;min-width:100px;height:46px;border:3px solid #6a4a1e;outline:2px solid #ffe9a8;outline-offset:2px;background:#140a2c;color:#ffe9a8;font:400 18px DotGothic16,sans-serif;letter-spacing:.2em;z-index:3;border-radius:0}
+#tk55{position:fixed;left:0;right:0;bottom:0;z-index:120;height:28px;background:#140a2cf0;border-top:2px solid #ffe9a8;overflow:hidden;display:none;padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:content-box;font-family:DotGothic16,sans-serif}
+#tk55.on{display:block}
+#tk55 span{position:absolute;white-space:nowrap;line-height:28px;font-size:14px;color:#ffe9a8;letter-spacing:.1em;animation:tk55m 22s linear infinite}
+@keyframes tk55m{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+#st55{position:absolute;left:10px;top:8px;z-index:6;background:#140a2ccc;border:2px solid #ffe9a8;color:#ffe9a8;font:400 13px DotGothic16,sans-serif;padding:3px 8px;letter-spacing:.1em;pointer-events:none}
 </style>`);
-document.body.insertAdjacentHTML('beforeend','<div id="bs55"><div class="bx"><h3>獲得　渦倫1121！</h3><canvas id="bs55c" width="36" height="16"></canvas><p>斜角巷採買完成了。<br>從現在起，你可以騎著掃帚移動。</p><button id="bs55b">騎上去</button></div></div><div id="gd55"><div class="bx"><h3>新生任務</h3><p>斜角巷郵局，有一封寄給你的信。<br>從主畫面的「地圖」進斜角巷，<br>到「郵局」收信，<br>再到「註冊處」完成入學註冊，<br>才拿得到學生證。</p><button id="gd55b">我知道了</button></div></div>');
-const busy='#shop21.on,#al19.on,#sc28.on,#rhog.on,#cd51.on,#fr26.on,#pt27.on,#sp32.on,#rg32.on,#sp20.on,#rbat.on';
-G('bs55b').onclick=()=>{const p=P(),r=rm();p.broomShown=1;if(r)r.use=p.bUse55||'broom';try{save()}catch(e){}G('bs55').classList.remove('on');try{rHome()}catch(e){}};
+document.body.insertAdjacentHTML('beforeend','<div id="bs55"><div class="bx"><h3>第 1 章　通關！</h3><canvas id="bs55c" width="36" height="16"></canvas><p>斜角巷採買完成了。<br>獲得：渦倫1121（飛行坐騎）<br>回到斜角巷，就可以騎著它移動。</p><button id="bs55b">回到斜角巷</button></div></div><div id="gd55"><div class="bx"><h3>新生任務</h3><p>斜角巷郵局，有一封寄給你的信。<br>從主畫面的「斜角巷」進去，<br>到「郵局」收信，<br>再到「註冊處」完成入學註冊，<br>才拿得到學生證。</p><button id="gd55b">我知道了</button></div></div><div id="tp55"><div class="bx"><h3 id="tp55t"></h3><p id="tp55p"></p><button id="tp55b">我知道了</button></div></div><div id="tk55"><span id="tk55s"></span></div>');
+{const al=G('al19');if(al){al.insertAdjacentHTML('beforeend','<button class="ah55" id="ah55">回宿舍</button>');G('ah55').onclick=()=>{const x=al.querySelector('.alx');if(x)x.click()}}}
+const busy='#shop21.on,#sc28.on,#rhog.on,#cd51.on,#fr26.on,#pt27.on,#sp32.on,#rg32.on,#sp20.on,#rbat.on,#rprint.on,#rinv.on,#rres.on,#bk57.on,#bs55.on,#gd55.on,#tp55.on,#rl35.on,#hb28.on,#rw28.on,#rw27.on';
+G('bs55b').onclick=()=>{const p=P(),r=rm();p.broomShown=1;if(r)r.use=p.bUse55||'broom';try{save()}catch(e){}G('bs55').classList.remove('on');if(!G('al19').classList.contains('on')){try{window.lunAlleyOpen&&window.lunAlleyOpen()}catch(e){}}};
 G('gd55b').onclick=()=>{const p=P();p.gd55=1;try{save()}catch(e){}G('gd55').classList.remove('on')};
-setInterval(()=>{try{const p=P();if(!p||document.querySelector(busy))return;const r=rm();
- if(r&&r.own&&r.own.broom&&!p.broomShown){if(r.use&&r.use!==''){p.bUse55=r.use;r.use=''}
-  const home=G('rhome');if(home&&home.classList.contains('on')&&!G('bs55').classList.contains('on')){const c=G('bs55c'),g=c.getContext('2d');g.clearRect(0,0,36,16);if(window.lunBroomCv)g.drawImage(window.lunBroomCv,0,0,36,16);G('bs55').classList.add('on')}}
- const home2=G('rhome');if(home2&&home2.classList.contains('on')&&p.pro51===2&&!p.gd55&&!p.card&&!G('bs55').classList.contains('on'))G('gd55').classList.add('on');
- const tile=document.querySelector('.hm33 [data-r="alley"]');if(tile)tile.classList.toggle('pg55',!p.card&&p.pro51===2)}catch(e){}},500);
+const TIPS={chap:['繼續劇情','進入下一章劇情。章節要依順序一章一章完成。'],rel:['倫物關係圖','認識的人會貼在這裡，看他們彼此的關係。'],alley:['斜角巷','逛商店、買東西、到郵局收信和註冊。'],luck:['幸運魔法簽','買東西會留下收據，每個整點可以來開簽，中獎有星塵。'],prof:['學籍・稱號','看你的學生證、位階，以及升階考核。'],pet:['守護神','照顧你的小狐狸：餵牠、陪牠玩。'],robe:['長袍坊','換上你已經拿到的位階長袍。'],call:['壁爐通話','用壁爐打電話給客服倫員。'],fount:['星願噴泉','用星塵許願，抽卡。'],cards:['魔法卡冊','抽到的卡都收在這裡，可以點開看大圖。'],books:['我的書','讀你在書店買到的書。']};
+let tipPend=null;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.hm33 [data-r]');if(!b||e.__tp55)return;const p=P();if(!p)return;const k=b.dataset.r,t=TIPS[k];if(!t)return;p.tip55=p.tip55||{};if(p.tip55[k])return;
+ e.stopImmediatePropagation();e.preventDefault();p.tip55[k]=1;try{save()}catch(x){}G('tp55t').textContent=t[0];G('tp55p').textContent=t[1];tipPend=b;G('tp55').classList.add('on')},true);
+G('tp55b').onclick=()=>{G('tp55').classList.remove('on');const b=tipPend;tipPend=null;if(b){const ev=new MouseEvent('click',{bubbles:true,cancelable:true});ev.__tp55=1;b.dispatchEvent(ev)}};
+{const cv=G('rhcv');if(cv&&cv.parentElement){cv.parentElement.style.position=cv.parentElement.style.position||'relative';cv.parentElement.insertAdjacentHTML('beforeend','<div id="st55"></div>')}}
+setInterval(()=>{try{const p=P();if(!p)return;const r=rm();
+ const st=G('st55');if(st)st.textContent='✦ 星塵 '+(p.wallet||0);
+ if(r&&r.own&&r.own.broom&&!p.broomShown){if(r.use){p.bUse55=r.use;r.use=''}
+  const shop=G('shop21').classList.contains('on'),al=G('al19').classList.contains('on'),home=G('rhome').classList.contains('on');
+  if(!shop&&(al||home)&&!G('bs55').classList.contains('on')&&!G('cd51').classList.contains('on')){const c=G('bs55c'),g=c.getContext('2d');g.clearRect(0,0,36,16);if(window.lunBroomCv)g.drawImage(window.lunBroomCv,0,0,36,16);G('bs55').classList.add('on')}}
+ const idle=!document.querySelector(busy)&&!G('al19').classList.contains('on');
+ const home2=G('rhome').classList.contains('on');
+ if(home2&&idle&&p.pro51===2&&!p.gd55&&!p.card)G('gd55').classList.add('on');
+ const unread=window.lunUnread?window.lunUnread():0;let need='';
+ const D=window.lunDev28,dn=n=>!!(D&&D.done(n));
+ const prev={2:!!(r&&r.own&&r.own.broom),3:!!(p.ch2&&p.ch2.done),4:dn(3),5:!!(p.ch4&&p.ch4.done),6:dn(5)},cd={2:!!(p.ch2&&p.ch2.done),3:dn(3),4:!!(p.ch4&&p.ch4.done),5:dn(5),6:dn(6)};
+ for(const n of [2,3,4,5,6]){if(prev[n]&&!cd[n]&&window.lunNeed51&&window.lunNeed51(n)){need=window.lunNeed51(n);break}}
+ const msgs=[];if(p.pro51===2&&!p.card)msgs.push('新生任務：到斜角巷郵局收信，再到註冊處完成入學註冊');if(unread>0)msgs.push('斜角巷郵局有 '+unread+' 封你的信');if(need)msgs.push(need);
+ const tile=document.querySelector('.hm33 [data-r="alley"]');if(tile)tile.classList.toggle('pg55',msgs.length>0&&p.pro51===2);
+ const tk=G('tk55'),ts=G('tk55s');const txt=msgs.join('　　✦　　');if(txt&&home2&&idle){if(ts.textContent!==txt)ts.textContent=txt;tk.classList.add('on')}else tk.classList.remove('on')
+}catch(e){}},500);
 })();
 
 /* ===== v56.0 速通版（雅雲 2026-11-29 複審 15：做一個完成的速通版本）=====
