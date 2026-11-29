@@ -7640,9 +7640,9 @@ document.getElementById('sk56').onclick=()=>{try{const p=P();if(!p||!(p.hog&&p.h
  document.querySelectorAll('#al19.on,#shop21.on,#fr26.on,#pt27.on,#sp20.on,#rbat.on,#rres.on').forEach(e=>e.classList.remove('on'));
  const r=rm();const done=n=>!!D.done(n);
  if(!(r&&r.own&&r.own.broom)){r.own=r.own||{};r.own.broom=1;try{save()}catch(e){}}
- else if(!(p.ch2&&p.ch2.done)){const b=document.getElementById('kdFr4');if(b)b.click()}
+ else if(!(p.ch2&&p.ch2.done)){const cv=document.createElement('canvas');cv.width=cv.height=80;const g=cv.getContext('2d');g.fillStyle='#223';g.fillRect(0,0,80,80);g.fillStyle='#ffd56a';g.fillRect(30,30,20,20);const u=cv.toDataURL();p.ch2=p.ch2||{};p.ch2.ph=[u,u,u];p.ch2.rat=1;p.ch2.done=1}
  else if(!done(3))D.skip(3);
- else if(!(p.ch4&&p.ch4.done)){const b=document.getElementById('kdPt4');if(b)b.click()}
+ else if(!(p.ch4&&p.ch4.done)){p.ch4=p.ch4||{};Object.assign(p.ch4,{intro:1,stage:3,done:1,mountPending:0,rec:p.ch4.rec||{}});try{window.lunSedanGrant&&window.lunSedanGrant()}catch(e){}}
  else{for(const n of [5,6,7,8])if(!done(n)){D.skip(n);break}}
  try{save()}catch(e){}setTimeout(()=>{try{window.lunHomeRefresh&&window.lunHomeRefresh();rHome()}catch(e){}},400)}catch(e){console.error(e)}};
 const o=window.lunSpellFight;
