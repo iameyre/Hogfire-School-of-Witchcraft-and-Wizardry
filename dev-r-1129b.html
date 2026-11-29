@@ -7907,7 +7907,7 @@ body:has(#kten.on) #fo25w,body:has(#kdet.on) #fo25w,body:has(#ktopup.on) #fo25w,
   /* 文字（1129 雅雲定：單抽／十連抽／抽獎；星塵→星塵在建預覽時全檔替換，寫進遊戲時改主檔） */
   const WORDS={
     kgo:[[/^(單抽|十連抽|抽卡)$/,'抽獎'],[/選秘境，開抽/g,'抽獎'],[/選秘境・開抽/g,'抽獎']],
-    khint:[[/^先選單抽或十連$/,''],[/^選單抽或十連抽$/,'可以再按「抽獎」，或換成單抽／十連抽'],[/先選一個秘境，再開抽。?/g,'']],
+    khint:[[/^先選單抽或十連$/,''],[/^選單抽或十連抽$/,'可以再按「抽獎」，或換成別的抽法'],[/先選一個秘境，再開抽。?/g,'']],
     kmode:[]};
   const relabel=(el,tb)=>{if(!el||!tb.length)return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){let t=n.nodeValue,u=t;tb.forEach(([a,b])=>{u=u.replace(a,b)});if(u!==t)n.nodeValue=u}};
   const watch=id=>{const el=$(id);if(!el||el.dataset.fo25)return;el.dataset.fo25=1;const tb=WORDS[id]||[];relabel(el,tb);new MutationObserver(()=>relabel(el,tb)).observe(el,{childList:true,subtree:true,characterData:true})};
@@ -7946,7 +7946,7 @@ body:has(#kten.on) #fo25w,body:has(#kdet.on) #fo25w,body:has(#ktopup.on) #fo25w,
     const pickM=(f,ten)=>e=>{if(busy())return;seat();const el=e.currentTarget||(ten===true?t:ten===5?fv:o);if(ten===true&&!tenOpen()){pop('<b>十連抽還沒開放</b>通過第 5 章「守護神課」後就能用。<small>先用單抽或五連抽吧。</small>',el);return}if(explain(ten,el))return;f&&f.call(null,e);gs=2;stepUI();try{A.S.kCoin()}catch(x){}};
     o.onclick=pickM(oo,false);t.onclick=pickM(ot,true);fv.onclick=pickM(()=>{mode='five';updCtl()},5);refreshLack();
     (document.querySelector('#s-main .kstage')||$('s-main')).insertAdjacentHTML('beforeend','<div id="fo25w"><span id="fo25wl">還有</span><b id="fo25wn">0</b><span>星塵</span><em id="fo25wa"></em></div>');
-    $('kmode').insertAdjacentHTML('beforebegin','<div class="fo25st" id="fo25s1"><b>1</b>選擇：單抽 還是 十連抽</div>');
+    $('kmode').insertAdjacentHTML('beforebegin','<div class="fo25st" id="fo25s1"><b>1</b>選擇：單抽、五連抽 或 十連抽</div>');
     g.insertAdjacentHTML('beforebegin','<div class="fo25st" id="fo25s2"><b>2</b>按下「抽獎」<i>▼</i></div>')};
 
   /* 像素噴泉（96×84 畫布放大，image-rendering:pixelated） */
