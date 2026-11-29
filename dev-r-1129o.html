@@ -5143,6 +5143,7 @@ const potN=()=>Object.values(pot()).reduce((a,b)=>a+(b||0),0);
 const giftPots=()=>{const q=pot();REC.filter(R=>!R.ban).forEach(R=>{q[R.id]=(q[R.id]||0)+3});sv()};
 window.lunPotCount=()=>{try{return potN()}catch(e){return 0}};
 window.lunPotList=()=>{const q=pot();return REC.filter(R=>q[R.id]>0).map(R=>({id:R.id,n:R.n,c:R.c,cnt:q[R.id],ban:!!R.ban}))};
+window.lunPotAdd=(id,n)=>{const q=pot();q[id]=(q[id]||0)+(n||1);sv()};
 window.lunPotUse=id=>{const q=pot();if(!(q[id]>0))return false;q[id]--;if(q[id]<=0)delete q[id];sv();return true};
 /* 調藥地點：school＝魔藥課教室、shop＝斜角巷藥店、dark＝暗巷。禁藥被發現的機率不同 */
 const RISK={school:.45,shop:.3,dark:.12,shopT:1};
