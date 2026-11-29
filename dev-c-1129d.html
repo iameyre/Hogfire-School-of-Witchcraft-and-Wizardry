@@ -1035,7 +1035,7 @@ body:has(.rpop.on,.rmap.on,.rcave.on,.rprint.on) .rmoney{opacity:0;pointer-event
   <header class="ish"><div><small>DEVELOPER</small><h3>開發者工具</h3></div><button class="ix" id="kdevX" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
   <p class="kdn" id="kdevN">只有你看得到這個按鈕。這裡的抽卡不扣星塵。</p><div class="kdgate" id="kdevGate"><p>你還在封面，還沒進入卡池。下面變暗的按鈕要先進卡池才能用。</p><button data-d="quick">用測試玩家直接進入卡池</button></div>
   <h4>重來</h4><div class="kdg"><button data-d="resetAll" data-c=1>全部重製</button><button data-d="resetMe" data-c=1>重新開戶</button><button data-d="cover">回到封面</button></div>
-  <h4>看畫面</h4><div class="kdg"><button data-d="make">擲骰與職業</button><button data-d="info">說明</button><button data-d="topup">選秘境與好倫壞倫</button><button data-d="shop">商店</button><button data-d="tal">天賦樹</button><button data-d="task">每日任務列表</button><button data-d="dex">倫寶閣</button><button data-d="log">紀錄</button><button data-d="ach">成就</button><button data-d="achPop">成就解鎖畫面</button><button data-d="fin">結算畫面</button><button data-d="ult">終極光解鎖視窗</button></div>
+  <h4>看畫面</h4><div class="kdg"><button data-d="make">擲骰與職業</button><button data-d="info">說明</button><button data-d="topup">選秘境與好倫壞倫</button><button data-d="shop">商店</button><button data-d="tal">天賦樹</button><button data-d="task">每日任務列表</button><button data-d="dex">魔法卡冊</button><button data-d="log">紀錄</button><button data-d="ach">成就</button><button data-d="achPop">成就解鎖畫面</button><button data-d="fin">結算畫面</button><button data-d="ult">終極光解鎖視窗</button></div>
   <h4>抽卡（不扣星塵）</h4><div class="kdg"><button data-d="one">單抽</button><button data-d="ten">十連抽</button><button data-d="oneLight">單抽，出現任務光</button><button data-d="oneFire">單抽，出現火種</button><button data-d="getFire">直接抽到火</button><button data-d="getULT">直接抽到彩光卡</button><button data-d="getChamp">直接抽到英雄聯盟卡</button><button data-d="getSP">直接抽到家人卡</button></div>
   <h4>每日任務（不記錄）</h4><div class="kdg"><button data-d="t0">我錯了</button><button data-d="t1">懺悔</button><button data-d="t2">好便友契約</button><button data-d="t3">接住火星</button><button data-d="t4">慢慢來</button><button data-d="t5">戳倫</button><button data-d="t6">翻牌配對</button><button data-d="t7">不要急</button><button data-d="t8">好便友時機</button><button data-d="t9">打怪</button><button data-d="rep">檢舉視窗</button><button data-d="th1">播第 1 集</button><button data-d="th2">播第 2 集</button><button data-d="char">角色換裝</button><button data-d="allgear">送全部裝備</button><button data-d="frclip">播朋友卡短片</button><button data-d="getFr">直接抽到朋友卡</button><button data-d="shrine">轉職聖殿</button><button data-d="get">東西怎麼拿</button><button data-d="map">倫生地圖</button></div>
   <h4>客服倫員</h4><div class="kdg"><button data-d="call">撥打（隨機）</button><button data-d="callOk">一定接通</button><button data-d="callBusy">一定忙線</button><button data-d="callNo">一定不屑接聽</button></div>
@@ -1083,7 +1083,7 @@ body:has(.rpop.on,.rmap.on,.rcave.on,.rprint.on) .rmoney{opacity:0;pointer-event
   <div class="kpanel" id="p-ach"></div>
   <div class="kpanel" id="p-shop"></div>
   <div class="kpanel" id="p-tal"></div>
-    <nav class="ktab" id="ktab"><button data-t="task"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>任務</span><i id="ktBadge" hidden></i></button><button data-t="shop"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1 11H5L4 9zM8 9V7a4 4 0 0 1 8 0v2"/><path d="M9.5 13.5a2.5 2.5 0 0 0 5 0"/></svg><span>商店</span></button><button data-t="draw" class="on"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="10" height="15" rx="1.5" transform="rotate(-9 8.5 12.5)"/><rect x="10.5" y="4" width="10" height="15" rx="1.5" transform="rotate(9 15.5 11.5)"/></svg><span>抽卡</span></button><button data-t="tal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="4" r="1.8"/><circle cx="5" cy="17" r="1.8"/><circle cx="19" cy="17" r="1.8"/><path d="M12 9.8V5.8M10.1 13.2 6.5 16M13.9 13.2 17.5 16"/></svg><span>天賦</span><i id="ktlBadge" hidden></i></button><button data-t="dex"><svg viewBox="0 0 24 24"><path d="M2.5 9.5 12 4l9.5 5.5M5 10v9M19 10v9M3 20h18M9.5 20v-5.5h5V20M4 9.5h16"/></svg><span>倫寶閣</span></button><button data-t="ach"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M9.5 17h5"/></svg><span>成長</span><i id="kaBadge" hidden></i></button><button data-t="log"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>紀錄</span></button></nav>
+    <nav class="ktab" id="ktab"><button data-t="task"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>任務</span><i id="ktBadge" hidden></i></button><button data-t="shop"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1 11H5L4 9zM8 9V7a4 4 0 0 1 8 0v2"/><path d="M9.5 13.5a2.5 2.5 0 0 0 5 0"/></svg><span>商店</span></button><button data-t="draw" class="on"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="10" height="15" rx="1.5" transform="rotate(-9 8.5 12.5)"/><rect x="10.5" y="4" width="10" height="15" rx="1.5" transform="rotate(9 15.5 11.5)"/></svg><span>抽卡</span></button><button data-t="tal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="4" r="1.8"/><circle cx="5" cy="17" r="1.8"/><circle cx="19" cy="17" r="1.8"/><path d="M12 9.8V5.8M10.1 13.2 6.5 16M13.9 13.2 17.5 16"/></svg><span>天賦</span><i id="ktlBadge" hidden></i></button><button data-t="dex"><svg viewBox="0 0 24 24"><path d="M2.5 9.5 12 4l9.5 5.5M5 10v9M19 10v9M3 20h18M9.5 20v-5.5h5V20M4 9.5h16"/></svg><span>魔法卡冊</span></button><button data-t="ach"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M9.5 17h5"/></svg><span>成長</span><i id="kaBadge" hidden></i></button><button data-t="log"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>紀錄</span></button></nav>
 
   <div class="kult kinfo" id="kult"><div class="kib"><h3 class="ulth">倫到你了</h3><p class="kil"><span>紫、金、橙，三道光都收齊了。</span><span>之後的牌堆裡，會出現彩色的光。</span><span>那是終極卡。</span></p><button class="gbtn" id="kultGo">來</button></div></div>
   <div class="kinfo" id="ktask"><div class="ktb"><h3 id="ktH">每日任務</h3><p class="kts">那你必須……</p><div id="ktBody"></div><p class="ktr" id="ktRes"></p><div class="row" id="ktBtns"></div></div></div>
@@ -1112,8 +1112,8 @@ body:has(.rpop.on,.rmap.on,.rcave.on,.rprint.on) .rmoney{opacity:0;pointer-event
     <section class="isec"><h4>好倫還是壞倫</h4><p>每次選秘境都要選一次。誠實的人，運氣比較差；承認自己是壞倫的，好卡比較多。</p></section>
     <section class="isec"><h4>特別卡</h4><p>只在倫間仙境出現，Lv5 以後才會開始藏在牌裡，一般抽不到。翻牌時，偶爾有一張牌背會先亮光，洗完牌要挑中它；蓄力時，蓄力條上會出現光，要在光上放開。</p><p>光一共有四種顏色，一道接一道解鎖，進度寫在畫面上方，下次再玩也會保留。</p><p>傳說中只有一張的那張，住在瘋火地獄，要抽到第五張以後才有機會。翻牌時它是一閃而過的火種，蓄力時它是那條白線。</p></section>
     <section class="isec"><h4>每日任務</h4><p>每天三個，其中一個一定是打怪。每個只能做一次，沒解完就是沒解完。</p></section>
-    <section class="isec"><h4>商店</h4><p>商倫會賣一些加成道具，每天有一樣特價。道具買了馬上生效，抽卡畫面右上角會顯示身上的加成。</p></section><section class="isec"><h4>天賦樹</h4><p>Lv2 開放，每升一級送 2 點天賦點，Lv10 剛好點滿。從中間的倫心開始，往外一顆一顆點亮，只能點跟已點亮相鄰的。三條路各通往一個秘境，最外面的核心天賦很強，但都有代價，Lv8 才能點。</p></section><section class="isec"><h4>倫生地圖</h4><p>按抽卡畫面左上角的秘境名稱（或「選秘境，開抽」）打開地圖。地圖上有三大秘境、轉職聖殿（Lv3）、更衣間。看不懂東西怎麼拿，按地圖上的「東西怎麼拿？」或頂欄的星塵。</p></section><section class="isec"><h4>角色與換裝</h4><p>地圖上的更衣間，或點左上角自己的名字，打開角色。可以選造型（倫、雅、狗哥），在頭、手、身、背四個位置換裝。裝備會加數值，外觀純好看，都在商店買（Lv3 起）。</p><p>力量：每 3 點每抽多 1 倫幣。敏捷：光和火種亮得久一點。智力：洗牌、蓄力、拉霸變慢。幸運：SSR 多一點。</p></section><section class="isec"><h4>倫生小劇場</h4><p>Lv5、Lv10 各開放一集點陣小短片，在「成長」分頁花星塵觀看，看過就能免費重看。</p></section><section class="isec"><h4>成就</h4><p>倫寶閣收藏到一定數量，就會解鎖稱號。收得越多，稱號越響亮。</p></section>
-    <section class="isec"><h4>倫寶閣</h4><p>抽過的卡都會收進去。沒抽到的，只看得到影子。</p></section>
+    <section class="isec"><h4>商店</h4><p>商倫會賣一些加成道具，每天有一樣特價。道具買了馬上生效，抽卡畫面右上角會顯示身上的加成。</p></section><section class="isec"><h4>天賦樹</h4><p>Lv2 開放，每升一級送 2 點天賦點，Lv10 剛好點滿。從中間的倫心開始，往外一顆一顆點亮，只能點跟已點亮相鄰的。三條路各通往一個秘境，最外面的核心天賦很強，但都有代價，Lv8 才能點。</p></section><section class="isec"><h4>倫生地圖</h4><p>按抽卡畫面左上角的秘境名稱（或「選秘境，開抽」）打開地圖。地圖上有三大秘境、轉職聖殿（Lv3）、更衣間。看不懂東西怎麼拿，按地圖上的「東西怎麼拿？」或頂欄的星塵。</p></section><section class="isec"><h4>角色與換裝</h4><p>地圖上的更衣間，或點左上角自己的名字，打開角色。可以選造型（倫、雅、狗哥），在頭、手、身、背四個位置換裝。裝備會加數值，外觀純好看，都在商店買（Lv3 起）。</p><p>力量：每 3 點每抽多 1 倫幣。敏捷：光和火種亮得久一點。智力：洗牌、蓄力、拉霸變慢。幸運：SSR 多一點。</p></section><section class="isec"><h4>倫生小劇場</h4><p>Lv5、Lv10 各開放一集點陣小短片，在「成長」分頁花星塵觀看，看過就能免費重看。</p></section><section class="isec"><h4>成就</h4><p>魔法卡冊收藏到一定數量，就會解鎖稱號。收得越多，稱號越響亮。</p></section>
+    <section class="isec"><h4>魔法卡冊</h4><p>抽過的卡都會收進去。沒抽到的，只看得到影子。</p></section>
     <div class="ifoot"><button class="pbtn" id="kinfoGo">知道了</button><button class="lbtn" data-call>有問題？撥打客服倫員</button><button class="lbtn" data-rep>覺得不合理？檢舉</button></div>
   </div></div>
   <div class="kinfo krep" id="krep"><div class="kib"><small class="mks">REPORT</small><h3>檢舉不合理</h3><p class="kil"><span>覺得哪裡不合理？勾選或寫下來。</span><span>我們會認真看過，然後駁回。</span></p><div class="krepl" id="krepL"></div><textarea id="krepT" maxlength="300" placeholder="還有什麼不合理的，寫在這裡"></textarea><div id="krepRes"></div><div class="row krepf"><button class="gbtn" id="krepGo">送出檢舉</button><button class="lbtn" id="krepX">關閉</button></div></div></div>
@@ -1124,7 +1124,7 @@ body:has(.rpop.on,.rmap.on,.rcave.on,.rprint.on) .rmoney{opacity:0;pointer-event
   <div class="kinfo" id="ksty"><div class="kib"><small class="mks">DRAW STYLE</small><h3>選抽法</h3><p class="kil"><span>每種抽法都要動手，機率跟你玩得好不好有關。</span></p><div id="kstyL"></div><div class="row"><button class="lbtn" id="kstyX">關閉</button></div></div></div>
   <div class="kinfo" id="kset"><div class="kib">
     <h3>現在是誰在抽？</h3>
-    <p class="kil"><span>每個玩家的星塵、紀錄和倫寶閣都分開記。</span><span>資料只存在這台裝置的瀏覽器裡。</span></p>
+    <p class="kil"><span>每個玩家的星塵、紀錄和魔法卡冊都分開記。</span><span>資料只存在這台裝置的瀏覽器裡。</span></p>
     <div class="kplist" id="kplist"></div>
     <input id="ksetIn" maxlength="12" placeholder="新玩家的名字" aria-label="新玩家名字">
     <p class="kil" id="ksetRes" style="min-height:1.6em;color:#ff8a99;margin:8px 0 0"></p>
@@ -1134,7 +1134,7 @@ body:has(.rpop.on,.rmap.on,.rcave.on,.rprint.on) .rmoney{opacity:0;pointer-event
   <div class="kgal" id="kgal"></div><button class="gback" id="gback">回到預覽</button>
   <div class="kach" id="klv"><div class="kachin"><div class="krays"></div><small>LEVEL UP</small><p class="kach1">升級</p><h3 id="klvT"></h3><p id="klvD"></p><button class="gbtn" id="klvGo">好</button></div></div>
   <div class="kach" id="kach"><div class="kachin"><div class="krays"></div><small>ACHIEVEMENT UNLOCKED</small><p class="kach1">解鎖成就</p><h3 id="kachT"></h3><p id="kachD"></p><button class="gbtn" id="kachGo">收下</button></div></div>
-  <div class="kinfo kend" id="kend"><div class="kib"><h2>FIN</h2><p class="kil" id="kendP"></p><div class="kcol" id="kcol"><i class="p"></i><i class="g"></i><i class="o"></i><i class="u"></i></div><p class="kil" id="kdex"></p><div class="row"><button class="gbtn" id="kAgain">去做任務</button><button class="lbtn" id="kToShop">找商倫</button><button class="lbtn" id="kToDex">看倫寶閣</button></div></div></div>
+  <div class="kinfo kend" id="kend"><div class="kib"><h2>FIN</h2><p class="kil" id="kendP"></p><div class="kcol" id="kcol"><i class="p"></i><i class="g"></i><i class="o"></i><i class="u"></i></div><p class="kil" id="kdex"></p><div class="row"><button class="gbtn" id="kAgain">去做任務</button><button class="lbtn" id="kToShop">找商倫</button><button class="lbtn" id="kToDex">看魔法卡冊</button></div></div></div>
 </section>
 
 <script>
@@ -1216,7 +1216,7 @@ const kloop=t=>{if(!kOn)return;const dt=Math.min(.05,(t-lt)/1000);lt=t;kg.clearR
 const pool={"N": [{"n": "謝謝惠顧", "g": "謝", "k": ["這張什麼都沒有。", "真的什麼都沒有。"]}, {"n": "我先去一下", "g": "廁", "k": ["本回合暫離。", "回來時間未知。"]}, {"n": "語無倫次", "g": "次", "k": ["這張想說什麼。", "它自己也不知道。"]}, {"n": "倫胎", "g": "胎", "k": ["洩氣了。", "打氣中，請稍候。"]}, {"n": "倫空", "g": "空", "k": ["本回合輪空。", "什麼都沒發生。"]}, {"n": "倫值", "g": "值", "k": ["今天你值日。", "請把卡池掃乾淨。"]}, {"n": "已讀不倫", "g": "讀", "k": ["已讀了。", "回覆時間未知。"]}, {"n": "倫敦霧", "g": "霧", "k": ["一片大霧。", "什麼都看不清。"]}, {"n": "沉倫", "g": "沉", "k": ["越抽越深。", "還在往下沉。"]}, {"n": "倫番上陣", "g": "番", "k": ["輪番上陣。", "全部沒用。"]}, {"n": "一團空氣", "g": "團", "k": ["抽到一團空氣。", "至少很新鮮。"]}, {"n": "卡池的灰塵", "g": "塵", "k": ["卡池底部的灰塵。", "被你抽出來了。"]}, {"n": "等一下", "g": "等", "k": ["這張卡說：", "等一下。"]}, {"n": "再一場", "g": "再", "k": ["打完這場就睡。", "又開了一場。"]}, {"n": "手滑", "g": "滑", "k": ["手滑了一下。", "就變成這張。"]}, {"n": "資源回倫", "g": "收", "k": ["可回收物。", "但沒有人要回收。"]}, {"n": "倫休", "g": "休", "k": ["今天輪休。", "打了一整天遊戲。"]}], "R": [{"n": "你急什麼急", "g": "急", "k": ["對所有催促免疫。", "冷卻 0 秒。"]}, {"n": "我先呼吸一下", "g": "倫", "k": ["跳過本回合。", "回復 1 點理智。"]}, {"n": "嘻嘻", "g": "嘻", "k": ["發動後三秒內，", "保證沒憋好屁。"]}, {"n": "i don kno", "g": "知", "k": ["i don kno。", "打字省了三個字母，", "省下的時間拿去急。"]}, {"n": "u kno", "g": "你", "k": ["u kno。", "你知道的。", "雖然沒人知道是什麼。"]}, {"n": "i don car", "g": "車", "k": ["i don car。", "我不在乎。", "也沒有車。"]}, {"n": "冷死倫", "g": "冷", "k": ["冷死倫。", "冷氣開 16 度。"]}, {"n": "氣死倫", "g": "氣", "k": ["氣死倫。", "但還是回了。"]}, {"n": "海狗・狗哥", "g": "狗", "k": ["我們共同的朋友。", "有他在，就有梗。"], "f": "FRIEND", "fr": 1}, {"n": "lundon bridge", "g": "橋", "k": ["lundon bridge", "is falling down."]}, {"n": "倫巴", "g": "巴", "k": ["跳一支倫巴。", "舞步全部亂掉。"]}, {"n": "倫理課", "g": "理", "k": ["講道理。", "但只講自己的。"]}, {"n": "天倫之樂", "g": "樂", "k": ["全家聚在一起。", "你在打遊戲。"]}, {"n": "論點", "g": "論", "k": ["論點一：我沒錯。", "論點二：同上。"]}, {"n": "倫壇", "g": "壇", "k": ["發文一篇。", "回覆零則。"]}, {"n": "睡過頭", "g": "睡", "k": ["鬧鐘響了五次。", "你贏了鬧鐘。"]}, {"n": "秒回", "g": "秒", "k": ["打遊戲的時候，", "回得特別快。"]}, {"n": "倫盤", "g": "盤", "k": ["轉一下輪盤。", "指到再轉一次。"]}, {"n": "齒倫", "g": "齒", "k": ["腦中齒輪轉動。", "卡住了。"]}, {"n": "就事倫事", "g": "事", "k": ["就事論事。", "事情先放一邊。"]}, {"n": "晚安", "g": "安", "k": ["說了晚安。", "又上線了。"]}, {"n": "倫生如戲", "g": "戲", "k": ["倫生如戲。", "每天都在加戲。"]}, {"n": "雲淡倫輕", "g": "淡", "k": ["雲淡風輕。", "劫數也是。"]}], "SR": [{"n": "自問自答", "g": "答", "k": ["自己出題，自己作答。", "正確率百分之百。"]}, {"n": "熟倫生巧克力", "g": "巧", "k": ["練了很久。", "練成一塊巧克力。"]}, {"n": "無與倫比", "g": "比", "k": ["無人能比。", "因為沒人跟你比。"]}, {"n": "各倫意見", "g": "各", "k": ["每個倫都是獨立的個體。", "有想法須表示時，", "稱之為各倫意見。"], "f": "倫語・治人之道"}, {"n": "各倫有各倫的命", "g": "命", "k": ["各倫有各倫的命。", "抽到這張，", "也是命。"]}, {"n": "再冷", "g": "暖", "k": ["再冷，", "也不能拿別倫的血，", "來暖自己。"]}, {"n": "笑容轉移", "g": "笑", "k": ["笑容從你的臉上，", "又轉移到倫的臉上。"]}, {"n": "女倫", "g": "女", "k": ["女倫駕到。", "全場安靜。"]}, {"n": "仙倫", "g": "仙", "k": ["仙氣飄飄。", "但還是很急。"]}, {"n": "超倫", "g": "超", "k": ["超越倫類。", "還是倫。"]}, {"n": "咄咄逼倫", "g": "逼", "k": ["一句接一句，", "倫被逼到牆角。"]}, {"n": "u tru me", "g": "踹", "k": ["u tru me。", "倫都說她會踹我。"]}, {"n": "倫敦鐵橋垮下來", "g": "垮", "k": ["倫敦鐵橋垮下來，", "垮下來，垮下來。", "倫的臉垮下來。"]}, {"n": "己所不欲要施於倫", "g": "施", "k": ["己所不欲，", "要施於倫。", "倫：？"]}, {"n": "嚴以律倫，寬以待己", "g": "律", "k": ["嚴以律倫，", "寬以待己。", "雙重標準，一律適用。"]}, {"n": "倫無完倫", "g": "完", "k": ["倫無完倫。", "缺點有點多，", "但都很可愛。"]}, {"n": "倫非聖賢孰能無過", "g": "過", "k": ["倫非聖賢，", "孰能無過。", "過完再犯一次。"]}, {"n": "精妙絕倫", "g": "妙", "k": ["精妙的操作。", "沒有人看到。"]}], "SSR": [{"n": "好便友", "g": "便", "k": ["對方一蹲下，", "你的訊息就到。"]}, {"n": "瘋火倫", "g": "輪", "k": ["腳踩火輪，極速旋轉。", "位移距離零。"]}, {"n": "天有不測瘋雲", "g": "雲", "k": ["召喚雲。", "倫的劫數，立刻開始。"]}, {"n": "無倫可擋", "g": "擋", "k": ["無倫可擋。", "什麼都擋不住你。", "包括你自己。"]}, {"n": "倫娜妲・格萊斯克", "g": "娜", "k": ["合約已經簽好了。", "裝備：聖光美德。"], "champ": 1, "f": "LEAGUE OF LEGENDS"}, {"n": "倫定勝天", "g": "天", "k": ["倫定勝天。", "天說，好啊。"]}, {"n": "超乎常倫", "g": "常", "k": ["超乎常倫。", "這波操作，", "沒人看得懂。"]}, {"n": "無語倫比的美麗", "g": "麗", "k": ["無語倫比的美麗。", "美到說不出話。"]}, {"n": "輔倫之王", "g": "輔", "k": ["開團、保人、插眼。", "一個人做三個人的事。", "功勞全給隊友。"]}, {"n": "中倫之神", "g": "神", "k": ["中路站著一個倫。", "對面不敢上前。", "倫說：基本操作。"]}, {"n": "倫外有倫", "g": "外", "k": ["倫外有倫，", "天外有天。", "雲外有雲。"]}], "SP": [{"n": "英倫瘋・染髮卡", "g": "染", "k": ["今天又換新髮色。", "全家都要看一眼。"]}, {"n": "金達・老兵集合", "g": "兵", "k": ["一聲集合，", "全員到齊。"]}, {"n": "英倫瘋・叮嚀", "g": "叮", "k": ["出門記得帶外套。", "同一句，說了三次。"]}, {"n": "金達・泡茶", "g": "茶", "k": ["茶泡好了。", "坐下來，先喝一杯。"]}], "GOLD": [{"n": "美倫美奐", "g": "美", "k": ["金碧輝煌。", "連抽卡的這隻手，", "都鍍了一層金。"]}], "ORNG": [{"n": "倫回", "g": "回", "k": ["抽完一輪，", "又是一輪。", "劫數生生不息。"]}], "ULT": [{"n": "風水倫流轉", "g": "轉", "k": ["前面的劫數都算數。", "風水轉了一圈，", "終於倫到你。"]}], "IDOL": [{"n": "SUPER 倫 IDOL", "g": "倫", "k": ["出道即巔峰。", "巔峰即退休。"]}], "SSSR": [{"n": "火", "g": "火", "k": ["點火的人。", "倫的每個劫數，", "都從她開始燒起。"]}]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* 玩家資料 */
-const KEY='lunsheng-c1129b';let DB={cur:null,players:{}};
+const KEY='lunsheng-c1129d';let DB={cur:null,players:{}};
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.players)DB=d}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}rsave()};
 let remote=null,rDirty=false,rBusy=false,rT=null,bT=null;
@@ -1226,7 +1226,7 @@ const SCORE={N:0,R:1,SR:2,SP:2.5,SSR:3,CHAMP:3.5,IDOL:4,GOLD:4,ORNG:4.5,SSSR:5,U
 const entry=(n,p)=>({name:n,job:p.job||'',fr:!!p.friend,spent:(p.st&&p.st.spent)||0,pulls:(p.st&&p.st.pulls)||0,score:(p.st&&p.st.score)||0,dex:Object.keys(p.dex||{}).length,t:Date.now()});
 const pushBoard=()=>{};
 
-const SBU='https://shjmavdzrwhfifjogrys.supabase.co',SBK='sb_publishable_vxZ6BhDcfj7fCPduOl8vsg_qsiQsRbt',SBS='lun-sb-c1129b';
+const SBU='https://shjmavdzrwhfifjogrys.supabase.co',SBK='sb_publishable_vxZ6BhDcfj7fCPduOl8vsg_qsiQsRbt',SBS='lun-sb-c1129d';
 let sbInfo='尚未連線',sbCode='',sbNoCode=false;
 const sbGen=()=>{const Z='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(12);crypto.getRandomValues(b);let t='';for(let i=0;i<12;i++){t+=Z[b[i]%32];if(i%4===3&&i<11)t+='-'}return t};
 const sbH=t=>({apikey:SBK,'Content-Type':'application/json',Authorization:'Bearer '+(t||SBK)});
@@ -1306,7 +1306,7 @@ const markDex=(c,rar)=>{const p=P();const nw=!p.dex[c.n];p.dex[c.n]=1;let sh=nw?
 /* 演出 */
 let kskip=false;const ks=ms=>kskip?Promise.resolve():sleep(ms);
 const placeSkip=()=>{const r=$('kgo').getBoundingClientRect(),s=$('kskip');s.style.left=r.left+'px';s.style.top=r.top+'px';s.style.width=r.width+'px';s.style.height=r.height+'px'};addEventListener('resize',placeSkip);
-const capHTML=(nw,sh)=>(nw?'<b>NEW</b>收進倫寶閣':'倫寶閣裡已經有了')+(sh?`<span class="csh">倫幣 +${sh}</span>`:'');
+const capHTML=(nw,sh)=>(nw?'<b>NEW</b>收進魔法卡冊':'魔法卡冊裡已經有了')+(sh?`<span class="csh">倫幣 +${sh}</span>`:'');
 const present=async(rar,c,no,nw,sh=0)=>{if(c.fr&&Math.random()<.3)await giftClip();kskip=false;placeSkip();$('kskip').classList.add('on');$('kcap').classList.remove('on');$('kslot').innerHTML='';
   const rv=$('krv'),rl=$('krl'),rt=$('krt'),fl=$('kflash');
   if(rar==='SSSR'){mood='SSR';heat=.3;$('kblack').classList.add('on');await ks(900);A.S.kBeat();await ks(1100);A.S.kBeat();await ks(1000);A.S.kMatch();heat=1;$('kblack').classList.remove('on');fl.className='kflash red';void fl.offsetWidth;fl.classList.add('on')}
@@ -1391,7 +1391,7 @@ const afterDraw=async()=>{const p=P();await showAchQueue();await showLv();updLan
 const kfinish=async()=>{pushBoard();seated=false;updCtl();updLand();const n={};res.forEach(r=>n[r]=(n[r]||0)+1);[...$('kcol').children].forEach((i,k)=>i.classList.toggle('on',!!col()[LT[k].r]));
   const ord=['ULT','ORNG','GOLD','SSSR','IDOL','CHAMP','SP','SSR','SR','R','N'];
   $('kendP').innerHTML=`<span>這輪抽了 ${res.length} 張</span><span>${ord.filter(o=>n[o]).map(o=>`${NM[o]||o} ${n[o]}`).join('・')}</span>`;
-  $('kdex').textContent=`倫寶閣 ${Object.keys(P().dex).length}／${DEXN}・錢包還有 ${P().wallet} 星塵`;hint('星塵用完了。去做任務，或找商倫換。');await sleep(1600);$('kend').classList.add('on');A.S.bell()};
+  $('kdex').textContent=`魔法卡冊 ${Object.keys(P().dex).length}／${DEXN}・錢包還有 ${P().wallet} 星塵`;hint('星塵用完了。去做任務，或找商倫換。');await sleep(1600);$('kend').classList.add('on');A.S.bell()};
 $('kAgain').onclick=()=>{$('kend').classList.remove('on');showTab('task')};$('kToShop').onclick=()=>{$('kend').classList.remove('on');showTab('shop')};$('kToDex').onclick=()=>{$('kend').classList.remove('on');showTab('dex')};
 const openModal=(id,btn)=>new Promise(r=>{$(id).classList.add('on');A.S.kSP();$(btn).onclick=()=>{$(id).classList.remove('on');r()}});
 $('kgo').onclick=()=>{if(slotLive){slotLive.stop();return}if(kbusy)return;const p=P();if(freeN===0&&!seated){openTopup();return}if(freeN===0&&p.wallet<(mode==='ten'?tenCost():1)){hint(p.wallet<1?'星塵用完了。去做任務，或找商倫用倫幣換。':'星塵不夠十連，先單抽吧。');A.S.kPoot();return}if(effStyle()==='charge')return;nextRand=null;const ten=freeN===0&&mode==='ten'&&p.wallet>=tenCost();if(effStyle()==='slot'){doSlot(ten);return}if(effStyle()==='poke'){doPoke(ten);return}if(D2[effStyle()]){D2[effStyle()](ten);return}if(ten)doTen();else doOne()};
@@ -1445,7 +1445,7 @@ $('kgo').addEventListener('pointerdown',startCharge);addEventListener('pointerup
 $('kstyle').addEventListener('click',e=>{if(!e.target.closest('#kstyleB')||kbusy||chg)return;openStylePick()});
 
 /* 成就 */
-const ACH=[{id:'a30',n:'如入無倫之境',need:30,d:'倫寶閣收藏 30 張。'},{id:'a50',n:'天無絕倫之路',need:50,d:'倫寶閣收藏 50 張。'},{id:'a80',n:'毫無星塵',need:80,d:'倫寶閣全部收滿。'}];
+const ACH=[{id:'a30',n:'如入無倫之境',need:30,d:'魔法卡冊收藏 30 張。'},{id:'a50',n:'天無絕倫之路',need:50,d:'魔法卡冊收藏 50 張。'},{id:'a80',n:'毫無星塵',need:80,d:'魔法卡冊全部收滿。'}];
 const ALLNM=new Set(Object.values(pool).flat().map(c=>c.n));
 const dexN=()=>Object.keys(P().dex||{}).filter(k=>ALLNM.has(k)).length;
 let achQ=[];
@@ -1454,7 +1454,7 @@ const updABadge=()=>{const p=P();if(!p)return;$('kaBadge').hidden=Object.keys(p.
 const showAch=a=>new Promise(r=>{$('kachT').textContent=a.n;$('kachD').textContent=a.d;const k=$('kach');k.classList.remove('on');void k.offsetWidth;k.classList.add('on');A.S.kSSSR();A.S.bell();$('kachGo').onclick=()=>{k.classList.remove('on');setTimeout(r,300)}});
 const showAchQueue=async()=>{while(achQ.length)await showAch(achQ.shift())};
 const renderAch=()=>{const p=P(),el=$('p-ach'),n=dexN(),got=ACH.filter(a=>p.ach&&p.ach[a.id]).length;const f=t=>{const d=new Date(t);return `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`};
-  el.innerHTML=`<div class="dxh"><div><small>ACHIEVEMENTS</small><h2>成就</h2><p>已解鎖 <b>${got}</b>／${ACH.length}</p></div></div><p class="sub">倫寶閣收藏到一定數量，就會解鎖稱號。</p>`+
+  el.innerHTML=`<div class="dxh"><div><small>ACHIEVEMENTS</small><h2>成就</h2><p>已解鎖 <b>${got}</b>／${ACH.length}</p></div></div><p class="sub">魔法卡冊收藏到一定數量，就會解鎖稱號。</p>`+
   ACH.map(a=>{const ok=p.ach&&p.ach[a.id];const pr=Math.min(1,n/a.need);return `<div class="acard${ok?' ok':''}"><div class="aic">${ok?TRO:LOCK}</div><div class="atx"><b>${a.n}</b><small>${a.d}</small>${ok?`<em>${f(ok)} 解鎖</em>`:`<i><u style="width:${pr*100}%"></u></i><em>${Math.min(n,a.need)}／${a.need}</em>`}</div></div>`}).join('')};
 const TRO='<svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M9.5 17h5"/></svg>';
 /* 每日任務 */
@@ -1475,13 +1475,13 @@ const runTask=async(i,test)=>{if(kbusy)return;busy(true);const t=$('ktask'),body
   if(!test){const p=P(),dt=dayTasks();dt.done[i]=got;gainExp(got>0?20:5);if(!p.days.includes(today()))p.days.push(today());if(got){p.wallet+=got;addLog(`任務・${TM[i].n}`,got)}save();updCur();if(got)bump('kwalW')}
   await sleep(gave?200:900);rs.textContent=got?`星塵 +${got}${wb?'（劍士加成）':''}${ob?'（加班魂）':''}，已經放進錢包。`:'沒解完，就是沒解完。';got?A.S.kCoin():A.S.kPoot();
   await sleep(1700);t.classList.remove('on');body.innerHTML='';await showLv();busy(false);renderTask();updBadge()};
-/* 倫寶閣 */
+/* 魔法卡冊 */
 const DEXSEC=[['特別卡',['IDOL','GOLD','ORNG','ULT','SSSR']],['SSR',['SSR']],['SR',['SR']],['R',['R']],['N',['N']],['家人',['SP']]];
 let dexF='all',dexL='all';
 const LOCK='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const renderDex=()=>{const p=P(),el=$('p-dex');const SEC=[['特別卡','sp',['IDOL','GOLD','ORNG','ULT','SSSR']],['SSR','ssr',['SSR']],['SR','sr',['SR']],['R','r',['R']],['N','n',['N']],['家人','fam',['SP']]];
   const all=SEC.map(([nm,cl,rs])=>({nm,cl,cs:rs.flatMap(r=>pool[r].map(c=>({r:c.champ?'CHAMP':r,c})))}));const got=all.reduce((a,s)=>a+s.cs.filter(x=>p.dex[x.c.n]).length,0);const C=2*Math.PI*34;
-  let h=`<div class="dxh"><svg class="dxr" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><circle class="v" cx="40" cy="40" r="34" style="stroke-dasharray:${C};stroke-dashoffset:${C*(1-got/DEXN)}"/></svg><div><small>TREASURY</small><h2>倫寶閣</h2><p>收藏 <b>${got}</b>／${DEXN}</p></div></div>`;
+  let h=`<div class="dxh"><svg class="dxr" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><circle class="v" cx="40" cy="40" r="34" style="stroke-dasharray:${C};stroke-dashoffset:${C*(1-got/DEXN)}"/></svg><div><small>TREASURY</small><h2>魔法卡冊</h2><p>收藏 <b>${got}</b>／${DEXN}</p></div></div>`;
   h+='<div class="dxchips">'+all.map(s=>`<span class="${s.cl}">${s.nm}<b>${s.cs.filter(x=>p.dex[x.c.n]).length}／${s.cs.length}</b></span>`).join('')+'</div>';
   h+=`<div class="dxf">${[['all','全部'],['got','已收藏'],['miss','未收藏']].map(f=>`<button data-f="${f[0]}" class="${f[0]===dexF?'on':''}">${f[1]}</button>`).join('')}</div><div class="dxf dxland">${[['all','全部秘境'],['sky','仙境'],['hell','地獄'],['dog','賭狗']].map(f=>`<button data-l="${f[0]}" class="${f[0]===dexL?'on':''} ${f[0]}">${f[1]}</button>`).join('')}</div>`;
   const flat=[];
@@ -1505,7 +1505,7 @@ $('ksetAdd').onclick=async()=>{const n=$('ksetIn').value.trim();if(!n){$('ksetRe
 const enterMain=()=>{const pp=P();migrate(pp);if(!pp.ach)pp.ach={};setTimeout(()=>{checkAch();updABadge();achQ=[]},0);setTimeout(setupMeter,0);if(!pp.st)pp.st={spent:0,pulls:0,score:0};$('kplN').textContent=DB.cur;pushBoard();updCur();updQ();updBadge();newRound('good');seated=false;setLand(pp.land||'sky');updLand();updCtl();updTalBadge();dailyCheck();updLv();updLocks();if((LANDLV[pp.land]||1)>LV()){pp.land='sky';setLand('sky')}setTimeout(()=>showLv(),1200);$('kfan').innerHTML='';['p-task','p-dex','p-log','p-ach','p-shop','p-tal'].forEach(x=>$(x).classList.remove('on'));document.querySelectorAll('#ktab button').forEach(b=>b.classList.toggle('on',b.dataset.t==='draw'));
   hint(P().wallet>0?'先選一個秘境，再開抽。':'星塵用完了，去做每日任務。');if(!P().seen)$('kinfo').classList.add('on');rpgEnter()};
 /* 封面 */
-const NEWS=[['2026.11.24','倫生卡池改名「倫生」，變成冒險了！倫會自己出門打怪，地圖、打王、Lv30 都有了。'],['2026.11.24','扭蛋中心開張：抽卡、抽外觀、抽裝備。選職業還送一把武器。'],['2026.11.24','聽說有人在地圖角落挖到一個山洞。'],['2026.11.23','新抽法四連發：扭蛋機、刮刮樂、釣魚、倫生大富翁。手會很忙。'],['2026.11.23','共同朋友卡多了四張。抽到的時候，狗哥會親自出場。'],['2026.11.23','倫生地圖開張。轉職聖殿不收香油錢，只收倫幣。'],['2026.11.23','新增二轉。劍聖、神射手、大法師、怪盜、海賊王，看你數值夠不夠。'],['2026.11.23','倫生小劇場開播。主演片酬：一把火。'],['2026.11.23','新增換裝。點自己的名字就能換，狗哥帽也有賣。'],['2026.11.23','土地升級成秘境，名字比較好聽，地價沒變。'],['2026.11.23','新增戳戳樂。光只閃一下，記性不好的請多戳幾次。'],['2026.11.23','瘋雲地獄改名瘋火地獄，火比較大。'],['2026.11.23','新增檢舉功能。檢舉一律駁回，但我們會看。'],['2026.11.23','新增甄嬛傳考題。翠果已就位。'],['2026.11.23','等級制度上線，最高 Lv10。五天剛好滿等，急也沒用。'],['2026.11.23','賭狗那塊改成拉霸。按三次停，倫越多越香。'],['2026.11.23','一抽終於等於一星塵了。財政部表示：之前那個不算。'],['2026.11.23','卡池分家成三大秘境。賭狗那塊最熱鬧，因為最常輸。'],['2026.11.23','商倫開店了。他說看看不用錢，但他會一直看著你。'],['2026.11.23','天賦樹種好了。施肥方式：一直抽。'],['2026.11.23','客服倫員終於接通了。不過他說他不方便回答。'],['2026.11.23','每日任務新增打怪。野生的急急怪出現了。'],['2026.11.23','開戶改成擲骰子，骰子會決定很多事，但不會告訴你決定了什麼。'],['2026.11.23','卡池瘦身成 80 張，不好笑的卡被倫吃掉了。'],['2026.11.23','單抽改成三張牌，扇形退休了。'],['2026.11.23','十連抽改成一張一張翻，大張的，看得清楚。'],['2026.11.23','倫寶閣重新裝潢，沒抽到的卡還是只看得到影子。'],['2026.11.23','蓄力條退休了。官方說法：倫手不足，按不動。']];
+const NEWS=[['2026.11.24','倫生卡池改名「倫生」，變成冒險了！倫會自己出門打怪，地圖、打王、Lv30 都有了。'],['2026.11.24','扭蛋中心開張：抽卡、抽外觀、抽裝備。選職業還送一把武器。'],['2026.11.24','聽說有人在地圖角落挖到一個山洞。'],['2026.11.23','新抽法四連發：扭蛋機、刮刮樂、釣魚、倫生大富翁。手會很忙。'],['2026.11.23','共同朋友卡多了四張。抽到的時候，狗哥會親自出場。'],['2026.11.23','倫生地圖開張。轉職聖殿不收香油錢，只收倫幣。'],['2026.11.23','新增二轉。劍聖、神射手、大法師、怪盜、海賊王，看你數值夠不夠。'],['2026.11.23','倫生小劇場開播。主演片酬：一把火。'],['2026.11.23','新增換裝。點自己的名字就能換，狗哥帽也有賣。'],['2026.11.23','土地升級成秘境，名字比較好聽，地價沒變。'],['2026.11.23','新增戳戳樂。光只閃一下，記性不好的請多戳幾次。'],['2026.11.23','瘋雲地獄改名瘋火地獄，火比較大。'],['2026.11.23','新增檢舉功能。檢舉一律駁回，但我們會看。'],['2026.11.23','新增甄嬛傳考題。翠果已就位。'],['2026.11.23','等級制度上線，最高 Lv10。五天剛好滿等，急也沒用。'],['2026.11.23','賭狗那塊改成拉霸。按三次停，倫越多越香。'],['2026.11.23','一抽終於等於一星塵了。財政部表示：之前那個不算。'],['2026.11.23','卡池分家成三大秘境。賭狗那塊最熱鬧，因為最常輸。'],['2026.11.23','商倫開店了。他說看看不用錢，但他會一直看著你。'],['2026.11.23','天賦樹種好了。施肥方式：一直抽。'],['2026.11.23','客服倫員終於接通了。不過他說他不方便回答。'],['2026.11.23','每日任務新增打怪。野生的急急怪出現了。'],['2026.11.23','開戶改成擲骰子，骰子會決定很多事，但不會告訴你決定了什麼。'],['2026.11.23','卡池瘦身成 80 張，不好笑的卡被倫吃掉了。'],['2026.11.23','單抽改成三張牌，扇形退休了。'],['2026.11.23','十連抽改成一張一張翻，大張的，看得清楚。'],['2026.11.23','魔法卡冊重新裝潢，沒抽到的卡還是只看得到影子。'],['2026.11.23','蓄力條退休了。官方說法：倫手不足，按不動。']];
 $('newsT').innerHTML=(NEWS.map(([d,t])=>`<p><b>${d}</b>${t}</p>`).join('')).repeat(2);$('newsT').style.setProperty('--rd',NEWS.length*3.6+'s');
 let started=false;
 const start=()=>{if(started)return;started=true;A.init();A.S.open();$('cover').classList.add('out');setTimeout(()=>$("cover").remove(),400);try{enterMain()}catch(e){console.error(e)}$('s-main').classList.add('on')};
@@ -1563,8 +1563,8 @@ const openCall=async()=>{const run=++callRun,c=$('kcall'),st=$('kcSt'),v=$('kcVi
   if(run!==callRun)return;
   if(!devCall&&LV()<5){c.classList.remove('ring');A.S.miss();st.innerHTML=`<span>您撥的電話</span><span>要 Lv5 才能接通。</span><span class="cvh">${P()?'你現在是 Lv'+LV()+'。':'先進卡池升級再來。'}</span>`;return}
   const got=P()?Object.keys(P().dex).length:0;let mode=devCall||(Math.random()<.06+.44*got/DEXN?'ok':Math.random()<.5?'busy':'no');devCall=null;
-  if(mode==='busy'){c.classList.remove('ring');A.S.busy();st.innerHTML='<span>嘟、嘟、嘟……</span><span>您撥的電話忙線中，請稍後再撥。</span><span class="cvh">聽說倫寶閣收藏越多，越容易打進去。</span>';return}
-  if(mode==='no'){c.classList.remove('ring');A.S.miss();st.innerHTML='<span>對方看了一眼來電顯示，</span><span>選擇不接。</span><span class="cvh">聽說倫寶閣收藏越多，越容易打進去。</span>';return}
+  if(mode==='busy'){c.classList.remove('ring');A.S.busy();st.innerHTML='<span>嘟、嘟、嘟……</span><span>您撥的電話忙線中，請稍後再撥。</span><span class="cvh">聽說魔法卡冊收藏越多，越容易打進去。</span>';return}
+  if(mode==='no'){c.classList.remove('ring');A.S.miss();st.innerHTML='<span>對方看了一眼來電顯示，</span><span>選擇不接。</span><span class="cvh">聽說魔法卡冊收藏越多，越容易打進去。</span>';return}
   c.classList.remove('ring');A.S.pickup();
   if(cfg&&cfg.video){st.innerHTML='<span>已接通。</span><span>您好，這裡是倫生客服倫員。</span>';vd.src=cfg.url||('/_blob/'+cfg.video);vd.hidden=false;c.classList.add('vid');vd.play().catch(()=>{})}
   else if(SUPPORT_URL){st.innerHTML='<span>終於接通了。</span><span>您好，我是機器倫。</span><span>這個問題，我不方便回答。</span><span>請看以下說明。</span>';v.href=SUPPORT_URL;v.hidden=false}
@@ -1587,7 +1587,7 @@ const gDemo=async fn=>{A.init();const my=++gGen;await sleep(80);if(my!==gGen)ret
 const gFan=async(cls,sw,word)=>gDemo(async my=>{const ok=()=>my===gGen;await dealFan();if(!ok())return;const t=fanEls[Math.floor(Math.random()*FAN)];t.classList.add('glow',cls);hint(`${word}藏在這張。看好它。`,1);A.S.glint();await sleep(cls==='f'?900:1500);if(!ok())return;t.classList.remove('glow');await sleep(250);hint('洗牌中');await shuffleFan(sw[0],sw[1]);if(!ok())return;hint('挑一張',1);const el=await pickFan();fanAbort=null;if(!el||!ok())return;A.S.pickS();
   if(el===t){hint(`${word}命中`,1);el.classList.add('picked');el.style.transform='translate(0,-8px) scale(1.3)';A.S.kSR()}else{t.classList.add('glow');hint(`${word}不在這張。`);A.S.miss()}fanEls.forEach(b=>{if(b!==el&&b!==t)b.classList.add('gone')});await sleep(1800);if(ok())hint('預覽結束，按上方回到預覽',1)});
 const gTen=()=>gDemo(async()=>{const all=[];for(const r of ['N','R','SR','SSR','SP'])pool[r].forEach(c=>all.push({rar:c.champ?'CHAMP':r,c:c.champ?champ(c):c}));const out=all.sort(()=>Math.random()-.5).slice(0,10);out[3]={rar:'SSR',c:sample('SSR')};out.forEach(o=>o.nw=Math.random()<.5);await tenFlow(out,0);hint('預覽結束，按上方回到預覽',1)});
-const renderGal=()=>{const g=$('kgal');let h=`<h2>卡面與動畫預覽</h2><p class="sub">這頁只給你看，不會扣星塵，也不會記進倫寶閣。點動畫按鈕會播一次登場，播完按上方「回到預覽」。卡面共 ${DEXN} 張。</p>`;
+const renderGal=()=>{const g=$('kgal');let h=`<h2>卡面與動畫預覽</h2><p class="sub">這頁只給你看，不會扣星塵，也不會記進魔法卡冊。點動畫按鈕會播一次登場，播完按上方「回到預覽」。卡面共 ${DEXN} 張。</p>`;
   h+='<h4><span>登場動畫</span></h4><div class="gbtns">'+ANI.map(a=>`<button data-a="${a[0]}">${a[1]}<small>${a[2]}</small></button>`).join('')+'</div>';
   h+='<h4><span>翻牌與洗牌</span></h4><div class="gbtns">'+LT.map((l,i)=>`<button data-f="${i}">${l.word}<small>洗 ${l.sw[0]} 次</small></button>`).join('')+'<button data-f="fire">火種<small>只亮一下，洗 5 次</small></button><button data-f="ten">十連抽<small>十張牌背自己翻</small></button></div>';
   const SEC=[['特別卡',['IDOL','GOLD','ORNG','ULT','SSSR']],['SSR',['SSR']],['SR',['SR']],['R',['R']],['N',['N']],['SP 家人',['SP']]];let k=0;
@@ -1849,7 +1849,7 @@ const renderTal=()=>{const p=P(),el=$('p-tal');if(!p.tal)p.tal={c:1};const left=
 /* ===== v9：等級、5 天節奏、各秘境專屬抽法（拉霸） ===== */
 const LVX=[0,50,130,250,360,470,600,720,860,1000];
 const DAYCAP=[30,30,30,30,30];
-const LVU=['','倫間仙境、每日任務、倫寶閣、紀錄','天賦樹（之後每升一級送 2 點天賦點）','商店：商倫開門了、地圖上的轉職聖殿','瘋火地獄','客服倫員、特別卡開始出現、倫生小劇場第 1 集','哪有賭狗天天輸','商店進階貨：十連升級券、加班任務單、洗點水，轉職聖殿可以二轉','核心天賦','每日任務變成 4 個','滿等：倫生巔峰，送 10 星塵、倫生小劇場第 2 集'];
+const LVU=['','倫間仙境、每日任務、魔法卡冊、紀錄','天賦樹（之後每升一級送 2 點天賦點）','商店：商倫開門了、地圖上的轉職聖殿','瘋火地獄','客服倫員、特別卡開始出現、倫生小劇場第 1 集','哪有賭狗天天輸','商店進階貨：十連升級券、加班任務單、洗點水，轉職聖殿可以二轉','核心天賦','每日任務變成 4 個','滿等：倫生巔峰，送 10 星塵、倫生小劇場第 2 集'];
 const LANDLV={sky:1,hell:4,dog:6};
 const LV=()=>(P()&&P().lv)||1;
 const playDay=()=>Math.max(1,((P()&&P().pd)||[]).length);
@@ -2070,7 +2070,7 @@ const GETS=[['星塵（拿來抽卡）',['開戶禮：看擲骰子，大約 10 �
  ['倫幣（拿來買東西、轉職）',['抽到已經收藏過的卡：N 1、R 2、SR 4、SSR 8、特別卡和火 15','在哪有賭狗天天輸，每抽多送 2','拉霸沒停到倫但三個一樣，+5','小遊戲：問答答對 +10、猜正牌每分 +2、投資倫股看你賺賠','突發任務做完 +10','天賦「撿幣」「回收」、裝備的力量也會多給']],
  ['經驗（拿來升級）',['抽一張 +10','每日任務做完 +20，沒解完 +5','小遊戲、突發任務 +20','每天報到 +30','每天有等級上限：第 1 到 5 天最高 Lv4、6、8、9、10']],
  ['天賦點',['每升一級 +2，Lv10 剛好點滿整棵樹']],
- ['卡片',['每張卡只住在一個秘境，倫寶閣裡沒收到的卡會寫它住哪','特別卡：Lv5 以後，在倫間仙境追著光抽','火：只在瘋火地獄，第 6 抽以後追白線或火種（天賦燎原提早到第 4 抽）','家人卡：倫間仙境']],
+ ['卡片',['每張卡只住在一個秘境，魔法卡冊裡沒收到的卡會寫它住哪','特別卡：Lv5 以後，在倫間仙境追著光抽','火：只在瘋火地獄，第 6 抽以後追白線或火種（天賦燎原提早到第 4 抽）','家人卡：倫間仙境']],
  ['裝備與外觀',['商店的「裝備」「外觀」分頁，Lv3 起，每件要幾級寫在商品上','買了在更衣間（地圖上，或點左上角自己的名字）換']],
 
  ['加成道具',['商店「道具」分頁：幸運餅乾、指南針、沙漏、十連升級券、加班任務單、洗點水']],
@@ -2357,7 +2357,7 @@ $('rhMap').onclick=()=>{A.init();openMap()};$('rhGoal').onclick=()=>{A.init();rA
 /* ---------- 堆疊式選單 ---------- */
 const NAVI={adv:'<path d="M4 20 20 4M14 4h6v6M4 14l6 6"/>',char:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',gacha:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16"/><circle cx="12" cy="12" r="2"/>',shop:'<path d="M4 9h16l-1 11H5L4 9zM8 9V7a4 4 0 0 1 8 0v2"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};
 NAVI.home=NAVI.char;NAVI.play=NAVI.gacha;NAVI.day='<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>';
-const NAV=[['adv','冒險',[['map','世界地圖'],['school','學堂']]],['play','玩樂',[['pet','小狐狸'],['claw','夾娃娃機'],['card','抽卡'],['look','抽外觀'],['eq','抽裝備']]],['home','主頁',[['home','主畫面'],['ward','更衣間'],['house','小屋']]],['day','每日',[['goal','三天大目標']]],['more','更多',[['tal','天賦樹'],['ach','成長'],['shop','商店'],['dex','倫寶閣'],['log','紀錄'],['info','說明'],['get','東西怎麼拿'],['call','客服倫員（麻瓜）'],['code','存檔代碼']]]];
+const NAV=[['adv','冒險',[['map','世界地圖'],['school','學堂']]],['play','玩樂',[['pet','小狐狸'],['claw','夾娃娃機'],['card','抽卡'],['look','抽外觀'],['eq','抽裝備']]],['home','主頁',[['home','主畫面'],['ward','更衣間'],['house','小屋']]],['day','每日',[['goal','三天大目標']]],['more','更多',[['tal','天賦樹'],['ach','成長'],['shop','商店'],['dex','魔法卡冊'],['log','紀錄'],['info','說明'],['get','東西怎麼拿'],['call','客服倫員（麻瓜）'],['code','存檔代碼']]]];
 $('rnav').innerHTML=NAV.map(([k,n])=>`<button data-n="${k}"><svg viewBox="0 0 24 24">${NAVI[k]}</svg><span>${n}</span>${k==='day'?'<i class="rb" id="rnB" hidden></i>':''}</button>`).join('');
 let subOpen=null;
 const closeSub=()=>{subOpen=null;$('rsub').classList.remove('on');$('rshade').classList.remove('on');document.querySelectorAll('#rnav>button').forEach(b=>b.classList.remove('open'))};
@@ -4801,7 +4801,7 @@ const spImg=k=>{try{const S=THEATER.SPR[k],P0=THEATER.PAL;if(!S)return null;cons
 const RAT=mkSprite(['..gg....gg..','.gppg..gppg.','.gggggggggg.','gggkgggkgggg','ggggggnggggg','.gggggggggg.','..ggggggggt.','...gg..gg..t'],{g:'#b9b2c4',p:'#ff9ab0',k:'#1a1020',n:'#ff6a8a',t:'#e8a0b8'});
 const IMG={};
 const portrait=k=>{if(IMG[k]!==undefined)return IMG[k];let im=null;
- if(k==='l')im=window.lunSP&&window.lunSP.d?window.lunSP.d[0]:null;
+ if(k==='l')im=window.lunSPlow?window.lunSPlow():(window.lunSP&&window.lunSP.d?window.lunSP.d[0]:null);
  else if(k==='p')im=spImg('peng');else if(k==='d')im=spImg('dog');else if(k==='s')im=window.lunSbnImg||null;else if(k==='r')im=RAT;else if(k==='w')im=spImg('mom');
  if(im)IMG[k]=im;return im};
 /* ---------- DOM ---------- */
@@ -5151,7 +5151,7 @@ const spImg=k=>{try{const S=THEATER.SPR[k],P0=THEATER.PAL;if(!S)return null;cons
  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const c2=rows[j][i];if(c2==='.')continue;g.fillStyle=P0[c2]||'#fff';g.fillRect(i+1,j+1,1,1)}return c}catch(e){return null}};
 const IMG={};
 const portrait=k=>{if(IMG[k]!==undefined)return IMG[k];let im=null;
- if(k==='l')im=window.lunSP&&window.lunSP.d?window.lunSP.d[0]:null;else if(k==='g')im=spImg('lzx');else if(k==='a')im=spImg('alu');
+ if(k==='l')im=window.lunSPlow?window.lunSPlow():(window.lunSP&&window.lunSP.d?window.lunSP.d[0]:null);else if(k==='g')im=spImg('lzx');else if(k==='a')im=spImg('alu');
  if(im)IMG[k]=im;return im};
 /* ---------- DOM ---------- */
 document.head.insertAdjacentHTML('beforeend',`<style id="pt27css">
@@ -5416,7 +5416,7 @@ const silh=()=>{const b=spImg('dad',VOL);if(!b)return null;const c=document.crea
 const IMG={};
 const WHO={l:'倫',g:'李志憲教授',a:'鄧布嚕多校長',p:'天彭星',d:'海狗',f:'芳教授',s:'鼠內普',y:'雅雲',m:'文英',k:'金達',w:'湯姆瑞英',v:'佛達魔',n:'神秘人',q:'？？？',x:''};
 const portrait=k=>{if(IMG[k]!==undefined)return IMG[k];let im=null;
- if(k==='l')im=window.lunSP&&window.lunSP.d?window.lunSP.d[0]:null;else if(k==='g')im=spImg('lzx');else if(k==='a')im=spImg('alu');else if(k==='p')im=spImg('peng');else if(k==='d')im=spImg('dog');else if(k==='f')im=spImg('fang');else if(k==='y')im=spImg('yun');else if(k==='s')im=window.lunSbnImg||null;else if(k==='m')im=spImg('mom');else if(k==='k')im=spImg('dad');else if(k==='w')im=spImgO('mom',TOM);else if(k==='v')im=spImgO('dad',VOL);else if(k==='q')im=silh();
+ if(k==='l')im=window.lunSPlow?window.lunSPlow():(window.lunSP&&window.lunSP.d?window.lunSP.d[0]:null);else if(k==='g')im=spImg('lzx');else if(k==='a')im=spImg('alu');else if(k==='p')im=spImg('peng');else if(k==='d')im=spImg('dog');else if(k==='f')im=spImg('fang');else if(k==='y')im=spImg('yun');else if(k==='s')im=window.lunSbnImg||null;else if(k==='m')im=spImg('mom');else if(k==='k')im=spImg('dad');else if(k==='w')im=spImgO('mom',TOM);else if(k==='v')im=spImgO('dad',VOL);else if(k==='q')im=silh();
  if(im)IMG[k]=im;return im};
 /* ---------- DOM ---------- */
 document.head.insertAdjacentHTML('beforeend',`<style id="sc28css">
@@ -5854,7 +5854,7 @@ document.body.appendChild(rv);
 const RVK='lun-rv-1127';
 const rvEd=()=>{try{return JSON.parse(localStorage.getItem(RVK)||'{}')}catch(e){return {}}};
 const rvSave=o=>{try{localStorage.setItem(RVK,JSON.stringify(o))}catch(e){}};
-const PK={lun:()=>window.lunSP&&window.lunSP.d?window.lunSP.d[0]:null,lzx:()=>spImg('lzx'),alu:()=>spImg('alu'),peng:()=>spImg('peng'),dog:()=>spImg('dog'),shadow:()=>silh(),tom:()=>spImg('mom',TOM),vol:()=>spImg('dad',VOL),fang:()=>spImg('fang'),yun:()=>spImg('yun'),mom:()=>spImg('mom'),dad:()=>spImg('dad'),sbn:()=>window.lunSbnImg||null};
+const PK={lun:()=>window.lunSPlow?window.lunSPlow():(window.lunSP&&window.lunSP.d?window.lunSP.d[0]:null),lzx:()=>spImg('lzx'),alu:()=>spImg('alu'),peng:()=>spImg('peng'),dog:()=>spImg('dog'),shadow:()=>silh(),tom:()=>spImg('mom',TOM),vol:()=>spImg('dad',VOL),fang:()=>spImg('fang'),yun:()=>spImg('yun'),mom:()=>spImg('mom'),dad:()=>spImg('dad'),sbn:()=>window.lunSbnImg||null};
 const pimgC={};const pimg=k=>{if(!k)return null;if(pimgC[k]===undefined){let im=null;try{im=PK[k]&&PK[k]()}catch(e){}if(im)pimgC[k]=im;else return null}return pimgC[k]};
 const bgC={};
 const bgOf=k=>{if(bgC[k])return bgC[k];const off=document.createElement('canvas');off.width=128;off.height=107;const sg=g,sw=LW,sh=LH;g=off.getContext('2d');g.imageSmoothingEnabled=false;LW=128;LH=107;try{(BGS[k]||BGS.night)(1.3)}catch(e){}g=sg;LW=sw;LH=sh;bgC[k]=off;return off};
@@ -6671,7 +6671,7 @@ const EDGES=[['lun','dog','夥伴・守護神'],['lun','lzx','學生・魔藥課
  ['shu','fang','情侶'],['mom','dad','夫妻'],['tom','mom','日記裡的影子'],['vol','dad','黑暗的另一面'],['tom','vol','黑衣情侶'],['lun','tom','吃掉字的日記'],['lun','vol','宿敵'],['alu','lzx','同事'],['yun','lzx','另一個型態'],['alu','vol','追查多年']];
 const KEYS=Object.keys(NODES);
 const rel=()=>{const p=P();if(!p)return {};p.rel=p.rel||{lun:1};return p.rel};
-const nImg=k=>{try{const S=window.lunDev28;if(k==='lun')return window.lunSP&&window.lunSP.d&&window.lunSP.d[0];if(k==='tom')return S.spr('mom',S.TOM);if(k==='vol')return S.spr('dad',S.VOL);return S.spr(k)}catch(e){return null}};
+const nImg=k=>{try{const S=window.lunDev28;if(k==='lun')return window.lunSPlow?window.lunSPlow():(window.lunSP&&window.lunSP.d&&window.lunSP.d[0]);if(k==='tom')return S.spr('mom',S.TOM);if(k==='vol')return S.spr('dad',S.VOL);return S.spr(k)}catch(e){return null}};
 const W=360,H=560,PW=62,PH=78;
 const seed=(k)=>{let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))%997;return h};
 const cork=c=>{c.fillStyle='#b07c4c';c.fillRect(0,0,W,H);let s=7;const rnd=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;for(let i=0;i<1400;i++){c.fillStyle=rnd()<.5?'#8a5c34':'#c89a68';c.fillRect(rnd()*W,rnd()*H,1+rnd()*2,1+rnd()*2)}
@@ -7321,10 +7321,41 @@ document.head.insertAdjacentHTML('beforeend',`<style id="hog47">
 </style>`);
 })();
 
+/* ===== v48.0 對話頭像／關係圖／商店裡的倫，縮成跟其他角色一樣的低細緻度像素（雅雲 2026-11-29 選 C）=====
+   其他角色（彭董、芳教授、鼠內普…）都是約 20×22 格；新倫是 38×57，放在一起太細。
+   做法：不重畫別人，把 THEATER.SPR.lun 換成「rpg43 的區塊眾數縮圖」（約 15×22，黑外框保留，不平滑），依位階自動換。
+   window.lunLowRes=false 可以切回高細緻度（對照用）。 */
+(()=>{
+let T;try{T=THEATER}catch(e){return}if(!T||!T.SPR||!T.PAL||!window.lunSP||!window.lunRankLook)return;
+const old=Object.getOwnPropertyDescriptor(T.SPR,'lun');if(!old||!old.get)return;
+window.lunLowRes=true;let nxt=0x6200;const cmap={},cache={},lowCv={};
+/* 臉部不要被吃掉：深色（頭髮、眼睛、外框）只要佔格子 20% 就保留成深色 */
+const down=(src,w,h)=>{const tmp=document.createElement('canvas');tmp.width=src.width;tmp.height=src.height;const tg=tmp.getContext('2d');tg.drawImage(src,0,0);const d=tg.getImageData(0,0,src.width,src.height).data,out=document.createElement('canvas');out.width=w;out.height=h;const og=out.getContext('2d'),img=og.createImageData(w,h);
+ /* 臉的範圍：膚色格的外框（只看上半身，避免手）*/
+ let fx0=1e9,fx1=-1,fy0=1e9,fy1=-1;for(let y=0;y<Math.round(src.height*.62);y++)for(let x=0;x<src.width;x++){const i=(y*src.width+x)*4;if(d[i+3]<128)continue;const r=d[i],g=d[i+1],b=d[i+2];if(r>215&&g>175&&g<232&&b>150&&b<220&&r>g){fx0=Math.min(fx0,x);fx1=Math.max(fx1,x);fy0=Math.min(fy0,y);fy1=Math.max(fy1,y)}}
+ for(let ty=0;ty<h;ty++)for(let tx=0;tx<w;tx++){const x0=Math.floor(tx*src.width/w),x1=Math.max(x0+1,Math.ceil((tx+1)*src.width/w)),y0=Math.floor(ty*src.height/h),y1=Math.max(y0+1,Math.ceil((ty+1)*src.height/h));const cnt={};let n=0,dark=0,feat=0,tot=0;
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=(y*src.width+x)*4,a=d[i+3];tot++;if(a<128)continue;n++;const r=d[i],g=d[i+1],b=d[i+2];if(r+g+b<110)dark++;if(r+g+b<300&&!(r>215&&g>175))feat++;const k=((r>>4)<<8)|((g>>4)<<4)|(b>>4);const e=cnt[k]||(cnt[k]=[0,0,0,0]);e[0]++;e[1]+=r;e[2]+=g;e[3]+=b}
+  const o=(ty*w+tx)*4;if(n<tot*.45){img.data[o+3]=0;continue}
+  const inFace=fx1>=0&&x1>fx0+2&&x0<fx1-2&&y0>=fy0+Math.round((fy1-fy0)*.3)&&y1<=fy1+1;
+  if(dark>=tot*.35||(inFace&&feat>=tot*.1)){img.data[o]=26;img.data[o+1]=18;img.data[o+2]=30;img.data[o+3]=255;continue}
+  let best=null;for(const k in cnt)if(!best||cnt[k][0]>best[0])best=cnt[k];img.data[o]=best[1]/best[0];img.data[o+1]=best[2]/best[0];img.data[o+2]=best[3]/best[0];img.data[o+3]=255}
+ og.putImageData(img,0,0);return out};
+const lowOf=()=>{const i=window.lunRankLook();if(lowCv[i])return lowCv[i];const src=window.lunRankInfo.imgs[Math.min(i,window.lunRankInfo.imgs.length-1)],H=24,w=Math.max(10,Math.round(src.width*H/src.height));return lowCv[i]=down(src,w,H)};
+window.lunSPlowRaw=lowOf;
+const gridOf=()=>{const i=window.lunRankLook();if(cache[i])return cache[i];const cv=lowOf();if(!cv)return null;
+ const W=cv.width,H=cv.height,d=cv.getContext('2d').getImageData(0,0,W,H).data,rows=[];
+ for(let y=0;y<H;y++){let r='';for(let x=0;x<W;x++){const k=(y*W+x)*4;if(d[k+3]<128){r+='.';continue}const hx='#'+[d[k],d[k+1],d[k+2]].map(v=>v.toString(16).padStart(2,'0')).join('');let ch=cmap[hx];if(!ch){ch=String.fromCharCode(nxt++);cmap[hx]=ch;T.PAL[ch]=hx}r+=ch}rows.push(r)}
+ return cache[i]=rows};
+Object.defineProperty(T.SPR,'lun',{get:()=>{if(window.lunLowRes===false)return old.get();try{return gridOf()||old.get()}catch(e){return old.get()}},configurable:true,enumerable:true});
+})();
+/* 對話頭像／審稿／關係圖用：低細緻度版本的正面倫（學籍照、學生證、穿搭預覽仍用高細緻度，位置對得上）*/
+window.lunSPlow=()=>{if(window.lunLowRes===false)return window.lunSP.d[0];try{return window.lunSPlowRaw()}catch(e){return window.lunSP.d[0]}};
+
 /* ===== rpg25 卡池對話的模組（2026-11-28）：星願噴泉 =====
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
    抽卡頁左上角「‹ 回主畫面」：呼叫 rHome()。主畫面（#s-main.rh）時自動藏起來，抽卡中（kbusy）按了 rHome 自己會擋。
    注意：rpg34（劇情）沒有「打算離開主畫面」旗標時 450ms 後會自動 rHome()；劇情對話在 rpg34 提供 window.lunKeepAway，這裡開抽卡頁前會先呼叫。
+   1129c：十連抽／單抽星塵不夠時跳說明框；卡背拿掉點點；稀有度大字改像素學院風、結果卡改翻牌進場；新增「魔法卡冊」（主畫面入口，window.lunCardBookOpen()）。
    1129：雅雲要兩步引導（先選單抽／十連抽 → 抽獎鍵發光＋箭頭）、卡面改火格華茲魔法學院風、星塵改星塵。
    1128b：抽卡頁換成遊戲統一的像素風格（DotGothic16、方角、金框 #ffe9a8＋紅外框 #b3182f、深紫底、3px 黑硬陰影、大紅主按鈕），
           加像素噴泉動畫與「星願噴泉」標題牌；按鈕文字改成許願語境（名稱等雅雲定，改 WORDS 即可）。 */
@@ -7394,49 +7425,93 @@ document.head.insertAdjacentHTML('beforeend',`<style id="hog47">
 @keyframes fo25shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 
 /* 1129：卡面改火格華茲魔法學院風（木框＋金邊＋羊皮紙＋魔法陣＋紅緞帶）；只套抽卡結果／十連／大圖 */
-:is(#kslot,#tenBig,#kdslot) .kcard{container-type:inline-size;--fw:#3a1a5e;--fg:#ffe9a8;--rb:#6a3aa8;--ink:#3a1f0e}
-:is(#kslot,#kten,#kdslot) :is(.kcard,.kmini).N{--fw:#4a3018;--fg:#c9a56a;--rb:#6b4a2a}
-:is(#kslot,#kten,#kdslot) :is(.kcard,.kmini).R{--fw:#1c3550;--fg:#d6e6f5;--rb:#2c5f8f}
-:is(#kslot,#kten,#kdslot) :is(.kcard,.kmini).SSR,:is(#kslot,#kten,#kdslot) :is(.kcard,.kmini).CHAMP{--fw:#5a0c1c;--rb:#b3182f}
-:is(#kslot,#kten,#kdslot) :is(.kcard,.kmini).SSSR{--fw:#6d000d;--fg:#ffd56a;--rb:#e0102e}
-:is(#kslot,#kten,#kdslot) :is(.kcard,.kmini).SP{--fw:#0f3a44;--fg:#bfeaff;--rb:#1f7a8c}
-:is(#kslot,#kten,#kdslot) :is(.kcard,.kmini).IDOL{--fw:#5a1240;--fg:#ffd0ec;--rb:#d63a8a}
-:is(#kslot,#kten,#kdslot) :is(.kcard,.kmini):is(.GOLD,.ULT){--fw:#4a3208;--fg:#ffe27a;--rb:#c8901a}
-:is(#kslot,#kten,#kdslot) :is(.kcard,.kmini).ORNG{--fw:#4a1a08;--fg:#ffd08a;--rb:#e0602a}
-:is(#kslot,#tenBig,#kdslot) .kcard .klac{border-radius:0;background:
+:is(#kslot,#tenBig,#kdslot,#cb25d) .kcard{container-type:inline-size;--fw:#3a1a5e;--fg:#ffe9a8;--rb:#6a3aa8;--ink:#3a1f0e}
+:is(#kslot,#kten,#kdslot,#cb25) :is(.kcard,.kmini).N{--fw:#4a3018;--fg:#c9a56a;--rb:#6b4a2a}
+:is(#kslot,#kten,#kdslot,#cb25) :is(.kcard,.kmini).R{--fw:#1c3550;--fg:#d6e6f5;--rb:#2c5f8f}
+:is(#kslot,#kten,#kdslot,#cb25) :is(.kcard,.kmini).SSR,:is(#kslot,#kten,#kdslot,#cb25) :is(.kcard,.kmini).CHAMP{--fw:#5a0c1c;--rb:#b3182f}
+:is(#kslot,#kten,#kdslot,#cb25) :is(.kcard,.kmini).SSSR{--fw:#6d000d;--fg:#ffd56a;--rb:#e0102e}
+:is(#kslot,#kten,#kdslot,#cb25) :is(.kcard,.kmini).SP{--fw:#0f3a44;--fg:#bfeaff;--rb:#1f7a8c}
+:is(#kslot,#kten,#kdslot,#cb25) :is(.kcard,.kmini).IDOL{--fw:#5a1240;--fg:#ffd0ec;--rb:#d63a8a}
+:is(#kslot,#kten,#kdslot,#cb25) :is(.kcard,.kmini):is(.GOLD,.ULT){--fw:#4a3208;--fg:#ffe27a;--rb:#c8901a}
+:is(#kslot,#kten,#kdslot,#cb25) :is(.kcard,.kmini).ORNG{--fw:#4a1a08;--fg:#ffd08a;--rb:#e0602a}
+:is(#kslot,#tenBig,#kdslot,#cb25d) .kcard .klac{border-radius:0;background:
   repeating-linear-gradient(90deg,rgba(0,0,0,.13) 0 1px,transparent 1px 7px),
   linear-gradient(180deg,color-mix(in srgb,var(--fw) 80%,#fff 8%),var(--fw) 30%,color-mix(in srgb,var(--fw) 70%,#000));
   box-shadow:inset 0 0 0 1.4cqw #000,inset 0 0 0 2.6cqw var(--fg),inset 0 0 0 3.4cqw #000,0 0 0 1cqw #000,3cqw 4cqw 0 .6cqw rgba(0,0,0,.55);overflow:hidden}
-:is(#kslot,#tenBig,#kdslot) .kcard .klac::before{inset:19cqw 7cqw 9cqw;border:.9cqw solid #7a4a1e;
+:is(#kslot,#tenBig,#kdslot,#cb25d) .kcard .klac::before{inset:19cqw 7cqw 9cqw;border:.9cqw solid #7a4a1e;
   background:radial-gradient(60% 40% at 25% 18%,rgba(255,255,255,.35),transparent 70%),radial-gradient(50% 30% at 80% 85%,rgba(140,80,20,.25),transparent 70%),radial-gradient(130% 90% at 50% 50%,transparent 55%,rgba(120,70,20,.35)),linear-gradient(170deg,#f4e4b8,#e6cd92);
   box-shadow:inset 0 0 0 1.2cqw #f1e0b0,inset 0 0 0 1.7cqw rgba(122,74,30,.55),1cqw 1cqw 0 #0006}
-:is(#kslot,#tenBig,#kdslot) .kcard .klac::after{inset:auto;left:17cqw;top:22cqw;width:66cqw;height:66cqw;border-radius:50%;border:.7cqw solid rgba(122,74,30,.6);
+:is(#kslot,#tenBig,#kdslot,#cb25d) .kcard .klac::after{inset:auto;left:17cqw;top:22cqw;width:66cqw;height:66cqw;border-radius:50%;border:.7cqw solid rgba(122,74,30,.6);
   background:radial-gradient(circle closest-side,transparent 0 81%,rgba(122,74,30,.6) 81.5% 83%,transparent 83.5% 95%,rgba(122,74,30,.45) 95.5% 96.5%,transparent 97%),repeating-conic-gradient(from 0deg,rgba(122,74,30,.6) 0 2.5deg,transparent 2.5deg 15deg);
   -webkit-mask:radial-gradient(circle closest-side,transparent 0 80.5%,#000 81%);mask:radial-gradient(circle closest-side,transparent 0 80.5%,#000 81%)}
-:is(#kslot,#tenBig,#kdslot) .kcard .kct{top:4.6cqw;font:400 6.2cqw/1 ${PX};letter-spacing:.32em;padding-left:.32em;color:var(--fg);text-shadow:.6cqw .6cqw 0 #000}
-:is(#kslot,#tenBig,#kdslot) .kcard .kct::before{content:'✦ 火格華茲魔法學院 ✦';display:block;font-size:3.5cqw;letter-spacing:.18em;margin-bottom:1.6cqw;opacity:.85}
-:is(#kslot,#tenBig,#kdslot) .kcard .kgl{top:33cqw;font:400 44cqw/1 var(--A);background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);filter:drop-shadow(.6cqw .8cqw 0 rgba(122,74,30,.35))}
-:is(#kslot,#tenBig,#kdslot) .kcard.SSSR .kgl{top:33cqw;color:#7a0010;filter:drop-shadow(0 0 3cqw rgba(224,16,46,.55))}
-:is(#kslot,#tenBig,#kdslot) .kcard .krule{left:-4cqw;right:-4cqw;top:92cqw;height:13cqw;background:var(--rb);
+:is(#kslot,#tenBig,#kdslot,#cb25d) .kcard .kct{top:4.6cqw;font:400 6.2cqw/1 ${PX};letter-spacing:.32em;padding-left:.32em;color:var(--fg);text-shadow:.6cqw .6cqw 0 #000}
+:is(#kslot,#tenBig,#kdslot,#cb25d) .kcard .kct::before{content:'✦ 火格華茲魔法學院 ✦';display:block;font-size:3.5cqw;letter-spacing:.18em;margin-bottom:1.6cqw;opacity:.85}
+:is(#kslot,#tenBig,#kdslot,#cb25d) .kcard .kgl{top:33cqw;font:400 44cqw/1 var(--A);background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);filter:drop-shadow(.6cqw .8cqw 0 rgba(122,74,30,.35))}
+:is(#kslot,#tenBig,#kdslot,#cb25d) .kcard.SSSR .kgl{top:33cqw;color:#7a0010;filter:drop-shadow(0 0 3cqw rgba(224,16,46,.55))}
+:is(#kslot,#tenBig,#kdslot,#cb25d) .kcard .krule{left:-4cqw;right:-4cqw;top:92cqw;height:13cqw;background:var(--rb);
   clip-path:polygon(0 0,7% 0,7% 12%,93% 12%,93% 0,100% 0,96% 50%,100% 100%,93% 100%,93% 88%,7% 88%,7% 100%,0 100%,4% 50%);
   box-shadow:inset 0 1.2cqw 0 rgba(255,255,255,.25),inset 0 -1.2cqw 0 rgba(0,0,0,.3)}
-:is(#kslot,#tenBig,#kdslot) .kcard .kcn{left:8cqw;right:8cqw;top:92cqw;height:13cqw;line-height:13cqw;font:400 7cqw/13cqw ${PX};letter-spacing:.2em;padding-left:.2em;color:#fff;text-shadow:.6cqw .6cqw 0 rgba(0,0,0,.6);white-space:nowrap}
-:is(#kslot,#tenBig,#kdslot) .kcard .kcn.long{font-size:5.6cqw;letter-spacing:.08em}
-:is(#kslot,#tenBig,#kdslot) .kcard .kck{left:12cqw;right:12cqw;top:109cqw;font:400 4.7cqw/1.7 var(--A);color:#4a2c14;letter-spacing:.03em}
-:is(#kslot,#tenBig,#kdslot) .kcard.SSSR .kck{color:#5a0c1c}
-:is(#kslot,#tenBig,#kdslot) .kcard .kcf{left:6cqw;right:6cqw;bottom:2.4cqw;text-align:center;font:400 3.4cqw ${PX};letter-spacing:.22em;color:var(--fg);opacity:.85}
-:is(#kslot,#tenBig,#kdslot) .kcard .ktape{display:none}
+:is(#kslot,#tenBig,#kdslot,#cb25d) .kcard .kcn{left:8cqw;right:8cqw;top:92cqw;height:13cqw;line-height:13cqw;font:400 7cqw/13cqw ${PX};letter-spacing:.2em;padding-left:.2em;color:#fff;text-shadow:.6cqw .6cqw 0 rgba(0,0,0,.6);white-space:nowrap}
+:is(#kslot,#tenBig,#kdslot,#cb25d) .kcard .kcn.long{font-size:5.6cqw;letter-spacing:.08em}
+:is(#kslot,#tenBig,#kdslot,#cb25d) .kcard .kck{left:12cqw;right:12cqw;top:109cqw;font:400 4.7cqw/1.7 var(--A);color:#4a2c14;letter-spacing:.03em}
+:is(#kslot,#tenBig,#kdslot,#cb25d) .kcard.SSSR .kck{color:#5a0c1c}
+:is(#kslot,#tenBig,#kdslot,#cb25d) .kcard .kcf{left:6cqw;right:6cqw;bottom:2.4cqw;text-align:center;font:400 3.4cqw ${PX};letter-spacing:.22em;color:var(--fg);opacity:.85}
+:is(#kslot,#tenBig,#kdslot,#cb25d) .kcard .ktape{display:none}
 /* 十連小卡 */
-#kten .kmini{--fw:#3a1a5e;--fg:#ffe9a8;--rb:#6a3aa8;border-radius:0!important}
-#kten .kmini .fr{border-radius:0!important;border:0!important;background:linear-gradient(170deg,#f4e4b8,#e6cd92)!important;box-shadow:inset 0 0 0 3px var(--fw),inset 0 0 0 4px var(--fg),inset 0 0 0 5px #000!important}
-#kten .kmini .fr b{color:#3a1f0e!important;text-shadow:none!important;-webkit-text-fill-color:#3a1f0e!important;background:none!important}
-#kten .kmini .fr small{color:var(--fw)!important;-webkit-text-fill-color:var(--fw)!important;font-family:${PX}!important}
-#kten .kmini .bk{border-radius:0!important;color:#ffe9a8!important;font-family:${PX}!important;background:radial-gradient(circle at 50% 45%,#3a1a5e,#140a2c 75%)!important;box-shadow:inset 0 0 0 2px #ffe9a8,inset 0 0 0 3px #b3182f!important;border:0!important}
+:is(#kten,#cb25) .kmini{--fw:#3a1a5e;--fg:#ffe9a8;--rb:#6a3aa8;border-radius:0!important}
+:is(#kten,#cb25) .kmini .fr{border-radius:0!important;border:0!important;background:linear-gradient(170deg,#f4e4b8,#e6cd92)!important;box-shadow:inset 0 0 0 3px var(--fw),inset 0 0 0 4px var(--fg),inset 0 0 0 5px #000!important}
+:is(#kten,#cb25) .kmini .fr b{color:#3a1f0e!important;text-shadow:none!important;-webkit-text-fill-color:#3a1f0e!important;background:none!important}
+:is(#kten,#cb25) .kmini .fr small{color:var(--fw)!important;-webkit-text-fill-color:var(--fw)!important;font-family:${PX}!important}
+:is(#kten,#cb25) .kmini .bk{border-radius:0!important;color:#ffe9a8!important;font-family:${PX}!important;background:radial-gradient(circle at 50% 45%,#3a1a5e,#140a2c 75%)!important;box-shadow:inset 0 0 0 2px #ffe9a8,inset 0 0 0 3px #b3182f!important;border:0!important}
 /* 卡背：學院紋章 */
 #s-main:not(.rh) .kfc,#kten .tbk{border-radius:0!important;color:#ffe9a8!important;font-family:${PX}!important;
-  background:radial-gradient(circle at 50% 50%,#ffe9a8 0 1px,transparent 1.5px) 0 0/12px 12px,radial-gradient(circle at 50% 45%,#3a1a5e,#140a2c 75%)!important;
+  background:radial-gradient(circle at 50% 45%,#3a1a5e,#140a2c 75%)!important;
   box-shadow:inset 0 0 0 3px #000,inset 0 0 0 5px #ffe9a8,inset 0 0 0 7px #000,inset 0 0 0 9px #b3182f,0 0 0 2px #000,4px 5px 0 #0008!important;text-shadow:2px 2px 0 #b3182f}
 #kten .tbk{font-size:64px}
+/* 1129c：稀有度大字（SR、SSR…）改學院像素風；結果卡改成「翻牌」進場，跟稀有度字交接不留空 */
+#s-main .krev .kr{font:400 clamp(60px,19vw,100px)/1 ${PX}!important;letter-spacing:.06em!important;padding-left:.06em!important;background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--rc,#ffe9a8);
+  text-shadow:.06em .06em 0 #000,0 0 0 #000;-webkit-text-stroke:0;filter:none!important;animation:none!important;opacity:0;transform:scale(2.2);transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .3s,letter-spacing 0s!important}
+#s-main .krev .kr.on{opacity:1;transform:none}
+#s-main .krev .kr:not(.on){transition:transform .7s ease-in,opacity .7s ease-in!important;transform:translateY(-18px) scale(.9)}
+#s-main .krev .kr.N,#s-main .krev .kr.R{--rc:#d6e6f5}#s-main .krev .kr.SR{--rc:#c9a0ff}#s-main .krev .kr.SSR,#s-main .krev .kr.CHAMP{--rc:#ff3a5a}#s-main .krev .kr.SSSR{--rc:#ffd56a;text-shadow:.06em .06em 0 #6d000d}
+#s-main .krev .kr.SP{--rc:#bfeaff}#s-main .krev .kr.IDOL{--rc:#ffb0dc}#s-main .krev .kr:is(.GOLD,.ULT){--rc:#ffe27a}#s-main .krev .kr.ORNG{--rc:#ffa050}
+#s-main .krev .kr:is(.IDOL,.ULT,.CHAMP){font-size:clamp(34px,11vw,56px)!important}
+#s-main .krev .kl{height:4px!important;background:repeating-linear-gradient(90deg,#ffe9a8 0 8px,transparent 8px 12px)!important;box-shadow:0 2px 0 #b3182f}
+#s-main .krev .kr::before{content:'✦ 火格華茲魔法學院 ✦';display:block;margin:0 0 16px;font:400 12px/1 ${PX};letter-spacing:.3em;color:#ffe9a8;text-shadow:2px 2px 0 #000;white-space:nowrap}
+#s-main .krev .kt{font:400 13px ${PX}!important;letter-spacing:.4em!important;color:#c9b8ff!important;text-shadow:2px 2px 0 #000}
+:is(#kslot,#cb25d) .kcard{opacity:0;filter:none!important;transform:perspective(900px) rotateY(88deg) scale(.94);transition:transform .8s cubic-bezier(.2,.9,.3,1.12),opacity .25s!important}
+:is(#kslot,#cb25d) .kcard.in{opacity:1;transform:none}
+:is(#kslot,#cb25d) .kcard.fast{transition:none!important}
+/* 1129c：星塵不夠時，按鈕看起來變暗但還能按，按了跳說明 */
+#s-main .kmb.fo25lack{opacity:.4!important;filter:grayscale(.6);animation:none!important}
+#fo25pop{position:fixed;z-index:9500;left:50%;transform:translate(-50%,0) scale(.3);opacity:0;pointer-events:none;width:min(84vw,320px);padding:12px 14px 12px 16px;background:#140a2c;border:3px solid #ffe9a8;box-shadow:0 0 0 3px #b3182f,4px 5px 0 3px #000a;color:#ffe9a8;font:400 14px/1.6 ${PX};letter-spacing:.08em;text-align:center;transition:transform .28s cubic-bezier(.2,1.5,.4,1),opacity .2s}
+#fo25pop.on{opacity:1;transform:translate(-50%,0) scale(1)}
+#fo25pop b{color:#ff3a5a;font-weight:400;display:block;font-size:16px;margin-bottom:2px}
+#fo25pop small{display:block;color:#c9b8ff;font-size:12px}
+#fo25pop::after{content:'';position:absolute;left:50%;bottom:-12px;margin-left:-8px;border:8px solid transparent;border-top-color:#ffe9a8;border-bottom:0}
+#fo25pop i{position:absolute;width:6px;height:6px;background:#ffe9a8;box-shadow:0 0 0 2px #b3182f;animation:fo25sp .9s steps(4) infinite}
+@keyframes fo25sp{0%{transform:scale(0)}50%{transform:scale(1) rotate(45deg)}100%{transform:scale(0) rotate(90deg)}}
+/* 1129c：魔法卡冊（主畫面入口；取代舊魔法卡冊） */
+#cb25{position:fixed;inset:0;z-index:9000;display:none;flex-direction:column;background:radial-gradient(ellipse at 50% 0,#2a1650,#1d0f3a 40%,#0d0818);font-family:${PX};color:#ffe9a8}
+#cb25.on{display:flex}
+#cb25 .cbh{display:flex;align-items:center;gap:10px;padding:12px 12px 8px}
+#cb25 .cbh b{flex:1;text-align:center;font:400 20px ${PX};letter-spacing:.35em;padding-left:.35em;background:#140a2c;border:3px solid #ffe9a8;box-shadow:0 0 0 3px #b3182f,4px 5px 0 3px #000a;padding:6px 0}
+#cb25 .cbx{width:40px;height:40px;border:2px solid #ffe9a8;background:#1d0f3a;color:#ffe9a8;font:400 18px ${PX};box-shadow:3px 3px 0 #000}
+#cb25 .cbn{text-align:center;font-size:12px;letter-spacing:.2em;color:#c9b8ff;margin:6px 0 4px;text-shadow:2px 2px 0 #000}
+#cb25 .cbbar{height:8px;margin:0 18px 6px;background:#140a2c;border:2px solid #ffe9a8;box-shadow:2px 2px 0 #000}
+#cb25 .cbbar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#ff3a5a 0 6px,#b3182f 6px 8px)}
+#cb25 .cbs{flex:1;overflow-y:auto;padding:4px 14px 30px;-webkit-overflow-scrolling:touch}
+#cb25 h4{margin:16px 0 8px;font:400 14px ${PX};letter-spacing:.25em;color:#ffe9a8;text-shadow:2px 2px 0 #000;display:flex;align-items:center;gap:8px}
+#cb25 h4::after{content:'';flex:1;height:3px;background:repeating-linear-gradient(90deg,#ffe9a8 0 6px,transparent 6px 10px)}
+#cb25 h4 small{font-size:11px;color:#c9b8ff;letter-spacing:.1em}
+#cb25 .cbg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
+#cb25 .kmini.lock .bk{opacity:.55}
+#cb25 .kmini .bk{font-size:18px}
+#cb25d{position:fixed;inset:0;z-index:9100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(8,4,18,.86)}
+#cb25d.on{display:flex}
+#cb25d .kcard{width:min(68vw,260px)}
+#cb25d p{margin:0;font:400 12px ${PX};letter-spacing:.2em;color:#c9b8ff}
+.hm33 .cb25t{--c:#ffd56a}
 `;
   document.head.appendChild(css);
 
@@ -7458,8 +7533,8 @@ document.head.insertAdjacentHTML('beforeend',`<style id="hog47">
     g.onclick=e=>{seat();let sl=null,fz=0;try{sl=slotLive;fz=freeN}catch(x){}
       if(!busy()&&!sl&&!fz&&gs===1){const k=$('kmode');k.classList.remove('fo25nudge');void k.offsetWidth;k.classList.add('fo25nudge');try{A.S.kPoot()}catch(x){}return}
       og&&og.call(g,e)};
-    const pickM=f=>e=>{if(busy())return;seat();f&&f.call(null,e);gs=2;stepUI();try{A.S.kCoin()}catch(x){}};
-    o.onclick=pickM(oo);t.onclick=pickM(ot);
+    const pickM=(f,ten)=>e=>{if(busy())return;seat();if(explain(ten,e.currentTarget||(ten?t:o)))return;f&&f.call(null,e);gs=2;stepUI();try{A.S.kCoin()}catch(x){}};
+    o.onclick=pickM(oo,false);t.onclick=pickM(ot,true);refreshLack();
     $('kmode').insertAdjacentHTML('beforebegin','<div class="fo25st" id="fo25s1"><b>1</b>選擇：單抽 還是 十連抽</div>');
     g.insertAdjacentHTML('beforebegin','<div class="fo25st" id="fo25s2"><b>2</b>按下「抽獎」<i>▼</i></div>')};
 
@@ -7489,16 +7564,46 @@ document.head.insertAdjacentHTML('beforeend',`<style id="hog47">
     for(let k=0;k<2;k++){const side=k?63:32,yy=45+((t/60+k*5)%18);R(side,yy,1,2,'#7ad0ff')}
   };
   const busy=()=>{try{return kbusy}catch(e){return false}};
-  const loop=t=>{raf=0;const m=$('s-main');if(!m||m.classList.contains('rh')||!m.classList.contains('on'))return;m.classList.toggle('fo25busy',busy());
+  const loop=t=>{raf=0;const m=$('s-main');if(!m||m.classList.contains('rh')||!m.classList.contains('on'))return;m.classList.toggle('fo25busy',busy());refreshLack();
     const ks=$('kslot'),hide=busy()||(ks&&ks.childElementCount>0)||(document.querySelector('#kten.on,#kdet.on,#ktopup.on'));if(cv)cv.style.opacity=hide?'0':'1';const tt=$('fo25t');if(tt)tt.style.opacity=hide?'0':'1';
     draw(t);raf=requestAnimationFrame(loop)};
   const start=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+
+  /* 1129c：星塵不夠時跳說明（按鈕不再 disabled，改成變暗但能按） */
+  const pop=(html,el)=>{let d=$('fo25pop');if(!d){document.body.insertAdjacentHTML('beforeend','<div id="fo25pop"></div>');d=$('fo25pop')}
+    d.innerHTML=html+'<i style="left:-5px;top:-5px"></i><i style="right:-5px;top:-5px;animation-delay:.3s"></i><i style="left:-5px;bottom:-5px;animation-delay:.6s"></i><i style="right:-5px;bottom:-5px;animation-delay:.45s"></i>';
+    d.classList.remove('on');const r=el.getBoundingClientRect();d.style.top=Math.max(8,r.top-d.offsetHeight-18)+'px';void d.offsetWidth;d.classList.add('on');
+    el.classList.remove('fo25shk');const k=$('kmode');if(k){k.classList.remove('fo25nudge');void k.offsetWidth;k.classList.add('fo25nudge')}
+    try{A.S.kPoot()}catch(x){}clearTimeout(pop.t);pop.t=setTimeout(()=>d.classList.remove('on'),3200)};
+  const lackOf=ten=>{try{const p=P();if(!p)return null;let fz=0;try{fz=freeN}catch(x){}if(fz)return null;const need=ten?tenCost():1;return p.wallet<need?{need,w:p.wallet}:null}catch(x){return null}};
+  const explain=(ten,el)=>{const L=lackOf(ten);if(!L)return false;
+    pop(ten?`<b>十連抽還不能按</b>十連抽要 ${L.need} 星塵，你現在只有 ${L.w}。<small>${L.w>=1?'先用單抽，或':''}去做任務收集星塵吧。</small>`:`<b>星塵用完了</b>單抽要 1 星塵，你現在是 0。<small>去做任務收集星塵吧。</small>`,el);return true};
+  const refreshLack=()=>{const o=$('kmOne'),t=$('kmTen');if(!o||!t)return;[[o,false],[t,true]].forEach(([b,ten])=>{if(b.disabled)b.disabled=false;b.classList.toggle('fo25lack',!!lackOf(ten))})};
+
+  /* 1129c：魔法卡冊（舊魔法卡冊不在了；主畫面加入口，劇情對話也可以呼叫 window.lunCardBookOpen()） */
+  const RORD=['SSSR','ULT','ORNG','GOLD','IDOL','CHAMP','SSR','SR','SP','R','N'];
+  const bookRender=()=>{const p=P()||{},dex=p.dex||{};const keys=[...RORD.filter(k=>pool[k]),...Object.keys(pool).filter(k=>!RORD.includes(k))];
+    const LEG=['SSSR','ULT','ORNG','GOLD','IDOL','CHAMP'];const groups=[['傳說卡',keys.filter(k=>LEG.includes(k))],...keys.filter(k=>!LEG.includes(k)).map(k=>[NM[k]||k,[k]])];
+    let have=0,tot=0,h='';groups.forEach(([title,ks])=>{let n=0,m=0,cells='';ks.forEach(r=>{const L=pool[r]||[];L.forEach((c,i)=>{const own=!!dex[c.n];if(own)n++;m++;
+      cells+=miniHTML(r,c,i,!own,own?c.n:(NM[r]||r),false).replace('<button class="kmini ','<button type="button" data-k="'+r+'|'+i+'" class="kmini '+(own?'up ':''))})});
+      if(!m)return;have+=n;tot+=m;h+='<h4>'+title+' <small>'+n+'／'+m+'</small></h4><div class="cbg">'+cells+'</div>'});
+    $('cb25s').innerHTML=h;$('cb25n').textContent='已收集 '+have+'／'+tot+' 張';$('cb25b').style.width=(tot?have/tot*100:0)+'%'};
+  const bookOpen=()=>{let o=$('cb25');if(!o){document.body.insertAdjacentHTML('beforeend','<div id="cb25"><div class="cbh"><b>魔法卡冊</b><button class="cbx" type="button" aria-label="關閉">✕</button></div><div class="cbn" id="cb25n"></div><div class="cbbar"><i id="cb25b"></i></div><div class="cbs" id="cb25s"></div></div><div id="cb25d"></div>');o=$('cb25');
+      o.querySelector('.cbx').onclick=()=>{o.classList.remove('on');try{A.S.tap&&A.S.tap()}catch(x){}};
+      $('cb25s').onclick=e=>{const m=e.target.closest('.kmini');if(!m)return;if(m.classList.contains('lock')){try{rToast('還沒抽到這張，去星願噴泉試試手氣')}catch(x){}return}
+        const [r,i]=m.dataset.k.split('|'),c=pool[r][+i],d=$('cb25d');d.innerHTML=cardHTML(r,c,String(+i+1).padStart(2,'0'),false)+'<p>點旁邊關閉</p>';d.classList.add('on');
+        const cd=d.querySelector('.kcard');requestAnimationFrame(()=>requestAnimationFrame(()=>cd.classList.add('in')));try{A.S.kUnveil()}catch(x){}};
+      $('cb25d').onclick=e=>{if(e.target.closest('.kcard'))return;$('cb25d').classList.remove('on')}}
+    bookRender();o.classList.add('on');return 'ok'};
+  window.lunCardBookOpen=bookOpen;
+  const tile=()=>{const hm=document.querySelector('.hm33');if(!hm||hm.querySelector('.cb25t'))return;const f=hm.querySelector('[data-r="fount"]');const b=document.createElement('button');b.type='button';b.className='cb25t';b.style.setProperty('--c','#ffd56a');b.textContent='魔法卡冊';
+    b.onclick=e=>{e.stopPropagation();try{A.S.tap&&A.S.tap()}catch(x){}bookOpen()};f?f.after(b):hm.appendChild(b)};
 
   const mount=()=>{const m=$('s-main');if(!m)return;
     if(getComputedStyle(m).position==='static')m.style.position='relative';
     if(!$('fo25')){m.insertAdjacentHTML('afterbegin','<canvas id="fo25" width="'+W+'" height="'+H+'"></canvas><div id="fo25t"><b>星願噴泉</b><small>學院福利・織法者起開放</small></div>');cv=$('fo25');g=cv.getContext('2d')}
     if(!$('lunGBack')){m.insertAdjacentHTML('afterbegin','<button id="lunGBack" type="button" aria-label="回主畫面">‹ 回主畫面</button>');$('lunGBack').onclick=()=>{rHome()}}
-    ['kgo','khint','kmode'].forEach(watch);hookCtl();
+    ['kgo','khint','kmode'].forEach(watch);hookCtl();tile();if($('kToDex'))$('kToDex').onclick=()=>{$('kend').classList.remove('on');bookOpen()};
     if(!m.dataset.fo25){m.dataset.fo25=1;new MutationObserver(start).observe(m,{attributes:true,attributeFilter:['class']})}
     start()};
   mount();
