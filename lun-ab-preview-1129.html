@@ -40,7 +40,7 @@ const A=modeDown(BIG,Math.round(BIG.width*22/BIG.height),22);
 const B=gridCanvas(ROWS,PAL,true);
 /* 背面：把臉（膚色、眼睛、腮紅）整塊換成頭髮色 */
 const back=(cv,hair)=>{const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const g=c.getContext('2d');g.drawImage(cv,0,0);const d=g.getImageData(0,0,c.width,c.height),px=d.data;
- const hr=hair;let y1=Math.round(c.height*.62);for(let y=0;y<y1;y++)for(let x=0;x<c.width;x++){const i=(y*c.width+x)*4;if(px[i+3]<128)continue;const r=px[i],gg=px[i+1],b=px[i+2];const skin=r>190&&gg>150&&b>120&&r>b;const eye=r+gg+b<330&&!(Math.abs(r-hr[0])<40&&Math.abs(gg-hr[1])<40&&Math.abs(b-hr[2])<40);const pink=r>200&&gg<190&&b>130&&b<210&&r-gg>40;
+ const hr=hair;let y1=Math.round(c.height*.72);for(let y=0;y<y1;y++)for(let x=0;x<c.width;x++){const i=(y*c.width+x)*4;if(px[i+3]<128)continue;const r=px[i],gg=px[i+1],b=px[i+2];const skin=(r>190&&gg>150&&b>120&&r>b)||(r>235&&gg>235&&b>235);const eye=r+gg+b<330&&!(Math.abs(r-hr[0])<40&&Math.abs(gg-hr[1])<40&&Math.abs(b-hr[2])<40);const pink=r>200&&gg<190&&b>130&&b<210&&r-gg>40;
   if(skin||pink||eye){px[i]=hr[0];px[i+1]=hr[1];px[i+2]=hr[2]}}g.putImageData(d,0,0);return c};
 const hairA=[58,42,38],hairB=[59,42,38];
 const AB=back(A,hairA),BB=back(B,hairB);
