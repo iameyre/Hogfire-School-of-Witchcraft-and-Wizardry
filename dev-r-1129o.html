@@ -4604,6 +4604,7 @@ $$('dkBox').addEventListener('click',e=>{if(e.target.closest('button'))return;ad
 $$('dkX').onclick=()=>{if(cur&&$$('dkMenu').style.display==='none'){showMenu()}else closeDark()};
 addEventListener('keydown',e=>{if(!root.classList.contains('on'))return;if(e.key==='Escape')$$('dkX').click();else if(e.key===' '||e.key==='Enter')adv()});
 addEventListener('resize',()=>{if(root.classList.contains('on'))fit()});
+window.lunDarkLearn=(ids)=>{const p=P();if(!p)return;p.dk=p.dk||{};(ids||[]).forEach(i=>p.dk[i]=1);try{save()}catch(e){}};
 window.lunDarkOpen=(...a)=>{try{window.lunRelMeet&&window.lunRelMeet('shu')}catch(e){}return openDark(...a)};
 const rg=$('rhgo2');
 if(rg){rg.insertAdjacentHTML('beforeend','<button class="rq dkb" id="dkGo">黑魔法課</button>');$('dkGo').onclick=()=>{try{A.S.tap()}catch(e){}openDark()}}
