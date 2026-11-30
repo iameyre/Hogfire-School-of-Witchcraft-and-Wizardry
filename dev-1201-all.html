@@ -4242,7 +4242,7 @@ const dmgNum=(txt,x,y,col)=>{const e=document.createElement('div');e.className='
 const banner=(sp)=>{const b=$s('spBan');b.style.setProperty('--c',sp.c);b.style.color=sp.c;b.innerHTML=sp.n+'！<small>'+sp.d.split('，')[0]+'</small>';b.classList.remove('go');void b.offsetWidth;b.classList.add('go')};
 const msg=async(t,ms=800)=>{$s('spTb').textContent=t;await wait(ms)};
 /* ---------- 狀態列 ---------- */
-const upd=()=>{const e=ST.m,p=ST.p;$s('spEn').textContent=(e.boss?'王・':'')+e.name+'　Lv'+e.L;$s('spEh').style.width=Math.max(0,e.hp/e.max*100)+'%';$s('spPh').style.width=Math.max(0,p.hp/p.max*100)+'%';
+const upd=()=>{const e=ST.m,p=ST.p;$s('spEn').textContent=(e.boss?'王・':'')+e.name;$s('spEh').style.width=Math.max(0,e.hp/e.max*100)+'%';$s('spPh').style.width=Math.max(0,p.hp/p.max*100)+'%';
  $s('spMp').innerHTML=Array.from({length:MPMAX},(_,i)=>`<i class="${i<p.mp?'o':''}"></i>`).join('');
  $s('spWave').textContent=ST.a.n+'　首領戰';
  const ch=[];if(e.stunT>0)ch.push('<span>昏迷</span>');if(e.weak>0)ch.push('<span>攻擊變弱 '+e.weak+'</span>');if(e.laugh>0)ch.push('<span>笑到打偏 '+e.laugh+'</span>');if(e.shrink>0)ch.push('<span>縮小 '+e.shrink+'</span>');if(p.shield)ch.push('<span class="g">護盾</span>');if(p.atkB>0)ch.push('<span class="g">攻擊強化 '+p.atkB+'</span>');if(p.luck>0)ch.push('<span class="g">必定暴擊 '+p.luck+'</span>');if(p.def>0)ch.push('<span class="g">受傷減半 '+p.def+'</span>');$s('spChips').innerHTML=ch.join('');
@@ -5428,7 +5428,8 @@ const sfx=(f,d,ty='sine',v=.04,dl=0)=>{try{A.tone(f,d,ty,v,dl)}catch(e){}};
 const sv=()=>{try{save()}catch(e){}};
 const S=k=>{const p=P();if(!p)return {};if(!p[k])p[k]={};return p[k]};/* 只給 ch3/5/6/7 寫入用；ch2／ch4 是別的模組的存檔，只能用 R 讀 */
 const R=k=>{const p=P();return (p&&p[k])||{}};
-const title=t=>{};/* 沒有用的稱號全部不出現（雅雲 2026-11-29）*/
+const title=t=>{try{const p=P();if(!p)return;p.titles=p.titles||[];if(!p.titles.includes(t))p.titles.push(t);sv()}catch(e){}};/* 雅雲 2026-12-01：稱號要真的存起來，學籍頁跟位階分開顯示 */
+window.lunTitle=title;
 /* ---------- 新增戰鬥場地（rpg20 用 AOF(id) 找）---------- */
 const addArea=a=>{if(!AREAS.find(x=>x.id===a.id))AREAS.push(Object.assign({lv:1,k:1,x:.5,y:.1,d:'劇情戰鬥。'},a))};
 addArea({id:'voldy',n:'圖書館・深夜',L:[13,14],m:['ghost'],boss:'knight',bn:'佛達魔',sky:['#0a0614','#2a1a3a'],gr:'#2a1a2a',gd:'#140a14'});
@@ -5841,7 +5842,7 @@ const board=()=>new Promise(res=>{const H=['葛來倫多','赫倫帕夫','雷倫
  root.appendChild(d);sfx(523,.12);sfx(784,.2,'sine',.05,.1);d.querySelector('button').onclick=()=>{d.remove();res()}});
 /* ---------- 通關畫面 ---------- */
 const wb=t=>String(t).replace(/([，。＋；：、！？])/g,'$1<wbr>');
-const showReward=(n,info)=>{rw.innerHTML=`<h2>第 ${n} 章　通關！</h2><div class="sub">${wb(info.sub)}</div><div class="nm">${wb(info.get)}</div>${info.note?'<div class="sub">'+wb(info.note)+'</div>':''}<button id="rw28Ok">太好了</button>`;
+const showReward=(n,info)=>{rw.innerHTML=`<h2>${n===8?"終極試煉":(window.lunChLabel?window.lunChLabel(n):"第 "+n+" 章")}　通關！</h2><div class="sub">${wb(info.sub)}</div><div class="nm">${wb(info.get)}</div>${info.note?'<div class="sub">'+wb(info.note)+'</div>':''}<button id="rw28Ok">太好了</button>`;
  rw.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>rw.classList.add('vis')));sfx(523,.12,'sine',.05);sfx(659,.12,'sine',.05,.1);sfx(784,.12,'sine',.05,.2);sfx(1047,.4,'sine',.05,.3);
  $$('rw28Ok').onclick=()=>{rw.classList.remove('vis');setTimeout(()=>{rw.classList.remove('on');try{rHome()}catch(e){}},300)}};
 const finish=n=>{const c=S('ch'+n);if(c.done){try{rHome()}catch(e){}return}c.done=1;const info=CH[n].reward();sv();showReward(n,info)};
@@ -5947,14 +5948,14 @@ const sedanLabel=()=>'步輦簾子：'+((P()&&P().sedanBead)?'珍珠簾':'粉紅
 const sedanBtn=()=>''; /* 雅雲 2026-11-30：章節／斜角巷不再放簾子開關（位置不對），改到主畫面「更衣間」 */
 const sedanBtn0=()=>{const r=(typeof rm==='function'&&rm())||{own:{}};return (r.own&&r.own.sedan)?'<button class="cl" id="hb28C" style="background:#140a2c;color:#ffe9a8;outline:none;border-color:#ffe9a8;font-size:15px;letter-spacing:.1em;height:48px">'+sedanLabel()+'</button>':''};
 /* 新章節（rpg64）用這兩個入口加進 CH */
-window.lunCHreg=o=>Object.assign(CH,o);window.lunCHutil={R,S,addArea,spImg};
+window.lunCHreg=o=>Object.assign(CH,o);window.lunCHall=CH;window.lunCHutil={R,S,addArea,spImg};
 const hubOpen=()=>{if(!P())return;try{leaveHome&&leaveHome();closeSub&&closeSub()}catch(e){}
  const p=P(),r=(typeof rm==='function'&&rm())||{own:{}};
- const rows=[[1,'斜角巷採買','逛完 8 家店',!!(r.own&&r.own.broom),true],[2,'夜間實習','迷途森林',!!R('ch2').done,!!(r.own&&r.own.broom)||!!(window.LUN_DEV&&location.hash==='#dev')],[3,'領養生物課',CH[3].loc,!!R('ch3').done,!!R('ch2').done||!!(window.LUN_DEV&&location.hash==='#dev')],[4,'魔藥課','食堂地下室',!!R('ch4').done,!!R('ch3').done||!!(window.LUN_DEV&&location.hash==='#dev')],[5,'守護神課',CH[5].loc,!!R('ch5').done,!!R('ch4').done||!!(window.LUN_DEV&&location.hash==='#dev')],[6,'學院盃（金探子）',CH[6].loc,!!R('ch6').done,!!R('ch5').done||!!(window.LUN_DEV&&location.hash==='#dev')],[7,'日記',CH[7].loc,!!R('ch7').done,!!R('ch10').done||!!(window.LUN_DEV&&location.hash==='#dev')],[8,'終極試煉','12/20 開放',!!R('ch8').done,!!R('ch13').done||!!(window.LUN_DEV&&location.hash==='#dev')]];
+ const rows=[[1,'斜角巷採買','逛完 8 家店',!!(r.own&&r.own.broom),true],[2,'夜間實習','迷途森林',!!R('ch2').done,!!R('ch11').done||!!(window.LUN_DEV&&location.hash==='#dev')],[3,'領養生物課',CH[3].loc,!!R('ch3').done,!!R('ch2').done||!!(window.LUN_DEV&&location.hash==='#dev')],[4,'魔藥課','食堂地下室',!!R('ch4').done,!!R('ch3').done||!!(window.LUN_DEV&&location.hash==='#dev')],[5,'守護神課',CH[5].loc,!!R('ch5').done,!!R('ch4').done||!!(window.LUN_DEV&&location.hash==='#dev')],[6,'學院盃（金探子）',CH[6].loc,!!R('ch6').done,!!R('ch5').done||!!(window.LUN_DEV&&location.hash==='#dev')],[7,'日記',CH[7].loc,!!R('ch7').done,!!R('ch10').done||!!(window.LUN_DEV&&location.hash==='#dev')],[8,'終極試煉','12/20 開放',!!R('ch8').done,!!R('ch13').done||!!(window.LUN_DEV&&location.hash==='#dev')]];
  /* 雅雲 2026-12-01：12 章＋終極試煉，照 window.lunChOrder 排、顯示新的章號 */
- {const dv=!!(window.LUN_DEV&&location.hash==='#dev');[[9,6],[10,9],[11,7],[12,11],[13,12]].forEach(([n,prev])=>{if(CH[n])rows.push([n,CH[n].n,CH[n].loc,!!R('ch'+n).done,!!R('ch'+prev).done||dv])});const O=window.lunChOrder||[];rows.sort((a,b)=>O.indexOf(a[0])-O.indexOf(b[0]))}
+ {const dv=!!(window.LUN_DEV&&location.hash==='#dev');[[9,6],[10,9],[11,0],[12,7],[13,12]].forEach(([n,prev])=>{if(CH[n])rows.push([n,CH[n].n,CH[n].loc,!!R('ch'+n).done,(prev===0?!!(r.own&&r.own.broom):!!R('ch'+prev).done)||dv])});const O=window.lunChOrder||[];rows.sort((a,b)=>O.indexOf(a[0])-O.indexOf(b[0]))}
  rows.forEach(x=>{const h=window.lunNeed51&&!(window.LUN_DEV&&location.hash==='#dev')?window.lunNeed51(x[0]):'';if(h&&x[4]){x[4]=false;x[6]=h}});
- hub.innerHTML='<h2>章節</h2>'+rows.map(x=>`<button class="it ${x[3]?'ok':''} ${x[4]?'':'lock'}" data-n="${x[0]}"><b>${x[3]?'✓':(x[0]===8?'終':(window.lunChOrder?window.lunChOrder.indexOf(x[0])+1:x[0]))}</b><div>${x[0]===8?'':(window.lunChLabel?window.lunChLabel(x[0]):'第 '+x[0]+' 章')+'　'}${x[1]}<small>${x[4]?x[2]:(x[6]||'尚未解鎖')}</small></div></button>`).join('')+sedanBtn()+'<button class="cl" id="hb28X">關閉</button>';
+ hub.innerHTML='<h2>章節</h2>'+rows.map(x=>`<button class="it ${x[3]?'ok':''} ${(x[4]||x[3])?'':'lock'}" data-n="${x[0]}"><b>${x[3]?'✓':(x[0]===8?'終':(window.lunChOrder?window.lunChOrder.indexOf(x[0])+1:x[0]))}</b><div>${x[0]===8?'':(window.lunChLabel?window.lunChLabel(x[0]):'第 '+x[0]+' 章')+'　'}${(x[3]||x[4]||x[0]===8)?x[1]:'？？？'}<small>${(x[4]||x[3])?x[2]:(x[6]||'尚未解鎖')}</small></div></button>`).join('')+sedanBtn()+'<button class="cl" id="hb28X">關閉</button>';
  hub.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>hub.classList.add('vis')));
  const close=()=>{hub.classList.remove('vis');setTimeout(()=>hub.classList.remove('on'),300)};
  $$('hb28X').onclick=()=>{close();setTimeout(()=>{try{rHome()}catch(e){}},320)};const sbb=$$('hb28C');if(sbb)sbb.onclick=()=>{const p=P();p.sedanBead=!p.sedanBead;sv();sbb.textContent=sedanLabel()};
@@ -6576,7 +6577,7 @@ const box=document.createElement('div');box.className='hm33';
 /* 雅雲 2026-11-30：紅色大劇情鈕拿掉，改成小按鈕第一個「劇情」 */box.innerHTML=T.map(t=>'<button '+(t[4]?'id="'+t[4]+'" ':'')+'class="'+(t[3]||'')+'" style="--c:'+t[2]+'" data-r="'+t[0]+'">'+t[1]+'</button>').join('');
 body.insertBefore(box,body.firstChild);
 /* 「繼續劇情」按鈕上顯示下一章 */
-const NEXT=[['序章　分類帽',()=>{const p=P();return !!(p&&p.hog&&p.hog.house)}],['第 1 章　斜角巷',()=>{const r=rm();return !!(r&&r.own&&r.own.broom)}],['第 2 章　夜間實習',()=>!!(P().ch2&&P().ch2.done)],['第 3 章　領養生物課',()=>window.lunDev28&&window.lunDev28.done(3)],['第 4 章　魔藥課',()=>!!(P().ch4&&P().ch4.done)],['第 5 章　守護神課',()=>window.lunDev28.done(5)],['第 6 章　學院盃',()=>window.lunDev28.done(6)],['第 7 章　吃倫之夜',()=>window.lunDev28.done(9)],['第 8 章　雪夜舞會',()=>window.lunDev28.done(10)],['第 9 章　日記',()=>window.lunDev28.done(7)],['第 10 章　黑魔法課',()=>window.lunDev28.done(11)],['第 11 章　家長日',()=>window.lunDev28.done(12)],['第 12 章　佛達魔的戰帖',()=>window.lunDev28.done(13)],['終極試煉',()=>window.lunDev28.done(8)]];
+const NEXT=[['序章　分類帽',()=>{const p=P();return !!(p&&p.hog&&p.hog.house)}],['第 1 章　斜角巷',()=>{const r=rm();return !!(r&&r.own&&r.own.broom)}],['第 2 章　黑魔法課',()=>window.lunDev28.done(11)],['第 3 章　夜間實習',()=>!!(P().ch2&&P().ch2.done)],['第 4 章　領養生物課',()=>window.lunDev28&&window.lunDev28.done(3)],['第 5 章　魔藥課',()=>!!(P().ch4&&P().ch4.done)],['第 6 章　守護神課',()=>window.lunDev28.done(5)],['第 7 章　學院盃',()=>window.lunDev28.done(6)],['第 8 章　吃倫之夜',()=>window.lunDev28.done(9)],['第 9 章　雪夜舞會',()=>window.lunDev28.done(10)],['第 10 章　日記',()=>window.lunDev28.done(7)],['第 11 章　家長日',()=>window.lunDev28.done(12)],['第 12 章　佛達魔的戰帖',()=>window.lunDev28.done(13)],['終極試煉',()=>window.lunDev28.done(8)]];
 const updFo=()=>{try{const I=window.lunRankInfo,i=I?I.names.indexOf(window.lunRankName?window.lunRankName():''):-1,b=document.querySelector('.hm33 [data-r="fount"]');if(b){const lk=i<3;b.style.opacity=lk?'.5':'1';b.innerHTML=lk?'星願噴泉<br><small>（織法者開放）</small>':'星願噴泉'}const c=document.querySelector('.hm33 [data-r="cards"]');if(c){const lk=i<3;c.style.opacity=lk?'.5':'1';const h=lk?'魔法卡冊<br><small>（織法者開放）</small>':'魔法卡冊';if(c.innerHTML!==h)c.innerHTML=h}}catch(e){}};
 const updGo=()=>{updFo();try{if(!P())return;const n=NEXT.find(x=>{try{return !x[1]()}catch(e){return true}});const b=document.getElementById('hmGo33');if(b){b.textContent='劇情';b.title=n?'下一章：'+n[0]:'劇情全部完成';b.classList.toggle('blink33',!!n)}}catch(e){}};
 /* 雅雲 2026-11-30：劇情還沒解完，紅色大按鈕閃爍引導 */
@@ -6736,7 +6737,7 @@ const sv=()=>{try{save()}catch(e){}};
 const toast=t=>{try{rToast(t)}catch(e){}};
 /* ================= ① 人物關係圖 ================= */
 const NODES={
- lun:{n:'倫',r:'你（主角）',x:.5,y:.44},yun:{n:'雅雲',r:'巫師商場老闆',x:.5,y:.07},alu:{n:'鄧布嚕多',r:'校長（不會只是校長）',x:.17,y:.11},fang:{n:'芳教授',r:'領養生物課',x:.83,y:.11},
+ lun:{n:'倫',r:'你（主角）',x:.5,y:.44},yun:{n:'雅雲',r:'巫師商場老闆',x:.5,y:.07},alu:{n:'鄧布嚕多',r:'校長',x:.17,y:.11},fang:{n:'芳教授',r:'領養生物課',x:.83,y:.11},
  lzx:{n:'李志憲',r:'魔藥課教授（雅雲的另一型態）',x:.14,y:.29},shu:{n:'鼠內普',r:'黑魔法教學',x:.86,y:.29},peng:{n:'天彭星',r:'年鑑攝影師',x:.14,y:.47},mom:{n:'文英',r:'媽媽',x:.86,y:.47},
  dog:{n:'海狗',r:'郵差・夥伴',x:.16,y:.65},dad:{n:'金達',r:'爸爸',x:.86,y:.65},tom:{n:'湯姆瑞英',r:'日記裡的人',x:.34,y:.84},vol:{n:'佛達魔',r:'黑斗篷的男人',x:.66,y:.84},rat:{n:'不好意鼠',r:'走失的西當普利鼠',x:.67,y:.25}};
 const EDGES=[['lun','dog','夥伴'],['lun','lzx','學生・魔藥課'],['lun','fang','學生・小狐狸'],['lun','alu','校長'],['lun','peng','森林嚮導'],['lun','yun','巫師商場'],['lun','shu','黑魔法課'],['lun','mom','家人'],['lun','dad','家人'],
@@ -6821,13 +6822,13 @@ const az=()=>{const p=P();return (p&&p.ch4&&p.ch4.az)||0};
 const Qs=(q,a,b,c)=>({q,o:[a,b,c]});/* 第一個選項是正確答案，顯示時會洗牌 */
 const RK=[
  {n:'引靈者',t:'見習',need:'完成入學註冊',pre:()=>!!(P()&&P().card)},
- {n:'聚魔學徒',t:'見習',need:'通過第 2 章：夜間實習',pre:()=>done('ch2'),ex:[Qs('迷途森林裡，替倫帶路的是誰？','天彭星','海狗','李志憲教授'),Qs('夜行怪出沒的地方叫什麼？','迷途森林','倫倫村','倫生巔峰'),Qs('森林裡出題考倫的那隻鼠叫什麼？','西當普利鼠','鼠內普','倫凍王')]},
- {n:'點火者',t:'見習',need:'通過第 3 章：領養生物課',pre:()=>done('ch3'),ex:[Qs('領養生物課的教授是誰？','芳教授','李志憲教授','鼠內普'),Qs('蛋是從哪裡寄來的？','加拿大','倫間仙境','阿茲卡班'),Qs('小狐狸要餵食幾次以上才會進化？','12 次','3 次','100 次')]},
- {n:'織法者',t:'中級',need:'通過第 4 章：魔藥課',pre:()=>done('ch4'),ex:[Qs('哪一種不是禁藥？','安眠藥水','迷情藥水','說真話藥水'),Qs('偷做禁藥被發現，會被送去哪裡？','阿茲卡班','圖書館','甜點店'),Qs('魔藥課的主教授是誰？','李志憲','天彭星','海狗')]},
- {n:'共鳴巫師',t:'中級',need:'通過第 5 章：守護神課',pre:()=>done('ch5'),ex:[Qs('放守護神，要想著什麼？','最開心的事','最討厭的人','明天的功課'),Qs('倫的守護神是什麼？','海狗','貓頭鷹','小狐狸'),Qs('「崔狂魔」專門吸走什麼？','快樂','星塵','魔杖')]},
- {n:'調律者',t:'中級',need:'通過第 6 章：學院盃',pre:()=>done('ch6'),ex:[Qs('學院盃今年比什麼？','金探子','光倫1121賽跑','魔藥競速'),Qs('金探子是一顆什麼樣的球？','金色、會亂飛的小球','銀色的石頭','紅色的蛋'),Qs('比賽時，坐在觀眾席最高處的是誰？','披黑斗篷的人','海狗','校長')]},
- {n:'昇華者',t:'終極',need:'通過第 7 章：日記',pre:()=>done('ch7'),ex:[Qs('日記封面的名字是？','湯姆瑞英','佛達魔','文英'),Qs('日記為什麼要吃掉你寫的字？','字是靈魂的碎片','墨水不夠了','紙很餓'),Qs('最後被打倒的是誰？','佛達魔','崔狂魔','李志憲教授')]},
- {n:'源流巫師',t:'終極',need:'通過第 8 章：終極試煉',pre:()=>done('ch8'),ex:[Qs('終極試煉在幾月幾日？','12 月 20 日','12 月 1 日','1 月 1 日'),Qs('典禮上被推出來的是什麼？','大蛋糕','掃帚','魔杖'),Qs('校長不會只是什麼？','校長','冰淇淋老闆','貓頭鷹')]},
+ {n:'聚魔學徒',t:'見習',need:'通過第 3 章：夜間實習',pre:()=>done('ch2'),ex:[Qs('迷途森林裡，替倫帶路的是誰？','天彭星','海狗','李志憲教授'),Qs('夜行怪出沒的地方叫什麼？','迷途森林','倫倫村','倫生巔峰'),Qs('森林裡出題考倫的那隻鼠叫什麼？','西當普利鼠','鼠內普','倫凍王')]},
+ {n:'點火者',t:'見習',need:'通過第 4 章：領養生物課',pre:()=>done('ch3'),ex:[Qs('領養生物課的教授是誰？','芳教授','李志憲教授','鼠內普'),Qs('蛋是從哪裡寄來的？','加拿大','倫間仙境','阿茲卡班'),Qs('小狐狸要餵食幾次以上才會進化？','12 次','3 次','100 次')]},
+ {n:'織法者',t:'中級',need:'通過第 5 章：魔藥課',pre:()=>done('ch4'),ex:[Qs('哪一種不是禁藥？','安眠藥水','迷情藥水','說真話藥水'),Qs('偷做禁藥被發現，會被送去哪裡？','阿茲卡班','圖書館','甜點店'),Qs('魔藥課的主教授是誰？','李志憲','天彭星','海狗')]},
+ {n:'共鳴巫師',t:'中級',need:'通過第 6 章：守護神課',pre:()=>done('ch5'),ex:[Qs('放守護神，要想著什麼？','最開心的事','最討厭的人','明天的功課'),Qs('倫的守護神是什麼？','海狗','貓頭鷹','小狐狸'),Qs('「崔狂魔」專門吸走什麼？','快樂','星塵','魔杖')]},
+ {n:'調律者',t:'中級',need:'通過第 7 章：學院盃',pre:()=>done('ch6'),ex:[Qs('學院盃今年比什麼？','金探子','光倫1121賽跑','魔藥競速'),Qs('金探子是一顆什麼樣的球？','金色、會亂飛的小球','銀色的石頭','紅色的蛋'),Qs('比賽時，坐在觀眾席最高處的是誰？','披黑斗篷的人','海狗','校長')]},
+ {n:'昇華者',t:'終極',need:'通過第 10 章：日記',pre:()=>done('ch7'),ex:[Qs('日記封面的名字是？','湯姆瑞英','佛達魔','文英'),Qs('日記為什麼要吃掉你寫的字？','字是靈魂的碎片','墨水不夠了','紙很餓'),Qs('最後被打倒的是誰？','佛達魔','崔狂魔','李志憲教授')]},
+ {n:'源流巫師',t:'終極',need:'通過終極試煉',pre:()=>done('ch8'),ex:[Qs('終極試煉在幾月幾日？','12 月 20 日','12 月 1 日','1 月 1 日'),Qs('典禮上被推出來的是什麼？','大蛋糕','掃帚','魔杖'),Qs('校長不會只是什麼？','校長','冰淇淋老闆','貓頭鷹')]},
  {n:'萬象宗師',t:'終極',need:'配方簿填滿 10 種以上，而且三境短片都看過',pre:()=>nRec()>=10&&film3(),ex:[Qs('下面哪一種是「禁藥」？','變身藥水','勇氣藥水','安眠藥水'),Qs('借書要先出示什麼？','學生證','魔杖','發票'),Qs('買東西會開什麼給你？','發票','借據','成績單')]},
  {n:'傳奇巫師',t:'終極',need:'認識 10 位以上的人物，而且買過 8 種以上的商品',pre:()=>Object.keys(rel()).length>=10&&nItems()>=8,ex:[Qs('鼠內普和誰是一對？','芳教授','天彭星','雅雲'),Qs('金達和誰是夫妻？','文英','芳教授','李志憲'),Qs('湯姆瑞英和佛達魔是什麼關係？','黑衣情侶','師生','仇人')]},
  {n:'賢者',t:'終極',need:'前面全部通過，而且從沒被關進阿茲卡班',pre:()=>az()===0&&Object.keys(rel()).length>=12,ex:[Qs('倫物關係圖正中間的人是誰？','倫','校長','海狗'),Qs('巫師位階最高的是？','賢者','傳奇巫師','昇華者'),Qs('校長在甜點店說過什麼？','校長不會只是校長','第三球免費','倫凍賣完了')]}];
@@ -6847,10 +6848,10 @@ const exam=(ri)=>{const R=RK[ri],P_=panel();let qi=0,ok=0;const wrong=[];
 const profile=()=>{const p=P();if(!p)return;try{leaveHome&&leaveHome();closeSub&&closeSub()}catch(e){}window.lunRankSync();const i=idx(),P_=panel();
  const nx=RK[i+1];const can=nx&&nx.ex&&(()=>{try{return nx.pre()}catch(e){return false}})();
  const list='<div class="pf46c">'+RK.map((r,k)=>'<span class="'+(k<=i?'on':'')+'">'+(k<=i?'✓':'')+r.n+'</span>').join('')+'</div>';
- const chs=['ch2','ch3','ch4','ch5','ch6','ch7','ch8'].filter(k=>done(k)).length+(p.hog&&p.hog.house?1:0);
+ const chs=['ch2','ch3','ch4','ch5','ch6','ch9','ch10','ch7','ch11','ch12','ch13'].filter(k=>done(k)).length+((()=>{try{const r=rm();return r&&r.own&&r.own.broom}catch(e){return false}})()?1:0);
  P_.open('<div class="pf46"><h3>學籍・稱號</h3><div class="co">位階：<b style="color:#ffe9a8;font-size:17px">'+window.lunRankName()+'</b>'+(i>=0?'（'+RK[i].t+'）':'')+(az()>0?'　<b style="color:#ff7a8a">阿茲卡班歸來者</b>':'')+'</div>'+(p.card?'<div class="pf46card">'+window.lunCardHTML()+'</div>':'<p class="lt" style="font-size:13px">還沒有學生證。收到入學註冊通知後，到郵局的「註冊處」。</p><button class="bt pri" id="pfReg">前往註冊處</button>')
   +(nx?'<div class="co pf46n">下一階：<b style="color:#ffe9a8">'+nx.n+'</b>（'+nx.t+'）<br>條件：'+nx.need+(nx.ex?'<br>通過考核才會晉階。':'')+'</div>'+(nx.ex?'<button class="bt pri" id="pfEx" '+(can?'':'style="opacity:.45"')+'>'+(can?'參加晉階考核':'條件還沒達成')+'</button>':''):'<div class="co">已經是最高位階：賢者。</div>')
-  +list+'<div class="co pf46m">稱號：'+((p.titles||[]).join('、')||'（還沒有）')+'<br>章節 '+chs+'／8　認識 '+Object.keys(rel()).length+'／'+KEYS.length+'</div><div class="pf46b"><button class="cl" id="pfRl">倫物關係圖</button><button class="cl" id="spX">關閉</button></div></div>');
+  +'<div class="co" style="margin-top:10px;color:#ffe9a8">【位階】考核升上去的等級（11 階）</div>'+list+'<div class="co" style="margin-top:12px;color:#ffe9a8">【稱號】通關章節、完成事件拿到的名號（可以收集）</div><div class="pf46c">'+((p.titles||[]).filter(t=>!(window.lunRankInfo&&window.lunRankInfo.names.includes(t))).length?(p.titles||[]).filter(t=>!(window.lunRankInfo&&window.lunRankInfo.names.includes(t))).map(t=>'<span class="on">'+t+'</span>').join(''):'<span>（還沒有稱號）</span>')+'</div><div class="co pf46m">章節 '+chs+'／12（另有終極試煉）　認識 '+Object.keys(rel()).length+'／'+KEYS.length+'</div><div class="pf46b"><button class="cl" id="pfRl">倫物關係圖</button><button class="cl" id="spX">關閉</button></div></div>');
  g('spX').onclick=()=>{P_.close();try{rHome()}catch(e){}};g('pfRl').onclick=()=>{P_.close();window.lunRelOpen()};
  const r1=g('pfReg');if(r1)r1.onclick=()=>{P_.close();window.lunRegister&&window.lunRegister()};
  const e1=g('pfEx');if(e1)e1.onclick=()=>{if(!can){toast('條件還沒達成：'+nx.need);return}exam(i+1)}};
@@ -7600,15 +7601,15 @@ cv.addEventListener('pointermove',e=>{if(act)set(dirOf(e))});
 (()=>{
 const CHS=[
  ['第 1 章',()=>{const r=rm();return !!(r&&r.own&&r.own.broom)},50],
- ['第 2 章',()=>{const p=P();return !!(p&&p.ch2&&p.ch2.done)},50],
- ['第 3 章',()=>!!(window.lunDev28&&window.lunDev28.done(3)),50],
- ['第 4 章',()=>{const p=P();return !!(p&&p.ch4&&p.ch4.done)},50],
- ['第 5 章',()=>!!(window.lunDev28&&window.lunDev28.done(5)),50],
- ['第 6 章',()=>!!(window.lunDev28&&window.lunDev28.done(6)),50],
- ['第 7 章',()=>!!(window.lunDev28&&window.lunDev28.done(9)),50],
- ['第 8 章',()=>!!(window.lunDev28&&window.lunDev28.done(10)),50],
- ['第 9 章',()=>!!(window.lunDev28&&window.lunDev28.done(7)),50],
- ['第 10 章',()=>!!(window.lunDev28&&window.lunDev28.done(11)),50],
+ ['第 2 章',()=>!!(window.lunDev28&&window.lunDev28.done(11)),50],
+ ['第 3 章',()=>{const p=P();return !!(p&&p.ch2&&p.ch2.done)},50],
+ ['第 4 章',()=>!!(window.lunDev28&&window.lunDev28.done(3)),50],
+ ['第 5 章',()=>{const p=P();return !!(p&&p.ch4&&p.ch4.done)},50],
+ ['第 6 章',()=>!!(window.lunDev28&&window.lunDev28.done(5)),50],
+ ['第 7 章',()=>!!(window.lunDev28&&window.lunDev28.done(6)),50],
+ ['第 8 章',()=>!!(window.lunDev28&&window.lunDev28.done(9)),50],
+ ['第 9 章',()=>!!(window.lunDev28&&window.lunDev28.done(10)),50],
+ ['第 10 章',()=>!!(window.lunDev28&&window.lunDev28.done(7)),50],
  ['第 11 章',()=>!!(window.lunDev28&&window.lunDev28.done(12)),50],
  ['第 12 章',()=>!!(window.lunDev28&&window.lunDev28.done(13)),50],
  ['終極試煉',()=>!!(window.lunDev28&&window.lunDev28.done(8)),100]];
@@ -7777,7 +7778,7 @@ document.body.insertAdjacentHTML('beforeend','<div id="bs55"><div class="bx"><h3
 const busy='#shop21.on,#sc28.on,#rhog.on,#cd51.on,#fr26.on,#pt27.on,#sp32.on,#rg32.on,#sp20.on,#rbat.on,#rprint.on,#rinv.on,#rres.on,#bk57.on,#bs55.on,#gd55.on,#tp55.on,#rl35.on,#hb28.on,#rw28.on,#rw27.on';
 G('bs55b').onclick=()=>{const p=P(),r=rm();p.broomShown=1;if(r)r.use=p.bUse55||'broom';try{save()}catch(e){}G('bs55').classList.remove('on');if(!G('al19').classList.contains('on')){try{window.lunAlleyOpen&&window.lunAlleyOpen()}catch(e){}}};
 G('gd55b').onclick=()=>{const p=P();p.gd55=1;try{save()}catch(e){}G('gd55').classList.remove('on')};
-const TIPS={chap:['繼續劇情','進入下一章劇情。章節要依順序一章一章完成。'],rel:['倫物關係圖','認識的人會貼在這裡，看他們彼此的關係。'],azk:['阿茲卡班','你被關在阿茲卡班。進去找鑰匙、救海狗、逃出來。'],alley:['斜角巷','逛商店、買東西、到郵局收信和註冊。'],luck:['幸運魔法簽','買東西會留下收據，每個整點可以來開簽，中獎有星塵。'],prof:['學籍・稱號','看你的學生證、位階，以及升階考核。'],pet:['守護神','照顧你的小狐狸：用星塵買吃的餵牠，或用斜角巷甜點店買的零食。餵滿 12 次會進化一次：辣椒吃得多→地獄火鳳凰，陽光果吃得多→九尾狐。'],foxh:['狐狸小屋','白狐、黑狐住在這裡。可以摸摸牠們、餵牠們最愛的零食（雪花糖、月光莓），第一次互動會有小短片。'],robe:['更衣間','換長袍、選要不要騎坐騎。'],call:['壁爐通話','用壁爐打電話給客服倫員。'],fount:['星願噴泉','用星塵許願，抽卡。'],cards:['魔法卡冊','抽到的卡都收在這裡，可以點開看大圖。'],books:['我的書','讀你在書店買到的書。']};
+window.lunTIPS=()=>TIPS;const TIPS={chap:['繼續劇情','進入下一章劇情。章節要依順序一章一章完成。'],rel:['倫物關係圖','認識的人會貼在這裡，看他們彼此的關係。'],azk:['阿茲卡班','你被關在阿茲卡班。進去找鑰匙、救海狗、逃出來。'],alley:['斜角巷','逛商店、買東西、到郵局收信和註冊。'],luck:['幸運魔法簽','買東西會留下收據，每個整點可以來開簽，中獎有星塵。'],prof:['學籍・稱號','看你的學生證、位階，以及升階考核。'],pet:['守護神','你自己的夥伴，只有一隻，會一直跟在倫旁邊。\n餵牠會長大：餵滿 12 次進化一次，\n辣椒吃得多→地獄火鳳凰，陽光果吃得多→九尾狐。'],foxh:['狐狸小屋','學校後山的小屋，收留走失的狐狸。\n牠們不會跟你走、也不會進化，\n但你可以常常來照顧牠們。\n親密度高了，牠們會送你禮物。'],robe:['更衣間','換長袍、選要不要騎坐騎。'],call:['壁爐通話','用壁爐打電話給客服倫員。'],fount:['星願噴泉','用星塵許願，抽卡。'],cards:['魔法卡冊','抽到的卡都收在這裡，可以點開看大圖。'],books:['我的書','讀你在書店買到的書。']};
 let tipPend=null;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.hm33 [data-r]');if(!b||e.__tp55)return;const p=P();if(!p)return;const k=b.dataset.r,t=TIPS[k];if(!t)return;p.tip55=p.tip55||{};if(p.tip55[k])return;
  e.stopImmediatePropagation();e.preventDefault();p.tip55[k]=1;try{save()}catch(x){}G('tp55t').textContent=t[0];G('tp55p').textContent=t[1];tipPend=b;G('tp55').classList.add('on')},true);
@@ -7804,7 +7805,7 @@ setInterval(()=>{try{const p=P();if(!p)return;const r=rm();
 })();
 /* 雅雲 2026-11-30：任何東西第一次遇到都要有說明 → 第一次進到這些畫面時，跳一次說明（記在 p.tip55.s_xxx） */
 (()=>{const G=id=>document.getElementById(id);
-const SC={al19:['斜角巷','按住方向鍵走路，也可以直接點地圖。\n走到店門口會問你要不要進去；\n右下「店家」可以直接選店。'],
+window.lunSCTIPS=()=>SC;const SC={al19:['斜角巷','按住方向鍵走路，也可以直接點地圖。\n走到店門口會問你要不要進去；\n右下「店家」可以直接選店。'],
  fr26:['迷途森林','按住方向鍵走路。\n踩到發光圈＝幫天彭星拍照；\n撞到夜行怪會開打；\n灌木叢裡藏著走失的小鼠。\n上方會寫現在的目標。'],
  sp20:['咒語戰鬥','從下面選咒語攻擊。\n把怪物的血條打到 0 就贏了，\n打贏可以拿到星塵。'],
  pt27:['魔藥課','從藥櫃點 3 種材料放進鍋子，再攪拌。\n不同的材料組合會做出不同的藥水，\n做錯會變成「奇怪的泥」，可以重來。\n第一次做出來的藥水會記進配方簿。'],
@@ -7826,11 +7827,12 @@ document.getElementById('sk56').onclick=()=>{try{const p=P();if(!p||!(p.hog&&p.h
  document.querySelectorAll('#al19.on,#shop21.on,#fr26.on,#pt27.on,#sp20.on,#rbat.on,#rres.on').forEach(e=>e.classList.remove('on'));
  p.cheat57=1;const r=rm();const done=n=>!!D.done(n);
  /* 速通：每略過一章，位階也跟著升一階（要先有學生證），第 4 次略過後就是「織法者」，可以抽卡 */if(!p.card)p.card={no:'1220',ts:Date.now(),sig:''};p.rankIdx=Math.min(10,(p.rankIdx==null?-1:p.rankIdx)+1);p.wallet=(p.wallet||0)+30;try{window.lunRankSync&&window.lunRankSync()}catch(e){}
- if(!(r&&r.own&&r.own.broom)){r.own=r.own||{};r.own.broom=1;try{save()}catch(e){}}
+ if(!(r&&r.own&&r.own.broom)){r.own=r.own||{};r.own.broom=1;/* 雅雲 2026-12-01：略過第 1 章也給幾張收據，幸運魔法簽才玩得到 */try{p.inv=p.inv||[];if(!p.inv.length){const d=new Date(),td=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');[['魔杖',30],['長袍',25],['光倫1121 保養油',12]].forEach((x,i)=>p.inv.push({no:'LS'+String(10000000+Math.floor(Math.random()*9e7)),ts:Date.now()-i*1000,lux:0,d:td,t:d.toTimeString().slice(0,8),items:[x],amt:x[1],rc:String(Math.floor(Math.random()*1e4)).padStart(4,'0'),ck:0}))}}catch(e){}try{save()}catch(e){}}
+ else if(!done(11))D.skip(11);
  else if(!(p.ch2&&p.ch2.done)){const cv=document.createElement('canvas');cv.width=cv.height=80;const g=cv.getContext('2d');g.fillStyle='#223';g.fillRect(0,0,80,80);g.fillStyle='#ffd56a';g.fillRect(30,30,20,20);const u=cv.toDataURL();p.ch2=p.ch2||{};p.ch2.ph=[u,u,u];p.ch2.rat=1;p.ch2.done=1}
  else if(!done(3))D.skip(3);
  else if(!(p.ch4&&p.ch4.done)){p.ch4=p.ch4||{};Object.assign(p.ch4,{intro:1,stage:3,done:1,mountPending:0,rec:p.ch4.rec||{}});try{window.lunSedanGrant&&window.lunSedanGrant()}catch(e){}}
- else{for(const n of [5,6,9,10,7,11,12,13,8])if(!done(n)){D.skip(n);break}}
+ else{for(const n of [5,6,9,10,7,12,13,8])if(!done(n)){D.skip(n);break}}
  try{save()}catch(e){}setTimeout(()=>{try{window.lunHomeRefresh&&window.lunHomeRefresh();rHome()}catch(e){}},400)}catch(e){console.error(e)}};
 /* 略過本章只在「正在玩章節」時出現（雅雲 2026-11-30）；另外加「重新開始」清掉這個版本的存檔 */
 const inChap=()=>!!document.querySelector('#mg64.on,#sc28.on,#fr26.on,#pt27.on,#al19.on,#shop21.on,#sn28.on,#rhog.on,#dr28.on');
@@ -8094,26 +8096,26 @@ const stars=(t,n=24,seed=1)=>{for(let i=0;i<n;i++){const x=(i*53*seed)%180,y=(i*
 const bag=(x,y)=>{R('#2a1620',x-1,y-11,14,12);R('#8a4a2a',x,y-10,12,10);R('#5a2a1a',x,y-6,12,1);R('#ffd56a',x+5,y-12,2,2)};
 /* 場景：每個 [秒數, 字幕, 畫法(t,u)] u=0~1 */
 const SC=[
- [6,'文英和金達知道了：\n<b>倫要踏上魔法之路了。</b>',(t,u)=>{/* 倫倫村的家（晚上） */R('#2a2038',0,0,180,90);for(let y=0;y<90;y+=10)for(let x=(y/10&1)?0:10;x<180;x+=20)R('#30263f',x+1,y+1,18,8);R('#4b3424',0,90,180,30);R('#3a281b',0,90,180,2);
+ [9,'文英和金達知道了：\n<b>倫要踏上魔法之路了。</b>',(t,u)=>{/* 倫倫村的家（晚上） */R('#2a2038',0,0,180,90);for(let y=0;y<90;y+=10)for(let x=(y/10&1)?0:10;x<180;x+=20)R('#30263f',x+1,y+1,18,8);R('#4b3424',0,90,180,30);R('#3a281b',0,90,180,2);
   R('#6a5f78',128,20,30,34);R('#0e1236',131,23,24,28);stars(t,6,3);R('#f8efc8',146,27,5,5);
   R('#6a4a2a',70,78,40,4);R('#4a2e20',74,82,3,8);R('#4a2e20',103,82,3,8);R('#fff3c0',86,72,2,6);R('rgba(255,215,106,'+(.7+.3*Math.sin(t*9))+')',86,69,2,3);
   put('mom',52,92,1.2);put('dad',128,92,1.2,true);put('lun',90,96,1.1)}],
- [7,'他們是麻瓜。\n但因為一些原因，\n曾經得到魔法世界的流動貨幣——<b>星塵</b>。',(t,u)=>{R('#120c22',0,0,180,120);stars(t,30,2);
+ [10,'他們是麻瓜。\n但因為一些原因，\n曾經得到魔法世界的流動貨幣——<b>星塵</b>。',(t,u)=>{R('#120c22',0,0,180,120);stars(t,30,2);
   /* 星塵罐 */R('#2a1620',74,40,32,44);R('#c8e0ff55',76,42,28,40);R('#8a6a4a',78,36,24,6);
   for(let i=0;i<14;i++){const x=80+((i*7)%20),y=48+((i*11)%30)+Math.sin(t*3+i)*2;R(i%3?'#ffe9a8':'#ffffff',x,y,2,2)}
   for(let i=0;i<8;i++){const a=t*1.4+i*.8,r=34+Math.sin(t+i)*4;R('#ffd56a',90+Math.cos(a)*r,62+Math.sin(a)*r*.6,1,1)}}],
- [6,'「這 <b>100 星塵</b>，帶在身上。」\n（獲得：星塵 100）',(t,u)=>{SC[0][2](t,u);/* 星星從文英、金達飛向倫 */for(let i=0;i<10;i++){const k=((u*1.6+i*.1)%1);const sx=i%2?52:128,x=sx+(90-sx)*k,y=70-Math.sin(k*Math.PI)*30;R('#ffe9a8',x,y,2,2);R('#fff',x+.5,y+.5,1,1)}
+ [9,'「這 <b>100 星塵</b>，帶在身上。」\n（獲得：星塵 100）',(t,u)=>{SC[0][2](t,u);/* 星星從文英、金達飛向倫 */for(let i=0;i<10;i++){const k=((u*1.6+i*.1)%1);const sx=i%2?52:128,x=sx+(90-sx)*k,y=70-Math.sin(k*Math.PI)*30;R('#ffe9a8',x,y,2,2);R('#fff',x+.5,y+.5,1,1)}
   if(u>.55){R('#140a2ce0',58,6,64,16);R('#ffe9a8',58,6,64,1);g.fillStyle='#ffe9a8';g.font='10px DotGothic16,sans-serif';g.textAlign='center';g.fillText('✦ 星塵 +100',90,18)}}],
- [7,'倫自己帶著行李，\n來到車站的月台。\n<b>九又四分之三月台</b>——往牆裡走。',(t,u)=>{R('#3a3448',0,0,180,120);for(let x=0;x<180;x+=24)R('#4a4458',x,0,2,86);R('#6a5a4a',0,86,180,34);R('#ffd56a',0,86,180,2);
+ [10,'倫自己帶著行李，\n來到車站的月台。\n<b>九又四分之三月台</b>——往牆裡走。',(t,u)=>{R('#3a3448',0,0,180,120);for(let x=0;x<180;x+=24)R('#4a4458',x,0,2,86);R('#6a5a4a',0,86,180,34);R('#ffd56a',0,86,180,2);
   /* 磚牆柱子 */R('#7a3a2a',96,20,40,66);for(let y=22;y<86;y+=6)for(let x=(y/6&1)?96:102;x<136;x+=12)R('#8a4a32',x,y,10,4);R('#140a2c',104,8,24,10);g.fillStyle='#ffe9a8';g.font='8px DotGothic16,sans-serif';g.textAlign='center';g.fillText('9¾',116,16);
   const x=20+u*92;const a=Math.max(0,Math.min(1,(x-96)/14));g.globalAlpha=1-a;bag(x-18,98);put('lun',x,100,1,false);g.globalAlpha=1;
   if(a>0){for(let i=0;i<6;i++)R('rgba(255,233,168,'+(.6*a)+')',100+((i*13+t*30)%30),30+i*9,2,2)}}],
- [7,'火車出發了。\n倫一個人，往魔法世界去。',(t,u)=>{R('#1a1838',0,0,180,120);stars(t,20,5);R('#2a2a40',0,96,180,24);R('#5a4a3a',0,100,180,2);
+ [10,'火車出發了。\n倫一個人，往魔法世界去。',(t,u)=>{R('#1a1838',0,0,180,120);stars(t,20,5);R('#2a2a40',0,96,180,24);R('#5a4a3a',0,100,180,2);
   const ox=-120+u*300;/* 火車 */const T=(x)=>{R('#2a1620',x,70,56,30);R('#b3182f',x+1,71,54,28);R('#ffd56a',x+1,94,54,2);for(let i=0;i<4;i++)R('#ffe9a8',x+6+i*12,76,8,7)};
   R('#2a1620',ox+120,62,34,38);R('#b3182f',ox+121,63,32,36);R('#1a1a1a',ox+142,52,8,12);R('#ffd56a',ox+150,90,4,4);T(ox+62);T(ox+4);
   for(let i=0;i<5;i++){const k=(t*.8+i*.2)%1;R('rgba(220,220,235,'+(.5-k*.45)+')',ox+144-k*40,48-k*24,4+k*6,4+k*6)}
   for(let i=0;i<5;i++){const wx=(i*43-ox*.2)%180;R('#3a3a58',(wx+180)%180,100,2,4)}}],
- [6,'',(t,u)=>{/* 夜晚的火格華茲 */const sky=g.createLinearGradient(0,0,0,120);sky.addColorStop(0,'#0a0828');sky.addColorStop(1,'#2a1a55');g.fillStyle=sky;g.fillRect(0,0,180,120);stars(t,40,7);
+ [9,'',(t,u)=>{/* 夜晚的火格華茲 */const sky=g.createLinearGradient(0,0,0,120);sky.addColorStop(0,'#0a0828');sky.addColorStop(1,'#2a1a55');g.fillStyle=sky;g.fillRect(0,0,180,120);stars(t,40,7);
   R('#f8efc8',144,14,12,12);R('#0a0828',147,12,10,10);
   const C='#0e0a1c';R(C,30,64,120,40);R(C,40,40,14,28);R(C,62,30,12,38);R(C,84,22,16,46);R(C,108,34,12,34);R(C,128,46,12,22);
   [[47,40],[68,30],[92,22],[114,34],[134,46]].forEach(([x,y],i)=>{for(let k=0;k<4;k++){R(C,x-6+k,y-k*2-2,12-k*2,2)}});
@@ -8122,7 +8124,7 @@ const SC=[
   if(u>.25){g.globalAlpha=Math.min(1,(u-.25)*3);g.fillStyle='#ffe9a8';g.font='14px DotGothic16,sans-serif';g.textAlign='center';g.fillText('火格華茲魔法學校',90,116);g.globalAlpha=1}}]];
 let on=false,raf=0,next=null,si=0,t0=0,typ=0,CUR=null,onEnd=null;
 const cap=G('if62t');
-const typeCap=h=>{clearInterval(typ);cap.innerHTML='';if(!h)return;const parts=h.split(/(<b>|<\/b>)/);let html='',bold=false,q=[];parts.forEach(p=>{if(p==='<b>'){bold=true;return}if(p==='</b>'){bold=false;return}p.split('').forEach(ch=>q.push([ch,bold]))});let i=0;typ=setInterval(()=>{if(i>=q.length){clearInterval(typ);return}const [ch,b]=q[i++];html+=ch==='\n'?'<br>':(b?'<b>'+ch+'</b>':ch);cap.innerHTML=html.replace(/<\/b><b>/g,'')},70)};
+const typeCap=h=>{clearInterval(typ);cap.innerHTML='';if(!h)return;const parts=h.split(/(<b>|<\/b>)/);let html='',bold=false,q=[];parts.forEach(p=>{if(p==='<b>'){bold=true;return}if(p==='</b>'){bold=false;return}p.split('').forEach(ch=>q.push([ch,bold]))});let i=0;typ=setInterval(()=>{if(i>=q.length){clearInterval(typ);return}const [ch,b]=q[i++];html+=ch==='\n'?'<br>':(b?'<b>'+ch+'</b>':ch);cap.innerHTML=html.replace(/<\/b><b>/g,'')},125)};
 const giveStars=()=>{try{const p=P();if(p&&!p.introStar){p.introStar=1;p.wallet=100;p.log=p.log||[];p.log.unshift({t:Date.now(),x:'文英和金達給的星塵',d:100});try{save()}catch(e){}}}catch(e){}try{A.tone(1320,.12,'square',.04);A.tone(1760,.18,'sine',.05,.12)}catch(e){}};
 const startScene=i=>{si=i;t0=performance.now();typeCap(CUR[i][1]);if(CUR===SC&&i===2)setTimeout(giveStars,1800)};
 const loop=ts=>{if(!on)return;const t=(ts-t0)/1000,d=CUR[si][0],u=Math.min(1,t/d);g.clearRect(0,0,180,120);try{CUR[si][2](t,u)}catch(e){}
@@ -8146,12 +8148,12 @@ const sky=(a,b)=>{const q=g.createLinearGradient(0,0,0,120);q.addColorStop(0,a);
 const stars=(t,n,sd)=>{for(let i=0;i<n;i++){const x=(i*53*sd)%180,y=(i*29+sd*7)%70;if(Math.sin(t*2+i)>-.3)R('#fff3c0',x,y,1,1)}};
 const txt=(s,x,y,sz,c)=>{g.fillStyle=c||'#ffe9a8';g.font=sz+'px DotGothic16,sans-serif';g.textAlign='center';g.fillText(s,x,y)};
 const END=[
- [6,'還記得嗎？\n倫帶著<b>100 星塵</b>，一個人搭上火車。',(t,u)=>{sky('#0a0828','#2a1a55');stars(t,30,3);R('#2a2a40',0,96,180,24);const ox=-60+u*160;R('#2a1620',ox,66,60,32);R('#b3182f',ox+1,67,58,30);for(let i=0;i<4;i++)R('#ffe9a8',ox+6+i*13,72,9,8);R('#1a1a1a',ox+46,54,8,12);for(let i=0;i<4;i++){const k=(t*.8+i*.25)%1;R('rgba(220,220,235,'+(.5-k*.45)+')',ox+48-k*30,50-k*22,4+k*6,4+k*6)}}],
- [6,'分類帽、斜角巷，\n第一支掃帚<b>光倫1121</b>。',(t,u)=>{sky('#120c30','#3a2a6a');stars(t,24,5);const x=20+u*140,y=60+Math.sin(t*3)*8;R('#8a5a2a',x-20,y+2,30,2);R('#e0b84a',x-26,y,8,6);put('lun',x-4,y+4,1);for(let i=0;i<6;i++)R('rgba(255,233,168,'+(.6-i*.1)+')',x-30-i*6,y+2+Math.sin(t*5+i)*2,2,2)}],
- [6,'迷途森林裡，和<b>天彭星</b>拍年鑑，\n救回了<b>不好意鼠</b>。',(t,u)=>{sky('#06140e','#10241a');for(let i=0;i<9;i++){const x=i*22;R('#0a1f14',x,30+(i%3)*8,16,70);R('#123222',x-4,24+(i%3)*8,24,12)}R('#1a2a1a',0,98,180,22);put('peng',60,104,1.1);put('lun',96,104,1.1);put('rat',124,104,1.6);if(Math.sin(t*4)>.9)R('#ffffffaa',0,0,180,120)}],
- [6,'魔藥課、守護神、學院盃……\n還有那本<b>會吃字的日記</b>。',(t,u)=>{sky('#1a1030','#2a1650');R('#3a2a24',40,70,60,30);R('#2a1a14',36,66,68,6);for(let i=0;i<6;i++){const k=(t*.7+i/6)%1;R(['#c08aff','#7ad0ff','#ffd56a'][i%3],50+i*7+Math.sin(t*3+i)*3,62-k*40,3,3)}R('#4a2a1a',118,72,34,26);R('#e8e0d0',121,74,28,22);for(let i=0;i<5;i++)R('#3a2a3a',124,78+i*3,Math.max(0,22-((t*6+i*3)%22)),1)}],
- [7,'一路上遇到的大家：',(t,u)=>{sky('#1a1030','#3a1a5a');stars(t,20,7);R('#2a1a40',0,98,180,22);const L=['yun','alu','lzx','fang','shu','peng','dog','mom','dad'];L.forEach((k,i)=>{if(u*L.length*1.4<i)return;put(k,12+i*19.5,98+Math.sin(t*3+i)*1.5,.8)})}],
- [9,'',(t,u)=>{sky('#0a0828','#3a1a5a');stars(t,40,9);for(let f=0;f<5;f++){const k=((t*.5+f*.23)%1),cx=24+f*33,cy=18+((f*17)%28);for(let j=0;j<12;j++){const a=j/12*6.283,r=k*22;R(['#ffd56a','#ff8ab0','#7ad0ff','#c08aff','#ffffff'][(f+j)%5],cx+Math.cos(a)*r,cy+Math.sin(a)*r,2,2)}}put('lun',90,116,1.3);if(u>.15)txt('倫，生日快樂！',90,74,16);if(u>.4)txt('12.20',90,90,11,'#ff8ab0')}]];
+ [9,'還記得嗎？\n倫帶著<b>100 星塵</b>，一個人搭上火車。',(t,u)=>{sky('#0a0828','#2a1a55');stars(t,30,3);R('#2a2a40',0,96,180,24);const ox=-60+u*160;R('#2a1620',ox,66,60,32);R('#b3182f',ox+1,67,58,30);for(let i=0;i<4;i++)R('#ffe9a8',ox+6+i*13,72,9,8);R('#1a1a1a',ox+46,54,8,12);for(let i=0;i<4;i++){const k=(t*.8+i*.25)%1;R('rgba(220,220,235,'+(.5-k*.45)+')',ox+48-k*30,50-k*22,4+k*6,4+k*6)}}],
+ [9,'分類帽、斜角巷，\n第一支掃帚<b>光倫1121</b>。',(t,u)=>{sky('#120c30','#3a2a6a');stars(t,24,5);const x=20+u*140,y=60+Math.sin(t*3)*8;R('#8a5a2a',x-20,y+2,30,2);R('#e0b84a',x-26,y,8,6);put('lun',x-4,y+4,1);for(let i=0;i<6;i++)R('rgba(255,233,168,'+(.6-i*.1)+')',x-30-i*6,y+2+Math.sin(t*5+i)*2,2,2)}],
+ [9,'迷途森林裡，和<b>天彭星</b>拍年鑑，\n救回了<b>不好意鼠</b>。',(t,u)=>{sky('#06140e','#10241a');for(let i=0;i<9;i++){const x=i*22;R('#0a1f14',x,30+(i%3)*8,16,70);R('#123222',x-4,24+(i%3)*8,24,12)}R('#1a2a1a',0,98,180,22);put('peng',60,104,1.1);put('lun',96,104,1.1);put('rat',124,104,1.6);if(Math.sin(t*4)>.9)R('#ffffffaa',0,0,180,120)}],
+ [9,'魔藥課、守護神、學院盃……\n還有那本<b>會吃字的日記</b>。',(t,u)=>{sky('#1a1030','#2a1650');R('#3a2a24',40,70,60,30);R('#2a1a14',36,66,68,6);for(let i=0;i<6;i++){const k=(t*.7+i/6)%1;R(['#c08aff','#7ad0ff','#ffd56a'][i%3],50+i*7+Math.sin(t*3+i)*3,62-k*40,3,3)}R('#4a2a1a',118,72,34,26);R('#e8e0d0',121,74,28,22);for(let i=0;i<5;i++)R('#3a2a3a',124,78+i*3,Math.max(0,22-((t*6+i*3)%22)),1)}],
+ [10,'一路上遇到的大家：',(t,u)=>{sky('#1a1030','#3a1a5a');stars(t,20,7);R('#2a1a40',0,98,180,22);const L=['yun','alu','lzx','fang','shu','peng','dog','mom','dad'];L.forEach((k,i)=>{if(u*L.length*1.4<i)return;put(k,12+i*19.5,98+Math.sin(t*3+i)*1.5,.8)})}],
+ [12,'',(t,u)=>{sky('#0a0828','#3a1a5a');stars(t,40,9);for(let f=0;f<5;f++){const k=((t*.5+f*.23)%1),cx=24+f*33,cy=18+((f*17)%28);for(let j=0;j<12;j++){const a=j/12*6.283,r=k*22;R(['#ffd56a','#ff8ab0','#7ad0ff','#c08aff','#ffffff'][(f+j)%5],cx+Math.cos(a)*r,cy+Math.sin(a)*r,2,2)}}put('lun',90,116,1.3);if(u>.15)txt('倫，生日快樂！',90,74,16);if(u>.4)txt('12.20',90,90,11,'#ff8ab0')}]];
 let fired=false;
 window.lunEndFilm=cb=>{if(window.lunIntroFilmOn&&window.lunIntroFilmOn())return;window.lunPlayFilm(END,()=>{try{const p=P();if(p){p.endFilm=1;save()}}catch(e){}cb&&cb()})};
 setInterval(()=>{try{if(fired||!window.lunDev28||!window.lunDev28.done(8))return;const p=P();if(!p||p.endFilm)return;if(document.querySelector('#rw28.on,#sc28.on,#rres.on,#sp20.on,#rl35.on,#if62.on,#rprint.on'))return;fired=true;window.lunEndFilm()}catch(e){}},1200);
@@ -8216,30 +8218,32 @@ const film=k=>{const cv=G('if62c');if(!cv||!window.lunPlayFilm)return Promise.re
  const bg=t=>{if(W){sky('#2a3a6a','#8aa8d8');for(let i=0;i<30;i++){const x=(i*37+t*8*(1+i%3))%180,y=(i*23+t*14*(1+i%2))%120;R('#ffffff',x,y,1+(i%2),1+(i%2))}R('#eef4ff',0,96,180,24);R('#d0dcf0',0,96,180,2);R('#a8c0e8',120,58,44,38);R('#ffffff',116,52,52,8);R('#ffd56a',136,74,10,12)}
   else{sky('#0a0828','#2a1a55');for(let i=0;i<30;i++){if(Math.sin(t*3+i)>-.2)R(i%4?'#c0a8ff':'#ffffff',(i*53)%180,(i*29)%80,1,1)}R('#f8efc8',140,12,14,14);R('#0a0828',144,10,12,12);R('#1a1430',0,96,180,24);R('#2a2048',118,56,46,40);R('#3a2a68',114,50,54,8);R('#c0a8ff',136,72,10,12)}};
  const S=[
-  [7,W?'雪地裡，有一間亮著燈的小雪屋。\n門口坐著一隻白色的小狐狸。':'月光下，有一間小小的月影小屋。\n屋頂上坐著一隻深紫色的小狐狸。',(t,u)=>{bg(t);lun(20+u*50,104);paint(g,k,frameOf(k,'idle','front',t*1000),128,W?72:28,1)}],
-  [7,W?'倫蹲下來，伸出手。\n白狐聞了聞，尾巴的冰晶閃了一下。':'倫抬頭看牠。\n黑狐跳下來，尾巴的新月亮了起來。',(t,u)=>{bg(t);lun(78,104);const x=W?120-u*20:130-u*30,y=W?72:28+u*44;paint(g,k,frameOf(k,u<.5?'walk':'idle',u<.5?'side':'front',t*1000),x,y,1)}],
-  [7,W?'「以後，我會常常來看你。」\n白狐把頭靠在倫的手心。':'「以後，我會常常來看你。」\n黑狐在倫身邊轉了一圈，坐下了。',(t,u)=>{bg(t);lun(78,104);paint(g,k,frameOf(k,'idle','front',t*1000),88,72,1);if(u>.3){const a=Math.min(1,(u-.3)*3);g.globalAlpha=a;g.fillStyle='#ff8ab0';g.font='10px DotGothic16,sans-serif';g.textAlign='center';g.fillText('♥',88,66-Math.sin(t*3)*2);g.globalAlpha=1}}]];
+  [10,W?'雪地裡，有一間亮著燈的小雪屋。\n門口坐著一隻白色的小狐狸。':'月光下，有一間小小的月影小屋。\n屋頂上坐著一隻深紫色的小狐狸。',(t,u)=>{bg(t);lun(20+u*50,104);paint(g,k,frameOf(k,'idle','front',t*1000),128,W?72:28,1)}],
+  [10,W?'倫蹲下來，伸出手。\n白狐聞了聞，尾巴的冰晶閃了一下。':'倫抬頭看牠。\n黑狐跳下來，尾巴的新月亮了起來。',(t,u)=>{bg(t);lun(78,104);const x=W?120-u*20:130-u*30,y=W?72:28+u*44;paint(g,k,frameOf(k,u<.5?'walk':'idle',u<.5?'side':'front',t*1000),x,y,1)}],
+  [10,W?'「以後，我會常常來看你。」\n白狐把頭靠在倫的手心。':'「以後，我會常常來看你。」\n黑狐在倫身邊轉了一圈，坐下了。',(t,u)=>{bg(t);lun(78,104);paint(g,k,frameOf(k,'idle','front',t*1000),88,72,1);if(u>.3){const a=Math.min(1,(u-.3)*3);g.globalAlpha=a;g.fillStyle='#ff8ab0';g.font='10px DotGothic16,sans-serif';g.textAlign='center';g.fillText('♥',88,66-Math.sin(t*3)*2);g.globalAlpha=1}}]];
  return new Promise(res=>window.lunPlayFilm(S,res))};
 window.lunFoxFilm=k=>film(k||'white');
 /* ---- 狐狸小屋面板 ---- */
 let raf=0;
 const open=()=>{const ff=FF(),ks=Object.keys(F).filter(k=>ff[k]);const P_=window.lunPanel;if(!P_)return;
- let h='<h3>狐狸小屋</h3><div class="co">住在這裡的狐狸夥伴。可以摸摸牠、餵牠最愛的零食。</div>';
- if(!ks.length)h+='<div class="co" style="text-align:center">（還沒有狐狸住進來。<br>完成第 5 章「守護神課」，或在星願噴泉遇見牠們。）</div>';
- ks.forEach(k=>{const f=ff[k],bag=(P().foxFood&&P().foxFood[F[k].food])||0;h+='<div style="border:2px solid '+F[k].col+';padding:8px;margin:8px 0;background:#140a2c;text-align:center"><b style="color:'+F[k].col+'">'+F[k].n+'</b>　<small>住在'+F[k].home+'・親密度 '+(f.love||0)+'</small><br><canvas id="fh63'+k+'" width="120" height="120" style="width:120px;image-rendering:pixelated"></canvas><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><button class="cl" style="margin:0" data-fh="pet" data-k="'+k+'">摸摸牠</button><button class="cl" style="margin:0" data-fh="feed" data-k="'+k+'">餵'+F[k].foodN+'<br><small>'+(bag?'零食袋 '+bag+' 個':'20 星塵')+'</small></button></div></div>'});
+ let h='<h3>狐狸小屋</h3><div class="co">學校後山收留走失狐狸的小屋。<br>牠們不是你的守護神：不會跟你走、也不會進化。<br>常常來照顧，親密度到 5／10／20 會送你禮物。</div>';
+ if(!ks.length)h+='<div class="co" style="text-align:center">（小屋還空空的。<br>好像有什麼，會在某個時候住進來……）</div>';
+ ks.forEach(k=>{const f=ff[k],bag=(P().foxFood&&P().foxFood[F[k].food])||0;h+='<div style="border:2px solid '+F[k].col+';padding:8px;margin:8px 0;background:#140a2c;text-align:center"><b style="color:'+F[k].col+'">'+F[k].n+'</b>　<small>住在'+F[k].home+'・親密度 '+(f.love||0)+'</small><br><canvas id="fh63'+k+'" width="120" height="120" style="width:120px;image-rendering:pixelated"></canvas><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><button class="cl" style="margin:0" data-fh="pet" data-k="'+k+'">摸摸牠</button><button class="cl" style="margin:0" data-fh="feed" data-k="'+k+'">餵'+F[k].foodN+'<small>'+(bag?'零食袋 '+bag+' 個':'20 星塵')+'</small></button></div></div>'});
  h+='<div class="co" style="text-align:center;font-size:12px">斜角巷「甜點店」買得到雪花糖、月光莓。</div><button class="cl" id="fh63x">關閉</button>';
  P_.open(h);cancelAnimationFrame(raf);
- const loop=t=>{let any=false;ks.forEach(k=>{const c=G('fh63'+k);if(!c)return;any=true;const g=c.getContext('2d');g.clearRect(0,0,120,120);paint(g,k,frameOf(k,'idle','front',t),0,0,5)});if(any)raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
+ const loop=t=>{let any=false;ks.forEach(k=>{const c=G('fh63'+k);if(!c)return;any=true;const g=c.getContext('2d');g.clearRect(0,0,120,120);const hp=(window.__fh63h||{})[k];const el=hp?(t-hp.t)/1000:9;let dy=0;if(el<1.6){dy=-Math.abs(Math.sin(el*9))*10*(1-el/1.6)}paint(g,k,frameOf(k,el<1.6&&hp.kind==='feed'?'walk':'idle',el<1.6&&hp.kind==='feed'?'side':'front',t),0,dy+4,5);if(el<1.8){for(let i=0;i<5;i++){const a=el*1.2+i*.35;const y=70-a*40,x=20+i*20+Math.sin(a*6+i)*6;if(y>0){g.globalAlpha=Math.max(0,1-el/1.8);g.fillStyle=hp.kind==='feed'?'#ffd56a':'#ff8ab0';g.font='16px sans-serif';g.fillText(hp.kind==='feed'?'✦':'♥',x,y)}}g.globalAlpha=1}});if(any)raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
  G('fh63x').onclick=()=>{cancelAnimationFrame(raf);P_.close();try{rHome()}catch(e){}};
  document.querySelectorAll('[data-fh]').forEach(b=>b.onclick=async()=>{const k=b.dataset.k,f=FF()[k],p=P();
   if(!f.met){f.met=1;try{save()}catch(e){}cancelAnimationFrame(raf);P_.close();await film(k);open();return}
-  if(b.dataset.fh==='pet'){f.love=(f.love||0)+1;try{save()}catch(e){}try{rToast(F[k].n+'瞇起眼睛，很舒服。♥（親密度 '+f.love+'）')}catch(e){}open();return}
+  const gift=(before,after)=>{[[5,'星塵 +20',()=>{p.wallet=(p.wallet||0)+20}],[10,'稱號「狐狸之友」',()=>{window.lunTitle&&window.lunTitle('狐狸之友')}],[20,'星塵 +50',()=>{p.wallet=(p.wallet||0)+50}]].forEach(([v,t,fn])=>{if(before<v&&after>=v){fn();try{save()}catch(e){}setTimeout(()=>{try{rToast(F[k].n+'叼來一份禮物！<br>獲得：'+t)}catch(e){}},1700)}})};
+  window.__fh63h=window.__fh63h||{};
+  if(b.dataset.fh==='pet'){const b0=f.love||0;f.love=b0+1;gift(b0,f.love);try{save()}catch(e){}window.__fh63h[k]={t:performance.now(),kind:'pet'};try{rToast(F[k].n+'瞇起眼睛，很舒服。<br>♥ 親密度 '+f.love)}catch(e){}const sm=b.closest('div').parentNode.querySelector('small');if(sm)sm.textContent='住在'+F[k].home+'・親密度 '+f.love;return}
   const fk=F[k].food;p.foxFood=p.foxFood||{};if(p.foxFood[fk]>0)p.foxFood[fk]--;else{if((p.shard||0)<20){try{rToast('星塵不夠。')}catch(e){}return}p.shard-=20}
-  f.love=(f.love||0)+2;try{save()}catch(e){}try{rToast(F[k].n+'開心地吃掉了'+F[k].foodN+'！♥♥（親密度 '+f.love+'）')}catch(e){}open()})};
+  {const b0=f.love||0;f.love=b0+2;gift(b0,f.love)}try{save()}catch(e){}window.__fh63h[k]={t:performance.now(),kind:'feed'};try{rToast(F[k].n+'開心地吃掉了'+F[k].foodN+'！<br>♥♥ 親密度 '+f.love)}catch(e){}const sm=b.closest('div').parentNode.querySelector('small');if(sm)sm.textContent='住在'+F[k].home+'・親密度 '+f.love;const bg=(P().foxFood&&P().foxFood[fk])||0;b.innerHTML='餵'+F[k].foodN+'<small>'+(bg?'零食袋 '+bg+' 個':'20 星塵')+'</small>'})};
 window.lunFoxHouse=open;
 /* 主畫面按鈕「狐狸小屋」：還沒有狐狸時標開放條件 */
-setInterval(()=>{const b=document.querySelector('.hm33 [data-r="foxh"]');if(!b)return;const has=Object.keys(FF()).length>0;const h=has?'狐狸小屋':'狐狸小屋<br><small>（第 5 章開放）</small>';if(b.innerHTML!==h)b.innerHTML=h;b.style.opacity=has?'1':'.5'},1500);
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.hm33 [data-r="foxh"]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();if(!Object.keys(FF()).length){try{rToast('狐狸小屋：完成第 5 章「守護神課」，或在星願噴泉遇見狐狸後開放')}catch(x){}return}open()},true);
+setInterval(()=>{const b=document.querySelector('.hm33 [data-r="foxh"]');if(!b)return;const has=Object.keys(FF()).length>0;const h=has?'狐狸小屋':'狐狸小屋<small>（'+(window.lunChLabel?window.lunChLabel(5):'第 6 章')+'後開放）</small>';if(b.innerHTML!==h)b.innerHTML=h;b.style.opacity=has?'1':'.5'},1500);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.hm33 [data-r="foxh"]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();if(!Object.keys(FF()).length){try{rToast('狐狸小屋還空空的。<br>好像有什麼，會在某個時候住進來……')}catch(x){}return}open()},true);
 })();
 
 /* ===== v64.0 新章節（雅雲 2026-12-01：湊滿 12 章＝12 月生日；終極試煉獨立）=====
@@ -8248,7 +8252,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
    window.lunChOrder＝內部章號的顯示順序；window.lunChLabel(n)＝「第 X 章」或「終極試煉」。
    小遊戲都在 #mg64 裡（全螢幕，玩完才關）：躲貨架（吃倫之夜）、選舞伴＋跳舞（雪夜舞會）、顧藥店（家長日）。 */
 (()=>{
-const ORDER=[1,2,3,4,5,6,9,10,7,11,12,13,8];
+const ORDER=[1,11,2,3,4,5,6,9,10,7,12,13,8];/* 雅雲 2026-12-01：黑魔法課要早點學（第 2 章），不然怎麼打怪 */
 window.lunChOrder=ORDER;
 window.lunChLabel=n=>n===8?'終極試煉':'第 '+(ORDER.indexOf(n)+1)+' 章';
 const G=id=>document.getElementById(id);
@@ -8274,11 +8278,11 @@ const hide=async()=>{let hp=3,got=[];const ITEMS=['雪花糖','陽光果','月�
   for(let i=0;i<6;i++){const k=(t*.6+i/6)%1;R_('rgba(140,60,200,'+(.5-k*.5)+')',yx-10+Math.sin(t*3+i)*12,80-k*50,4,4)}
   put(spr('yund'),yx+Math.sin(t*1.5)*20,104,1.4,look<0)});
  G('mg64p').textContent='♥♥♥';
- for(let r=0;r<4;r++){say(['噬倫雅雲：「倫～你躲在哪裡呀～」\n要躲在哪裡？','腳步聲越來越近了……\n要躲在哪裡？','她在聞空氣：「好香……是倫的味道。」\n要躲在哪裡？','最後一排貨架了！\n要躲在哪裡？'][r]);
+ for(let r=0;r<4;r++){say(['整間商場的燈，一盞一盞熄掉。\n黑暗裡傳來舔嘴唇的聲音：\n「倫……出來嘛……我只吃一口……」','貨架上的藥水瓶，一個一個裂開。\n「我聽到你的心跳了……\n好快……好香……」','她的影子爬上天花板，倒掛著往下看。\n「找・到・你・了……嗎？」','最後一排貨架。背後傳來咀嚼聲。\n「我已經吃掉你的一隻襪子了。\n下一個……是你。」'][r]);await wait(2600);say(G('mg64s').textContent+'\n\n要躲在哪裡？');
   const safe=[0,1,2].sort(()=>Math.random()-.5).slice(0,2);const i=await btns([{t:'貨架後面'},{t:'櫃檯下面'},{t:'大鍋裡'}]);
   if(safe.includes(i)){tone(880,.08);if(r<3){got.push(ITEMS[r]);say('躲過了！\n順手撿到：'+ITEMS[r]+'（清醒藥水的材料）')}else say('躲過了！看到出口了！')}
-  else{hp--;tone(160,.3,'sawtooth',.05);G('mg64p').textContent='♥'.repeat(Math.max(0,hp))+'♡'.repeat(3-Math.max(0,hp));say('被找到了！她舔了倫的頭髮一下：「嗯～有點鹹。」\n倫趕快跑開。'+(r<3?'\n（還是撿到：'+ITEMS[r]+'）':''));if(r<3)got.push(ITEMS[r])}
-  await wait(1700)}
+  else{hp--;tone(160,.3,'sawtooth',.05);G('mg64p').textContent='♥'.repeat(Math.max(0,hp))+'♡'.repeat(3-Math.max(0,hp));say('一隻冰冷的手抓住倫的肩膀——\n「抓到了……先咬一小口……」\n倫用力掙脫，拚命逃走！'+(r<3?'\n（還是撿到：'+ITEMS[r]+'）':''));if(r<3)got.push(ITEMS[r])}
+  await wait(3400)}
  say('逃出貨架迷宮了！\n手上有：'+got.join('、')+'。');await btns([{t:'去做清醒藥水',ok:1}]);closeMG();return got.length};
 /* ========== 雪夜舞會：選舞伴＋跳舞 ========== */
 const NM={yun:'雅雲',alu:'鄧布嚕多',fang:'芳教授',lzx:'李志憲',shu:'鼠內普',peng:'天彭星',mom:'文英',dog:'海狗',dad:'金達',tom:'湯姆瑞英',vol:'佛達魔',rat:'不好意鼠'};
@@ -8295,12 +8299,12 @@ const dance=async()=>{const p=P();const met=Object.keys((p&&p.rel)||{}).filter(k
   const q=pose(t);put(spr('lun'),70+Math.sin(t*3)*3,104-Math.abs(Math.sin(t*3))*3,1.5,Math.floor(t*2)%2===1);put(spr(k),122+q.dx,104+q.dy,q.sc,q.flip);
   for(let i=0;i<6;i++){const a=t*2+i;R_(st[1],122+Math.cos(a)*22,70+Math.sin(a)*12,2,2)}
   if(st[0]==='flash'&&Math.sin(t*4)>.95)R_('#ffffffaa',0,0,190,120);if(flashT>0){flashT-=.016;R_('rgba(255,233,168,'+flashT+')',0,0,190,120)}};
- G('mg64h').textContent='雪夜舞會：跟著箭頭跳舞';say(st[2]+'\n跟著箭頭按！');await wait(1600);
+ G('mg64h').textContent='雪夜舞會：跟著箭頭跳舞';say(st[2]);await wait(2600);say('【怎麼玩】\n畫面會出現一個箭頭（← ↑ ↓ →），\n在 2 秒內按下一樣的箭頭。\n連續按對，舞伴會越跳越開心。\n一共 10 拍。');await btns([{t:'開始跳舞',ok:1}]);await wait(400);
  const DIRS=['←','↑','↓','→'];
  for(let n=0;n<10;n++){const ans=Math.floor(Math.random()*4);say('第 '+(n+1)+'／10 拍：'+DIRS[ans]+'\n（連續 '+combo+' 拍）');
   const t0=performance.now();const i2=await Promise.race([btns(DIRS.map(d=>({t:'<span class="arw">'+d+'</span>'}))),wait(2200).then(()=>-1)]);G('mg64b').innerHTML='';
   if(i2===ans){score++;combo++;tone(660+combo*40,.08);flashT=.25}else{combo=0;tone(200,.15,'sawtooth',.04)}
-  await wait(250)}
+  await wait(500)}
  const rank=score>=9?'完美！全場都在看你們。':score>=6?'跳得很好！':score>=3?'有點踩腳，但很開心。':'一直踩到對方的腳……不過大家都在笑。';
  say('跳完了！對了 '+score+'／10 拍。\n'+rank);P().ch10dance={k,score};sv();await btns([{t:'吃蛋糕塔',ok:1}]);closeMG();return {k,score}};
 /* ========== 家長日：顧藥店（跟雅雲一起）========== */
@@ -8312,12 +8316,16 @@ const shopWork=async()=>{let earned=0;
  openMG('家長日：藥店打工',t=>{R_('#143a2a',0,0,190,120);for(let i=0;i<5;i++)for(let j=0;j<3;j++)R_(['#7a8cff','#ff6a4a','#ff9a3a','#fff06a'][(i+j)%4],12+i*34,12+j*16,6,10);R_('#5a3a20',0,78,190,8);R_('#3a2414',0,86,190,34);put(spr('yun'),46,86,1.2);put(spr('lun'),78,86,1.1)});
  for(let c=0;c<CUST.length;c++){const [ck,cn,req,ans]=CUST[c];
   drawFn=t=>{R_('#143a2a',0,0,190,120);for(let i=0;i<5;i++)for(let j=0;j<3;j++)R_(['#7a8cff','#ff6a4a','#ff9a3a','#fff06a'][(i+j)%4],12+i*34,12+j*16,6,10);R_('#5a3a20',0,78,190,8);R_('#3a2414',0,86,190,34);put(spr('yun'),40,86,1.2);put(spr('lun'),72,86,1.1);put(spr(ck),150+Math.sin(t*2)*1,92,1.2,true)};
-  say(cn+'：「'+req+'」');await wait(1400);
-  const y=YUN[c%YUN.length];say('雅雲：「'+y+'」');await wait(1700);say('倫：「'+LUN[c%LUN.length]+'」\n要拿哪一瓶給客人？');
+  say(cn+'：「'+req+'」');await wait(2200);
+  const y=YUN[c%YUN.length];say('雅雲：「'+y+'」');await wait(2600);say('倫：「'+LUN[c%LUN.length]+'」\n要拿哪一瓶給客人？');
   let i=await btns(POTS.map(x=>({t:x[0]})));
   while(i!==ans){tone(200,.12,'sawtooth',.03);say('客人搖頭：「不是這個……」\n雅雲：「你看，連你都拿錯，我就說不要賣。」');await wait(1200);say('再想想看：'+req);i=await btns(POTS.map(x=>({t:x[0]})))}
-  tone(880,.08);tone(1320,.1,'square',.04,.07);const pt=POTS[ans];earned+=pt[1];
-  say(cn+'：「謝謝！」\n（幫客人開魔法收據……）');
+  tone(880,.08);const pt=POTS[ans];earned+=pt[1];
+  /* 收銀台：倫自己輸入金額、按「開收據」（雅雲 2026-12-01） */
+  let amt='';const K=['1','2','3','4','5','6','7','8','9','清除','0','開收據'];
+  while(true){say('收銀台：'+pt[0]+' 一瓶 '+pt[1]+' 星塵。\n請輸入金額：【 '+(amt||'　')+' 】');const k2=await btns(K.map(x=>({t:x,ok:x==='開收據'})));const key=K[k2];tone(1200,.03);
+   if(key==='清除'){amt='';continue}if(key==='開收據'){if(+amt===pt[1])break;tone(200,.15,'sawtooth',.03);say('雅雲：「金額打錯了。你是想多收客人錢，還是想讓我賠錢？」');await wait(2000);amt='';continue}if(amt.length<4)amt+=key}
+  tone(1320,.1,'square',.04);say(cn+'：「謝謝！」\n（收銀台喀啦喀啦，印出魔法收據……）');
   try{rInvoice([[pt[0],pt[1]]],pt[1])}catch(e){}{const rp=G('rprint');if(rp)rp.style.zIndex='400'}
   await wait(600);for(let k=0;k<60&&document.querySelector('#rprint.on');k++)await wait(250);
   if(ck==='mom'||ck==='dad'){say(ck==='mom'?'（文英付錢的時候，手指上有一點黑色的墨水……像日記的墨水。）':'（金達轉身離開時，影子好像是一件黑斗篷的形狀……）');await wait(2200)}}
@@ -8334,6 +8342,8 @@ addArea({id:'yund2',n:'深夜的巫師商場',L:[12,13],m:['ghost'],boss:'knight
 addArea({id:'astro',n:'天文塔・深夜',L:[14,15],m:['ghost'],boss:'knight',bn:'佛達魔',sky:['#05060f','#1a1a4a'],gr:'#2a2a3a',gd:'#14141f',bimg:()=>spr('vol')});
 /* ---------- 章節 ---------- */
 const gotPots=()=>{try{window.lunPotAdd&&(window.lunPotAdd('wake',1),window.lunPotAdd('brave',1))}catch(e){}};
+const NAME0={1:'斜角巷',2:'夜間實習',4:'魔藥課'};
+setTimeout(()=>{try{const CH=window.lunCHall;if(!CH)return;ORDER.forEach((n,i)=>{if(!i||!CH[n])return;const pv=ORDER[i-1];const nm=(CH[pv]&&CH[pv].n)||NAME0[pv]||'';CH[n].needTx='先完成'+window.lunChLabel(pv)+'：'+nm})}catch(e){}},0);
 window.lunCHreg({
  9:{n:'吃倫之夜',loc:'深夜的巫師商場',need:()=>R('ch6').done,needTx:'先完成第 6 章：學院盃',goal:'逃出商場、做清醒藥水、讓雅雲醒過來',
   steps:()=>[['bg','memory'],['name','深夜的巫師商場'],['t','x','深夜。學校裡流傳一句話：「深夜的巫師商場，會吃人。」'],['t','l','……吃人？還是吃「倫」？'],['t','d','倫，你不要自己嚇自己。我陪你去看看。……我是說，我在門口等你。'],
@@ -8343,30 +8353,71 @@ window.lunCHreg({
    ['q','l','清醒藥水要放什麼？',['雪花糖＋陽光果＋月光莓','三顆辣椒','倫凍再加一球'],0,'提示：用你剛剛撿到的三樣材料。'],['t','x','咕嘟咕嘟——鍋子冒出白色、金色、紫色三種泡泡。清醒藥水做好了！'],
    ['t','Y','找到你了～'],['t','l','雅雲，對不起了！'],['do',async()=>{gotPots()}],['fight','yund1'],
    ['t','Y','哼……還沒完。我先把你最會用的咒語吃掉！'],['t','x','噬倫雅雲張大嘴巴——倫的一個咒語按鈕，被吃掉了！'],['fight','yund2'],
-   ['t','x','雅雲搖搖晃晃的時候，倫把清醒藥水丟進她嘴裡。'],['fx','patronus'],['t','y','……嗯？我怎麼在這裡？嘴巴裡好甜。'],['t','y','我剛剛……是不是說要吃你？'],['t','l','妳說了十七次。'],['t','y','……很不高興為你服務。我是說，對不起。'],['t','y','這支魔杖借你揮一下，當作道歉。只揮一下喔。'],
+   ['t','x','雅雲搖搖晃晃的時候，倫把清醒藥水丟進她嘴裡。'],['t','y','……嗯？我怎麼在這裡？嘴巴裡好甜。'],['t','y','我剛剛……是不是說要吃你？'],['t','l','妳說了十七次。'],['t','y','……很不高興為你服務。我是說，對不起。'],['t','y','這支魔杖借你揮一下，當作道歉。只揮一下喔。'],
    ['t','x','窗外，有一個黑斗篷的影子，笑了一聲，就不見了。']],
-  reward:()=>({sub:'雅雲醒過來了',get:'獲得：稱號「沒被吃掉的倫」',note:'倫物關係圖：雅雲多了「噬倫型態」。'})},
+  reward:()=>(window.lunTitle&&window.lunTitle('沒被吃掉的倫'),{sub:'雅雲醒過來了',get:'獲得：稱號「沒被吃掉的倫」',note:'倫物關係圖：雅雲多了「噬倫型態」。'})},
  10:{n:'雪夜舞會',loc:'火格華茲大禮堂・雪夜',need:()=>R('ch9').done,needTx:'先完成第 7 章：吃倫之夜',goal:'邀舞伴、跳完一支舞',
   steps:()=>[['bg','hall'],['name','雪夜舞會'],['t','x','十二月。大禮堂的天花板下起了不會冷的雪。今晚是冬季舞會。'],['t','a','各位，今晚只有一條規則：要跳舞，還有要吃蛋糕嚕。'],['t','l','我……要邀誰呢？'],['t','x','（可以先到主畫面的「更衣間」換一件長袍再來。）'],
    ['do',async()=>{await dance()}],['fx','cake'],['t','x','甜點店送來一座五層的蛋糕塔，最上面插著一支小小的光倫1121。'],['t','a','吃吧吃吧，跳舞會餓。'],
    ['t','x','就在大家舉杯的時候——大禮堂的燈，一盞一盞熄掉了。'],['t','q','……享受吧。剩下的日子，不多了。'],['t','x','燈再亮起來時，舞池中間掉著一本黑色的舊日記。']],
-  reward:()=>({sub:'雪夜舞會結束了',get:'獲得：稱號「舞會之星」',note:'舞池中間那本黑色的日記，好像在等你翻開。'})},
- 11:{n:'黑魔法課',loc:'地下教室',need:()=>R('ch7').done,needTx:'先完成第 9 章：日記',goal:'上完鼠內普的前三堂課',
-  steps:()=>[['bg','library'],['name','黑魔法課'],['t','s','不好意鼠。日記的事，我都聽說了。'],['t','s','要對付黑魔法，就要先懂黑魔法。今天開始，你要上完我的三堂課。'],['t','l','三堂？今天？'],['t','s','不好意鼠，對，今天。'],
+  reward:()=>(window.lunTitle&&window.lunTitle('舞會之星'),{sub:'雪夜舞會結束了',get:'獲得：稱號「舞會之星」',note:'舞池中間那本黑色的日記，好像在等你翻開。'})},
+ 11:{n:'黑魔法課',loc:'地下教室',need:()=>{try{const r=rm();return !!(r&&r.own&&r.own.broom)}catch(e){return false}},needTx:'先完成第 1 章：斜角巷',goal:'上完鼠內普的前三堂課',
+  steps:()=>[['bg','library'],['name','黑魔法課'],['t','s','不好意鼠。你就是今年的新生，倫？'],['t','s','森林裡有夜行怪。沒有咒語，你連第一隻都打不贏。今天開始，你要上完我的三堂課。'],['t','l','三堂？今天？'],['t','s','不好意鼠，對，今天。'],
    ['do',async()=>{await darkUntil3()}],['t','s','三堂都上完了。很好。'],['t','s','還有第四堂。那一堂……教的是「不赦咒」。要不要上，你自己決定。'],['t','s','用了，會被抓進阿茲卡班。被關過，就永遠當不成「賢者」。'],['t','l','我會想清楚的。']],
-  reward:()=>({sub:'鼠內普的三堂課都上完了',get:'獲得：稱號「黑魔法防禦生」',note:'第四堂「不赦咒」還在主畫面的黑魔法課裡，要不要上，自己決定。'})},
- 12:{n:'家長日',loc:'斜角巷・藥店',need:()=>R('ch11').done,needTx:'先完成第 10 章：黑魔法課',goal:'在藥店打工，賣出藥水',
+  reward:()=>(window.lunTitle&&window.lunTitle('黑魔法防禦生'),{sub:'鼠內普的三堂課都上完了',get:'獲得：稱號「黑魔法防禦生」',note:'第四堂「不赦咒」還在主畫面的黑魔法課裡，要不要上，自己決定。'})},
+ 12:{n:'家長日',loc:'斜角巷・藥店',need:()=>R('ch7').done,needTx:'先完成第 10 章：黑魔法課',goal:'在藥店打工，賣出藥水',
   steps:()=>[['bg','hall'],['name','家長日'],['t','a','今天是家長日！爸爸媽媽會來學校看你們。'],['t','l','校長，我今天排了打工……在藥店，跟雅雲一起。'],['t','a','那剛好，家長也會逛斜角巷。好好賣嚕。'],
    ['t','y','你來了。今天的規則：客人說什麼，你就拿什麼。我負責講話。'],['t','l','……我比較擔心妳講話。'],
    ['do',async()=>{await shopWork()}],['t','m','倫，你做得很好。媽媽……我們晚點見。'],['t','k','咳。20 號那天，記得穿整齊一點。'],['t','l','20 號？那天是終極試煉耶。'],['t','k','對，就是終極試煉。……沒事。'],['t','x','爸爸媽媽走得有點快。地上掉了一張紙：「彩排時間表」。']],
-  reward:()=>({sub:'家長日結束，打工也結束了',get:'獲得：稱號「藥店小幫手」、打工薪水星塵 +30',note:'那張「彩排時間表」，到底是在彩排什麼？'})},
+  reward:()=>(window.lunTitle&&window.lunTitle('藥店小幫手'),{sub:'家長日結束，打工也結束了',get:'獲得：稱號「藥店小幫手」、打工薪水星塵 +30',note:'那張「彩排時間表」，到底是在彩排什麼？'})},
  13:{n:'佛達魔的戰帖',loc:'天文塔・深夜',need:()=>R('ch12').done,needTx:'先完成第 11 章：家長日',goal:'在天文塔打倒佛達魔',
   steps:()=>[['bg','peak'],['name','天文塔'],['t','x','深夜，窗外飛進一隻黑色的貓頭鷹，丟下一封信：「天文塔，今晚。——佛達魔」'],['t','d','我陪你去。……我是說，我在樓梯口等你。'],
    ['t','v','你終於來了。'],['t','l','你到底是誰？'],['t','v','我是誰不重要。重要的是——你準備好了嗎？'],['do',async()=>{gotPots()}],['fight','astro'],
    ['t','v','……不錯。你長大了。'],['t','l','「長大了」？你怎麼會知道我以前的樣子？'],['t','v','（佛達魔愣了一下）……我什麼都知道。'],['t','x','佛達魔披風一甩，消失在月光裡。地上留下一個金色的信封。'],
    ['t','x','信封上寫著：「12 月 20 日・火格華茲大禮堂・終極試煉。你一定要來。」']],
-  reward:()=>({sub:'佛達魔逃走了',get:'獲得：稱號「天文塔的勇者」',note:'12 月 20 日，終極試煉。一切都會揭曉。'})}});
+  reward:()=>(window.lunTitle&&window.lunTitle('天文塔的勇者'),{sub:'佛達魔逃走了',get:'獲得：稱號「天文塔的勇者」',note:'12 月 20 日，終極試煉。一切都會揭曉。'})}});
 })();
+
+/* ===== v65.0 版面整理（雅雲 2026-12-01：按鈕文字要換行、不要跑框；提示停久一點；出現消失不要太突然）===== */
+(()=>{
+document.head.insertAdjacentHTML('beforeend',`<style id="ui65">
+/* 主畫面按鈕：文字可以換行，小字另起一行 */
+.hm33 button{padding:8px 8px 8px 14px!important;line-height:1.35!important;white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:.08em!important;min-height:56px}
+.hm33 button small{display:block;font-size:11px;letter-spacing:0;opacity:.85;margin-top:3px;line-height:1.3}
+/* 面板裡的按鈕：高度跟著字長，不跑框 */
+#sp32 .cl{height:auto!important;min-height:48px;line-height:1.45!important;padding:8px 8px!important;white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere}
+#sp32 .cl small{display:block;font-size:12px;letter-spacing:.05em;margin-top:2px}
+#sp32 .co,#tp55 p,#gd55 p,#rtoast,#mg64 .st,#if62 .cap62{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+#rtoast{white-space:normal!important;line-height:1.7!important}
+/* 淡入（新畫面不要突然跳出來） */
+@keyframes in65{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes in65f{from{opacity:0}to{opacity:1}}
+#mg64.on,#if62.on,#rw28.on,#tp55.on,#gd55.on{animation:in65f .45s ease both}
+#sp32.on .bx,#tp55.on .bx,#mg64.on h3,#mg64.on canvas{animation:in65 .45s ease both}
+#mg64 .st{transition:opacity .3s}
+</style>`);
+/* 下方提示（rToast）：依字數至少停 3.5 秒（原本 2.2 秒太快看不到） */
+let shownAt=0,txt='',hold=0;
+const watch=()=>{const e=document.getElementById('rtoast');if(!e){setTimeout(watch,500);return}
+ new MutationObserver(()=>{const on=e.classList.contains('on');if(on){if(e.textContent!==txt){txt=e.textContent;shownAt=performance.now();clearTimeout(hold)}return}
+  const need=Math.max(3500,txt.length*140),el=performance.now()-shownAt;if(el<need&&txt){e.classList.add('on');clearTimeout(hold);hold=setTimeout(()=>{txt='';e.classList.remove('on')},need-el)}}).observe(e,{attributes:true,attributeFilter:['class'],childList:true,characterData:true,subtree:true})};
+watch();
+})();
+/* 章節列表：一頁放得下；還不能玩的反灰（名字在 rpg28 換成 ？？？）。通關畫面：稱號整段不拆開 */
+document.head.insertAdjacentHTML('beforeend','<style id="hb65">#hb28{gap:5px!important;padding-top:calc(var(--st,0px) + 8px)!important;padding-bottom:10px!important;justify-content:flex-start}#hb28 h2{font-size:20px!important;margin:2px 0!important}#hb28 .it{padding:4px 10px!important;font-size:14px!important;min-height:0!important}#hb28 .it b{width:26px!important;height:26px!important;font-size:14px!important}#hb28 .it small{font-size:11px!important;margin-top:0!important}#hb28 .it.lock{opacity:.4;filter:grayscale(1)}#hb28 .cl{margin-top:4px!important;height:44px!important}@media (max-height:700px){#hb28 .it small{display:none}}#rw28 .nm{font-size:22px!important;line-height:1.7!important;word-break:keep-all;overflow-wrap:anywhere}#rw28 .sub{word-break:keep-all;overflow-wrap:anywhere}</style>');
+/* 說明只跳一次；看過的都收進主畫面右下角的「？」（雅雲 2026-12-01） */
+(()=>{
+document.head.insertAdjacentHTML('beforeend','<style>#hp65{position:fixed;right:10px;bottom:calc(var(--sb,0px) + 56px);z-index:120;width:40px;height:40px;border:2px solid #ffe9a8;background:#140a2ce6;color:#ffe9a8;font:400 20px DotGothic16,sans-serif;border-radius:50%;display:none;box-shadow:0 2px 0 #000a}#hp65.on{display:block}.hp65 dt{color:#ffe9a8;margin-top:10px;font-size:15px}.hp65 dd{margin:2px 0 0;font-size:13px;line-height:1.7;opacity:.9;word-break:keep-all;overflow-wrap:anywhere}</style>');
+document.body.insertAdjacentHTML('beforeend','<button id="hp65" aria-label="看過的說明">？</button>');
+const b=document.getElementById('hp65');
+setInterval(()=>{const h=document.querySelector('.rhome.on');const busy=document.querySelector('#sp32.on,#tp55.on,#mg64.on,#if62.on,#rl35.on,#hb28.on');b.classList.toggle('on',!!h&&!busy)},500);
+b.onclick=()=>{let p=null;try{p=P()}catch(e){}const seen=(p&&p.tip55)||{};const T=window.lunTIPS?window.lunTIPS():{},S=window.lunSCTIPS?window.lunSCTIPS():{};
+ const list=[];Object.keys(T).forEach(k=>{if(seen[k])list.push(T[k])});Object.keys(S).forEach(k=>{if(seen['s_'+k])list.push(S[k])});
+ const h='<h3>看過的說明</h3><div class="co">每個說明只會自動跳出一次，之後都收在這裡。</div><dl class="hp65">'+(list.length?list.map(x=>'<dt>'+x[0]+'</dt><dd>'+String(x[1]).replace(/\n/g,'<br>')+'</dd>').join(''):'<dd>（還沒有看過的說明）</dd>')+'</dl><button class="cl" id="hp65x">關閉</button>';
+ try{window.lunPanel.open(h);document.getElementById('hp65x').onclick=()=>{window.lunPanel.close();try{rHome()}catch(e){}}}catch(e){}};
+})();
+/* 黑魔法課學會咒語的提示：背景加深，字才看得清楚 */
+document.head.insertAdjacentHTML('beforeend','<style>#dk22 .dkban{background:linear-gradient(90deg,#05030c00,#05030cf0 12%,#05030cf0 88%,#05030c00);padding:20px 0 18px;border-top:2px solid var(--c,#ffe9a8);border-bottom:2px solid var(--c,#ffe9a8)}</style>');
 
 /* ===== rpg25 卡池對話的模組（2026-11-28）：星願噴泉 =====
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
