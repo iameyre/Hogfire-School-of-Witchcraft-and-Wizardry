@@ -7790,7 +7790,7 @@ window.lunChars={has:id=>done.indexOf(id)>=0,list:()=>done.slice()};
 (()=>{
 const G=id=>document.getElementById(id);
 document.head.insertAdjacentHTML('beforeend',`<style id="az59css">
-#az59{position:fixed;inset:0;z-index:320;background:#05030af2;display:none;align-items:center;justify-content:center;padding:18px;font-family:DotGothic16,sans-serif;color:#fff}
+#az59{position:fixed;inset:0;z-index:320;background:#05030a;display:none;align-items:center;justify-content:center;padding:18px;font-family:DotGothic16,sans-serif;color:#fff}
 #az59.on{display:flex}
 #az59 .bx{width:min(92vw,360px);background:#140a2cf8;border:3px solid #b070ff;box-shadow:0 0 0 3px #3a1a5a,0 0 30px #b070ff55;padding:18px 16px;text-align:center}
 #az59 h3{margin:0 0 8px;font:400 22px DotGothic16,sans-serif;letter-spacing:.2em;color:#d8b0ff}
@@ -7802,7 +7802,7 @@ G('az59b').onclick=()=>{G('az59').classList.remove('on');if(window.lunAzOpen){wi
 setInterval(()=>{try{const p=P();if(!p||!p.azCaught)return;if(document.querySelector('#rbat.on,#rres.on,#sp20.on,#sc28.on,#al19.on,#shop21.on,#fr26.on,#pt27.on'))return;
  p.azCaught=0;p.azArrested=1;p.ch4=p.ch4||{};p.ch4.az=(p.ch4.az||0)+1;let lost=0;
  try{const L=(window.lunPotList?window.lunPotList():[]).filter(x=>x.ban);L.forEach(x=>{for(let i=0;i<x.cnt;i++){if(window.lunPotUse(x.id))lost++}})}catch(e){}
- try{save()}catch(e){}G('az59n').innerHTML='（沒收了 '+lost+' 瓶禁藥。<br>賢者位階的條件<br>「從沒被關進阿茲卡班」，<br>已經回不去了。）';G('az59').classList.add('on')}catch(e){}},700);
+ try{save()}catch(e){}try{rHome()}catch(e){}G('az59n').innerHTML='（沒收了 '+lost+' 瓶禁藥。<br>賢者位階的條件<br>「從沒被關進阿茲卡班」，<br>已經回不去了。）';G('az59').classList.add('on')}catch(e){}},700);
 })();
 
 /* ===== v60.0 特別版（all）：前置關卡全部通關＋DEV 按鈕直接看每一項修復（雅雲 2026-11-30 指定）=====
