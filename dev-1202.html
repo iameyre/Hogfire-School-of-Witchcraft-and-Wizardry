@@ -8177,7 +8177,7 @@ G('az61x').onclick=()=>{if(!S)return;cancelAnimationFrame(raf);G('az61').classLi
 (()=>{
 const G=id=>document.getElementById(id);
 document.head.insertAdjacentHTML('beforeend','<style>#if62{position:fixed;inset:0;z-index:400;background:#05030a;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:DotGothic16,sans-serif;color:#fff}#if62.on{display:flex}#if62 canvas{width:min(94vw,420px);aspect-ratio:180/120;image-rendering:pixelated;border:3px solid #3a2a5a;background:#000}#if62 .cap62{width:min(94vw,420px);min-height:5.2em;font-size:17px;line-height:1.75;letter-spacing:.08em;text-align:center;white-space:pre-line;color:#f4ecff}#if62 .cap62 b{color:#ffe9a8;font-weight:400}#if62 .sk{position:absolute;right:10px;top:calc(var(--st,0px) + 10px);border:2px solid #ffe9a8;background:#140a2ce6;color:#ffe9a8;font:14px DotGothic16,sans-serif;padding:6px 12px;border-radius:0}#if62 .fd{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s}</style>');
-document.body.insertAdjacentHTML('beforeend','<div id="if62"><canvas id="if62c" width="180" height="120"></canvas><div class="cap62" id="if62t"></div><button id="if62n" style="visibility:hidden">下一步<i class="tri66"></i></button><button class="sk" id="if62k" style="display:none">跳過</button><div class="fd" id="if62f"></div></div>');
+document.body.insertAdjacentHTML('beforeend','<div id="if62"><canvas id="if62c" width="180" height="120"></canvas><div class="cap62" id="if62t"></div><button id="if62n" style="visibility:hidden"><i class="tri66" style="margin:0;border-left-width:16px;border-top-width:11px;border-bottom-width:11px"></i></button><button class="sk" id="if62k" style="display:none">跳過</button><div class="fd" id="if62f"></div></div>');
 const cv=G('if62c'),g=cv.getContext('2d');g.imageSmoothingEnabled=false;
 const R=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
 const img=k=>{try{if(k==='lun')return window.lunSPlow?window.lunSPlow():null;return window.lunDev28&&window.lunDev28.spr(k)}catch(e){return null}};
@@ -8214,7 +8214,7 @@ const SC=[
   if(u>.25){g.globalAlpha=Math.min(1,(u-.25)*3);g.fillStyle='#ffe9a8';g.font='14px DotGothic16,sans-serif';g.textAlign='center';g.fillText('火格華茲魔法學校',90,116);g.globalAlpha=1}}]];
 let on=false,raf=0,next=null,si=0,t0=0,typ=0,CUR=null,onEnd=null;
 const cap=G('if62t');let capDone=true,capFull='';
-document.head.insertAdjacentHTML('beforeend','<style>#if62n{min-width:150px;min-height:46px;border:3px solid #ffe9a8;background:linear-gradient(180deg,#ff3a5a,#b3182f);color:#fff;font:400 18px DotGothic16,sans-serif;letter-spacing:.2em;border-radius:0;animation:if62nb 1.2s ease-in-out infinite}@keyframes if62nb{50%{transform:scale(1.05)}}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>#if62n{min-width:96px;min-height:46px;border:3px solid #ffe9a8;background:linear-gradient(180deg,#ff3a5a,#b3182f);color:#fff;font:400 18px DotGothic16,sans-serif;letter-spacing:.2em;border-radius:0;animation:if62nb 1.2s ease-in-out infinite}@keyframes if62nb{50%{transform:scale(1.05)}}</style>');
 const typeCap=h=>{clearInterval(typ);cap.innerHTML='';capFull=h||'';capDone=false;if(!h){capDone=true;return}const parts=h.split(/(<b>|<\/b>)/);let html='',bold=false,q=[];parts.forEach(p=>{if(p==='<b>'){bold=true;return}if(p==='</b>'){bold=false;return}p.split('').forEach(ch=>q.push([ch,bold]))});let i=0;typ=setInterval(()=>{if(i>=q.length){clearInterval(typ);capDone=true;return}const [ch,b]=q[i++];html+=ch==='\n'?'<br>':(b?'<b>'+ch+'</b>':ch);cap.innerHTML=html.replace(/<\/b><b>/g,'')},125)};
 const giveStars=()=>{try{const p=P();if(p&&!p.introStar){p.introStar=1;p.wallet=100;p.log=p.log||[];p.log.unshift({t:Date.now(),x:'文英和金達給的星塵',d:100});try{save()}catch(e){}}}catch(e){}try{A.tone(1320,.12,'square',.04);A.tone(1760,.18,'sine',.05,.12)}catch(e){}};
 const startScene=i=>{si=i;t0=performance.now();typeCap(CUR[i][1]);if(CUR===SC&&i===2)setTimeout(giveStars,1800)};
@@ -8401,7 +8401,7 @@ const dance=async()=>{const p=P();const met=Object.keys((p&&p.rel)||{}).filter(k
  G('mg64b').classList.remove('pad');say('跳完了！對了 '+score+'／10 拍。\n'+rank);P().ch10dance={k,score};sv();await btns([{t:'吃蛋糕塔',ok:1}]);closeMG();return {k,score}};
 /* ========== 家長日：顧藥店（跟雅雲一起）========== */
 const POTS=[['安眠藥水',15,'pSleep'],['提神藥水',25,'pWake'],['勇氣藥水',35,'pBrave'],['幸運藥水',50,'pLuck']];
-const nxt=()=>btns([{t:'下一句<i class="tri66"></i>',ok:1}]);
+const nxt=()=>btns([{t:'<i class="tri66" style="margin:0;border-left-width:16px;border-top-width:11px;border-bottom-width:11px"></i>',ok:1}]);
 const YUN=['你好，很不高興為你服務。','作為一個過來人，我只能跟你說：我已經過來了。','我辦事，你就操心吧。','買不買？不買也沒關係，反正我也不想賣。','歡迎光臨，請慢走。','這瓶很有效，我保證——保證不負責。'];
 const LUN=['不能這樣啦！（小聲）','老闆，不能這樣講！','……我替她跟你道歉。','她是開玩笑的！真的！','我來我來，妳先去旁邊休息。','（倫在旁邊拚命鞠躬）'];
 const CUST=[['gwiz','路過的巫師','最近都睡不好……有沒有讓人好好睡一覺的？',0],['gwitch','趕報告的女巫','明天要交報告，今晚不能睡！',1],['gwiz2','怕高的巫師','下週要上飛行課，我好怕……',2],['gowl','貓頭鷹','咕。咕咕。（叼來一張紙條：「想中幸運魔法簽」）',3],['mom','文英','倫，你在打工？媽媽來買……那個，讓人有勇氣的。',2],['dad','金達','咳。我要一瓶……讓今晚的「表演」順利的。幸運一點的。',3]];
@@ -8576,9 +8576,9 @@ document.head.insertAdjacentHTML('beforeend',`<style id="rp66css">
 #spMenu button.vg20{border-color:#8ad04a!important;background:linear-gradient(180deg,#2a4a1a,#14260e)!important;box-shadow:0 0 12px #8ad04a}
 @keyframes vg20{50%{box-shadow:0 0 14px #8ad04a}}
 /* 雅雲 2026-12-02：所有對話框，字打完出現的不是小三角形，是看得到的「下一步」鍵（點它或點對話框都會往下）*/
-#shop21 .shnx,#dk22 .dknx,#fr26 .fdn,#pt27 .fdn,#sc28 .scx,#rhogB .nx,#az61d i{width:auto!important;height:auto!important;border:2px solid #fff!important;background:linear-gradient(180deg,#ff3a5a,#b3182f)!important;color:#fff!important;font-size:0!important;font-style:normal!important;padding:7px 12px 7px 14px!important;line-height:1!important;right:12px!important;bottom:10px!important;cursor:pointer;animation:nx66b 1.2s ease-in-out infinite!important;z-index:3;box-shadow:0 3px 0 #5a0c1c}
-#shop21 .shnx::before,#dk22 .dknx::before,#fr26 .fdn::before,#pt27 .fdn::before,#sc28 .scx::before,#rhogB .nx::before,#az61d i::before{content:'下一步';font:400 15px DotGothic16,sans-serif;letter-spacing:.15em;vertical-align:middle}
-#shop21 .shnx::after,#dk22 .dknx::after,#fr26 .fdn::after,#pt27 .fdn::after,#sc28 .scx::after,#rhogB .nx::after,#az61d i::after{content:'';display:inline-block;width:0;height:0;border-left:8px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:8px;vertical-align:middle}
+#shop21 .shnx,#dk22 .dknx,#fr26 .fdn,#pt27 .fdn,#sc28 .scx,#rhogB .nx,#az61d i{width:auto!important;height:auto!important;border:2px solid #fff!important;background:linear-gradient(180deg,#ff3a5a,#b3182f)!important;color:#fff!important;font-size:0!important;font-style:normal!important;padding:8px 14px 8px 17px!important;line-height:1!important;right:12px!important;bottom:10px!important;cursor:pointer;animation:nx66b 1.2s ease-in-out infinite!important;z-index:3;box-shadow:0 3px 0 #5a0c1c}
+#shop21 .shnx::before,#dk22 .dknx::before,#fr26 .fdn::before,#pt27 .fdn::before,#sc28 .scx::before,#rhogB .nx::before,#az61d i::before{content:none}
+#shop21 .shnx::after,#dk22 .dknx::after,#fr26 .fdn::after,#pt27 .fdn::after,#sc28 .scx::after,#rhogB .nx::after,#az61d i::after{content:'';display:inline-block;width:0;height:0;border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin:0;vertical-align:middle}
 @keyframes nx66b{50%{opacity:.75}}
 /* 自己畫的三角形（不用 emoji）*/
 .tri66{display:inline-block;width:0;height:0;border-left:10px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:10px;vertical-align:-1px}
