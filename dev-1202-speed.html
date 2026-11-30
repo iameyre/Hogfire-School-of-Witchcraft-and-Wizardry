@@ -8277,8 +8277,7 @@ const R=[
  ['#rpX,#rpOk44',()=>{const l=document.querySelector('#rprint .rplcd');return on('rprint')&&l&&/印製中/.test(l.textContent)},'收據還在印，等印完再收下。'],
  ['#al19 .alx,#ah55',()=>{try{return on('al19')&&!(rm().own&&rm().own.broom)}catch(e){return false}},'第 1 章還沒完成：先把要買的東西買齊。'],
  ['#frX',()=>{try{const p=P();return on('fr26')&&!(p.ch2&&p.ch2.done)}catch(e){return false}},'夜間實習還沒完成：照上面的目標走完森林。'],
- ['#ptX',()=>{try{const p=P();return on('pt27')&&!(p.ch4&&p.ch4.done)}catch(e){return false}},'魔藥課還沒上完，先把魔藥做完。'],
- ['#scX',()=>on('sc28')&&window.__ch28first!==false,'劇情還沒走完，先看完這一段。']];
+ ['#ptX',()=>{try{const p=P();return on('pt27')&&!(p.ch4&&p.ch4.done)}catch(e){return false}},'魔藥課還沒上完，先把魔藥做完。']];/* 雅雲 2026-12-02：#scX 是對話框的「下一步」箭頭，不是離開鍵，不能鎖 */
 setInterval(()=>{R.forEach(([sel,cond,msg])=>{let L=false;try{L=!!cond()}catch(e){}document.querySelectorAll(sel).forEach(b=>{if(L){if(b.dataset.lock62!==msg){b.dataset.lock62=msg;b.style.opacity='.35'}}else if(b.dataset.lock62){delete b.dataset.lock62;b.style.opacity=''}})})},250);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lock62]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();try{rToast(b.dataset.lock62)}catch(x){}},true);
 ['pointerdown','touchstart'].forEach(t=>document.addEventListener(t,e=>{const b=e.target.closest&&e.target.closest('[data-lock62]');if(b){e.stopImmediatePropagation()}},true));
