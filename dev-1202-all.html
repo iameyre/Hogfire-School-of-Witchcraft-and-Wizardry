@@ -8029,6 +8029,11 @@ document.body.insertAdjacentHTML('beforeend','<button id="dv60t">DEV</button><di
 const al=(nm,fn)=>{try{window.lunAlleyOpen&&window.lunAlleyOpen()}catch(e){}setTimeout(()=>{try{fn&&fn();const s=(window.lunAlleyShops||[]).find(x=>x.name===nm);if(s)window.lunShopEnter(s,()=>{})}catch(e){console.error(e)}},800)};
 const home=()=>{try{rHome()}catch(e){}};const sv0=()=>{try{save()}catch(e){}};
 const D8=()=>window.lunDev28;const at=(n,tx)=>{const i=D8().idx(n,tx);D8().enter(n,i>0?i:0)};
+/* 雅雲 2026-12-02：DEV 互相卡 → 每按一顆，先把之前開著的畫面全部關掉、回主畫面，再開新的 */
+const devReset=()=>{const G2=id=>document.getElementById(id);try{const f=G2('if62');if(f&&f.classList.contains('on')){const k=G2('if62k');if(k){k.style.display='block';k.click()}}}catch(e){}try{const sp=G2('sp20');if(sp&&sp.classList.contains('on'))G2('spRun').click()}catch(e){}try{window.lunDev28&&window.lunDev28.abort()}catch(e){}try{const x=G2('fg63x');if(x&&x.offsetParent)x.click()}catch(e){}try{const a=G2('al19');const x=a&&a.querySelector('.alx');if(a&&a.classList.contains('on')&&x){delete x.dataset.lock62;x.click()}}catch(e){}
+ ['rl35','rlB','tp55','gd55','bs55','mg64','hb28','rw28','rw27','rw26','sc28','dk22','shop21','al19','sp32','pt27','fr26','rprint','rres','rpet','cb25','rinv','az61','az59','az27','sn28','dr28','rg32','pf32','pa26','fm34','dv31','if62'].forEach(id=>{const e=G2(id);if(e)e.classList.remove('on','vis','big')});document.querySelectorAll('.rpop.on').forEach(e=>e.classList.remove('on'));
+ try{const sm=G2('s-main');if(sm)sm.classList.remove('g25')}catch(e){}document.body.classList.remove('wait66');{const g=G2('go66');if(g)g.remove()}try{window.lunPanel&&window.lunPanel.close&&window.lunPanel.close()}catch(e){}try{rHome()}catch(e){}const t0=Date.now();const iv=setInterval(()=>{const r=G2('rres');if(r)r.classList.remove('on');if(Date.now()-t0>2500)clearInterval(iv)},100)};
+window.lunDevReset=devReset;
 const BT=[
  ['1 一連上「準備好啟程了嗎？」（雅雲的文案）',()=>window.lunGo66()],
  ['2 前導短片（每幕都有「下一步」）',()=>window.lunIntroReplay()],
@@ -8067,7 +8072,7 @@ const BT=[
  ['A 倫 11 階四方向（點格子試穿）',()=>window.lunRanksShow&&window.lunRanksShow()],
  ['B 更衣間：坐騎四方向（選坐騎後回主畫面點倫轉向）',()=>window.lunRobeShop&&window.lunRobeShop()],
  ['C 狐狸小屋：白狐黑狐摸摸／餵零食動畫',()=>{try{window.lunFoxFriendGet('white');window.lunFoxFriendGet('black')}catch(e){}setTimeout(()=>{const x=document.getElementById('fg63x');if(x)x.click();window.lunFoxHouse()},600)}]];
-const L=G('dv60');BT.forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{L.classList.remove('on');try{f()}catch(e){console.error(e);try{rToast('失敗：'+e.message)}catch(x){}}};L.appendChild(b)});
+const L=G('dv60');BT.forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{L.classList.remove('on');devReset();setTimeout(devReset,850);setTimeout(()=>{try{f()}catch(e){console.error(e);try{rToast('失敗：'+e.message)}catch(x){}}},1150)};L.appendChild(b)});
 G('dv60t').onclick=()=>L.classList.toggle('on');
 {const b=document.createElement('button');b.textContent='⓪ 重新開始（清掉這個版本的存檔，從頭玩）';b.onclick=()=>{if(!confirm('確定要清掉這個版本的存檔，從頭開始嗎？'))return;try{const suf=window.LUN_SUF||'';Object.keys(localStorage).forEach(k=>{if(k==='lunsheng-'+suf||k==='lun-sb-'+suf)localStorage.removeItem(k)})}catch(e){}location.href=location.pathname+'?r='+Date.now()};L.insertBefore(b,L.children[1])}
 /* 前置關卡全部通關（只做一次）*/
