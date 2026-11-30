@@ -3800,9 +3800,9 @@ const run=(cb)=>{if(!P())return;try{A.init()}catch(e){}const nm=(P().name||'新�
   say('分類帽','（一頂歪歪的帽子飛到你頭上）\n嗯？又一個新生。\n我先問你 5 個問題，別緊張。',quiz)})},450)};
 $('rhogK').onclick=()=>{if(!S)return;if(S.raf)clearInterval(S.raf);const p=P();if(p&&!(p.hog&&p.hog.house)){finish(pickHouse([0,0,0,0]))}else back()};
 try{(window.lunDlg=window.lunDlg||[]).push({id:'ch0.hat',chap:'序章 分類帽',title:'錄取通知＋分類帽',bg:'night',names:{x:'信',h:'分類帽',a:'鄧布嚕多校長'},portrait:{},lines:[['x','親愛的 倫：\n\n恭喜你錄取火格華茲魔法學院，歡迎來到魔法世界。\n你的第一天，從這封信開始。'],['h','（一頂歪歪的帽子飛到你頭上）\n嗯？又一個新生。\n我先問你 5 個問題，別緊張。']].concat(QS.map((q,i)=>['h','第 '+(i+1)+' 題：'+q[0],Array.isArray(q[1])?'選項：'+q[1].join('／'):'']),[['h','嗯……我看看。……你的答案偏向「（學院）」……'],['h','但是。（停頓）\n\n我是分類帽，我說了算。'],['h','『（學院）』！'],['a','欸～新來的，本宮看你順眼，賜你一枚學院徽章。\n（轉頭）下一位——'],['a','倫，歡迎來到火格華茲。\n終極試煉在 12 月 20 日開始，別遲到。']])})}catch(e){}
-window.lunHogOpen=run;
+window.lunHogOpen=cb=>window.lunIntroFilm?window.lunIntroFilm(()=>run(cb)):run(cb);/* 開場短片先放（rpg62） */
 /* 選完倫的樣子後接這段（只跑一次） */
-const lk=()=>setTimeout(()=>{const p=P();if(p&&!(p.hog&&p.hog.house)&&!S)run()},450);
+const lk=()=>setTimeout(()=>{const p=P();if(p&&!(p.hog&&p.hog.house)&&!S)window.lunHogOpen()},450);
 ['rlkGo','rlkX'].forEach(id=>{const e=$(id);e&&e.addEventListener('click',lk)});
 /* DEV */
 {const top=$('kdTop');if(top){top.insertAdjacentHTML('afterbegin','<button id="kdH1">⓪ 第一章：火格華茲分類帽（重看）</button>');
@@ -7972,6 +7972,65 @@ document.querySelectorAll('#az61 .dp button').forEach(b=>{const k=b.dataset.d;co
 G('az61rb').onclick=()=>{G('az61r').classList.remove('on');try{rHome()}catch(e){}};
 G('az61l').onclick=()=>{if(!S||S.talk)return;S.light=1.2;try{A.tone(880,.2,'sine',.05);A.tone(1320,.3,'sine',.04,.1)}catch(e){}};
 G('az61x').onclick=()=>{if(!S)return;cancelAnimationFrame(raf);G('az61').classList.remove('on');S=null;try{rToast('你從塔裡退出來了。（還沒過關，之後可以再進去）')}catch(e){}try{rHome()}catch(e){}};
+})();
+
+/* ===== v62.0 開場像素短片＋起始星塵 100（雅雲 2026-11-30）=====
+   順序：歡迎頁 → 填名字、開始冒險 → 這段短片 → 分類帽。
+   內容：文英、金達知道倫要踏上魔法之路；他們是麻瓜，但因為一些原因曾經拿到魔法世界的流動貨幣「星塵」，把 100 星塵給倫；
+         倫自己帶著行李到月台，穿進九又四分之三月台，搭火車上路；最後是夜晚的火格華茲。
+   起始星塵：短片裡拿到時，錢包設成 100（新存檔才會看到這段；p.introFilm 記錄看過）。
+   一般版不能跳過；速通版／特別版右上有「跳過」。
+   對外：window.lunIntroFilm(next) — rpg17 在分類帽開始前呼叫；看過就直接 next()。 */
+(()=>{
+const G=id=>document.getElementById(id);
+document.head.insertAdjacentHTML('beforeend','<style>#if62{position:fixed;inset:0;z-index:400;background:#05030a;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:DotGothic16,sans-serif;color:#fff}#if62.on{display:flex}#if62 canvas{width:min(94vw,420px);aspect-ratio:180/120;image-rendering:pixelated;border:3px solid #3a2a5a;background:#000}#if62 .cap62{width:min(94vw,420px);min-height:5.2em;font-size:17px;line-height:1.75;letter-spacing:.08em;text-align:center;white-space:pre-line;color:#f4ecff}#if62 .cap62 b{color:#ffe9a8;font-weight:400}#if62 .sk{position:absolute;right:10px;top:calc(var(--st,0px) + 10px);border:2px solid #ffe9a8;background:#140a2ce6;color:#ffe9a8;font:14px DotGothic16,sans-serif;padding:6px 12px;border-radius:0}#if62 .fd{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s}</style>');
+document.body.insertAdjacentHTML('beforeend','<div id="if62"><canvas id="if62c" width="180" height="120"></canvas><div class="cap62" id="if62t"></div><button class="sk" id="if62k" style="display:none">跳過</button><div class="fd" id="if62f"></div></div>');
+const cv=G('if62c'),g=cv.getContext('2d');g.imageSmoothingEnabled=false;
+const R=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+const img=k=>{try{if(k==='lun')return window.lunSPlow?window.lunSPlow():null;return window.lunDev28&&window.lunDev28.spr(k)}catch(e){return null}};
+const put=(k,x,y,s=1,flip=false)=>{const im=img(k);if(!im)return;const w=im.width*s,h=im.height*s;g.save();if(flip){g.translate(Math.round(x+w/2),0);g.scale(-1,1);g.drawImage(im,Math.round(-w/2),Math.round(y-h),w,h)}else g.drawImage(im,Math.round(x-w/2),Math.round(y-h),w,h);g.restore()};
+const stars=(t,n=24,seed=1)=>{for(let i=0;i<n;i++){const x=(i*53*seed)%180,y=(i*29+seed*7)%60;if(Math.sin(t*2+i)>-.3)R('#fff3c0',x,y,1,1)}};
+const bag=(x,y)=>{R('#2a1620',x-1,y-11,14,12);R('#8a4a2a',x,y-10,12,10);R('#5a2a1a',x,y-6,12,1);R('#ffd56a',x+5,y-12,2,2)};
+/* 場景：每個 [秒數, 字幕, 畫法(t,u)] u=0~1 */
+const SC=[
+ [6,'文英和金達知道了：\n<b>倫要踏上魔法之路了。</b>',(t,u)=>{/* 倫倫村的家（晚上） */R('#2a2038',0,0,180,90);for(let y=0;y<90;y+=10)for(let x=(y/10&1)?0:10;x<180;x+=20)R('#30263f',x+1,y+1,18,8);R('#4b3424',0,90,180,30);R('#3a281b',0,90,180,2);
+  R('#6a5f78',128,20,30,34);R('#0e1236',131,23,24,28);stars(t,6,3);R('#f8efc8',146,27,5,5);
+  R('#6a4a2a',70,78,40,4);R('#4a2e20',74,82,3,8);R('#4a2e20',103,82,3,8);R('#fff3c0',86,72,2,6);R('rgba(255,215,106,'+(.7+.3*Math.sin(t*9))+')',86,69,2,3);
+  put('mom',52,92,1.2);put('dad',128,92,1.2,true);put('lun',90,96,1.1)}],
+ [7,'他們是麻瓜。\n但因為一些原因，\n曾經得到魔法世界的流動貨幣——<b>星塵</b>。',(t,u)=>{R('#120c22',0,0,180,120);stars(t,30,2);
+  /* 星塵罐 */R('#2a1620',74,40,32,44);R('#c8e0ff55',76,42,28,40);R('#8a6a4a',78,36,24,6);
+  for(let i=0;i<14;i++){const x=80+((i*7)%20),y=48+((i*11)%30)+Math.sin(t*3+i)*2;R(i%3?'#ffe9a8':'#ffffff',x,y,2,2)}
+  for(let i=0;i<8;i++){const a=t*1.4+i*.8,r=34+Math.sin(t+i)*4;R('#ffd56a',90+Math.cos(a)*r,62+Math.sin(a)*r*.6,1,1)}}],
+ [6,'「這 <b>100 星塵</b>，帶在身上。」\n（獲得：星塵 100）',(t,u)=>{SC[0][2](t,u);/* 星星從文英、金達飛向倫 */for(let i=0;i<10;i++){const k=((u*1.6+i*.1)%1);const sx=i%2?52:128,x=sx+(90-sx)*k,y=70-Math.sin(k*Math.PI)*30;R('#ffe9a8',x,y,2,2);R('#fff',x+.5,y+.5,1,1)}
+  if(u>.55){R('#140a2ce0',58,6,64,16);R('#ffe9a8',58,6,64,1);g.fillStyle='#ffe9a8';g.font='10px DotGothic16,sans-serif';g.textAlign='center';g.fillText('✦ 星塵 +100',90,18)}}],
+ [7,'倫自己帶著行李，\n來到車站的月台。\n<b>九又四分之三月台</b>——往牆裡走。',(t,u)=>{R('#3a3448',0,0,180,120);for(let x=0;x<180;x+=24)R('#4a4458',x,0,2,86);R('#6a5a4a',0,86,180,34);R('#ffd56a',0,86,180,2);
+  /* 磚牆柱子 */R('#7a3a2a',96,20,40,66);for(let y=22;y<86;y+=6)for(let x=(y/6&1)?96:102;x<136;x+=12)R('#8a4a32',x,y,10,4);R('#140a2c',104,8,24,10);g.fillStyle='#ffe9a8';g.font='8px DotGothic16,sans-serif';g.textAlign='center';g.fillText('9¾',116,16);
+  const x=20+u*92;const a=Math.max(0,Math.min(1,(x-96)/14));g.globalAlpha=1-a;bag(x-18,98);put('lun',x,100,1,false);g.globalAlpha=1;
+  if(a>0){for(let i=0;i<6;i++)R('rgba(255,233,168,'+(.6*a)+')',100+((i*13+t*30)%30),30+i*9,2,2)}}],
+ [7,'火車出發了。\n倫一個人，往魔法世界去。',(t,u)=>{R('#1a1838',0,0,180,120);stars(t,20,5);R('#2a2a40',0,96,180,24);R('#5a4a3a',0,100,180,2);
+  const ox=-120+u*300;/* 火車 */const T=(x)=>{R('#2a1620',x,70,56,30);R('#b3182f',x+1,71,54,28);R('#ffd56a',x+1,94,54,2);for(let i=0;i<4;i++)R('#ffe9a8',x+6+i*12,76,8,7)};
+  R('#2a1620',ox+120,62,34,38);R('#b3182f',ox+121,63,32,36);R('#1a1a1a',ox+142,52,8,12);R('#ffd56a',ox+150,90,4,4);T(ox+62);T(ox+4);
+  for(let i=0;i<5;i++){const k=(t*.8+i*.2)%1;R('rgba(220,220,235,'+(.5-k*.45)+')',ox+144-k*40,48-k*24,4+k*6,4+k*6)}
+  for(let i=0;i<5;i++){const wx=(i*43-ox*.2)%180;R('#3a3a58',(wx+180)%180,100,2,4)}}],
+ [6,'',(t,u)=>{/* 夜晚的火格華茲 */const sky=g.createLinearGradient(0,0,0,120);sky.addColorStop(0,'#0a0828');sky.addColorStop(1,'#2a1a55');g.fillStyle=sky;g.fillRect(0,0,180,120);stars(t,40,7);
+  R('#f8efc8',144,14,12,12);R('#0a0828',147,12,10,10);
+  const C='#0e0a1c';R(C,30,64,120,40);R(C,40,40,14,28);R(C,62,30,12,38);R(C,84,22,16,46);R(C,108,34,12,34);R(C,128,46,12,22);
+  [[47,40],[68,30],[92,22],[114,34],[134,46]].forEach(([x,y],i)=>{for(let k=0;k<4;k++){R(C,x-6+k,y-k*2-2,12-k*2,2)}});
+  for(let i=0;i<16;i++){const x=34+((i*23)%110),y=50+((i*17)%44);if(Math.sin(t*1.5+i*2)>-.6)R('#ffd56a',x,y,2,3)}
+  R('#1a1430',0,100,180,20);R('#2a2a5a',0,104,180,1);
+  if(u>.25){g.globalAlpha=Math.min(1,(u-.25)*3);g.fillStyle='#ffe9a8';g.font='14px DotGothic16,sans-serif';g.textAlign='center';g.fillText('火格華茲魔法學校',90,116);g.globalAlpha=1}}]];
+let on=false,raf=0,next=null,si=0,t0=0,typ=0;
+const cap=G('if62t');
+const typeCap=h=>{clearInterval(typ);cap.innerHTML='';if(!h)return;const parts=h.split(/(<b>|<\/b>)/);let html='',bold=false,q=[];parts.forEach(p=>{if(p==='<b>'){bold=true;return}if(p==='</b>'){bold=false;return}p.split('').forEach(ch=>q.push([ch,bold]))});let i=0;typ=setInterval(()=>{if(i>=q.length){clearInterval(typ);return}const [ch,b]=q[i++];html+=ch==='\n'?'<br>':(b?'<b>'+ch+'</b>':ch);cap.innerHTML=html.replace(/<\/b><b>/g,'')},70)};
+const giveStars=()=>{try{const p=P();if(p&&!p.introStar){p.introStar=1;p.wallet=100;p.log=p.log||[];p.log.unshift({t:Date.now(),x:'文英和金達給的星塵',d:100});try{save()}catch(e){}}}catch(e){}try{A.tone(1320,.12,'square',.04);A.tone(1760,.18,'sine',.05,.12)}catch(e){}};
+const startScene=i=>{si=i;t0=performance.now();typeCap(SC[i][1]);if(i===2)setTimeout(giveStars,1800)};
+const loop=ts=>{if(!on)return;const t=(ts-t0)/1000,d=SC[si][0],u=Math.min(1,t/d);g.clearRect(0,0,180,120);try{SC[si][2](t,u)}catch(e){}
+ if(t>=d){if(si<SC.length-1){fade(()=>startScene(si+1))}else{end();return}}raf=requestAnimationFrame(loop)};
+let fading=false;const fade=cb=>{if(fading)return;fading=true;const f=G('if62f');f.style.opacity='1';setTimeout(()=>{cb();f.style.opacity='0';setTimeout(()=>fading=false,600)},600)};
+const end=()=>{if(!on)return;on=false;cancelAnimationFrame(raf);clearInterval(typ);giveStars();try{const p=P();if(p){p.introFilm=1;save()}}catch(e){}const f=G('if62f');f.style.opacity='1';setTimeout(()=>{G('if62').classList.remove('on');f.style.opacity='0';const n=next;next=null;n&&n()},700)};
+G('if62k').onclick=end;
+window.lunIntroFilm=(cb)=>{let p=null;try{p=P()}catch(e){}if(!p||p.introFilm||(p.hog&&p.hog.house)){cb&&cb();return}if(on)return;on=true;next=cb;G('if62').classList.add('on');G('if62k').style.display=(window.LUN_SPEED||window.LUN_ALL)?'block':'none';try{A.init()}catch(e){}startScene(0);raf=requestAnimationFrame(loop)};
+window.lunIntroFilmOn=()=>on;
 })();
 
 /* ===== rpg25 卡池對話的模組（2026-11-28）：星願噴泉 =====
