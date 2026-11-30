@@ -8219,7 +8219,7 @@ const typeCap=h=>{clearInterval(typ);cap.innerHTML='';capFull=h||'';capDone=fals
 const giveStars=()=>{try{const p=P();if(p&&!p.introStar){p.introStar=1;p.wallet=100;p.log=p.log||[];p.log.unshift({t:Date.now(),x:'文英和金達給的星塵',d:100});try{save()}catch(e){}}}catch(e){}try{A.tone(1320,.12,'square',.04);A.tone(1760,.18,'sine',.05,.12)}catch(e){}};
 const startScene=i=>{si=i;t0=performance.now();typeCap(CUR[i][1]);if(CUR===SC&&i===2)setTimeout(giveStars,1800)};
 const loop=ts=>{if(!on)return;const t=(ts-t0)/1000,d=CUR[si][0],u=Math.min(1,t/d);g.clearRect(0,0,180,120);try{CUR[si][2](t,u)}catch(e){}
- {const nb=G('if62n');if(nb){const v=capDone&&t>=d;/* 雅雲 2026-12-02：字出完、這一幕也播完，才出現下一步 */nb.style.visibility=v&&!fading?'visible':'hidden'}}raf=requestAnimationFrame(loop)};/* 雅雲 2026-12-02：不自動換幕，按「下一步」才換 */
+ {const nb=G('if62n');if(nb){const v=capDone&&(capFull?true:t>=d);/* 雅雲 2026-12-02：字一出完就出現下一步（沒有字的幕才等播完）*//* 雅雲 2026-12-02：字出完、這一幕也播完，才出現下一步 */nb.style.visibility=v&&!fading?'visible':'hidden'}}raf=requestAnimationFrame(loop)};/* 雅雲 2026-12-02：不自動換幕，按「下一步」才換 */
 let fading=false;const fade=cb=>{if(fading)return;fading=true;const f=G('if62f');f.style.opacity='1';setTimeout(()=>{cb();f.style.opacity='0';setTimeout(()=>fading=false,600)},600)};
 const end=()=>{if(!on)return;on=false;cancelAnimationFrame(raf);clearInterval(typ);if(onEnd){try{onEnd()}catch(e){}}else{giveStars();try{const p=P();if(p){p.introFilm=1;save()}}catch(e){}}const f=G('if62f');f.style.opacity='1';setTimeout(()=>{G('if62').classList.remove('on');f.style.opacity='0';const n=next;next=null;n&&n()},700)};
 G('if62k').onclick=end;
