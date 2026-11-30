@@ -7699,8 +7699,13 @@ document.getElementById('sk56').onclick=()=>{try{const p=P();if(!p||!(p.hog&&p.h
  else if(!(p.ch4&&p.ch4.done)){p.ch4=p.ch4||{};Object.assign(p.ch4,{intro:1,stage:3,done:1,mountPending:0,rec:p.ch4.rec||{}});try{window.lunSedanGrant&&window.lunSedanGrant()}catch(e){}}
  else{for(const n of [5,6,7,8])if(!done(n)){D.skip(n);break}}
  try{save()}catch(e){}setTimeout(()=>{try{window.lunHomeRefresh&&window.lunHomeRefresh();rHome()}catch(e){}},400)}catch(e){console.error(e)}};
-const o=window.lunSpellFight;
-if(o)window.lunSpellFight=function(){const r=o.apply(this,arguments);let n=0;const iv=setInterval(()=>{n++;if(n>=2&&window.lunFightAuto)window.lunFightAuto();const rr=document.getElementById('rres');if(rr&&rr.classList.contains('on')){clearInterval(iv);setTimeout(()=>{const b=document.getElementById('rrHome');if(b&&b.offsetParent!==null)b.click();else{const x=document.getElementById('rresX');x&&x.click()}},1300)}if(n>80)clearInterval(iv)},800);return r};
+/* 一鍵完成（雅雲 2026-11-30）：戰鬥中右下「一鍵勝利」→ 把每一波怪都打倒，直接到結算畫面；阿茲卡班裡「一鍵通關」→ 直接到逃脫結算。不再自動打（由玩家按）。 */
+document.body.insertAdjacentHTML('beforeend','<button id="ok56" style="position:fixed;right:8px;bottom:calc(var(--sb,0px) + 70px);z-index:99998;min-width:120px;min-height:56px;border:3px solid #fff;background:linear-gradient(180deg,#ffd56a,#e09a20);color:#3a1a0a;font:400 17px DotGothic16,sans-serif;letter-spacing:.15em;border-radius:0;display:none;box-shadow:0 4px 0 #6a4a10"></button>');
+const OK=document.getElementById('ok56');let win=0;
+OK.onclick=()=>{const az=document.getElementById('az61');if(az&&az.classList.contains('on')){window.lunAzFinish&&window.lunAzFinish();return}
+ if(win)return;let n=0;win=setInterval(()=>{n++;const rr=document.getElementById('rres');if((rr&&rr.classList.contains('on'))||n>60){clearInterval(win);win=0;return}try{window.lunFightAuto&&window.lunFightAuto()}catch(e){}},400)};
+setInterval(()=>{const az=document.getElementById('az61'),bt=document.getElementById('sp20');const inAz=az&&az.classList.contains('on'),inB=bt&&bt.classList.contains('on')&&!document.getElementById('rres').classList.contains('on');
+ OK.style.display=(inAz||inB)?'block':'none';OK.textContent=inAz?'一鍵通關':'一鍵勝利'},300);
 })();
 
 /* ===== v57.0 書店可讀書＋禁書、章節要先去斜角巷買東西、彩票（幸運魔法簽）成為推進條件（雅雲 2026-11-29 複審 4、12、13「全部 OK」）=====
@@ -7871,11 +7876,13 @@ body:has(#az61.on) #dv60t,body:has(#az61.on) #dv60{display:none!important}
 #az61 .bt{display:flex;flex-direction:column;gap:10px;flex:1}
 #az61 .bt button{flex:1;min-height:70px;border:3px solid #fff;background:linear-gradient(180deg,#7a4ab0,#3a1a5a);color:#fff;font:400 17px DotGothic16,sans-serif;letter-spacing:.15em;border-radius:0}
 #az61 .bt button.x{flex:0 0 52px;min-height:52px;background:#26124a;border-color:#ffe9a8;color:#ffe9a8}
+#az61r{position:fixed;inset:0;z-index:335;background:#05030a;display:none;align-items:center;justify-content:center;padding:18px;font-family:DotGothic16,sans-serif;color:#fff;text-align:center}#az61r.on{display:flex}#az61r .bx{width:min(92vw,360px);background:#140a2cf8;border:3px solid #b070ff;box-shadow:0 0 0 3px #3a1a5a;padding:20px 16px}#az61r h3{margin:0 0 8px;font:400 24px DotGothic16,sans-serif;letter-spacing:.2em;color:#d8b0ff}#az61r p{margin:6px 0;font-size:15px;line-height:1.9;color:#e8e0f8}#az61r b{color:#ffe9a8;font-weight:400}#az61r button{margin-top:12px;width:100%;min-height:52px;border:3px solid #fff;background:linear-gradient(180deg,#7a4ab0,#3a1a5a);color:#fff;font:400 18px DotGothic16,sans-serif;letter-spacing:.3em;border-radius:0}
 #az61 .dl{position:absolute;left:12px;right:12px;bottom:calc(var(--sb,0px) + 14px);background:#140a2cf8;border:3px solid #ffe9a8;box-shadow:0 0 0 3px #b3182f;padding:14px;font-size:16px;line-height:1.8;display:none;word-break:keep-all;overflow-wrap:anywhere}
 #az61 .dl.on{display:block}
 #az61 .dl b{display:block;font-weight:400;color:#ffe9a8;font-size:13px;margin-bottom:4px}
 #az61 .dl i{position:absolute;right:12px;bottom:6px;font-style:normal;color:#ffe9a8}
 </style>`);
+document.body.insertAdjacentHTML('beforeend','<div id="az61r"><div class="bx"><h3>逃出阿茲卡班！</h3><p>你找到鑰匙、救出海狗，<br>躲過攝魂怪，<br>帶著佛達魔的紙條逃了出來。</p><p><b>獲得：星塵 +50</b></p><p>（紙條上寫：<br>「下次想見我，<br>在日記裡寫下我的名字。」）</p><button id="az61rb">回宿舍</button></div></div>');
 document.body.insertAdjacentHTML('beforeend','<div id="az61"><div class="t" id="az61t"></div><div class="h" id="az61h"></div><canvas id="az61c" width="288" height="336"></canvas><div class="pd"><div class="dp"><button data-d="u" aria-label="上"><svg viewBox="0 0 20 20"><path d="M10 4L17 16H3z"/></svg></button><button data-d="l" aria-label="左"><svg viewBox="0 0 20 20"><path d="M4 10L16 3V17z"/></svg></button><button data-d="r" aria-label="右"><svg viewBox="0 0 20 20"><path d="M16 10L4 3V17z"/></svg></button><button data-d="d" aria-label="下"><svg viewBox="0 0 20 20"><path d="M10 16L3 4H17z"/></svg></button></div><div class="bt"><button id="az61l">守護神光</button><button class="x" id="az61x">逃出去</button></div></div><div class="hp" id="az61hp">按住方向鍵走，或直接點地圖上想去的地方。<br>找鑰匙→救海狗→上樓。攝魂怪靠近就按「守護神光」。</div><div class="dl" id="az61d"></div></div>');
 let S=null,raf=0;const K={u:0,d:0,l:0,r:0};
 const wall=(f,x,y)=>{const c=FL[f].m[y]&&FL[f].m[y][x];return c===undefined||c==='#'||(c==='B'&&!(S.freed))};
@@ -7884,7 +7891,8 @@ const say=(who,lines,cb)=>{let i=0;const d=G('az61d');const show=()=>{d.innerHTM
 const load=f=>{S.f=f;const m=FL[f].m;S.dem=[];let sx=1,sy=1;m.forEach((r,y)=>{for(let x=0;x<MW;x++){if(r[x]==='s'){sx=x;sy=y}}});S.px=sx+.5;S.py=sy+.5;S.sx=S.px;S.sy=S.py;
  if(f===1){S.dem=[{x:5.5,y:1.5,a:1.5,b:9.5,vx:1.6,vy:0,st:0},{x:1.5,y:8.5,a:1.5,b:9.5,vx:0,vy:0,hor:1,st:0}];S.dem[1]={x:3.5,y:8.5,a:3.5,b:9.5,vx:1.6,vy:0,st:0}}
  G('az61t').textContent='阿茲卡班　'+FL[f].n;G('az61h').textContent='心 '+'♥'.repeat(S.hp)+'♡'.repeat(3-S.hp);say('',FL[f].say)};
-const finish=()=>{cancelAnimationFrame(raf);G('az61').classList.remove('on');const p=P();p.azDone=1;p.azArrested=0;p.wallet=(p.wallet||0)+50;try{save()}catch(e){}try{rToast('阿茲卡班探險完成：星塵 +50')}catch(e){}try{rHome()}catch(e){}S=null};
+const finish=()=>{cancelAnimationFrame(raf);G('az61').classList.remove('on');const p=P();p.azDone=1;p.azArrested=0;p.wallet=(p.wallet||0)+50;try{save()}catch(e){}S=null;try{rHome()}catch(e){}G('az61r').classList.add('on')};
+window.lunAzFinish=()=>{if(S)finish()};
 const hurt=()=>{if(S.inv>0)return;S.hp--;S.inv=1.6;G('az61h').textContent='心 '+'♥'.repeat(Math.max(0,S.hp))+'♡'.repeat(3-Math.max(0,S.hp));try{A.tone(120,.3,'sawtooth',.06)}catch(e){}
  if(S.hp<=0){S.hp=3;S.px=S.sx;S.py=S.sy;G('az61h').textContent='心 ♥♥♥';try{rToast('被吸走了快樂……回到這一層的起點')}catch(e){}}};
 const tile=(x,y)=>cell(S.f,Math.floor(x),Math.floor(y));
@@ -7923,6 +7931,7 @@ let pd0=null;cv.addEventListener('pointerdown',e=>{if(!S)return;pd0={x:e.clientX
 cv.addEventListener('pointermove',e=>{if(ptr&&S)dirOf(e)});cv.addEventListener('pointerup',e=>{if(S&&pd0&&performance.now()-pd0.t<300&&Math.hypot(e.clientX-pd0.x,e.clientY-pd0.y)<12){const r=cv.getBoundingClientRect(),k=r.width/288;const tx=Math.floor((e.clientX-r.left)/k/TS),ty=Math.floor((e.clientY-r.top)/k/TS);K.u=K.d=K.l=K.r=0;S.path=route(tx,ty)}pd0=null});
 ['pointerup','pointercancel','lostpointercapture'].forEach(t=>cv.addEventListener(t,()=>{ptr=false;if(!(S&&S.path))K.u=K.d=K.l=K.r=0}));
 document.querySelectorAll('#az61 .dp button').forEach(b=>{const k=b.dataset.d;const dn=e=>{e.preventDefault();K[k]=1;b.classList.add('dn');try{b.setPointerCapture(e.pointerId)}catch(x){}},up=e=>{e.preventDefault();K[k]=0;b.classList.remove('dn')};b.addEventListener('pointerdown',dn);['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,up));b.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})});
+G('az61rb').onclick=()=>{G('az61r').classList.remove('on');try{rHome()}catch(e){}};
 G('az61l').onclick=()=>{if(!S||S.talk)return;S.light=1.2;try{A.tone(880,.2,'sine',.05);A.tone(1320,.3,'sine',.04,.1)}catch(e){}};
 G('az61x').onclick=()=>{if(!S)return;cancelAnimationFrame(raf);G('az61').classList.remove('on');S=null;try{rToast('你從塔裡退出來了。（還沒過關，之後可以再進去）')}catch(e){}try{rHome()}catch(e){}};
 })();
