@@ -3807,7 +3807,7 @@ const run=(cb)=>{if(!P())return;try{A.init()}catch(e){}const nm=(P().name||'新�
   const quiz=()=>{if(S.qi>=QS.length){const lead=S.sc.indexOf(Math.max(...S.sc));const h=pickHouse2(S.sc,lead);
       say(HAT,'嗯……我看看。……你的答案偏向「'+HS[lead].n+'」……',()=>say(HAT,'但是。（停頓）\n\n我是分類帽，我說了算。',()=>say(HAT,'『'+HS[h].n+'』！',()=>{
         $('rhogB').innerHTML=`<div class="who">${HAT}</div><div class="bdg" style="color:${HS[h].c}">★ ${HS[h].n} ★</div><div class="tx" style="text-align:center">${HS[h].d}</div>`;try{[660,880,1320].forEach((f,i)=>A.tone(f,.3,'triangle',.05,i*.12))}catch(e){}
-        setTimeout(()=>{$('rhogB').onclick=()=>{$('rhogB').onclick=null;aluIn();say(AL,'欸～新來的，本宮看你順眼，賜你一枚學院徽章。\n（轉頭）下一位——',()=>say(AL,nm+'，歡迎來到火格華茲。\n接下來的路，慢慢走，別遲到。',()=>finish(h)))}},900)})));
+        setTimeout(()=>{$('rhogB').insertAdjacentHTML('beforeend','<div class="nx">▼</div>');$('rhogB').onclick=()=>{$('rhogB').onclick=null;aluIn();say(AL,'欸～新來的，本宮看你順眼，賜你一枚學院徽章。\n（轉頭）下一位——',()=>say(AL,nm+'，歡迎來到火格華茲。\n接下來的路，慢慢走，別遲到。',()=>finish(h)))}},900)})));
       return}
     const q=QS[S.qi];ask(HAT,'第 '+(S.qi+1)+' 題：'+q[0],q[1],i=>{S.sc[i]++;S.qi++;quiz()})};
   $('rhogB').innerHTML='';setTimeout(()=>{if(!S)return;say('信',`親愛的 ${nm}：\n\n恭喜你錄取火格華茲魔法學院，歡迎來到魔法世界。\n你的第一天，從這封信開始。`,()=>{{const hc=$('rhogH');hc.style.transition='opacity 1.4s ease';void hc.offsetWidth;hc.style.opacity='1'}
@@ -8371,11 +8371,11 @@ const hide=async()=>{let hp=3,got=[];const ITEMS=['雪花糖','陽光果','月�
   for(let i=0;i<6;i++){const k=(t*.6+i/6)%1;R_('rgba(140,60,200,'+(.5-k*.5)+')',yx-10+Math.sin(t*3+i)*12,80-k*50,4,4)}
   put(spr('yund'),yx+Math.sin(t*1.5)*20,104,1.4,look<0)});
  G('mg64p').textContent='♥♥♥';
- for(let r=0;r<4;r++){say(['整間商場的燈，一盞一盞熄掉。\n黑暗裡傳來舔嘴唇的聲音：\n「倫……出來嘛……我只吃一口……」','貨架上的藥水瓶，一個一個裂開。\n「我聽到你的心跳了……\n好快……好香……」','她的影子爬上天花板，倒掛著往下看。\n「找・到・你・了……嗎？」','最後一排貨架。背後傳來咀嚼聲。\n「我已經吃掉你的一隻襪子了。\n下一個……是你。」'][r]);await wait(2600);say(G('mg64s').textContent+'\n\n要躲在哪裡？');
+ for(let r=0;r<4;r++){say(['整間商場的燈，一盞一盞熄掉。\n黑暗裡傳來舔嘴唇的聲音：\n「倫……出來嘛……我只吃一口……」','貨架上的藥水瓶，一個一個裂開。\n「我聽到你的心跳了……\n好快……好香……」','她的影子爬上天花板，倒掛著往下看。\n「找・到・你・了……嗎？」','最後一排貨架。背後傳來咀嚼聲。\n「我已經吃掉你的一隻襪子了。\n下一個……是你。」'][r]);await nxt();say(G('mg64s').textContent+'\n\n要躲在哪裡？');
   const safe=[0,1,2].sort(()=>Math.random()-.5).slice(0,2);const i=await btns([{t:'貨架後面'},{t:'櫃檯下面'},{t:'大鍋裡'}]);
   if(safe.includes(i)){tone(880,.08);if(r<3){got.push(ITEMS[r]);say('躲過了！\n順手撿到：'+ITEMS[r]+'（清醒藥水的材料）')}else say('躲過了！看到出口了！')}
   else{hp--;tone(160,.3,'sawtooth',.05);G('mg64p').textContent='♥'.repeat(Math.max(0,hp))+'♡'.repeat(3-Math.max(0,hp));say('一隻冰冷的手抓住倫的肩膀——\n「抓到了……先咬一小口……」\n倫用力掙脫，拚命逃走！'+(r<3?'\n（還是撿到：'+ITEMS[r]+'）':''));if(r<3)got.push(ITEMS[r])}
-  await wait(3400)}
+  await nxt()}
  say('逃出貨架迷宮了！\n手上有：'+got.join('、')+'。');await btns([{t:'去做清醒藥水',ok:1}]);closeMG();return got.length};
 /* ========== 雪夜舞會：選舞伴＋跳舞 ========== */
 const NM={yun:'雅雲',alu:'鄧布嚕多',fang:'芳教授',lzx:'李志憲',shu:'鼠內普',peng:'天彭星',mom:'文英',dog:'海狗',dad:'金達',tom:'湯姆瑞英',vol:'佛達魔',rat:'不好意鼠'};
@@ -8392,7 +8392,7 @@ const dance=async()=>{const p=P();const met=Object.keys((p&&p.rel)||{}).filter(k
   const q=pose(t);put(spr('lun'),70+Math.sin(t*3)*3,104-Math.abs(Math.sin(t*3))*3,1.5,Math.floor(t*2)%2===1);put(spr(k),122+q.dx,104+q.dy,q.sc,q.flip);
   for(let i=0;i<6;i++){const a=t*2+i;R_(st[1],122+Math.cos(a)*22,70+Math.sin(a)*12,2,2)}
   if(st[0]==='flash'&&Math.sin(t*4)>.95)R_('#ffffffaa',0,0,190,120);if(flashT>0){flashT-=.016;R_('rgba(255,233,168,'+flashT+')',0,0,190,120)}};
- G('mg64h').textContent='雪夜舞會：跟著箭頭跳舞';say(st[2]);await wait(2600);say('【怎麼玩】\n畫面會出現一個箭頭（← ↑ ↓ →），\n在 2 秒內按下一樣的箭頭。\n連續按對，舞伴會越跳越開心。\n一共 10 拍。');await btns([{t:'開始跳舞',ok:1}]);await wait(400);
+ G('mg64h').textContent='雪夜舞會：跟著箭頭跳舞';say(st[2]);await nxt();say('【怎麼玩】\n畫面會出現一個箭頭（← ↑ ↓ →），\n在 2 秒內按下一樣的箭頭。\n連續按對，舞伴會越跳越開心。\n一共 10 拍。');await btns([{t:'開始跳舞',ok:1}]);await wait(400);
  const DIRS=['←','↑','↓','→'];G('mg64b').classList.add('pad');
  for(let n=0;n<10;n++){const ans=Math.floor(Math.random()*4);say('第 '+(n+1)+'／10 拍：'+DIRS[ans]+'\n（連續 '+combo+' 拍）');
   const t0=performance.now();const i2=await Promise.race([btns(DIRS.map(d=>({t:'<span class="arw">'+d+'</span>'}))),wait(2200).then(()=>-1)]);G('mg64b').innerHTML='';
@@ -8576,6 +8576,11 @@ document.head.insertAdjacentHTML('beforeend',`<style id="rp66css">
 @keyframes av20{50%{box-shadow:0 0 0 2px #6a2a8a,0 0 22px #d090ff}}
 #spMenu button.vg20{border-color:#8ad04a!important;background:linear-gradient(180deg,#2a4a1a,#14260e)!important;box-shadow:0 0 12px #8ad04a}
 @keyframes vg20{50%{box-shadow:0 0 14px #8ad04a}}
+/* 雅雲 2026-12-02：所有對話框，字打完出現的不是小三角形，是看得到的「下一步」鍵（點它或點對話框都會往下）*/
+#shop21 .shnx,#dk22 .dknx,#fr26 .fdn,#pt27 .fdn,#sc28 .scx,#rhogB .nx,#az61d i{width:auto!important;height:auto!important;border:2px solid #fff!important;background:linear-gradient(180deg,#ff3a5a,#b3182f)!important;color:#fff!important;font-size:0!important;font-style:normal!important;padding:7px 12px 7px 14px!important;line-height:1!important;right:12px!important;bottom:10px!important;cursor:pointer;animation:nx66b 1.2s ease-in-out infinite!important;z-index:3;box-shadow:0 3px 0 #5a0c1c}
+#shop21 .shnx::before,#dk22 .dknx::before,#fr26 .fdn::before,#pt27 .fdn::before,#sc28 .scx::before,#rhogB .nx::before,#az61d i::before{content:'下一步';font:400 15px DotGothic16,sans-serif;letter-spacing:.15em;vertical-align:middle}
+#shop21 .shnx::after,#dk22 .dknx::after,#fr26 .fdn::after,#pt27 .fdn::after,#sc28 .scx::after,#rhogB .nx::after,#az61d i::after{content:'';display:inline-block;width:0;height:0;border-left:8px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:8px;vertical-align:middle}
+@keyframes nx66b{50%{opacity:.75}}
 /* 自己畫的三角形（不用 emoji）*/
 .tri66{display:inline-block;width:0;height:0;border-left:10px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:10px;vertical-align:-1px}
 .sk20{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;image-rendering:pixelated;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath fill='%23e0b0ff' d='M1 0h5v1h1v3H6v1H5v2H2V5H1V4H0V1h1z'/%3E%3Cpath fill='%23140020' d='M1 2h2v2H1zM4 2h2v2H4zM3 4h1v1H3zM2 6h1v1H2zM4 6h1v1H4z'/%3E%3C/svg%3E") center/contain no-repeat}
