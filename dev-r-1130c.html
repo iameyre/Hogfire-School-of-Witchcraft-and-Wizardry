@@ -7848,7 +7848,7 @@ setInterval(()=>{try{const p=P();if(!p||!(p.hog&&p.hog.house)||p.pro51!==2||p.al
 const G=id=>document.getElementById(id);
 const TS=24,MW=12,MH=14;
 const FL=[
- {n:'一樓・牢房',m:['############','#s....#....#','#.##..#.BB.#','#.#K..#.BD.#','#.##..#.BB.#','#.....#....#','#.###.######','#.....B....#','#.###.######','#.#...#....#','#.#.#.#.##.#','#...#.....S#','#.#.######.#','############'],say:['潮濕的石頭牆。遠處傳來滴水聲。','（找到鑰匙，打開關著海狗的牢房，再從右下角的樓梯往上。）']},
+ {n:'一樓・牢房',m:['############','#s....#....#','#.##..#....#','#.#K..B..D.#','#.##..#....#','#.....#....#','#.###.######','#.....B....#','#.###.######','#.#...#....#','#.#.#.#.##.#','#...#.....S#','#.#.######.#','############'],say:['潮濕的石頭牆。遠處傳來滴水聲。','（找到鑰匙，打開關著海狗的牢房，再從右下角的樓梯往上。）']},
  {n:'二樓・攝魂怪走廊',m:['############','#s.........#','#.########.#','#.#......#.#','#.#.####.#.#','#.#.#..#.#.#','#...#S.#...#','#.###..###.#','#.#........#','#.#.######.#','#.#.#....#.#','#...#.##.#.#','#.#...#..#.#','############'],say:['空氣突然變冷了。','走廊裡有兩個黑影在飄。碰到會被吸走快樂。','（按「守護神光」，讓靠近的攝魂怪暫停。）']},
  {n:'三樓・頂層',m:['############','#s.........#','#.#######..#','#.#.....#..#','#.#.###.#..#','#...#N#.#..#','#.###.#.#..#','#.....#.#..#','#.#####.#..#','#.......#.E#','#.#######..#','#..........#','#.#.######.#','############'],say:['塔的最頂層。風很大。','（找到桌上的紙條，再走到右邊的出口。）']}];
 document.head.insertAdjacentHTML('beforeend',`<style id="az61css">
@@ -7884,7 +7884,7 @@ const step=dt=>{if(!S||S.talk)return;const sp=4;let dx=(K.r?1:0)-(K.l?1:0),dy=(K
  S.dem.forEach(d=>{const near=S.light>0&&Math.hypot(d.x-S.px,d.y-S.py)<4;if(near)d.st=3;if(d.st>0){d.st-=dt;return}d.x+=d.vx*dt;if(d.x<d.a||d.x>d.b)d.vx=-d.vx;if(Math.hypot(d.x-S.px,d.y-S.py)<.7)hurt()});
  const c=tile(S.px,S.py);const f=S.f;
  if(f===0&&c==='K'&&!S.key){S.key=1;FL[0].m[3]=FL[0].m[3].replace('K','.');say('',['撿到了一把生鏽的鑰匙。'])}
- if(f===0&&!S.freed&&S.key&&Math.hypot(S.px-8.5,S.py-3.5)<2.2){S.freed=1;say('海狗',['……倫？你怎麼也在這裡？','我？我是來送信的，結果被當成壞人關起來了。','……別問，我誰都不是。往右下角的樓梯走，我在這裡等你。'])}
+ if(f===0&&!S.freed&&S.key&&Math.hypot(S.px-6.5,S.py-3.5)<1.6){S.freed=1;say('海狗',['……倫？你怎麼也在這裡？','我？我是來送信的，結果被當成壞人關起來了。','……別問，我誰都不是。往右下角的樓梯走，我在這裡等你。'])}
  if(c==='S'){if(f===0&&!S.freed){say('',['樓梯口的鐵門鎖著。先找到鑰匙，把牢房裡的人放出來。']);S.py-=.8}else{load(f+1)}}
  if(f===2&&c==='N'&&!S.note){S.note=1;say('紙條',['「倫，你終於來了。」','「不赦咒不是一種力量，是一個交換。」','「下次想見我，在日記裡寫下我的名字。」——V'])}
  if(f===2&&c==='E'){if(S.note)finish();else{say('',['出口在眼前，可是桌上好像有什麼東西。先看看。']);S.px-=.8}}};
@@ -7895,12 +7895,13 @@ const draw=t=>{const c=G('az61c'),g=c.getContext('2d');g.imageSmoothingEnabled=f
   if(ch==='K'&&!S.key){g.fillStyle='#ffd56a';g.fillRect(X+8,Y+6,8,4);g.fillRect(X+14,Y+6,3,9);g.fillRect(X+10,Y+10,3,3)}
   if(ch==='N'&&!S.note){g.fillStyle='#f4ecd8';g.fillRect(X+5,Y+6,14,12);g.fillStyle='#5a3a2a';for(let i=0;i<3;i++)g.fillRect(X+8,Y+9+i*3,8,1)}
   if(ch==='E'){g.fillStyle=S.note?'#ffe9a8':'#6a5a3a';g.fillRect(X+4,Y+4,TS-8,TS-8)}}}
- if(S.f===0){const dg=window.lunSP&&window.lunSP.s&&window.lunSP.s[0];/* 海狗：灰色小圓 */g.fillStyle='#9aa0ae';g.fillRect(8*TS+4,3*TS+6,16,14);g.fillStyle='#fff';g.fillRect(8*TS+8,3*TS+10,8,8);g.fillStyle='#1a121e';g.fillRect(8*TS+9,3*TS+11,2,2);g.fillRect(8*TS+13,3*TS+11,2,2)}
+ if(S.f===0){const dg=window.lunSP&&window.lunSP.s&&window.lunSP.s[0];/* 海狗：灰色小圓 */g.fillStyle='#9aa0ae';g.fillRect(9*TS+4,3*TS+6,16,14);g.fillStyle='#fff';g.fillRect(9*TS+8,3*TS+10,8,8);g.fillStyle='#1a121e';g.fillRect(9*TS+9,3*TS+11,2,2);g.fillRect(9*TS+13,3*TS+11,2,2)}
  S.dem.forEach(d=>{const X=d.x*TS,Y=d.y*TS+Math.sin(t*3+d.x)*2;g.globalAlpha=d.st>0?.35:.9;g.fillStyle='#14101c';g.fillRect(X-9,Y-10,18,18);g.fillRect(X-7,Y+8,4,5);g.fillRect(X-1,Y+8,4,6);g.fillRect(X+5,Y+8,3,5);g.fillStyle='#b070ff';g.fillRect(X-5,Y-4,3,3);g.fillRect(X+2,Y-4,3,3);g.globalAlpha=1});
  const im=window.lunSP&&window.lunSP.s&&window.lunSP.s[Math.floor(t*3)&1];if(im){const w=im.width*.9,h=im.height*.9;if(!(S.inv>0&&Math.floor(t*12)%2))g.drawImage(im,Math.round(S.px*TS-w/2),Math.round(S.py*TS-h+8),w,h)}
  if(S.light>0){g.strokeStyle='#cfe8ff';g.globalAlpha=S.light/1.2;g.lineWidth=2;g.beginPath();g.arc(S.px*TS,S.py*TS,4*TS*(1-S.light/1.2*.4),0,7);g.stroke();g.globalAlpha=1}};
 let last=0;const loop=ts=>{if(!S)return;const dt=Math.min(.05,(ts-last)/1000||.016);last=ts;step(dt);if(S)draw(ts/1000);raf=requestAnimationFrame(loop)};
-window.lunAzOpen=()=>{if(!P())return;try{A.init()}catch(e){}S={f:0,hp:3,key:0,freed:0,note:0,inv:0,light:0,talk:0,dem:[],px:1.5,py:1.5};FL[0].m[3]='#.#K..#.BD.#'.replace('#.#K..#.BD.#','#.#K..#.BD.#');G('az61').classList.add('on');load(0);cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop)};
+window.lunAzState=()=>S;
+window.lunAzOpen=()=>{if(!P())return;try{A.init()}catch(e){}S={f:0,hp:3,key:0,freed:0,note:0,inv:0,light:0,talk:0,dem:[],px:1.5,py:1.5};FL[0].m[3]='#.#K..B..D.#';G('az61').classList.add('on');load(0);cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop)};
 const KEY={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r',W:'u',S:'d',A:'l',D:'r'};
 addEventListener('keydown',e=>{if(!S||!G('az61').classList.contains('on'))return;const k=KEY[e.key];if(k){K[k]=1;e.preventDefault()}if(e.key===' '||e.key==='Enter'){const d=G('az61d');if(d.classList.contains('on'))d.click();else G('az61l').click()}});
 addEventListener('keyup',e=>{const k=KEY[e.key];if(k)K[k]=0});
