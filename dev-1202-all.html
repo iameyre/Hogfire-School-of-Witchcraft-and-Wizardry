@@ -8620,8 +8620,8 @@ window.lunGo66=()=>{const o0=G('go66');if(o0)o0.remove();const o=document.create
 {const x=G('shX');if(x&&!x.querySelector('span'))x.insertAdjacentHTML('beforeend','<span>離開</span>');
  const go=G('shGo');if(go)new MutationObserver(()=>{if(go.style.display==='flex'&&!go.dataset.lk){go.dataset.lk=1;go.classList.add('lk66');setTimeout(()=>{go.classList.remove('lk66')},600)}else if(go.style.display!=='flex')delete go.dataset.lk}).observe(go,{attributes:true,attributeFilter:['style']})}
 /* ---------- ㉘ 戰鬥：藥水獨立一顆 ---------- */
-{const mn=G('spMenu');if(mn&&!G('spPot')){mn.insertAdjacentHTML('beforebegin','<button id="spPot">藥水</button>');G('spPot').onclick=()=>{try{A.init()}catch(e){}window.lunPotMenu&&window.lunPotMenu()}}
- setInterval(()=>{const b=G('spPot'),sp=G('sp20');if(!b||!sp)return;const n=window.lunPotCount?window.lunPotCount():0;const show=sp.classList.contains('on')&&n>0&&mn&&!mn.classList.contains('off')&&!mn.querySelector('[data-back]');b.classList.toggle('on',!!show);if(show){const t='藥水（背包裡 '+n+' 瓶）';if(b.textContent!==t)b.textContent=t}},200)}
+{const mn=G('spMenu');if(mn&&!G('spPot')){mn.insertAdjacentHTML('beforebegin','<button id="spPot">藥水</button>');G('spPot').onclick=()=>{try{A.init()}catch(e){}if(!(window.lunPotCount&&window.lunPotCount()>0)){try{rToast('背包裡沒有藥水。<br>到斜角巷「藥店」買，或在魔藥課自己調。')}catch(e){}return}window.lunPotMenu&&window.lunPotMenu()}}
+ setInterval(()=>{const b=G('spPot'),sp=G('sp20');if(!b||!sp)return;const n=window.lunPotCount?window.lunPotCount():0;const show=sp.classList.contains('on')&&mn&&!mn.querySelector('[data-back]');b.classList.toggle('on',!!show);b.style.opacity=(n>0&&!mn.classList.contains('off'))?'':'.45';if(show){const t=n>0?'喝藥水（背包裡 '+n+' 瓶）':'喝藥水（背包是空的）';if(b.textContent!==t)b.textContent=t}/* 雅雲 2026-12-02：戰鬥裡一定看得到藥水鍵 */},200)}
 /* ---------- ㉓㉖ 關係圖補登（照出場順序）---------- */
 setInterval(()=>{try{const p=P();if(!p||!window.lunRelMeet)return;const r=p.rel||{};
  /* 序章（分類帽、存檔代碼）結束後才一起解鎖：文英、金達、鄧布嚕多 */if(!(p.pro51===2||p.card))return;if(p.hog&&p.hog.house){['mom','dad','alu'].forEach(k=>{if(!r[k])window.lunRelMeet(k)})}}catch(e){}},1500);
