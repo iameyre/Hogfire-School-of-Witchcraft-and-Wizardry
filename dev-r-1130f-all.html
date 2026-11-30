@@ -6741,7 +6741,7 @@ const closeRl=()=>{cancelAnimationFrame(raf);g('rl35').classList.remove('on');tr
 g('rlX').onclick=()=>{SK=null;g('rlB').classList.remove('on');g('rlC').style.visibility='';closeRl()};
 window.lunRelOpen=()=>{if(!P())return;try{leaveHome&&leaveHome();closeSub&&closeSub()}catch(e){}try{A.init()}catch(e){}show(null)};
 const Q=[];
-const BUSY='#rw28.on,#rw27.on,#rw26.on,#hb28.on,#bs55.on,#gd55.on,#bk57.on,#rprint.on,#rres.on,#sc28.on,#shop21.on,#sn28.on,#fr26.on,#pt27.on,#sp20.on,#dr28.on,#rhog.on,#fm34.on,#sp32.on,#rg32.on,#rl35.on,#dv31.on';
+const BUSY='#dk22.on,#az61.on,#az59.on,#tp55.on,#rinv.on,#cd51.on,#rw28.on,#rw27.on,#rw26.on,#hb28.on,#bs55.on,#gd55.on,#bk57.on,#rprint.on,#rres.on,#sc28.on,#shop21.on,#sn28.on,#fr26.on,#pt27.on,#sp20.on,#dr28.on,#rhog.on,#fm34.on,#sp32.on,#rg32.on,#rl35.on,#dv31.on';
 window.lunRelMeet=k=>{try{if(!P()||!NODES[k])return;const R=rel();if(R[k])return;R[k]=Date.now();sv();Q.push(k)}catch(e){}};
 let quiet=0;setInterval(()=>{if(document.querySelector(BUSY))quiet=0;else quiet++;if(!Q.length||quiet<3)return;quiet=0;show(Q.splice(0))},700);
 /* 導覽列「更多」加入口 */
