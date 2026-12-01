@@ -9533,6 +9533,9 @@ document.head.insertAdjacentHTML('beforeend',`<style id="ch67sm">
 /* ===== 雅雲 2026-12-02：主畫面整頁不要跟著捲（只有主畫面自己捲，滑太快也不會拖動整個頁面） ===== */
 document.head.insertAdjacentHTML('beforeend','<style id="nsc66">html:has(#rhome.on),body:has(#rhome.on){overflow:hidden!important;overscroll-behavior:none!important;height:100%}#rhome.on{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}</style>');
 
+/* ===== 雅雲 2026-12-02：滑太快還是會拖到整頁 → 主畫面本身不捲，只有下面按鈕區（.rhbody）自己捲，捲到底也不會帶動外面 ===== */
+document.head.insertAdjacentHTML('beforeend','<style id="nsc66b">#rhome{overflow:hidden!important;display:flex!important;flex-direction:column;overscroll-behavior:none}#rhome>*{flex:0 0 auto}#rhome>.rhbody{flex:1 1 auto!important;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}#rhome>div:first-child{position:relative!important;top:auto!important}#rhome #hb66{position:relative!important;top:auto!important}html,body{overscroll-behavior:none}</style>');
+
 /* ===== rpg67：多結局（雅雲 2026-12-01 在決定頁選定）=====
    · 劇情選項 10 題（沒有對錯，只是走向不同）：window.lunChoice('c01'…'c10') → Promise。選過的不再問（p.ch67）。
      每個選項加傾向分數（p.tr67＝{sage,dark,bond,collect}）。
