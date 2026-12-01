@@ -9886,6 +9886,19 @@ const fastDone=id=>{const p=P0();if(!p)return;if(SKIP[id])SKIP[id](p);const n=EV
  mk('快轉，直接到最後的選擇',()=>fastDone(id));mk('重看一次',()=>{if(NEWCH[id]){window.__ev68=true;setTimeout(()=>window.__ev68=false,1500);try{window.lunDev28.enter(NEWCH[id])}catch(e){}}else run0(id)})}}
 })();
 
+/* ===== 雅雲 2026-12-01：畫面上任何地方都不要再出現「章節」概念（舊主檔、舊模組的字也一起換） ===== */
+(()=>{
+const RULES=[[/第\s*\d+\s*章[\s　]*通關！/g,'完成！'],[/先完成第\s*\d+\s*章[：:]?\s*/g,'先完成：'],[/通過第\s*\d+\s*章[：:]?\s*/g,'完成：'],[/（第\s*\d+\s*章）/g,''],[/第\s*\d+\s*章[：:\s　]*/g,''],[/全部章節/g,'全部事件'],[/章節總覽/g,'事件簿'],[/章節/g,'事件'],[/下一章/g,'下一個事件'],[/這一章/g,'這個事件'],[/本章/g,'這個事件'],[/麻瓜小鎮/g,'麻瓜小鎮']];
+const BAD=/第\s*\d+\s*章|章節|下一章|這一章|本章|麻瓜小鎮/;
+const fix=t=>{let s=t;for(const [re,to] of RULES)s=s.replace(re,to);return s};
+const skip=n=>{const p=n.parentElement;return !p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)||p.closest('#dv60,#dvb60')};
+const walk=root=>{const it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=it.nextNode())){if(BAD.test(n.data)&&!skip(n)){const v=fix(n.data);if(v!==n.data)n.data=v}}};
+let q=false;const run=()=>{q=false;try{walk(document.body)}catch(e){}};
+new MutationObserver(()=>{if(!q){q=true;setTimeout(run,30)}}).observe(document.body,{subtree:true,childList:true,characterData:true});
+run();
+document.addEventListener('mouseover',e=>{const t=e.target;if(t&&t.title&&BAD.test(t.title))t.title=fix(t.title)},true);
+})();
+
 /* ===== rpg25 卡池對話的模組（2026-11-28）：星願噴泉 =====
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
    抽卡頁左上角「‹ 回主畫面」：呼叫 rHome()。主畫面（#s-main.rh）時自動藏起來，抽卡中（kbusy）按了 rHome 自己會擋。
