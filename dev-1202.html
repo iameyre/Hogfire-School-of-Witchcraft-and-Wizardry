@@ -8939,7 +8939,7 @@ window.lunGo66=()=>{const o0=G('go66');if(o0)o0.remove();const o=document.create
  setTimeout(()=>{ready=true;tp.classList.add('on')},(.8+L.length*2.0+.6)*1000);
  p1.addEventListener('click',()=>{if(!ready||flipped)return;flipped=true;p1.classList.add('out');setTimeout(()=>{p1.style.display='none';p2.classList.add('on');try{A.init();A.tone(1047,.2,'sine',.04);A.tone(1568,.3,'sine',.03,.12)}catch(e){}},1100)});
  G('go66b').onclick=()=>{try{A.init()}catch(e){}try{A.tone(523,.12,'sine',.05);A.tone(784,.12,'sine',.05,.1);A.tone(1047,.25,'sine',.05,.2)}catch(e){}window.lunWarp(()=>{});setTimeout(()=>o.remove(),300)}};
-if(!window.LUN_ALL)window.lunGo66();/* 雅雲 2026-12-01：DEV 不要看開場文案 */
+/* 雅雲 12/02：已經有存檔（Safari 切回來被重新載入）就不要再播開場文案 */if(!window.LUN_ALL&&!(typeof DB!=="undefined"&&DB&&DB.cur))window.lunGo66();/* 雅雲 2026-12-01：DEV 不要看開場文案 */
 })();
 /* ===== 雅雲 2026-12-01：所有「下一步」改成小字「點一下畫面繼續」，而且點畫面任何地方都可以（不用點準） ===== */
 (()=>{
