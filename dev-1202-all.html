@@ -6776,7 +6776,7 @@ const NODES={
  dog:{n:'海狗',r:'郵差・夥伴',x:.16,y:.65},dad:{n:'金達',r:'爸爸',x:.86,y:.65},tom:{n:'湯姆瑞英',r:'日記裡的人',x:.34,y:.84},vol:{n:'佛達魔',r:'黑斗篷的男人',x:.66,y:.84},rat:{n:'不好意鼠',r:'走失的西當普利鼠',x:.67,y:.25}};
 const EDGES=[['lun','dog','夥伴'],['lun','lzx','學生・魔藥課'],['lun','fang','學生・小狐狸'],['lun','alu','校長'],['lun','peng','森林嚮導'],['lun','yun','巫師商場'],['lun','shu','黑魔法課'],['lun','mom','家人'],['lun','dad','家人'],
  ['shu','fang','夫妻'],['mom','dad','夫妻'],['tom','mom','日記裡的影子'],['vol','dad','黑暗的另一面'],['tom','vol','黑衣情侶'],['lun','tom','吃掉字的日記'],['lun','vol','宿敵'],['alu','lzx','同事'],['yun','lzx','另一個型態'],['alu','vol','追查多年'],['lun','rat','森林裡救回來'],['shu','rat','口頭禪「不好意鼠」']];
-const KEYS=Object.keys(NODES);{const RP=window.LUN_SCENES&&window.LUN_SCENES.rel_parts;if(RP&&RP.layout&&RP.layout.nodes)for(const k in RP.layout.nodes)if(NODES[k]){NODES[k].x=RP.layout.nodes[k][0]/180;NODES[k].y=RP.layout.nodes[k][1]*2/540}}/* 雅雲 2026-12-01：Antigravity 新版關係圖座標 */
+const KEYS=Object.keys(NODES);window.lunRelNodes=NODES;window.lunRelEdges=EDGES;{const RP=window.LUN_SCENES&&window.LUN_SCENES.rel_parts;if(RP&&RP.layout&&RP.layout.nodes)for(const k in RP.layout.nodes)if(NODES[k]){NODES[k].x=RP.layout.nodes[k][0]/180;NODES[k].y=RP.layout.nodes[k][1]*2/540}}/* 雅雲 2026-12-01：Antigravity 新版關係圖座標 */
 const rel=()=>{const p=P();if(!p)return {};p.rel=p.rel||{lun:1};return p.rel};
 const nImg=k=>{try{const S=window.lunDev28;if(k==='shu')return window.lunSbnImg||null;if(k==='rat')return window.lunRatImg||null;if(k==='lun')return window.lunSPlow?window.lunSPlow():(window.lunSP&&window.lunSP.d&&window.lunSP.d[0]);if(k==='tom')return (window.lunChars&&window.lunChars.has('tom'))?S.spr('tom'):S.spr('mom',S.TOM);if(k==='vol')return (window.lunChars&&window.lunChars.has('vol'))?S.spr('vol'):S.spr('dad',S.VOL);return S.spr(k)}catch(e){return null}};
 const W=360,H=600,HB=540,PW=62,PH=78;
@@ -8057,16 +8057,8 @@ const devReset=()=>{const G2=id=>document.getElementById(id);try{const f=G2('if6
 window.lunDevReset=devReset;
 /* 雅雲 2026-12-01：DEV 只放「這次要測的」，舊的清掉 */
 const BT=[
- ['1 歡迎頁：新「啟程」按鈕（點畫面換到第 2 頁）',()=>window.lunGo66()],
- ['2 守護神課：發光小狐狸背景',()=>{const i=window.lunDev28.idx(5,'守護神現身');window.lunDev28.enter(5,i>0?i:0)}],
- ['3 倫物關係圖：新設計（芳教授、鼠內普是夫妻）',()=>{const p=P();p.rel=Object.assign(p.rel||{},{lun:1,yun:1,alu:1,fang:1,lzx:1,shu:1,peng:1,mom:1,dad:1,dog:1,rat:1,tom:1,vol:1});sv0();window.lunRelOpen()}],
- ['4 打工：甜點店（新櫃台場景）',()=>window.lunMG64.iceWork()],
- ['5 打工：郵局（新信箱牆場景）',()=>window.lunMG64.postWork()],
- ['6 結局：一般結局（回顧＋畢業＋生日）',()=>window.lunEndingTest('normal')],
- ['7 結局：賢者結局',()=>window.lunEndingTest('sage')],
- ['8 結局：黑巫師結局',()=>window.lunEndingTest('dark')],
- ['9 結局：收藏家結局',()=>window.lunEndingTest('collect')],
- ['10 結局圖鑑（章節頁最上面）',()=>{const p=P();p.endFilm=1;p.endings=Object.assign(p.endings||{},{normal:1});sv0();[1,2,3,4,5,6,7,9,10,11,12,13,8].forEach(n=>{try{if(!window.lunDev28.done(n))window.lunDev28.skip(n)}catch(e){}});window.lunChaptersOpen()}]
+ ['1 倫物關係圖：標題字看得清楚、雅雲和李志憲閃亮亮、點人物看介紹',()=>{const p=P();p.rel=Object.assign(p.rel||{},{lun:1,yun:1,alu:1,fang:1,lzx:1,shu:1,peng:1,mom:1,dad:1,dog:1,rat:1,tom:1,vol:1});sv0();window.lunRelOpen()}],
+ ['2 倫物關係圖：直接打開李志憲的介紹',()=>{window.lunRelOpen();setTimeout(()=>window.lunRelInfo('lzx'),1500)}]
 ];
 const L=G('dv60');BT.forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{L.classList.remove('on');devReset();setTimeout(devReset,850);setTimeout(()=>{try{f()}catch(e){console.error(e);try{rToast('失敗：'+e.message)}catch(x){}}},1150)};L.appendChild(b)});
 G('dv60t').onclick=()=>L.classList.toggle('on');
@@ -9279,7 +9271,7 @@ window.lunRelPoly=(c,on,k,N,nImg)=>{const j=J();if(!j||!j.polaroid)return false;
 window.lunRelPin=(c,px,py,on,al)=>{const j=J();if(!j||!j.pin)return false;c.save();c.globalAlpha=al;c.imageSmoothingEnabled=false;c.drawImage(cv('pin',j.pin.rows),px-6,py-8,12,12);c.restore();return true};
 const nine=(c,img,l,t,r,b,x,y,w,h,s)=>{const W=img.width,H=img.height;const sx=[0,l,W-r,W],sy=[0,t,H-b,H],dx=[x,x+l*s,x+w-r*s,x+w],dy=[y,y+t*s,y+h-b*s,y+h];for(let i=0;i<3;i++)for(let j=0;j<3;j++){const sw=sx[i+1]-sx[i],sh=sy[j+1]-sy[j],dw=dx[i+1]-dx[i],dh=dy[j+1]-dy[j];if(sw>0&&sh>0&&dw>0&&dh>0)c.drawImage(img,sx[i],sy[j],sw,sh,dx[i],dy[j],dw,dh)}};
 window.lunRelTag=(c,a,b,l,la)=>{const j=J();if(!j||!j.tag||!j.layout||!j.layout.tags)return false;const p=j.layout.tags[a+'-'+b]||j.layout.tags[b+'-'+a];if(!p)return false;c.save();c.globalAlpha=la;c.font='9px DotGothic16,sans-serif';const tw=Math.ceil(c.measureText(l).width)+14,th=20,x=p[0]*2-tw/2,y=p[1]*2-th/2;c.imageSmoothingEnabled=false;const T=j.tag;nine(c,cv('tag',T.rows),T.l,T.t,T.r,T.b,x,y,tw,th,2);c.fillStyle='#3a1a0a';c.textAlign='center';c.textBaseline='middle';c.fillText(l,p[0]*2,p[1]*2+1);c.restore();return true};
-window.lunRelTitle=(c,n,tot)=>{const j=J();if(!j||!j.title)return false;const T=j.title,x=(T.x!=null?T.x:20)*2,y=(T.y!=null?T.y:268)*2;c.imageSmoothingEnabled=false;c.drawImage(cv('title',T.rows),x,y,T.w*2,T.h*2);c.textAlign='center';c.textBaseline='middle';c.fillStyle='#8a1a1a';c.font='9px DotGothic16,sans-serif';c.fillText('CASE FILE 1220　解鎖 '+n+' / '+tot,x+T.w,y+T.h*2*.32);c.fillStyle='#e0102e';c.font='15px DotGothic16,sans-serif';c.fillText('【倫物關係圖】',x+T.w,y+T.h*2*.66);c.textBaseline='alphabetic';return true};
+window.lunRelTitle=(c,n,tot)=>{const j=J();if(!j||!j.title)return false;const T=j.title,x=(T.x!=null?T.x:20)*2,y=(T.y!=null?T.y:268)*2;c.imageSmoothingEnabled=false;c.drawImage(cv('title',T.rows),x,y,T.w*2,T.h*2);c.textAlign='center';c.textBaseline='middle';c.fillStyle='#cfc4ee';c.font='10px DotGothic16,sans-serif';c.fillText('CASE FILE 1220　解鎖 '+n+' / '+tot,x+T.w,y+T.h*2*.32);c.fillStyle='#ffd56a';c.font='15px DotGothic16,sans-serif';c.fillText('【倫物關係圖】',x+T.w,y+T.h*2*.66);c.textBaseline='alphabetic';return true};
 })();
 /* ===== 歡迎頁「啟程」按鈕：Antigravity 的魔法書扣環（go_button：normal／down／glow）===== */
 (()=>{const C={};const J=()=>window.LUN_SCENES&&window.LUN_SCENES.go_button;
@@ -9322,6 +9314,66 @@ setInterval(()=>{try{const p=P0();if(!p||!p.endFilm||!window.lunDev28||!window.l
  const got=p.endings||{};const k=['dark','sage','collect'].find(x=>!got[x]&&ok[x]());if(!k)return;mark(k);window.lunPlayFilm([scene(k),unlockScene(k)],()=>{})}catch(e){}},3000);
 /* 結局圖鑑：章節頁最上面 */
 {const o=window.lunReplayNote;window.lunReplayNote=()=>{const base=o?o():'';const p=P0();if(!p||!p.endFilm)return base;const got=p.endings||{};return base+'<p style="margin:0 0 10px;color:#c9a8ff;font-size:13px;text-align:center;line-height:1.8">結局圖鑑 '+ORDER.filter(k=>got[k]).length+'／4：'+ORDER.map(k=>got[k]?ENDS[k].n.split('・')[0].replace('結局',''):'？？？').join('、')+'</p>'}}
+})();
+
+/* ===== 雅雲 2026-12-01：倫物關係圖——雅雲、李志憲（做這個遊戲的人）閃亮亮；點拍立得跳出人物介紹 ===== */
+(()=>{
+const G=id=>document.getElementById(id);
+const INTRO={
+ lun:'你。從倫倫村來的新生，帶著文英和金達給的 100 星塵，一個人搭上往火格華茲的火車。',
+ yun:'巫師商場的老闆，嘴很壞、心很軟。「兄弟會背叛你，數學不會。」\n★ 也是做這個遊戲的人。',
+ alu:'火格華茲的校長，很愛偷吃明天要用的材料。口頭禪「不好意嚕」。',
+ fang:'領養生物課的教授，把小狐狸交到倫手上的人。和鼠內普是夫妻。',
+ lzx:'魔藥課的主教授，「理智線請放在門口」。其實是雅雲的另一個型態。\n★ 也是做這個遊戲的人。',
+ shu:'黑魔法教學課的老師，口頭禪「不好意鼠」。和芳教授是夫妻。',
+ peng:'年鑑攝影師，在迷途森林當倫的嚮導，最在意照片拍得好不好看。',
+ mom:'倫的媽媽，麻瓜。手指上有時候沾著一點黑色的墨水……',
+ dad:'倫的爸爸，麻瓜。轉身離開時，影子好像一件黑斗篷。',
+ dog:'郵差兼夥伴，幫倫送信，也會一起打工。',
+ tom:'日記裡的人。寫進日記的字，會被他慢慢吃掉。',
+ vol:'披著黑斗篷的男人，等了五十年的人。',
+ rat:'走失的西當普利鼠，在迷途森林被倫救回來。'};
+const MAKER={yun:1,lzx:1};
+document.head.insertAdjacentHTML('beforeend',`<style id="ri66css">
+#ri66o{position:absolute;pointer-events:none;z-index:5}
+#ri66o .hit{position:absolute;pointer-events:auto;cursor:pointer;border-radius:4px}
+#ri66o .hit:active{background:#ffe9a822}
+#ri66o .sp{position:absolute;width:6px;height:6px;pointer-events:none;background:
+ linear-gradient(#fff6c0,#fff6c0) center/2px 100% no-repeat,linear-gradient(#fff6c0,#fff6c0) center/100% 2px no-repeat;animation:ri66s 1.6s ease-in-out infinite}
+#ri66o .gl{position:absolute;pointer-events:none;border:2px solid #ffd56a;border-radius:3px;box-shadow:0 0 10px #ffd56a,inset 0 0 8px #ffd56a88;animation:ri66g 2s ease-in-out infinite}
+@keyframes ri66s{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes ri66g{0%,100%{opacity:.35}50%{opacity:1}}
+#ri66{position:fixed;inset:0;z-index:400;background:#000c;display:none;align-items:center;justify-content:center;padding:16px;font-family:DotGothic16,sans-serif}
+#ri66.on{display:flex}
+#ri66 .bx{width:min(90vw,340px);background:#140a2cf8;border:3px solid #ffe9a8;box-shadow:0 0 0 3px #3a2a70;padding:16px;color:#efe9ff;text-align:center}
+#ri66 canvas{width:96px;height:96px;image-rendering:pixelated;background:#cfd8ea;border:3px solid #2a1620}
+#ri66 h3{margin:8px 0 2px;font:400 20px DotGothic16,sans-serif;color:#ffe9a8;letter-spacing:.12em}
+#ri66 .r{font-size:12px;color:#c9a8ff;margin-bottom:8px}
+#ri66 p{font-size:14px;line-height:1.8;text-align:left;margin:6px 0;white-space:pre-line;text-wrap:pretty}
+#ri66 ul{list-style:none;padding:0;margin:8px 0;text-align:left;font-size:13px;line-height:1.8;color:#d8cff0}
+#ri66 ul b{color:#ffe9a8;font-weight:400}
+#ri66 button{margin-top:8px;width:100%;min-height:44px;border:2px solid #ffe9a8;background:#2a1650;color:#ffe9a8;font:400 16px DotGothic16,sans-serif;letter-spacing:.2em}
+</style>`);
+document.body.insertAdjacentHTML('beforeend','<div id="ri66"><div class="bx"><canvas id="ri66c" width="96" height="96"></canvas><h3 id="ri66n"></h3><div class="r" id="ri66r"></div><p id="ri66p"></p><ul id="ri66u"></ul><button id="ri66x">關閉</button></div></div>');
+G('ri66x').onclick=()=>G('ri66').classList.remove('on');G('ri66').onclick=e=>{if(e.target.id==='ri66')G('ri66').classList.remove('on')};
+const nImg=k=>{try{const S=window.lunDev28;if(k==='shu')return window.lunSbnImg;if(k==='rat')return window.lunRatImg;if(k==='lun')return window.lunSPlow();if(k==='tom')return S.spr('tom')||S.spr('mom',S.TOM);if(k==='vol')return S.spr('vol')||S.spr('dad',S.VOL);return S.spr(k)}catch(e){return null}};
+const open=k=>{const N=window.lunRelNodes||{},E=window.lunRelEdges||[],R=(P()&&P().rel)||{};const n=N[k];if(!n)return;const met=!!R[k];
+ const c=G('ri66c'),g=c.getContext('2d');g.clearRect(0,0,96,96);g.imageSmoothingEnabled=false;if(met){const im=nImg(k);if(im){const s=Math.floor(Math.min(88/im.width,88/im.height));g.drawImage(im,(96-im.width*s)/2,(96-im.height*s)/2,im.width*s,im.height*s)}}else{g.fillStyle='#555';g.fillRect(0,0,96,96);g.fillStyle='#999';g.font='48px DotGothic16';g.textAlign='center';g.fillText('？',48,64)}
+ G('ri66n').textContent=met?n.n:'？？？';G('ri66r').textContent=met?n.r:'還沒認識';G('ri66p').textContent=met?(INTRO[k]||''):'還沒認識這個人。繼續劇情，也許會遇到。';
+ G('ri66u').innerHTML=met?E.filter(([a,b])=>(a===k||b===k)&&R[a]&&R[b]).map(([a,b,l])=>{const o=a===k?b:a;return '<li><b>'+(N[o]?N[o].n:o)+'</b>　'+l+'</li>'}).join(''):'';
+ G('ri66').classList.add('on');try{A.tone(880,.05,'square',.03)}catch(e){}};
+let lastKey='';
+const sync=()=>{const rl=G('rl35');let o=G('ri66o');if(!rl||!rl.classList.contains('on')){if(o)o.style.display='none';return}const cv=rl.querySelector('canvas');if(!cv)return;
+ if(!o){o=document.createElement('div');o.id='ri66o';rl.appendChild(o);if(getComputedStyle(rl).position==='static')rl.style.position='fixed'}
+ const r=cv.getBoundingClientRect(),pr=rl.getBoundingClientRect();const N=window.lunRelNodes||{},R=(P()&&P().rel)||{};
+ const key=[r.left,r.top,r.width,r.height,Object.keys(R).length].map(Math.round).join(',');o.style.display='';if(key===lastKey)return;lastKey=key;
+ o.style.left=(r.left-pr.left+rl.scrollLeft)+'px';o.style.top=(r.top-pr.top+rl.scrollTop)+'px';o.style.width=r.width+'px';o.style.height=r.height+'px';
+ const sx=r.width/360,sy=r.height/600,pw=68,ph=84;let h='';
+ Object.keys(N).forEach(k=>{const x=N[k].x*360,y=N[k].y*540;const L=(x-pw/2)*sx,T=(y-ph/2)*sy,Wd=pw*sx,Ht=ph*sy;h+='<div class="hit" data-k="'+k+'" style="left:'+L+'px;top:'+T+'px;width:'+Wd+'px;height:'+Ht+'px"></div>';
+  if(MAKER[k]&&R[k]){h+='<div class="gl" style="left:'+(L-2)+'px;top:'+(T-2)+'px;width:'+(Wd+4)+'px;height:'+(Ht+4)+'px"></div>';for(let i=0;i<6;i++){const a=i/6*6.283,rx=Wd*.62,ry=Ht*.58;h+='<div class="sp" style="left:'+(L+Wd/2+Math.cos(a)*rx-3)+'px;top:'+(T+Ht/2+Math.sin(a)*ry-3)+'px;animation-delay:'+(i*.27)+'s"></div>'}}});
+ o.innerHTML=h;o.querySelectorAll('.hit').forEach(d=>d.onclick=e=>{e.stopPropagation();open(d.dataset.k)})};
+setInterval(()=>{try{sync()}catch(e){}},400);
+window.lunRelInfo=open;
 })();
 
 /* ===== rpg25 卡池對話的模組（2026-11-28）：星願噴泉 =====
