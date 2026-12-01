@@ -10425,6 +10425,7 @@ body:has(#kten.on) #fo25w,body:has(#kdet.on) #fo25w,body:has(#ktopup.on) #fo25w,
     if(!busy()&&!fz&&$('khint'))$('khint').innerHTML=gs===1?'':'選好了，按下「抽獎」！'};
   const seat=()=>{try{const p=P();if(!seated&&p&&p.wallet>=1){p.land='sky';p.style='flip';newRound('good');hint('')}}catch(e){}};
   /* 1129i：五連抽（5 星塵）；十連抽要通過第 5 章「守護神課」（或位階到共鳴巫師）才開放 */
+  if(window.LUN_DEV)window.__p25=()=>P();/* 測試用 */
   const tenOpen=()=>{try{const p=P();return !!(p&&((p.ch5&&p.ch5.done)||((p.evLog68||[]).length>=6)||(p.rankIdx!=null&&p.rankIdx>=4)))}catch(x){return true}};
   const nFlow=(out,base,lab)=>new Promise(r=>{const N=out.length,t=$('kten'),big=$('tenBig'),strip=$('tenStrip'),btn=$('ktenGo'),tip=$('ktenTip');let i=0,face=false,lock=false,sum=false;
     const hd=t.querySelector('.tenh b'),hd0=hd?hd.textContent:'';if(hd)hd.textContent=lab;
@@ -10528,7 +10529,7 @@ body:has(#kten.on) #fo25w,body:has(#kdet.on) #fo25w,body:has(#ktopup.on) #fo25w,
       for(let i=0;i<n;i++)if(Math.random()<pr){p.fox25=1;save();setTimeout(()=>{try{window.lunFoxFriendGet('black')}catch(e){}},900);break}}catch(e){}};
   starFix();setInterval(()=>{starFix();cmCheck();foxCheck()},1000);
   const refreshLack=()=>{const o=$('kmOne'),t=$('kmTen'),f=$('kmFive');if(!o||!t)return;[[o,false],[t,true],[f,5]].forEach(([b,ten])=>{if(!b)return;if(b.disabled)b.disabled=false;b.classList.toggle('fo25lack',!!lackOf(ten))});
-    const lk=!tenOpen();t.classList.toggle('fo25lock',lk);if(lk){t.classList.remove('fo25lack');const sm=t.querySelector('small');if(sm&&sm.textContent!=='再多經歷幾個事件後開放')sm.textContent='再多經歷幾個事件後開放'}
+    const lk=!tenOpen();t.classList.toggle('fo25lock',lk);if(lk){t.classList.remove('fo25lack');const sm=t.querySelector('small');if(sm&&sm.textContent!=='多經歷事件後開放')sm.textContent='多經歷事件後開放'}else{const sm=t.querySelector('small');if(sm&&sm.textContent==='多經歷事件後開放')sm.textContent='10 張・'+tenCost()+' 星塵'}
     let md='one';try{md=mode}catch(x){}if(f)f.classList.toggle('on',md==='five');if(md==='five'){o.classList.remove('on');t.classList.remove('on')}};
 
   /* 1129c：魔法卡冊（舊倫寶閣不在了；主畫面加入口，劇情對話也可以呼叫 window.lunCardBookOpen()） */
@@ -10581,7 +10582,7 @@ ${p} #fo25w{${bi(th,'infoBar')};color:${T.main}!important}
 ${p} #fo25w *{color:${T.main}!important}${p} #fo25w #fo25wn,${p} #fo25w b{color:${T.accent}!important}
 ${p} .kmb{${bi(th,'btn',true,true)};color:${T.main}!important}${p} .kmb small{color:${T.sub}!important}
 ${p} .kmb.on{${bi(th,'btnMain',true,true)};color:${T.onMain}!important;opacity:1!important}${p} .kmb.on small{color:${T.onMain}!important}
-${p} .kmb:disabled,${p} .kmb[data-lk]{${bi(th,'btnOff',true,true)};color:${T.sub}!important}
+${p} .kmb:disabled,${p} .kmb.fo25lock{${bi(th,'btnOff',true,true)};color:${T.sub}!important}
 ${p} #kgo{${bi(th,'btnMain')};color:${T.onMain}!important}
 ${p} #lunGBack{padding:2px 10px 2px 6px!important}${p} #kskip{padding:2px 10px!important}
 ${p} .kmb:not(.on):not(:disabled){opacity:.85!important}
@@ -10593,7 +10594,7 @@ if(back){const gb=document.getElementById('lunGBack');if(gb&&/^‹/.test(gb.text
 if(back)css+=`#s-main.g25 #lunGBack{display:inline-flex;align-items:center;gap:4px}#s-main.g25 #lunGBack::before{content:'';width:18px;height:18px;flex:none;background:url(${back}) center/18px 18px no-repeat;image-rendering:pixelated}\n`;
 const star=ic('星塵');
 if(star)css+=`#s-main.g25 #fo25w::before{content:'';align-self:center;width:14px;height:14px;flex:none;background:url(${star}) center/14px 14px no-repeat;image-rendering:pixelated}\n`;
-document.head.insertAdjacentHTML('beforeend','<style id="th25css">'+css+'</style>');
+css+='#s-main.g25 #kmTen.fo25lock small{font-size:10px!important;letter-spacing:0!important;white-space:nowrap!important}\n';document.head.insertAdjacentHTML('beforeend','<style id="th25css">'+css+'</style>');
 })();
 
 }
