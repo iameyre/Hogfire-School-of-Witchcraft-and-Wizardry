@@ -8052,7 +8052,8 @@ const devReset=()=>{const G2=id=>document.getElementById(id);try{const f=G2('if6
 window.lunDevReset=devReset;
 /* 雅雲 2026-12-01：DEV 只放「這次要測的」，舊的清掉 */
 const BT=[
- ['1 藥店打工收據：雅雲的幹話（每次隨機一句）',()=>{home();window.__rcptJob={cust:'文英'};window.lunRInvoice([['勇氣藥水',35]],35)}]
+ ['1 設定（資訊列右邊 ⚙）：介面風格 A 星夜紫金／B 羊皮紙古書',()=>{home();setTimeout(()=>window.lunSettingsOpen(),500)}],
+ ['2 藥店打工收據：剩三句雅雲幹話',()=>{home();window.__rcptJob={cust:'文英'};window.lunRInvoice([['勇氣藥水',35]],35)}]
 ];
 const L=G('dv60');BT.forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{L.classList.remove('on');devReset();setTimeout(devReset,850);setTimeout(()=>{try{f()}catch(e){console.error(e);try{rToast('失敗：'+e.message)}catch(x){}}},1150)};L.appendChild(b)});
 G('dv60t').onclick=()=>L.classList.toggle('on');
@@ -8968,7 +8969,7 @@ const K=4;
 const paint=(g,pal,rows,ox,oy)=>{rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const ch=r[x];if(ch==='.')continue;const c=pal[ch];if(!c)continue;g.fillStyle=c;g.fillRect((ox+x)*K,(oy+y)*K,K,K)}})};
 const txt=(g,s,x,y,sz,col,al)=>{g.font=Math.round(sz*K)+'px DotGothic16,sans-serif';g.textBaseline='top';g.fillStyle=col;g.textAlign=al||'left';g.fillText(s,x*K,y*K)};
 const nextHour=ts=>{const d=new Date((ts||Date.now())+36e5);return String(d.getHours()).padStart(2,'0')+':00'};
-/* 雅雲 2026-12-01：收據上是雅雲的幹話（不要「別再算錯錢了」）*/const YUN=['雅雲說：兄弟會背叛你，數學不會，數學不會就是不會。','雅雲說：顧客永遠是對的，但我是老闆。','雅雲說：努力不一定會成功，但不努力一定很輕鬆。','雅雲說：我不是在罵你，我是在描述你。','雅雲說：錢不是萬能的，但沒有錢，我會很生氣。','雅雲說：今天不想上班，明天也是。','雅雲說：人生就像藥水，喝錯了就是喝錯了。'];
+/* 雅雲 2026-12-01：收據上是雅雲的幹話（不要「別再算錯錢了」）*/const YUN=['雅雲說：兄弟會背叛你，數學不會，數學不會就是不會。','雅雲說：努力不一定會成功，但不努力一定很輕鬆。','雅雲說：今天不想上班，明天也是。'];
 const render=(iv,kind,job)=>{const J=RC()[kind];const W=J.w||112;const items=iv.items||[];
  const n=kind==='job'?2:Math.max(1,items.length)+1;const H=J.top.length+n*J.mid.length+J.bottom.length;
  const c=document.createElement('canvas');c.width=W*K;c.height=H*K;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
@@ -9000,6 +9001,39 @@ const start=()=>{const P0=G('rpP');if(!P0)return false;new MutationObserver(fix)
    const on=document.querySelector('#rprint.on');(J.anim||[]).forEach(a=>{const fr=a.frames[on?Math.floor(t/150)%a.frames.length:0];if(fr)S3(fr,a.x,a.y)});requestAnimationFrame(draw)};requestAnimationFrame(draw)}
  return true};
 if(!start()){const iv=setInterval(()=>{if(start())clearInterval(iv)},500)}
+})();
+
+/* ===== 雅雲 2026-12-01：介面風格 A（星夜紫金）／B（羊皮紙古書）讓玩家自己選，放在「設定」裡 =====
+   存 p.uiTheme='A'|'B'。正式版等 Antigravity 的 ui_kit_A／ui_kit_B；現在 B 先用顏色換（主畫面磚、資訊列、提示框、小提示）。 */
+(()=>{
+const G=id=>document.getElementById(id);
+document.head.insertAdjacentHTML('beforeend',`<style id="th66css">
+#hb66 .set66{flex:0 0 auto;align-self:flex-start;width:34px;height:34px;border:2px solid #ffe9a8;background:#140a2cee;color:#ffe9a8;font:400 18px DotGothic16,sans-serif;line-height:1;padding:0;border-radius:0;box-shadow:2px 2px 0 #000a;cursor:pointer}
+.th66 h3{margin:0 0 10px}
+.th66 .opt{display:flex;gap:10px;align-items:center;width:100%;margin:8px 0;padding:10px;border:3px solid #5a4a8a;background:#1d0f3a;color:#efe9ff;font:400 15px DotGothic16,sans-serif;text-align:left;border-radius:0;cursor:pointer}
+.th66 .opt.on{border-color:#ffe9a8;box-shadow:0 0 0 2px #b3182f}
+.th66 .sw{flex:0 0 auto;width:54px;height:34px;border:2px solid #2a1620;display:flex}
+.th66 .sw i{flex:1}
+.th66 .opt small{display:block;font-size:12px;color:#bfb0e8;margin-top:2px}
+/* ---- 方向 B：羊皮紙古書（先用顏色版，正式零件之後換） ---- */
+body.thB #rhome .hm33 button{background:linear-gradient(180deg,#f4e6c4,#e6d2a4)!important;color:#3a2418!important;border-color:#8a5a2a!important;box-shadow:3px 3px 0 #3a2418aa!important}
+body.thB #rhome .hm33 button small{color:#6a4a2a!important}
+body.thB #hb66 #inf66,body.thB #hb66 .rhpl b,body.thB #hb66 .rhloc,body.thB #hb66 .set66{background:#f4e6c4!important;border-color:#8a5a2a!important;color:#3a2418!important}
+body.thB #hb66 #inf66 i{color:#8a6a4a!important}body.thB #hb66 #inf66 b{color:#4a2a14!important}body.thB #hb66 #inf66 .st b{color:#5a3a9a!important}
+body.thB #tp55 .bx,body.thB #gd55 .bx{background:#f4e6c4!important;color:#3a2418!important;border-color:#8a5a2a!important}
+body.thB #tp55 .bx p,body.thB #gd55 .bx p{color:#3a2418!important}body.thB #tp55 h3,body.thB #gd55 h3{color:#7a2a1a!important}
+body.thB #rtoast{background:linear-gradient(180deg,#f4e6c4,#e6d2a4)!important;color:#3a2418!important;border-color:#8a5a2a!important;box-shadow:0 0 0 3px #4a2a14,0 6px 18px #000a!important}
+body.thB #rtoast b{color:#7a2a1a!important}
+</style>`);
+const cur=()=>{try{return (P()&&P().uiTheme)||'A'}catch(e){return 'A'}};
+const apply=()=>document.body.classList.toggle('thB',cur()==='B');
+window.lunTheme=t=>{const p=P();if(!p)return;p.uiTheme=t;try{save()}catch(e){}apply()};
+const open=()=>{const t=cur();const o=(k,n,d,c)=>'<button class="opt'+(t===k?' on':'')+'" data-th="'+k+'"><span class="sw">'+c.map(x=>'<i style="background:'+x+'"></i>').join('')+'</span><span>'+n+'<small>'+d+'</small></span></button>';
+ try{window.lunPanel.open('<div class="th66"><h3>設定</h3><div class="co">介面風格（隨時可以換）</div>'+o('A','A　星夜紫金','深紫藍底＋金色魔紋，夜晚的魔法感',['#140a2c','#2a1650','#ffe9a8'])+o('B','B　羊皮紙古書','羊皮紙＋胡桃木＋黃銅，像巫師課本',['#f4e6c4','#8a5a2a','#3a2418'])+'</div><button class="cl" id="th66x">關閉</button>');
+  document.querySelectorAll('.th66 .opt').forEach(b=>b.onclick=()=>{window.lunTheme(b.dataset.th);document.querySelectorAll('.th66 .opt').forEach(x=>x.classList.toggle('on',x===b));try{A.tone(880,.05,'square',.03)}catch(e){}});
+  G('th66x').onclick=()=>{window.lunPanel.close();try{rHome()}catch(e){}}}catch(e){console.error(e)}};
+window.lunSettingsOpen=open;
+setInterval(()=>{try{apply();const bar=G('hb66');if(bar&&!bar.querySelector('.set66')){const b=document.createElement('button');b.className='set66';b.type='button';b.title='設定';b.setAttribute('aria-label','設定');b.textContent='⚙';b.onclick=open;bar.appendChild(b)}}catch(e){}},600);
 })();
 
 /* ===== rpg25 卡池對話的模組（2026-11-28）：星願噴泉 =====
