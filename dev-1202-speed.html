@@ -9199,6 +9199,9 @@ window.lunCardArt=(face,p,rankN)=>{const J=SC().student_card;if(!J||!J.cards)ret
  [['姓名',p.name||'倫',15],['學院',HN[h]||'',11],['位階',rankN||'',11],['學號','No.'+((p.card&&p.card.no)||'1220'),11]].map(([k,v,fz])=>'<span style="position:absolute;'+pos(S[k]||[50,22])+'transform:translateY(-55%);font-size:'+fz+'px;letter-spacing:.08em;white-space:nowrap">'+v+'</span>').join('')+'</div>'};
 })();
 
+/* 卡池對話提醒：短片被別的畫面蓋過時，#if62n 的「點一下畫面繼續」不要殘留 */
+document.head.insertAdjacentHTML('beforeend','<style>#if62:not(.on) #if62n{visibility:hidden!important}</style>');
+
 /* ===== rpg25 卡池對話的模組（2026-11-28）：星願噴泉 =====
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
    抽卡頁左上角「‹ 回主畫面」：呼叫 rHome()。主畫面（#s-main.rh）時自動藏起來，抽卡中（kbusy）按了 rHome 自己會擋。
@@ -9895,11 +9898,13 @@ ${p} .kmb{${bi(th,'btn',true,true)};color:${T.main}!important}${p} .kmb small{co
 ${p} .kmb.on{${bi(th,'btnMain',true,true)};color:${T.onMain}!important;opacity:1!important}${p} .kmb.on small{color:${T.onMain}!important}
 ${p} .kmb:disabled,${p} .kmb[data-lk]{${bi(th,'btnOff',true,true)};color:${T.sub}!important}
 ${p} #kgo{${bi(th,'btnMain')};color:${T.onMain}!important}
-${p} #fo25s1 b,${p} #fo25s2 b{${bi(th,'chip')};color:${T.main}!important}
+${p} #lunGBack{padding:2px 10px 2px 6px!important}${p} #kskip{padding:2px 10px!important}
+${p} .kmb:not(.on):not(:disabled){opacity:.85!important}
 `;
  if(th==='B')css+=`${p} #fo25s1,${p} #fo25s2,${p} #kcap,${p} .fo25st{color:#f2e2c0!important}\n`;
 });
 const back=ic('返回');
+if(back){const gb=document.getElementById('lunGBack');if(gb&&/^‹/.test(gb.textContent))gb.textContent=gb.textContent.replace(/^‹\s*/,'')}
 if(back)css+=`#s-main.g25 #lunGBack{display:inline-flex;align-items:center;gap:4px}#s-main.g25 #lunGBack::before{content:'';width:18px;height:18px;flex:none;background:url(${back}) center/18px 18px no-repeat;image-rendering:pixelated}\n`;
 const star=ic('星塵');
 if(star)css+=`#s-main.g25 #fo25w::before{content:'';align-self:center;width:14px;height:14px;flex:none;background:url(${star}) center/14px 14px no-repeat;image-rendering:pixelated}\n`;
