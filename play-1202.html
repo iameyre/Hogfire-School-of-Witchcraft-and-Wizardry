@@ -4620,7 +4620,7 @@ const fit=()=>{const bh=Math.min(270,Math.max(220,Math.round(innerHeight*.32)));
 const sfx=(f,d,ty='sine',v=.04,dl=0)=>{try{A.tone(f,d,ty,v,dl)}catch(e){}};
 const showMenu=()=>{cur=null;clearInterval(tmr);$$('dkT').textContent='黑魔法教學課';$$('dkBox').style.display='none';$$('dkCh').style.display='none';$$('dkGst').style.display='none';$$('dkMenu').style.display='flex';$$('dkHint').style.display='block';
  const dk=learned();$$('dkMenu').innerHTML=LESSONS.map((L,i)=>`<button class="dkc${dk[L.id]?' done':''}${L.guest?' g':''}" data-i="${i}"><span class="no">${i+1}</span><span><b>${(L.need&&!L.need())?'？？？':L.n}</b><small>${(L.need&&!L.need())?'<em style="font-style:normal;border:1px solid #b070ff;color:#d8b0ff;padding:0 4px;margin-right:6px">不赦咒</em>鼠內普？？？':L.t+'　'+L.d}</small></span><span class="st">${dk[L.id]?'已學會':'上課'}</span></button>`).join('')};
-const typeLine=(who,text,after)=>{$$('dkW').textContent=who;const tx=$$('dkTx');tx.textContent='';const sa=document.createElement('span'),sb=document.createElement('span');sb.style.visibility='hidden';const ta=document.createTextNode(''),tb=document.createTextNode(text);sa.appendChild(ta);sb.appendChild(tb);tx.appendChild(sa);tx.appendChild(sb);
+const typeLine=(who,text,after)=>{try{window.lunMeetName&&window.lunMeetName(who);text=window.lunMask?window.lunMask(text):text}catch(e){}$$('dkW').textContent=who;const tx=$$('dkTx');tx.textContent='';const sa=document.createElement('span'),sb=document.createElement('span');sb.style.visibility='hidden';const ta=document.createTextNode(''),tb=document.createTextNode(text);sa.appendChild(ta);sb.appendChild(tb);tx.appendChild(sa);tx.appendChild(sb);
  cur.ta=ta;cur.tb=tb;cur.full=text;cur.after=after;$$('dkNx').style.display='none';$$('dkQ').style.display='none';let i=0;clearInterval(tmr);typing=1;
  tmr=setInterval(()=>{i++;ta.data=text.slice(0,i);tb.data=text.slice(i);if(i%4===1)sfx(900+Math.random()*60,.025,'square',.01);if(i>=text.length){clearInterval(tmr);typing=0;$$('dkNx').style.display='block'}},45)};
 const hl=k=>{$$('dkN').classList.toggle('sp',k==='n');$$('dkG').classList.toggle('sp',k==='g');$$('dkL').classList.toggle('sp',k==='l')};
@@ -5578,12 +5578,12 @@ const draw=ts=>{const t=ts/1000;g.fillStyle='#05030a';g.fillRect(0,0,LW,LH);if(!
 let busy=false,tmr=0,typing=false,fullTx='',tapRes=null,cta=null,ctb=null,on=false,raf=0;
 const putCv=(c,im)=>{if(!im){c.width=1;c.height=1;return}c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);x.drawImage(im,0,0)};
 const RELK={g:'lzx',a:'alu',p:'peng',d:'dog',f:'fang',s:'shu',y:'yun',w:'tom',v:'vol',m:'mom',k:'dad'};
-const say1=(who,text)=>new Promise(res=>{try{RELK[who]&&window.lunRelMeet&&window.lunRelMeet(RELK[who])}catch(e){}$$('scB').classList.remove('q');$$('scQ').style.display='none';$$('scW').textContent=(who==='S'&&(()=>{try{const p=P();return !!(p&&p.rel&&p.rel.shu)}catch(e){return false}})())?'鼠內普':(WHO[who]||'');putCv($$('scPt'),who==='x'?null:portrait(who));$$('scPt').parentElement.style.cssText+=';justify-content:'+(who==='l'?'flex-end':'flex-start')+';padding:0 14px';$$('scX').style.display='none';
+const say1=(who,text)=>new Promise(res=>{try{RELK[who]&&window.lunRelMeet&&window.lunRelMeet(RELK[who])}catch(e){}try{text=window.lunMask?window.lunMask(text):text}catch(e){}$$('scB').classList.remove('q');$$('scQ').style.display='none';$$('scW').textContent=(who==='S'&&(()=>{try{const p=P();return !!(p&&p.rel&&p.rel.shu)}catch(e){return false}})())?'鼠內普':(WHO[who]||'');putCv($$('scPt'),who==='x'?null:portrait(who));$$('scPt').parentElement.style.cssText+=';justify-content:'+(who==='l'?'flex-end':'flex-start')+';padding:0 14px';$$('scX').style.display='none';
  fullTx=text;let i=0;typing=true;clearInterval(tmr);
  const T=$$('scT');T.textContent='';cta=document.createTextNode('');ctb=document.createTextNode(text);const sp=document.createElement('span');sp.style.color='transparent';sp.appendChild(ctb);T.append(cta,sp);
  tmr=setInterval(()=>{i++;cta.data=text.slice(0,i);ctb.data=text.slice(i);if(i%4===1)sfx(900+Math.random()*60,.02,'square',.008);if(i>=text.length){clearInterval(tmr);typing=false;$$('scX').style.display='block'}},45);
  tapRes=()=>{if(typing){clearInterval(tmr);typing=false;cta.data=fullTx;ctb.data='';$$('scX').style.display='block';return}tapRes=null;res()}});
-const ask1=(who,text,opts,ans,hint)=>new Promise(res=>{$$('scB').classList.add('q');$$('scW').textContent=(who==='S'&&(()=>{try{const p=P();return !!(p&&p.rel&&p.rel.shu)}catch(e){return false}})())?'鼠內普':(WHO[who]||'');putCv($$('scPt'),who==='x'?null:portrait(who));$$('scPt').parentElement.style.cssText+=';justify-content:'+(who==='l'?'flex-end':'flex-start')+';padding:0 14px';$$('scX').style.display='none';clearInterval(tmr);typing=false;tapRes=null;
+const ask1=(who,text,opts,ans,hint)=>new Promise(res=>{try{RELK[who]&&window.lunRelMeet&&window.lunRelMeet(RELK[who])}catch(e){}try{text=window.lunMask?window.lunMask(text):text}catch(e){}$$('scB').classList.add('q');$$('scW').textContent=(who==='S'&&(()=>{try{const p=P();return !!(p&&p.rel&&p.rel.shu)}catch(e){return false}})())?'鼠內普':(WHO[who]||'');putCv($$('scPt'),who==='x'?null:portrait(who));$$('scPt').parentElement.style.cssText+=';justify-content:'+(who==='l'?'flex-end':'flex-start')+';padding:0 14px';$$('scX').style.display='none';clearInterval(tmr);typing=false;tapRes=null;
  $$('scT').textContent=text;const q=$$('scQ');q.innerHTML=opts.map((t,i)=>`<button data-a="${i}">${t}</button>`).join('');q.style.display='flex';
  q.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=+b.dataset.a;if(ans<0||a===ans){sfx(880,.1,'sine',.05);sfx(1320,.15,'sine',.05,.08);q.style.display='none';q.onclick=null;$$('scB').classList.remove('q');res(a)}else{sfx(180,.2,'sawtooth',.04);b.classList.add('bad');b.disabled=true;$$('scT').textContent=hint||'再想一下。'}}});
 $$('scB').addEventListener('click',e=>{if(e.target.closest('button'))return;tapRes&&tapRes()});
@@ -6615,7 +6615,7 @@ body.insertBefore(box,body.firstChild);
 /* 「繼續劇情」按鈕上顯示下一章 */
 const NEXT=[['序章　分類帽',()=>{const p=P();return !!(p&&p.hog&&p.hog.house)}],['第 1 章　斜角巷',()=>{const r=rm();return !!(r&&r.own&&r.own.broom)}],['第 2 章　黑魔法課',()=>window.lunDev28.done(11)],['第 3 章　夜間實習',()=>!!(P().ch2&&P().ch2.done)],['第 4 章　領養生物課',()=>window.lunDev28&&window.lunDev28.done(3)],['第 5 章　魔藥課',()=>!!(P().ch4&&P().ch4.done)],['第 6 章　守護神課',()=>window.lunDev28.done(5)],['第 7 章　學院盃',()=>window.lunDev28.done(6)],['第 8 章　吃倫之夜',()=>window.lunDev28.done(9)],['第 9 章　雪夜舞會',()=>window.lunDev28.done(10)],['第 10 章　日記',()=>window.lunDev28.done(7)],['第 11 章　家長日',()=>window.lunDev28.done(12)],['第 12 章　佛達魔的戰帖',()=>window.lunDev28.done(13)],['終極試煉',()=>window.lunDev28.done(8)]];
 const updFo=()=>{try{const I=window.lunRankInfo,i=I?I.names.indexOf(window.lunRankName?window.lunRankName():''):-1,b=document.querySelector('.hm33 [data-r="fount"]');if(b){const lk=i<3;b.style.opacity=lk?'.5':'1';b.innerHTML=lk?'星願噴泉<br><small>（織法者開放）</small>':'星願噴泉'}const c=document.querySelector('.hm33 [data-r="cards"]');if(c){const lk=i<3;c.style.opacity=lk?'.5':'1';const h=lk?'魔法卡冊<br><small>（織法者開放）</small>':'魔法卡冊';if(c.innerHTML!==h)c.innerHTML=h}}catch(e){}};
-const updGo=()=>{updFo();try{if(!P())return;const n=NEXT.find(x=>{try{return !x[1]()}catch(e){return true}});const b=document.getElementById('hmGo33');if(b){if(b.textContent!=='事件簿')b.textContent='事件簿';let av=[];try{av=window.lunEvAvail?window.lunEvAvail():[]}catch(e){}b.title=av.length?'有新的事件':'事件簿';b.classList.toggle('blink33',av.length>0)}}catch(e){}};
+const updGo=()=>{updFo();try{if(!P())return;const n=NEXT.find(x=>{try{return !x[1]()}catch(e){return true}});const b=document.getElementById('hmGo33');if(b){if(b.textContent!=='章節')b.textContent='章節';let av=[];try{av=window.lunEvAvail?window.lunEvAvail():[]}catch(e){}b.title=av.length?'有新的事件':'事件簿';b.classList.toggle('blink33',av.length>0)}}catch(e){}};
 /* 雅雲 2026-11-30：劇情還沒解完，紅色大按鈕閃爍引導 */
 document.head.insertAdjacentHTML('beforeend','<style>#hmGo33.blink33{animation:bk33 1.1s ease-in-out infinite}@keyframes bk33{0%,100%{filter:brightness(1);box-shadow:0 0 0 0 #ffd56a00}50%{filter:brightness(1.5);box-shadow:0 0 14px 4px #ffd56acc}}</style>');setInterval(()=>{try{updGo()}catch(e){}},2000);
 window.lunHomeRefresh=updGo;updGo();{const h=document.getElementById('rhome');if(h)new MutationObserver(updGo).observe(h,{attributes:true,attributeFilter:['class']})}
@@ -7705,7 +7705,7 @@ const CHS=[
 const busy='#mg64.on,#sc28.on,#fr26.on,#al19.on,#pt27.on,#rhog.on,#cd51.on,#rw28.on';
 setInterval(()=>{try{const p=P();if(!p||document.querySelector(busy))return;p.starPaid=p.starPaid||{};let got=0,names=[];
  CHS.forEach(([n,f,v])=>{if(p.starPaid[n])return;let ok=false;try{ok=f()}catch(e){}if(ok){p.starPaid[n]=1;p.wallet=(p.wallet||0)+v;got+=v;names.push(n)}});
- if(got){save();try{updWallet&&updWallet()}catch(e){}try{rToast('事件完成：星塵 +'+got)}catch(e){}}}catch(e){}},1500);
+ if(got){save();try{updWallet&&updWallet()}catch(e){}try{rToast('完成：星塵 +'+got)}catch(e){}}}catch(e){}},1500);
 })();
 
 /* ===== v54.0 全遊戲統一成小格子畫風（雅雲 2026-11-29 複審：「OK 全用 B，其他你看著辦，總之要有一致性」）=====
@@ -9752,7 +9752,7 @@ document.head.insertAdjacentHTML('beforeend','<style>#tt67{position:fixed;right:
 document.body.insertAdjacentHTML('beforeend','<div id="tt67"></div>');
 let showing=false;
 setInterval(()=>{if(showing)return;const q=window.__tq67||[];if(!q.length)return;if(document.querySelector('#ch67.on,#if62.on,#cd51.on,#rhog.on,#go66'))return;
- const [n,r,f]=q.shift();const e=document.getElementById('tt67');e.innerHTML='<b style="color:'+(RC[r]||'#ffd56a')+';font-weight:400">✦ 獲得稱號：'+n+'</b><small>'+(f||'')+'</small>';e.classList.add('on');showing=true;
+ const [n,r,f]=q.shift();const e=document.getElementById('tt67');e.innerHTML='<b style="color:'+(RC[r]||'#ffd56a')+';font-weight:400">獲得稱號：'+n+'</b><small>'+(f||'')+'</small>';e.classList.add('on');showing=true;
  try{A.tone(880,.1,'sine',.04);A.tone(1320,.18,'sine',.04,.09)}catch(x){}
  setTimeout(()=>{e.classList.remove('on');setTimeout(()=>showing=false,500)},3800)},700);
 })();
@@ -9801,11 +9801,11 @@ const logSync=()=>{const p=P0();if(!p)return;const L=p.evLog68=p.evLog68||[];let
 const avail0=()=>{const p=P0();if(!p||!isDone('e01'))return [];logSync();
  const out=[];const nm=MAIN.find(id=>!isDone(id));if(nm)out.push(nm);else if(!isDone('e19'))out.push('e19');
  const un=new Set();ORDER.forEach(id=>{if(!isDone(id))return;const e=EV[id];if(!e||!e.next)return;const an=answer(id);if(an==null)return;(e.next[an]||[]).forEach(n=>{if(SIDE.includes(n))un.add(n)})});
- SIDE.forEach(id=>{if(un.has(id)&&!isDone(id))out.push(id)});return out};
+ /* 雅雲 12/02 選 2＋3：番外先拿掉 */return out};
 /* 雅雲 12/01 驗收 #3：已經冒出來、還沒去的事件不會被別的選擇蓋掉（p.off68） */
 const avail=()=>avail0();/* 12/02：主線支線模式不需要 off68 */
 window.lunAvadOpen=()=>isDone('e07')||avail0().includes('e07');
-window.lunEvAvail=avail;
+window.lunEvAvail=avail;window.lunEvDone68=isDone;window.lunHook68=HOOK;
 /* 跑事件 */
 const enter=n=>{try{window.lunDev28.enter(n)}catch(e){console.error(e)}};
 const RUN={e02:()=>window.lunAlleyOpen&&window.lunAlleyOpen(),e10:()=>enter(3),e03:()=>enter(11),e04:()=>window.lunPotionOpen&&window.lunPotionOpen(),e05:()=>enter(6),
@@ -9922,7 +9922,7 @@ const NEWCH={e06:14,e09:15,e14:16,e15:17};
 window.lunEv68New=NEWCH;
 /* ---------- 通關視窗：不寫「第 X 章」，改事件名稱 ---------- */
 const CH2EV={1:'e02',2:'e11',3:'e10',4:'e04',5:'e16',6:'e05',7:'e18',8:'e19',9:'e17',10:'e12',11:'e03',12:'e13',14:'e06',15:'e09',16:'e14',17:'e15'};
-window.lunChLabel=n=>n===8?'終極試煉':(EV[CH2EV[n]]?EV[CH2EV[n]].t:'事件');
+window.lunChLabel=n=>n===8?'終章':((window.lunChName69&&CH2EV[n]&&window.lunChName69(CH2EV[n]))||(EV[CH2EV[n]]?EV[CH2EV[n]].t:'事件'));
 const LIT={'第 1 章':'e02','第 2 章':'e11','第 4 章':'e04'};
 setInterval(()=>{try{document.querySelectorAll('h2,h3').forEach(h=>{const m=h.textContent.match(/^(第 \d+ 章)　通關！$/);if(m){const e=EV[LIT[m[1]]];h.textContent=(e?e.t:'事件')+'　完成！'}else if(/　通關！$/.test(h.textContent)&&!/^終極試煉/.test(h.textContent)&&!/^第/.test(h.textContent))h.textContent=h.textContent.replace(/　通關！$/,'　完成！')})}catch(e){}},300);
 /* 日記＝天文塔合併：日記做完，天文塔也算完成 */
@@ -9950,6 +9950,7 @@ const EV2CH={e05:6,e06:14,e09:15,e12:10,e13:12,e14:16,e15:17,e16:5,e17:9,e18:7};
 const CMAP2={e01:'c01',e02:'c02',e07:'c03',e11:'c04',e10:'c05',e04:'c06',e16:'c07',e17:'c08',e18:'c09',e13:'c10'};
 const fastDone=id=>{const p=P0();if(!p)return;if(SKIP[id])SKIP[id](p);const n=EV2CH[id];if(n){p['ch'+n]=Object.assign(p['ch'+n]||{},{done:1});try{CH&&CH[n]&&CH[n].reward&&CH[n].reward()}catch(e){}}
  p.seen68=p.seen68||{};p.seen68[id]=1;sv();const c=CMAP2[id]||id;Promise.resolve(window.lunChoice?window.lunChoice(c):0).then(()=>{try{rHome()}catch(e){}})};
+window.lunFastDone68=id=>fastDone(id);/* 測試用：直接完成一章（含最後選擇） */
 {const run0=window.lunEvRun;window.lunEvRun=id=>{const p=P0();if(!p||id==='e19'||!(p.ng67>=1)||!(p.seen68&&p.seen68[id])){
   if(NEWCH[id]){window.__ev68=true;setTimeout(()=>window.__ev68=false,1500);try{window.lunDev28.enter(NEWCH[id])}catch(e){}return}return run0(id)}
  const o=G('ch67'),w=o.querySelector('.w'),q=o.querySelector('.q'),op=o.querySelector('.op');o.classList.add('on');o.onclick=null;w.textContent=(EV[id]||{}).t||'';q.textContent='這個事件之前看過了。';op.style.display='';op.innerHTML='';
@@ -9959,8 +9960,8 @@ const fastDone=id=>{const p=P0();if(!p)return;if(SKIP[id])SKIP[id](p);const n=EV
 
 /* ===== 雅雲 2026-12-01：畫面上任何地方都不要再出現「章節」概念（舊主檔、舊模組的字也一起換） ===== */
 (()=>{
-const RULES=[[/第\s*\d+\s*章[\s　]*通關！/g,'完成！'],[/先完成第\s*\d+\s*章[：:]?\s*/g,'先完成：'],[/通過第\s*\d+\s*章[：:]?\s*/g,'完成：'],[/（第\s*\d+\s*章）/g,''],[/第\s*\d+\s*章[：:\s　]*/g,''],[/全部章節/g,'全部事件'],[/章節總覽/g,'事件簿'],[/章節/g,'事件'],[/下一章/g,'下一個事件'],[/這一章/g,'這個事件'],[/本章/g,'這個事件'],[/麻瓜小鎮/g,'麻瓜小鎮']];
-const BAD=/第\s*\d+\s*章|章節|下一章|這一章|本章|麻瓜小鎮/;
+const RULES=[[/第\s*\d+\s*章[\s　]*通關！/g,'完成！'],[/先完成第\s*\d+\s*章[：:]?\s*/g,'先完成：'],[/通過第\s*\d+\s*章[：:]?\s*/g,'完成：'],[/（第\s*\d+\s*章）/g,''],[/第\s*\d+\s*章[：:\s　]*/g,''],[/麻瓜小鎮/g,'麻瓜小鎮']];
+const BAD=/第\s*\d+\s*章|麻瓜小鎮/;/* 12/02 改回章節：只換舊的數字章號 */
 const fix=t=>{let s=t;for(const [re,to] of RULES)s=s.replace(re,to);return s};
 const skip=n=>{const p=n.parentElement;return !p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)||p.closest('#dv60,#dvb60')};
 const walk=root=>{const it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=it.nextNode())){if(BAD.test(n.data)&&!skip(n)){const v=fix(n.data);if(v!==n.data)n.data=v}}};
@@ -9976,6 +9977,126 @@ setInterval(()=>{try{const p=P();if(!p||!(p.ch4&&p.ch4.done))return;const h=docu
 
 /* 測試用：拿目前存檔（無頭測試、驗收用） */
 window.lunP68=()=>{try{return P()}catch(e){return null}};window.lunSave68=()=>{try{save()}catch(e){}};
+
+/* ===== rpg69：章節模式＋人名沒遇到前一律 ？？？（雅雲 2026-12-02 選提案 2＋3）=====
+   · 主線照章節一章一章走（rpg68 的 MAIN），番外先拿掉（rpg68 avail 不再給支線）。
+   · 主畫面資訊列下面：章節牌「第三章　黑魔法速成課」＋13 格進度＋大金鈕「繼續第三章」（取代左上角泡泡）。
+   · 「事件簿」改回「章節」目錄：做完寫章名、現在這章發亮、還沒到的 ？？？。
+   · 每章出發前一張全螢幕章節卡；做完回主畫面一張「第 N 章　完成！」＋下一章含蓄預告。
+   · 人名：倫還沒遇到（p.rel 沒有）的人，畫面上的名字一律換成 ？？？；說話者名牌出現＝遇到。
+   · 章號用國字（第三章），避開 rpg68 舊「第 N 章」數字過濾。不用 emoji。 */
+(()=>{
+const G=id=>document.getElementById(id);
+const P0=()=>{try{return P()}catch(e){return null}};
+const sv=()=>{try{save()}catch(e){}};
+const MAIN=(window.lunMain68||['e01','e02','e10','e03','e11','e04','e16','e05','e12','e13','e17','e18']).concat(['e19']);
+const CN=['序章','第一章','第二章','第三章','第四章','第五章','第六章','第七章','第八章','第九章','第十章','第十一章','終章'];
+const NM={e01:'錄取信與分類帽',e02:'斜角巷',e10:'孵小狐狸',e03:'黑魔法速成課',e11:'迷途森林',e04:'魔藥課',e16:'守護神課',e05:'學院盃',e12:'雪夜舞會',e13:'家長日',e17:'吃倫之夜',e18:'日記與天文塔',e19:'12/20 終極試煉'};
+window.lunChName69=id=>{const i=MAIN.indexOf(id);return i<0?'':CN[i]+'　'+NM[id]};
+const done=id=>{try{return !!(window.lunEvDone68&&window.lunEvDone68(id))}catch(e){return false}};
+const hook=id=>(window.lunHook68&&window.lunHook68[id])||'';
+const nextId=()=>MAIN.find(id=>!done(id))||null;
+const nDone=()=>MAIN.filter(done).length;
+const homeOn=()=>{const h=G('rhome');return !!(h&&h.classList.contains('on'))};
+const busy=()=>!!document.querySelector('#cd51.on,#ch67.on,#if62.on,#mg64.on,#sp20.on,#sc28.on,#rprint.on,#tp55.on,#sp32.on,#rhog.on,#go66,#gd55.on,#eb68.on,.rpop.on,#shop21.on,#dk22.on,#fr26.on,#pt27.on,#az61.on,#cc69.on,#rl35.on');
+
+document.head.insertAdjacentHTML('beforeend',`<style id="rpg69css">
+#ev68{display:none!important}
+#cp69{max-width:480px;margin:8px auto 4px;padding:0 10px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;font-family:DotGothic16,sans-serif}
+#cp69 .pl{display:flex;align-items:baseline;gap:10px;border:2px solid #ffd56a;background:#2a1a55;padding:6px 12px;color:#fff0b8}
+#cp69 .pl b{font-weight:400;color:#ffd56a;font-size:14px;letter-spacing:.12em;flex:0 0 auto}
+#cp69 .pl span{font-size:16px;letter-spacing:.06em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cp69 .dt{display:flex;gap:3px}
+#cp69 .dt i{flex:1;height:6px;background:#3a2c6a}
+#cp69 .dt i.d{background:#7fd8a8}#cp69 .dt i.c{background:#ffd56a;animation:cp69b 1.4s ease-in-out infinite}
+@keyframes cp69b{50%{opacity:.45}}
+#cp69 .go{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border:3px solid #ffd56a;background:linear-gradient(#ffe9a8,#e0b25a);color:#3a2410;padding:9px 10px;font:400 17px DotGothic16,sans-serif;letter-spacing:.1em;box-shadow:0 0 0 2px #3a2410}
+#cp69 .go small{display:block;font-size:12px;letter-spacing:.02em;color:#6a4a20;margin-top:2px}
+#cp69 .go:active{transform:translate(1px,1px)}
+#cp69 .go:focus-visible{outline:2px solid #fff;outline-offset:2px}
+body.thB #cp69 .pl{background:#f4e6c4;color:#3a2418;border-color:#8a5a2a}body.thB #cp69 .pl b{color:#8a4a10}
+#cc69{position:fixed;inset:0;z-index:99996;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;background:radial-gradient(circle at 50% 40%,#2b1a55,#0a0518 72%);font-family:DotGothic16,sans-serif;color:#efe9ff;padding:0 24px;box-sizing:border-box}
+#cc69.on{display:flex;animation:cc69in .5s ease-out}
+@keyframes cc69in{from{opacity:0}to{opacity:1}}
+#cc69 .k{color:#a898d0;font-size:13px;letter-spacing:.35em;padding-left:.35em}
+#cc69 .t{color:#ffd56a;font-size:clamp(30px,9vw,44px);letter-spacing:.14em;padding-left:.14em;text-shadow:0 0 18px #ffd56a66}
+#cc69 .s{font-size:17px;letter-spacing:.1em}
+#cc69 hr{width:min(60vw,240px);border:0;border-top:1px solid #5a4a8a;margin:6px 0}
+#cc69 .n{color:#cfc4ee;font-size:14px;line-height:1.7}
+#cc69 .tap{position:absolute;bottom:calc(var(--sb,0px) + 28px);left:0;right:0;font-size:12px;color:#a898d0;letter-spacing:.2em}
+@media (prefers-reduced-motion:reduce){#cc69.on,#cp69 .dt i.c{animation:none}}
+#bk69 .ui66dlg{width:min(94vw,440px);max-height:86vh;overflow:auto;background:#140a2cf6;border:2px solid #ffe9a8;color:#efe9ff;padding:16px;box-sizing:border-box;font-family:DotGothic16,sans-serif}
+#bk69 h2{margin:0 0 8px;font-weight:400;font-size:18px;color:#ffd56a;letter-spacing:.2em;text-align:center}
+#bk69 .r{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:baseline;width:100%;padding:7px 9px;margin:3px 0;border-left:4px solid #3a2c6a;background:#ffffff08;font-size:14px;line-height:1.5}
+#bk69 .r em{font-style:normal;font-size:12px;color:#a898d0;flex:0 0 62px}
+#bk69 .r.d{border-color:#7fd8a8}#bk69 .r.d span{color:#bfeed4}
+#bk69 .r.c{border-color:#ffd56a;background:#ffd56a1c;cursor:pointer}#bk69 .r.c span{color:#ffd56a}
+#bk69 .r.c small{display:block;color:#cfc4ee;font-size:12px}
+#bk69 .r.l span{color:#6a6290}
+#bk69 .r.d.rp{cursor:pointer}
+#bk69 .cl{all:unset;display:block;margin:12px auto 0;padding:7px 22px;border:2px solid #ffe9a8;color:#ffe9a8;cursor:pointer;font-size:14px}
+</style>`);
+
+/* ---------- 主畫面：章節牌＋進度＋繼續鈕 ---------- */
+const panel=()=>{const n=nextId();const i=n?MAIN.indexOf(n):MAIN.length;
+ const dots=MAIN.map((id,k)=>'<i class="'+(done(id)?'d':(id===n?'c':''))+'"></i>').join('');
+ const pl=n?'<b>'+CN[i]+'</b><span>'+NM[n]+'</span>':'<b>主線</b><span>全部完成了</span>';
+ const go=n?'<button type="button" class="go" id="cp69go">繼續'+CN[i]+(hook(n)?'<small>'+hook(n)+'</small>':'')+'</button>':'<button type="button" class="go" id="cp69go">打開章節目錄<small>可以回顧走過的章節</small></button>';
+ return '<div class="pl">'+pl+'</div><div class="dt" aria-label="主線進度 '+nDone()+'／'+MAIN.length+'">'+dots+'</div>'+go};
+let lastP='';
+setInterval(()=>{try{const bar=G('hb66');if(!bar||!P0())return;let c=G('cp69');if(!c){c=document.createElement('div');c.id='cp69';bar.after(c)}
+ if(!done('e01')){c.style.display='none';return}c.style.display='';const h=panel();if(h!==lastP){c.innerHTML=h;lastP=h}}catch(e){}},500);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#cp69go');if(!b)return;e.preventDefault();const n=nextId();if(n)window.lunEvRun(n);else book()});
+
+/* ---------- 章節卡 ---------- */
+document.body.insertAdjacentHTML('beforeend','<div id="cc69" role="dialog" aria-live="polite"></div>');
+const card=(k,t,s,n,cb,ms)=>{const o=G('cc69');o.innerHTML='<div class="k">'+k+'</div><div class="t">'+t+'</div><div class="s">'+s+'</div>'+(n?'<hr><div class="n">'+n+'</div>':'')+'<div class="tap">點一下畫面繼續</div>';o.classList.add('on');
+ try{A.tone(523,.12,'sine',.04);A.tone(784,.18,'sine',.04,.1)}catch(e){}
+ let gone=false;const end=()=>{if(gone)return;gone=true;o.classList.remove('on');o.onclick=null;setTimeout(()=>cb&&cb(),200)};setTimeout(()=>{o.onclick=end},400);if(ms)setTimeout(end,ms)};
+const EN=['PROLOGUE','CHAPTER 1','CHAPTER 2','CHAPTER 3','CHAPTER 4','CHAPTER 5','CHAPTER 6','CHAPTER 7','CHAPTER 8','CHAPTER 9','CHAPTER 10','CHAPTER 11','FINAL'];
+const hookRun=()=>{const r0=window.lunEvRun;if(!r0||r0.__69)return;const w=id=>{const i=MAIN.indexOf(id);if(i<1||done(id)){r0(id);return}
+  try{G('eb68')&&G('eb68').classList.remove('on');G('bk69')&&G('bk69').classList.remove('on')}catch(e){}
+  card(EN[i],CN[i],NM[id],'',()=>r0(id),2200)};w.__69=1;window.lunEvRun=w};
+hookRun();setInterval(hookRun,1000);
+/* 做完一章：回主畫面時「第 N 章　完成！」＋下一章預告 */
+setInterval(()=>{try{const p=P0();if(!p||!homeOn()||busy())return;const c=nDone();if(p.cc69==null){p.cc69=c;sv();return}if(c<=p.cc69){if(c<p.cc69){p.cc69=c;sv()}return}
+ const last=MAIN.filter(done).pop();const i=MAIN.indexOf(last);p.cc69=c;sv();const n=nextId();
+ card('COMPLETE',CN[i]+'　完成！',NM[last],n?('下一章：'+CN[MAIN.indexOf(n)]+'<br>'+(hook(n)||'')+'……'):'主線全部完成了。',null,0)}catch(e){}},1200);
+
+/* ---------- 章節目錄（取代事件簿） ---------- */
+document.body.insertAdjacentHTML('beforeend','<div id="bk69" class="rpop" style="position:fixed;inset:0;z-index:9000;background:rgba(6,3,18,.62);display:none;align-items:center;justify-content:center"><div class="ui66dlg" id="bk69b"></div></div>');
+const book=()=>{if(!P0())return;try{leaveHome&&leaveHome();closeSub&&closeSub()}catch(e){}const n=nextId();const rp=window.lunReplayOK&&window.lunReplayOK();
+ const rows=MAIN.map((id,i)=>{if(done(id))return '<button type="button" class="r d'+(rp?' rp':'')+'"'+(rp?' data-r69="'+id+'"':'')+'><em>'+CN[i]+'</em><span>'+NM[id]+'</span></button>';
+  if(id===n)return '<button type="button" class="r c" data-r69="'+id+'"><em>'+CN[i]+'</em><span>'+NM[id]+'　← 現在'+(hook(id)?'<small>'+hook(id)+'</small>':'')+'</span></button>';
+  return '<div class="r l"><em>'+CN[i]+'</em><span>？？？</span></div>'}).join('');
+ G('bk69b').innerHTML='<h2>章節</h2>'+(window.lunReplayNote?window.lunReplayNote():'')+'<div style="font-size:13px;color:#a898d0;margin:0 0 6px">主線進度 '+nDone()+'／'+MAIN.length+'</div>'+rows+'<button type="button" class="cl" id="bk69x">關閉</button>';
+ const o=G('bk69');o.style.display='flex';o.classList.add('on')};
+const closeBk=()=>{const o=G('bk69');o.classList.remove('on');o.style.display='none'};
+G('bk69').addEventListener('click',e=>{const b=e.target.closest('[data-r69]');if(b){closeBk();const id=b.dataset.r69;setTimeout(()=>window.lunEvRun(id),200);return}
+ if(e.target.id==='bk69x'||e.target.id==='bk69'){closeBk();try{rHome()}catch(x){}}});
+window.lunChapterBook69=book;
+const hookBook=()=>{if(window.lunEventBook!==book){window.lunEventBook=book}if(window.lunChaptersOpen!==book){window.lunChaptersOpen=book}};hookBook();setInterval(hookBook,800);
+/* 主畫面按鈕字：章節 */
+setInterval(()=>{try{const b=G('hmGo33');if(b&&b.textContent!=='章節')b.textContent='章節'}catch(e){}},500);
+try{const T=window.lunTIPS&&window.lunTIPS();if(T)T.chap=['章節','主線一章一章往下走。\n主畫面上的「繼續」按鈕可以直接出發，\n走過的章節都記在這裡。']}catch(e){}
+
+/* ---------- 人名：倫還沒遇到的人一律 ？？？ ---------- */
+const NAMES=[['yun','雅雲'],['alu','鄧布嚕多'],['fang','芳教授'],['lzx','李志憲'],['shu','鼠內普'],['peng','天彭星'],['mom','文英'],['dad','金達'],['dog','海狗'],['tom','湯姆瑞英'],['vol','佛達魔']];
+const met=k=>{const p=P0();if(!p)return true;return !!(p.rel&&p.rel[k])};
+const meet=k=>{try{if(!met(k)&&window.lunRelMeet)window.lunRelMeet(k)}catch(e){}};
+const LABEL=new RegExp('^\\s*('+NAMES.map(x=>x[1]).join('|')+')(教授|校長|老師|老闆|店長)?\\s*$');
+const INTRO=new RegExp('(我是|我叫|叫我|本宮是|在下)('+NAMES.map(x=>x[1]).join('|')+')');
+window.lunMeetName=t=>{const m=String(t||'').match(LABEL);if(m){const e=NAMES.find(x=>x[1]===m[1]);if(e)meet(e[0])}};
+window.lunMask=t=>{if(typeof t!=='string'||!P0())return t;const im=t.match(INTRO);if(im){const e=NAMES.find(x=>x[1]===im[2]);if(e)meet(e[0])}let s=t;for(const [k,n] of NAMES)if(s.includes(n)&&!met(k))s=s.split(n).join('？？？');return s};
+const skip=n=>{const p=n.parentElement;return !p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.tagName)||p.closest('#dv60,#dvb60,#cover')};
+const ANY=new RegExp(NAMES.map(x=>x[1]).join('|'));
+const walk=root=>{if(!P0())return;const it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=it.nextNode())){if(!ANY.test(n.data)||skip(n))continue;
+  const p=n.parentElement;if(p&&p.childElementCount===0&&LABEL.test(n.data)){window.lunMeetName(n.data);continue}/* 說話者名牌＝遇到 */
+  const v=window.lunMask(n.data);if(v!==n.data)n.data=v}};
+let q=false;const runW=()=>{q=false;try{walk(document.body)}catch(e){}};
+new MutationObserver(()=>{if(!q){q=true;setTimeout(runW,20)}}).observe(document.body,{subtree:true,childList:true,characterData:true});
+runW();
+})();
 
 /* ===== rpg25 卡池對話的模組（2026-11-28）：星願噴泉 =====
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
