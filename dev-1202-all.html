@@ -8071,7 +8071,8 @@ const BT=[
  ['12 小遊戲：藥店打工（新櫃台）',()=>window.lunMG64.shopWork({free:true})],
  ['13 小遊戲：雪夜舞會',()=>window.lunMG64.dance()],
  ['14 開場：標題 Logo（歡迎畫面第 2 頁）',()=>window.lunGo66()],
- ['15 學生證（新卡面）',()=>{window.lunProfile&&window.lunProfile()}]
+ ['15 學生證（新卡面）',()=>{window.lunProfile&&window.lunProfile()}],
+ ['16 星願噴泉抽卡頁（A／B 跟著 ⚙ 設定換）',()=>{const p=P();p.rankIdx=Math.max(p.rankIdx||0,3);p.wallet=Math.max(p.wallet||0,500);sv0();window.lunGachaOpen()}]
 ];
 const L=G('dv60');BT.forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{L.classList.remove('on');devReset();setTimeout(devReset,850);setTimeout(()=>{try{f()}catch(e){console.error(e);try{rToast('失敗：'+e.message)}catch(x){}}},1150)};L.appendChild(b)});
 G('dv60t').onclick=()=>L.classList.toggle('on');
