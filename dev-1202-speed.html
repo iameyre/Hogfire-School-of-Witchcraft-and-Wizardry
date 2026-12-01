@@ -8057,15 +8057,13 @@ const devReset=()=>{const G2=id=>document.getElementById(id);try{const f=G2('if6
 window.lunDevReset=devReset;
 /* 雅雲 2026-12-01：DEV 只放「這次要測的」，舊的清掉 */
 const BT=[
- ['1 主畫面：上面固定、下面功能磚自己捲',()=>home()],
- ['2 劇情對話框：字多時不溢出（芳教授說明九尾狐）',()=>window.lunDev28.enter(3,window.lunDev28.idx(3,'只會進化一次')>0?window.lunDev28.idx(3,'只會進化一次'):0)],
- ['3 學會新咒語：要按「我知道了」才關',()=>{home();setTimeout(()=>rToast('學會了新咒語：守護神咒'),600)}],
- ['4 黑魔法課：不赦咒標題',()=>{const p=P();p.dk=Object.assign(p.dk||{},{petr:1,obli:1,tran:1});p.ch6=Object.assign(p.ch6||{},{done:1});sv0();window.lunDarkOpen&&window.lunDarkOpen()}],
- ['5 前導短片：人物踩在地板上',()=>window.lunIntroReplay()],
- ['6 阿茲卡班：字的排版',()=>window.lunAzBrewTest&&window.lunAzBrewTest()],
- ['7 打工收據：放大、右下魔法圖示、幹話換行',()=>{home();window.__rcptJob={cust:'文英'};window.lunRInvoice([['勇氣藥水',35]],35)}],
- ['8 大禮堂許願籤（沒有海狗那句）',()=>{const p=P();p.homeLoc='hall';if(p.egg66)p.egg66={};sv0();home();setTimeout(()=>{let n=0;while(window.lunHomeLoc()!=='hall'&&n++<4)window.lunHomeLocNext()},400)}],
- ['9 戰鬥按「逃跑離開」→ 回主畫面（不是舊大地圖）',()=>window.lunSpellFight('forest')]
+ ['1 打工賺星塵：先選今天去哪裡打工（三種）',()=>{const p=P();delete p.work66;sv0();window.lunMG64.pickJob()}],
+ ['2 新打工：甜點店冰淇淋疊疊樂',()=>window.lunMG64.iceWork()],
+ ['3 新打工：郵局貓頭鷹分信',()=>window.lunMG64.postWork()],
+ ['4 主畫面：上面固定、下面功能磚自己捲',()=>home()],
+ ['5 學會新咒語：要按「我知道了」才關',()=>{home();setTimeout(()=>rToast('學會了新咒語：守護神咒'),600)}],
+ ['6 打工收據：放大、右下魔法圖示、幹話換行',()=>{home();window.__rcptJob={cust:'文英'};window.lunRInvoice([['勇氣藥水',35]],35)}],
+ ['7 戰鬥按「逃跑離開」→ 回主畫面（不是舊大地圖）',()=>window.lunSpellFight('forest')]
 ];
 const L=G('dv60');BT.forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{L.classList.remove('on');devReset();setTimeout(devReset,850);setTimeout(()=>{try{f()}catch(e){console.error(e);try{rToast('失敗：'+e.message)}catch(x){}}},1150)};L.appendChild(b)});
 G('dv60t').onclick=()=>L.classList.toggle('on');
@@ -8446,7 +8444,46 @@ const vegFilm=()=>new Promise(res=>{if(!window.lunPlayFilm)return res();const cv
   [4,'噬倫雅雲：「不要——！\n我最討厭青菜了！」',(t,u)=>{bg();P2(spr('lun'),50,104,1.5);const yy=104+Math.min(1,u*2)*6;P2((window.lunYd2Frame&&window.lunYd2Frame('defeat',Math.min(3,Math.floor(u*5))))||spr('yund'),132,yy,1.2);for(let i=0;i<14;i++){veg(i%3,112+(i*13)%40,98-(i*7)%12,i)}if(Math.sin(t*12)>.6)F('#ffffff33',0,0,180,120)}],
   [3,'倫贏了！',(t,u)=>{bg();P2(spr('lun'),90,104-Math.abs(Math.sin(t*6))*6,1.6);for(let i=0;i<10;i++){const a=t*2+i*.63;F(VEGC[i%4],90+Math.cos(a)*36,60+Math.sin(a)*20,3,3)}}]];
  window.lunPlayFilm(S,res)});
-window.lunMG64={hide,dance,shopWork,darkUntil3,learnVeg,vegFilm};
+
+/* ========== 雅雲 2026-12-01：更多打工小遊戲（像收銀那樣好玩的）==========
+   甜點店・冰淇淋疊疊樂：照客人說的口味，從下面一球一球疊上去。
+   郵局・貓頭鷹分信：看信封寫的，把信投進對的學院信箱（有的只寫提示）。
+   打工賺星塵的磚先問「今天去哪裡打工？」。薪水 30，全對多 10，每個整點一次（p.work66）。 */
+const jobPay=(miss,txt)=>{const pay=30+(miss?0:10);const p=P();p.wallet=(p.wallet||0)+pay;p.work66=(window.lunWorkKey&&window.lunWorkKey())||'';sv();try{updWallet&&updWallet()}catch(e){}return pay};
+const FLV=[['草莓','#ff8ab0','#c85a80'],['香草','#fff3c0','#d8c890'],['巧克力','#8a5a3a','#5a3a20'],['葡萄','#b98aff','#7a5ac0']];
+const iceWork=async()=>{let miss=0,earned=0;let stack=[],cust=null;G('mg64').classList.add('big');
+ const draw=t=>{R_('#3a2040',0,0,190,120);for(let i=0;i<19;i++)R_(i%2?'#4a2a50':'#552f5c',i*10,0,10,78);R_('#6a3a3a',0,78,190,8);R_('#3a2020',0,86,190,34);
+  put(spr('lun'),34,86,1.1);if(cust)put(spr(cust),160,92,1.2,true);
+  /* 甜筒 */const cx=96,by=80;for(let k=0;k<10;k++)R_(k%2?'#d8a050':'#c08a3a',cx-6+k*0.6,by-2+k*1.6,12-k*1.2,2);
+  stack.forEach((f,i)=>{const y=by-6-i*9,c=FLV[f];R_(c[2],cx-8,y-1,16,9);R_(c[1],cx-7,y-2,14,8);R_('#ffffff88',cx-4,y,3,2)})};
+ openMG('打工：甜點店',draw);
+ const CU=[['gowl','甜點店員（貓頭鷹）'],['gwitch','趕報告的女巫'],['dog','海狗'],['gwiz2','怕高的巫師']];
+ for(let c=0;c<4;c++){const [ck,cn]=CU[c];cust=ck;stack=[];const n=2+Math.min(2,c);const ord=Array.from({length:n},()=>Math.floor(Math.random()*4));
+  const ordTx=ord.map(i=>FLV[i][0]).join('→');
+  say(cn+'：「我要 '+n+' 球：'+ordTx+'。」'+'\n（從下面疊上去）');await nxt();
+  while(stack.length<n){say('第 '+(stack.length+1)+' 球要什麼口味？\n客人要：'+ordTx);const i=await btns(FLV.map(f=>({t:f[0]})));
+   if(i===ord[stack.length]){stack.push(i);tone(660+stack.length*120,.06)}else{miss++;tone(200,.12,'sawtooth',.03);say(cn+'：「不是這個口味……」\n（冰淇淋掉下來了，重新疊）');stack=[];await nxt()}}
+  earned+=n*10;tone(1320,.1,'square',.04);say(cn+'：「好漂亮！謝謝！」\n（賣出一支 '+n+' 球冰淇淋，'+n*10+' 星塵）');await nxt()}
+ const pay=jobPay(miss);say('打工結束！\n營業額 '+earned+' 星塵。\n薪水：星塵 +'+pay+(miss?'':'（全部疊對，多 10）')+'。');
+ await btns([{t:'下班',ok:1}]);G('mg64').classList.remove('big');closeMG();return pay};
+const HS=[['葛來倫多','#b3182f'],['赫倫帕夫','#e0b84a'],['雷倫克勞','#2a4ab0'],['史萊哲倫','#4a7a8a']];
+const LETTERS=[['寄到：葛來倫多塔 3 樓',0],['寄到：雷倫克勞塔頂',2],['寄到：赫倫帕夫地窖旁',1],['寄到：史萊哲倫地牢',3],['給：最勇敢的那個學院',0],['給：最聰明的那個學院',2],['給：最溫和、最會照顧人的學院',1],['給：最有野心的那個學院',3],['信封上畫了一隻獅子',0],['信封上畫了一隻老鷹',2],['信封上畫了一隻獾',1],['信封上畫了一條蛇',3]];
+const postWork=async()=>{let miss=0,fly=-1,flyT=0;G('mg64').classList.add('big');
+ const draw=t=>{R_('#3a2414',0,0,190,120);R_('#5a3a20',0,90,190,30);
+  HS.forEach(([n,c],i)=>{const x=14+i*44;R_('#2a1620',x-1,20,38,42);R_(c,x,21,36,40);R_('#140a2c',x+8,30,20,5);R_('#ffe9a8',x+4,52,28,2)});
+  put(spr('lun'),30,104,1);put(spr('dog'),160,104,1.1,true);
+  if(fly>=0){const k=Math.min(1,(t-flyT)/0.8),x=150+(14+fly*44+18-150)*k,y=70-Math.sin(k*Math.PI)*30;R_('#fff3e0',x-5,y-3,10,7);R_('#c85a80',x-1,y-1,2,2);R_('#8a6a4a',x-4,y-9,8,6);R_('#ffe9a8',x-3,y-8,2,2);R_('#ffe9a8',x+1,y-8,2,2)}};
+ openMG('打工：斜角巷郵局',draw);
+ say('海狗：「今天貓頭鷹放假，信要你自己分。」\n看信封，投進對的學院信箱。');await nxt();
+ const pool=LETTERS.slice().sort(()=>Math.random()-.5).slice(0,6);let ok=0;
+ for(let i=0;i<pool.length;i++){const [tx,ans]=pool[i];say('第 '+(i+1)+' 封：'+tx);const k=await btns(HS.map(h=>({t:h[0]})));fly=k;flyT=performance.now()/1000;tone(880,.05);await wait(850);fly=-1;
+  if(k===ans){ok++;tone(1320,.08)}else{miss++;tone(200,.12,'sawtooth',.03);say('海狗：「……這封寄錯了，是「'+HS[ans][0]+'」的。」');await nxt()}}
+ const pay=jobPay(miss);say('分信結束！\n'+pool.length+' 封分對 '+ok+' 封。\n薪水：星塵 +'+pay+(miss?'':'（全部分對，多 10）')+'。\n海狗：「明天也來好不好。」');
+ await btns([{t:'下班',ok:1}]);G('mg64').classList.remove('big');closeMG();return pay};
+const pickJob=async()=>{openMG('打工賺星塵',t=>{R_('#1a1030',0,0,190,120);for(let i=0;i<20;i++)R_('#ffffff',(i*37+t*6)%190,(i*23)%80,1,1);R_('#2a1a40',0,90,190,30);put(spr('lun'),95,104,1.2)});
+ say('今天要去哪裡打工？');const i=await btns([{t:'藥店收銀台'},{t:'甜點店冰淇淋'},{t:'郵局分信'},{t:'今天不去了'}]);closeMG();
+ if(i===0)return shopWork({free:true});if(i===1)return iceWork();if(i===2)return postWork();return 0};
+window.lunMG64={hide,dance,shopWork,darkUntil3,learnVeg,vegFilm,iceWork,postWork,pickJob};
 /* ---------- 戰鬥場地 ---------- */
 addArea({id:'yund1',n:'深夜的巫師商場',L:[11,12],m:['ghost'],boss:'knight',bn:'噬倫雅雲',veg:1,sky:['#140a20','#3a1a3a'],gr:'#2a1a2a',gd:'#140a14',bimg:()=>spr('yund')});
 addArea({id:'yund2',n:'深夜的巫師商場',L:[12,13],m:['ghost'],boss:'knight',bn:'噬倫雅雲・第二型態',veg:1,sky:['#1a0614','#4a1a2a'],gr:'#2a1a2a',gd:'#140a14',bimg:()=>(window.lunYd2Img&&window.lunYd2Img())||spr('yund'),eat:1});
@@ -8740,7 +8777,7 @@ const tile=()=>{const hm=document.querySelector('.hm33');if(!hm)return;let b=hm.
 setInterval(()=>{try{tile()}catch(e){}},700);
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('.hm33 [data-r="work"]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();const p=P();if(!p)return;if(document.querySelector('#if62.on,#mg64.on')){return}
  if(p.work66===window.lunWorkKey()&&!window.LUN_ALL){try{rToast('這個整點已經打過工了。<br>下個整點再來吧。')}catch(x){}return}
- try{window.lunKeepAway&&window.lunKeepAway()}catch(x){}try{await window.lunMG64.shopWork({free:true})}catch(x){console.error(x)}try{rHome()}catch(x){}},true);
+ try{window.lunKeepAway&&window.lunKeepAway()}catch(x){}try{await window.lunMG64.pickJob()}catch(x){console.error(x)}try{rHome()}catch(x){}},true);
 })();
 
 /* ===== 雅雲 2026-12-01：主畫面不一定在宿舍——每次回到主畫面，倫有時會在操場、大禮堂、黑湖邊 =====
@@ -9063,12 +9100,12 @@ const bi=(th,name,band)=>{const key=th+name+(band||'');if(C[key])return C[key];c
 const ic=n=>{if(!ICO||!ICO.icons[n])return '';const k='ic'+n;if(C[k])return C[k];return C[k]=url(ICO.icons[n],ICO.palette,2)};
 /* 要套的地方 */
 const R=[
- ['panel','#sp32 .bx,#tp55 .bx,#gd55 .bx,#bs55 .bx,#az59 .bx,.rpop .rbox'],
+ ['panel','#sp32 .bx,#tp55 .bx,#gd55 .bx,#bs55 .bx,#az59 .bx,.rpop .rbox,#rpet .rcb,#rclaw .rcb'],
  ['dialog','.ui66dlg'],
  ['infoBar','#hb66 #inf66'],
  ['namePlate','#hb66 .rhpl b'],
  ['chip','#hb66 .rhloc'],
- ['btn','#sp32 .cl,.rpop .rbox .cl,#mg64 .bt button,#hb66 .set66'],
+ ['btn','#sp32 .cl,.rpop .rbox .cl,.rpop .rbox .mb,#rpet .mb,#rclaw .mb,#mg64 .bt button,#hb66 .set66'],
  ['btnMain','#gd55b,#tp55b,#bs55b,#az59b,#mg64 .bt button.ok,#spPot'],
  ['tab','#sp20 .sp-menu .sp-tabs button'],
  ['tabOn','#sp20 .sp-menu .sp-tabs button.on'],
@@ -9085,11 +9122,11 @@ ${pre}#rhome .hm33 button{color:${T.main}!important}${pre}#rhome .hm33 button sm
 ${pre}#rtoast,${pre}#rtoast *{color:${T.main}!important}
 ${pre}.th66 .opt,${pre}.th66 .opt small{color:${T.main}!important}
 ${pre}#gd55b,${pre}#tp55b,${pre}#bs55b,${pre}#az59b,${pre}#mg64 .bt button.ok,${pre}#spPot{color:${T.onMain}!important}
-${pre}#mg64 .bt button:not(.ok),${pre}#sp32 .cl,${pre}.rpop .rbox .cl{color:${T.main}!important}
+${pre}#mg64 .bt button:not(.ok),${pre}#sp32 .cl,${pre}.rpop .rbox .cl,${pre}.rpop .rbox .mb,${pre}.rpop .rbox .mb small,${pre}#rpet .mb,${pre}#rpet .mb small,${pre}#rclaw .mb{color:${T.main}!important}
 ${pre}#sp20 .sp-menu .sp-tabs button{color:${T.sub}!important}${pre}#sp20 .sp-menu .sp-tabs button.on{color:${T.accent}!important}\n`;
  if(th==='B')css+=`${pre}#sp32 .bx,${pre}#sp32 .bx *:not(button):not(b),${pre}#tp55 .bx *:not(button),${pre}#gd55 .bx *:not(button):not(.hl-r):not(.hl-s):not(.hl-o),${pre}#bs55 .bx *:not(button),${pre}#az59 .bx *:not(button),${pre}.rpop .rbox,${pre}.rpop .rbox *:not(button):not(b){color:${T.main}!important}
 ${pre}#sp32 .bx h3,${pre}#tp55 h3,${pre}#gd55 h3,${pre}.rpop .rbox h3{color:${T.accent}!important}
-${pre}.ui66dlg,${pre}.ui66dlg *:not(button){color:${T.main}!important;text-shadow:none!important}${pre}.ui66dlg *::before{color:${T.sub}!important}${pre}#hb66 .rhloc{color:#f2e2c0!important}${pre}#sp20 .sp-menu .sp-tabs button:not(.on){color:#f2e2c0!important}${pre}#sp20 .sp-menu .sp-tabs button:not(.on) small{color:#d8c4a0!important}\n`;
+${pre}.ui66dlg,${pre}.ui66dlg *:not(button){color:${T.main}!important;text-shadow:none!important}${pre}.ui66dlg *::before{color:${T.sub}!important}${pre}#rpet .rcb,${pre}#rpet .rcb p,${pre}#rpet .rcb h3,${pre}#rclaw .rcb,${pre}#rclaw .rcb p{color:${T.main}!important}${pre}#hb66 .rhloc{color:#f2e2c0!important}${pre}#sp20 .sp-menu .sp-tabs button:not(.on){color:#f2e2c0!important}${pre}#sp20 .sp-menu .sp-tabs button:not(.on) small{color:#d8c4a0!important}\n`;
 });
 /* 功能磚：圖示＋自己的色帶 */
 const IM={chap:'劇情',rel:'倫物關係圖',alley:'斜角巷',luck:'幸運魔法簽',prof:'學籍・稱號',pet:'守護神',foxh:'狐狸小屋',robe:'更衣間',fount:'星願噴泉',cards:'魔法卡冊',books:'我的書',work:'打工賺星塵',azk:'阿茲卡班'};
@@ -9175,7 +9212,7 @@ window.lunFilmDraw=(sc,g,t,u)=>{const p=pick(sc);if(!p||!SC()[p[0]])return sc[2]
  const of=g.fillRect;g.fillRect=function(x,y,w,h){const fs=this.fillStyle;let skip=false;if(m==='all')skip=true;else if(typeof m==='number')skip=Math.abs(w*h)>=m;else if(Array.isArray(m))skip=!(typeof fs==='string'&&(m.includes(fs)||/^rgba\(2[0-9]{2},2[0-9]{2},255/.test(fs)));if(skip)return;return of.call(this,x,y,w,h)};
  try{sc[2](t,u)}finally{g.fillRect=of;g.drawImage=odi}};
 /* ---- 小遊戲 ---- */
-const MGK=[[/巫師商場/,'mg_mall'],[/舞伴|舞會/,'mg_ball'],[/藥店打工|打工：/,'mg_shop']];
+const MGK=[[/巫師商場/,'mg_mall'],[/舞伴|舞會/,'mg_ball'],[/甜點店/,'mg_sweet'],[/郵局/,'mg_post'],[/藥店打工|打工：斜角巷藥店/,'mg_shop']];
 window.lunMgDraw=(title,fn,g,t)=>{let k=null;for(const [re,kk] of MGK)if(re.test(title||''))k=kk;if(!k||!SC()[k])return fn(t);window.lunSceneDraw(k,g,0,0,t);const of=g.fillRect;g.fillRect=function(){};try{fn(t)}finally{g.fillRect=of}};
 /* ---- 戰鬥 ---- */
 const BK={forest:'battle_forest',yund1:'battle_mall',yund2:'battle_mall',dementor:'battle_peak',voldy:'battle_library',astro:'battle_astro'};
@@ -9220,6 +9257,11 @@ if(!hookToast()){const iv=setInterval(()=>{if(hookToast())clearInterval(iv)},400
 /* 阿茲卡班的字：自己斷行 */
 {const az=G('az27');if(az)new MutationObserver(()=>{['azM','azD'].forEach(id=>{const e=G(id);if(!e||e.dataset.f31===e.innerHTML)return;const f=window.lunFitText&&window.lunFitText(e,true);if(f!=null&&f!==e.innerHTML){e.innerHTML=f}e.dataset.f31=e.innerHTML})}).observe(az,{childList:true,subtree:true,characterData:true})}
 })();
+
+/* 守護神頁：說明字橫跨整列、按鈕不要舊的切角 */
+document.head.insertAdjacentHTML('beforeend','<style>.rpop .pgrid .gls{grid-column:1/-1!important}.rpop .rbox .mb,#rpet .mb,#rclaw .mb{clip-path:none!important}</style>');
+
+document.head.insertAdjacentHTML('beforeend','<style>#rpet p,#rclaw p,.rpop .rbox p,#sp32 .co{text-wrap:balance;line-break:strict}</style>');
 
 /* ===== rpg25 卡池對話的模組（2026-11-28）：星願噴泉 =====
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
