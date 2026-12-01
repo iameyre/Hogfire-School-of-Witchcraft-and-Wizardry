@@ -9727,7 +9727,7 @@ window.lunNewGame=()=>{const p=P0();if(!p)return;
  const keepItems={};const W=p.wear||{};Object.values(W).forEach(id=>{if(id&&p.items&&p.items[id])keepItems[id]=p.items[id]});
  window.__hog0=p.hog?JSON.parse(JSON.stringify(p.hog)):null;try{document.getElementById('eb68').classList.remove('on')}catch(e){}RESET.forEach(k=>{if(k!=='hog')delete p[k]});delete p.aim67;p.items=keepItems;p.wallet=Math.floor((p.wallet||0)/2);p.ng67=(p.ng67||0)+1;sv();
  try{rClose&&rClose()}catch(e){}try{rHome()}catch(e){}
- setTimeout(()=>aimAsk(()=>{const go=()=>{const q=P0();if(q){delete q.hog;sv()}setTimeout(()=>{try{window.lunHogOpen&&window.lunHogOpen()}catch(e){console.error(e)}},250)};window.lunEvQuickStart?window.lunEvQuickStart(go):go()}),300)};
+ setTimeout(()=>aimAsk(()=>{/* 雅雲 12/01：刪掉 hog 後主檔會自己開分類帽；再呼叫一次會兩份同時跑、卡在錄取信 → 只有主檔沒開時才補開 */const go=()=>{const q=P0();if(q){delete q.hog;sv()}setTimeout(()=>{try{if(!document.querySelector('#rhog.on'))window.lunHogOpen&&window.lunHogOpen()}catch(e){console.error(e)}},1200)};window.lunEvQuickStart?window.lunEvQuickStart(go):go()}),300)};
 const ngAsk=()=>{const p=P0();const o=G('ch67'),w=o.querySelector('.w'),q=o.querySelector('.q'),op=o.querySelector('.op');o.classList.add('on');w.textContent=ngLabel(p);q.innerHTML=fmt(KEEP_MSG,15,wOf(q),1);op.style.display='';op.innerHTML='';o.onclick=null;
  const mk=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=e=>{e.stopPropagation();o.classList.remove('on');f&&f()};op.appendChild(b)};
  mk('確定，重新入學！',()=>window.lunNewGame());mk('再想想',null);o.classList.add('on')};
