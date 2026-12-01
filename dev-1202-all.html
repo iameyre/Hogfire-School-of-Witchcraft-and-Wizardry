@@ -8052,10 +8052,7 @@ const devReset=()=>{const G2=id=>document.getElementById(id);try{const f=G2('if6
 window.lunDevReset=devReset;
 /* 雅雲 2026-12-01：DEV 只放「這次要測的」，舊的清掉 */
 const BT=[
- ['1 斜角巷商店收據（魔杖店買兩樣）',()=>{window.lunCurShop='魔杖店';home();window.lunRInvoice([['柳木魔杖',120],['貓頭鷹餅乾 ×2',40]],160)}],
- ['2 倫生精品館收據（買很多：有錢倫章）',()=>{home();window.lunRInvoice([['鳳凰羽魔杖',360],['綾光星辰披風',520],['珍珠步輦升級',880]],1760,true)}],
- ['3 藥店打工收據（雅雲小塗鴉）',()=>{home();window.__rcptJob={cust:'文英'};window.lunRInvoice([['勇氣藥水',35]],35)}],
- ['4 實際打工一輪（每位客人結帳都印打工收據）',()=>window.lunMG64.shopWork({free:true})]
+ ['1 藥店打工收據：雅雲的幹話（每次隨機一句）',()=>{home();window.__rcptJob={cust:'文英'};window.lunRInvoice([['勇氣藥水',35]],35)}]
 ];
 const L=G('dv60');BT.forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{L.classList.remove('on');devReset();setTimeout(devReset,850);setTimeout(()=>{try{f()}catch(e){console.error(e);try{rToast('失敗：'+e.message)}catch(x){}}},1150)};L.appendChild(b)});
 G('dv60t').onclick=()=>L.classList.toggle('on');
@@ -8971,7 +8968,7 @@ const K=4;
 const paint=(g,pal,rows,ox,oy)=>{rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const ch=r[x];if(ch==='.')continue;const c=pal[ch];if(!c)continue;g.fillStyle=c;g.fillRect((ox+x)*K,(oy+y)*K,K,K)}})};
 const txt=(g,s,x,y,sz,col,al)=>{g.font=Math.round(sz*K)+'px DotGothic16,sans-serif';g.textBaseline='top';g.fillStyle=col;g.textAlign=al||'left';g.fillText(s,x*K,y*K)};
 const nextHour=ts=>{const d=new Date((ts||Date.now())+36e5);return String(d.getHours()).padStart(2,'0')+':00'};
-const YUN=['（別再算錯錢了！）','（下次不要再來了。）','（……明天幾點到？）','（字寫醜了，重寫。）'];
+/* 雅雲 2026-12-01：收據上是雅雲的幹話（不要「別再算錯錢了」）*/const YUN=['雅雲說：兄弟會背叛你，數學不會，數學不會就是不會。','雅雲說：顧客永遠是對的，但我是老闆。','雅雲說：努力不一定會成功，但不努力一定很輕鬆。','雅雲說：我不是在罵你，我是在描述你。','雅雲說：錢不是萬能的，但沒有錢，我會很生氣。','雅雲說：今天不想上班，明天也是。','雅雲說：人生就像藥水，喝錯了就是喝錯了。'];
 const render=(iv,kind,job)=>{const J=RC()[kind];const W=J.w||112;const items=iv.items||[];
  const n=kind==='job'?2:Math.max(1,items.length)+1;const H=J.top.length+n*J.mid.length+J.bottom.length;
  const c=document.createElement('canvas');c.width=W*K;c.height=H*K;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
@@ -8982,7 +8979,7 @@ const render=(iv,kind,job)=>{const J=RC()[kind];const W=J.w||112;const items=iv.
   txt(g,'品名：'+it[0],10,J.top.length+2,4.8,'#3a3456');
   txt(g,'金額：✦ '+iv.amt+' 星塵',10,J.top.length+12,4.8,'#3a3456');
   txt(g,'客人：'+((job&&job.cust)||'路過的巫師'),10,B0+(S['客人']||[10,12])[1]-10,4.8,'#3a3456');txt(g,'經手人：倫',10,B0+(S['經手人']||[10,24])[1]-8,4.8,'#3a3456');
-  txt(g,YUN[Math.floor(Math.random()*YUN.length)],10,B0+30,4,'#c03a5a')}
+  {const t=YUN[Math.floor(Math.random()*YUN.length)];const L=[];for(let i=0;i<t.length;i+=14)L.push(t.slice(i,i+14));L.slice(0,4).forEach((l,i)=>txt(g,l,10,B0+28+i*6,4,'#c03a5a'))}}
  else{const dark=kind==='lux'?'#4a2a7a':'#4a3020',red=kind==='lux'?'#7a2aa0':'#b3182f';
   const nm=kind==='lux'?'★ 倫生精品館 ★':(window.lunCurShop?'斜角巷・'+window.lunCurShop:'斜角巷商店');
   txt(g,nm,W/2,(S['店名']||[10,22])[1],6.2,dark,'center');
