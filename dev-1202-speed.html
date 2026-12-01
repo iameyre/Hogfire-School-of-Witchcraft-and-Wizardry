@@ -10083,7 +10083,7 @@ try{const T=window.lunTIPS&&window.lunTIPS();if(T)T.chap=['章節','主線一章
 
 /* ---------- 人名：倫還沒遇到的人一律 ？？？ ---------- */
 const NAMES=[['yun','雅雲'],['alu','鄧布嚕多'],['fang','芳教授'],['lzx','李志憲'],['shu','鼠內普'],['peng','天彭星'],['mom','文英'],['dad','金達'],['dog','海狗'],['tom','湯姆瑞英'],['vol','佛達魔']];
-const met=k=>{const p=P0();if(!p)return true;return !!(p.rel&&p.rel[k])};
+const met=k=>{if(k==='mom'||k==='dad')return true;/* 雅雲 12/02：文英、金達是倫的爸媽，開場短片就認識 */const p=P0();if(!p)return true;return !!(p.rel&&p.rel[k])};
 const meet=k=>{try{if(!met(k)&&window.lunRelMeet)window.lunRelMeet(k)}catch(e){}};
 const LABEL=new RegExp('^\\s*('+NAMES.map(x=>x[1]).join('|')+')(教授|校長|老師|老闆|店長)?\\s*$');
 const INTRO=new RegExp('(我是|我叫|叫我|本宮是|在下)('+NAMES.map(x=>x[1]).join('|')+')');
