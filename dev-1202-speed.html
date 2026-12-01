@@ -4636,7 +4636,7 @@ const finish=()=>{const L=cur.L,dk=learned();const first=!dk[L.id];if(P()){const
  hl(null);$$('dkNx').style.display='none';$$('dkW').textContent='';$$('dkTx').textContent=first?'學會了新咒語，可以在咒語戰鬥裡用。':'這一課你已經學過了，複習一下也很好。';
  const q=$$('dkQ');q.innerHTML='<button class="p" data-back="1">回課表</button>';q.style.display=first?'none':'flex';if(first){window.__dkLock=Date.now()+2250;setTimeout(()=>{if(cur&&cur.L===L)q.style.display='flex'},2250)}
  if(first){const b=$$('dkBan');b.style.setProperty('--c',L.c);b.style.color=L.c;b.innerHTML='學會了：'+L.n+'！<small>'+L.d+'</small>';b.classList.remove('go');void b.offsetWidth;b.classList.add('go');sfx(520,.12,'sine',.05);sfx(780,.12,'sine',.05,.1);sfx(1040,.12,'sine',.05,.2);sfx(1560,.3,'sine',.05,.3)}};
-const start=i=>{const L=LESSONS[i];if(L.need&&!L.need()){try{rToast('這堂課還沒開：先學會前三堂，並完成第 6 章。')}catch(e){}return}cur={L,i,last:null};li=0;fit();$$('dkMenu').style.display='none';$$('dkHint').style.display='none';$$('dkT').textContent=L.n;
+const start=i=>{const L=LESSONS[i];if(L.need&&!L.need()&&!window.__ev68){try{rToast('這堂課還沒開：先學會前三堂，並完成第 6 章。')}catch(e){}return}cur={L,i,last:null};li=0;fit();$$('dkMenu').style.display='none';$$('dkHint').style.display='none';$$('dkT').textContent=L.n;
  putCv($$('dkN'),sbnImg);const gimg=L.guest?spImg('fang'):null;$$('dkG').style.display='none';if(L.guest)putCv($$('dkG'),gimg);
  putCv($$('dkL'),window.lunSP&&window.lunSP.d?window.lunSP.d[0]:null);
  $$('dkGst').style.display='none';$$('dkCh').style.display='flex';$$('dkBox').style.display='flex';$$('dkQ').style.display='none';sfx(660,.1,'sine',.04);step()};
@@ -4652,6 +4652,7 @@ $$('dkX').onclick=()=>{if(window.__dkLock&&Date.now()<window.__dkLock)return;if(
 addEventListener('keydown',e=>{if(!root.classList.contains('on'))return;if(e.key==='Escape')$$('dkX').click();else if(e.key===' '||e.key==='Enter')adv()});
 addEventListener('resize',()=>{if(root.classList.contains('on'))fit()});
 window.lunDarkLearn=(ids)=>{const p=P();if(!p)return;p.dk=p.dk||{};(ids||[]).forEach(i=>p.dk[i]=1);try{save()}catch(e){}};
+window.lunDarkLesson=i=>{window.lunDarkOpen();setTimeout(()=>{window.__ev68=true;try{start(i)}finally{setTimeout(()=>window.__ev68=false,500)}},380)};/* 事件流：直接開某一堂 */
 window.lunDarkOpen=(...a)=>{try{window.lunRelMeet&&window.lunRelMeet('shu')}catch(e){}return openDark(...a)};
 const rg=$('rhgo2');
 if(rg){rg.insertAdjacentHTML('beforeend','<button class="rq dkb" id="dkGo">黑魔法課</button>');$('dkGo').onclick=()=>{try{A.S.tap()}catch(e){}openDark()}}
@@ -5121,7 +5122,7 @@ if(rr){new MutationObserver(()=>{if(!rr.classList.contains('on')||window.lunFigh
    else{PL.y=Math.min(START.y,PL.y+22);c.pos={x:PL.x,y:PL.y};sv();lock=1;await talk(MONL[i].lose);lock=0}},150)})})}
 /* ---------- 入口 ---------- */
 const enter=()=>{const p=P();if(!p)return;const c=ch();
- const r=typeof rm==='function'?rm():null;const unlocked=window.LUN_DEV||(r&&r.own&&r.own.broom)||c.intro;
+ const r=typeof rm==='function'?rm():null;const unlocked=window.LUN_DEV||window.__ev68||(r&&r.own&&r.own.broom)||c.intro;
  if(!unlocked){try{rToast('先完成第 1 章：把斜角巷 8 家店都逛過')}catch(e){}return}
  if(c.done)showAlbum(true);else open()};
 window.lunForestOpen=(...a)=>{return enter(...a)}
@@ -5426,7 +5427,7 @@ $$('ptX').onclick=()=>{if(!busy&&!brewing)close()};
 addEventListener('resize',()=>{if(on)resize()});
 root.addEventListener('contextmenu',e=>e.preventDefault());
 /* ---------- 入口 ---------- */
-const enter=(opt)=>{const p=P();if(!p)return;const c=ch();const ok=window.LUN_DEV||c.intro||(p.ch2&&p.ch2.done);
+const enter=(opt)=>{const p=P();if(!p)return;const c=ch();const ok=window.LUN_DEV||window.__ev68||c.intro||(p.ch2&&p.ch2.done);/* 雅雲 2026-12-01：事件流不綁章節 */
  if(!ok){try{rToast('先完成第 2 章：夜間實習')}catch(e){}return}open(opt&&opt.where?opt:{})};
 window.lunPotionOpen=opt=>{if(opt&&opt.where)return open(opt);enter()};
 const rg=$$('rhgo2');
@@ -5970,7 +5971,7 @@ if(location.hash==='#review')setTimeout(reviewOpen,1200);
 /* ---------- 開章 ---------- */
 const runPart=(n,which)=>{if(!P())return;try{leaveHome&&leaveHome();closeSub&&closeSub()}catch(e){}try{A.init()}catch(e){}const st=CH[n].steps(),i=st.findIndex(x=>x[0]==='mark');run(which==='A'?st.slice(0,i):st.slice(i+1),()=>{try{rHome()}catch(e){}})};
 const enterCh=(n,at)=>{const D=CH[n];if(!D||!P())return;window.__ch28first=!R('ch'+n).done;/* 雅雲 2026-11-30：只有第一次看要強制看完（rpg62） */try{leaveHome&&leaveHome();closeSub&&closeSub()}catch(e){}try{A.init()}catch(e){}
- if(!(window.LUN_DEV&&location.hash==='#dev')&&!D.need()){try{rToast(D.needTx)}catch(e){}return}
+ if(!(window.LUN_DEV&&location.hash==='#dev')&&!window.__ev68&&!D.need()){try{rToast(D.needTx)}catch(e){}return}
  if(n===8&&!window.LUN_DEV&&Date.now()<OPEN7){const days=Math.ceil((OPEN7-Date.now())/86400000);setBg('hall');openRoot();ctx={steps:[['bg','hall'],['t','a',`終極試煉的日子是 12 月 20 日，還有 ${days} 天。`],['t','a','大禮堂還在佈置，裡面的東西，現在不能偷看。'],['t','d','我偷看了一眼。……沒什麼，我什麼都沒看到。'],['t','a','提前祝你生日快樂。典禮那天，再來吧。']],i:0,onDone:()=>{try{rHome()}catch(e){}}};loop();return}
  let sts=D.steps();if(at>0){let bg=null,nm=null;for(let j=0;j<at&&j<sts.length;j++){if(sts[j][0]==='bg')bg=sts[j];if(sts[j][0]==='name')nm=sts[j]}sts=[bg,nm].filter(Boolean).concat(sts.slice(at))}
  run(sts,()=>finish(n))};
@@ -8059,17 +8060,22 @@ const devReset=()=>{const G2=id=>document.getElementById(id);try{const f=G2('if6
  try{const sm=G2('s-main');if(sm)sm.classList.remove('g25')}catch(e){}document.body.classList.remove('wait66');{const g=G2('go66');if(g)g.remove()}try{window.lunPanel&&window.lunPanel.close&&window.lunPanel.close()}catch(e){}try{rHome()}catch(e){}const t0=Date.now();const iv=setInterval(()=>{const r=G2('rres');if(r)r.classList.remove('on');if(Date.now()-t0>2500)clearInterval(iv)},100)};
 window.lunDevReset=devReset;
 /* 雅雲 2026-12-01：DEV 只放「這次要測的」，舊的清掉 */
+/* 雅雲 2026-12-01 事件流（第一階段）：devEv(做完的事件, 選項答案) 直接擺好存檔 */
+const devEv=(done,ans,keepAns)=>{const p=P();p.hog=p.hog||{};p.hog.house=p.hog.house||'rav';p.fate67=1;const CHN={e03:11,e04:4,e05:6,e10:3,e11:2,e12:10,e13:12,e16:5,e17:9,e18:7,e19:8};
+ for(let n=2;n<=13;n++){if(p['ch'+n])p['ch'+n].done=0}if(p.dk)delete p.dk.avad;delete p.azDone;delete p.azArrested;p.ev68={};p.evLog68=[];
+ try{const r=rm();r.own=r.own||{};r.own.broom=done.includes('e02')?1:0}catch(e){}
+ done.forEach(id=>{const n=CHN[id];if(n){p['ch'+n]=p['ch'+n]||{};p['ch'+n].done=1}if(id==='e10')p.fox=Object.assign(p.fox||{},{has:1,hatched:1,form:p.fox&&p.fox.form||'kit'});if(id==='e07'){p.dk=p.dk||{};p.dk.avad=1}if(id==='e08')p.azDone=1;if(['e06','e09','e14','e15'].includes(id))p.ev68[id]=Date.now()});
+ p.ch67=p.ch67||{};if(!keepAns)['e03','e05','e06','e08','e09','e12','e14','e15'].forEach(k=>delete p.ch67[k]);Object.assign(p.ch67,ans||{});sv0();try{rHome()}catch(e){}};
+const BASE=['e01','e02','e10','e03'];
 const BT=[
- ['1 倫妃步輦：四個方向輪流轉（大小要一樣）',()=>{const r=rm();r.own=r.own||{};r.own.sedan=1;r.use='sedan';sv0();try{rHome()}catch(e){}let i=0;const iv=setInterval(()=>{window.lunHomeTurn();if(++i>=8)clearInterval(iv)},1500)}],
- ['1b 主畫面：倫從最左走到最右（看走路順不順）',()=>{const H=window.lunHomeMove;H.next=performance.now()+60000;window.lunHomeTap(0);setTimeout(()=>window.lunHomeTap(400),4500)}],
- ['2 賢者結局第 2 幕：校長把紫帽戴到倫頭上',()=>window.lunEndScene('sage',1)],
- ['3 羈絆結局第 3 幕：全員合照→變成拍立得',()=>window.lunEndScene('bond',2)],
- ['4 五個結局的最後一幕連播（每個都有倫）',()=>window.lunEndLast()],
- ['5 二周目開始：選這次要攻略哪個結局（只看選單；第一周目不會出現）',()=>{const p=P();if(!(p.ng67>=1)){p.ng67=1;sv0()}window.lunAimAsk(()=>rToast('目標：'+(window.lunAim()||'不指定')))}],
- ['6 發光指引：目標設羈絆→看選項發光（第 3 章小狐狸那題）',async()=>{const p=P();p.aim67='bond';if(p.ch67)delete p.ch67.c05;sv0();await window.lunChoice('c05')}],
- ['7 發光指引：目標設羈絆→回主畫面看哪些按鈕發光',()=>{const p=P();p.aim67='bond';sv0()}],
- ['8 三周目：章節頁按鈕變「開啟三周目」',()=>{const p=P();p.endings=Object.assign(p.endings||{},{normal:Date.now()});p.endFilm=1;p.ng67=1;p.aim67='sage';sv0();window.lunChaptersOpen()}],
- ['9 清掉目標（不發光）',()=>{const p=P();delete p.aim67;delete p.ng67;sv0()}]
+ ['1 事件簿（「劇情」改成事件簿：走過的、現在可以去的）',()=>window.lunEventBook()],
+ ['2 剛分完學院：主畫面左上只冒「斜角巷」泡泡',()=>devEv(['e01'])],
+ ['3 共同開頭走完、下課選「賢者」→ 泡泡出現魔藥課',()=>devEv(BASE,{e03:0})],
+ ['4 同上選「黑暗」→ 暗巷紫光',()=>devEv(BASE,{e03:1})],
+ ['5 同上選「羈絆」→ 森林／守護神',()=>devEv(BASE,{e03:2})],
+ ['6 同上選「收藏」→ 斜角巷尋寶（新事件，先用暫代版）',()=>devEv(BASE,{e03:3})],
+ ['7 直接玩新事件暫代版：斜角巷尋寶（短片＋選擇）',()=>{devEv(BASE,{e03:3});setTimeout(()=>window.lunEvRun('e14'),800)}],
+ ['8 鼠內普下課後的選擇（回主畫面自動問）',()=>devEv(BASE,{})]
 ];
 const L=G('dv60');BT.forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{L.classList.remove('on');devReset();setTimeout(devReset,850);setTimeout(()=>{try{f()}catch(e){console.error(e);try{rToast('失敗：'+e.message)}catch(x){}}},1150)};L.appendChild(b)});
 G('dv60t').onclick=()=>L.classList.toggle('on');
@@ -9528,10 +9534,12 @@ const fit=(el,t)=>{el.innerHTML=fmt(t.replace(/^(（[^）\n]*）)(?=[^\n])/,'$1\
 const addScore=s=>{const p=P0();if(!p)return;p.tr67=p.tr67||{};for(const k in s)p.tr67[k]=(p.tr67[k]||0)+s[k]};
 window.lunChoice=id=>new Promise(res=>{const c=CH[id];if(!c||done(id)||!P0())return res();
  const o=G('ch67'),w=o.querySelector('.w'),q=o.querySelector('.q'),op=o.querySelector('.op');
- o.classList.add('on');w.textContent=NM[c.w]||'';op.innerHTML='';op.style.display='';o.onclick=null;fit(q,c.q);
+ o.classList.add('on');w.textContent=NM[c.w]||c.w||'';op.innerHTML='';op.style.display='';o.onclick=null;fit(q,c.q);
  c.o.forEach((x,i)=>{const b=document.createElement('button');b.innerHTML=fmt(x[0],14,wOf(op,28));b.onclick=e=>{e.stopPropagation();
   const p=P0();if(p){p.ch67=p.ch67||{};p.ch67[id]=i;addScore(x[1]);sv()}sfx(784,.08,'sine',.04);sfx(1175,.14,'sine',.04,.07);
-  op.innerHTML='';op.style.display='none';w.textContent=NM[x[2]]||'';fit(q,x[3]);
+  op.innerHTML='';op.style.display='none';
+  if(!x[3]){/* 雅雲 2026-12-01：事件流的新選項沒有回話 → 選完直接走 */q.insertAdjacentHTML('afterend','<div class="fb">✒ 命運之書，翻過了一頁</div>');setTimeout(()=>{o.classList.remove('on');o.querySelectorAll('.fb,.tap').forEach(e=>e.remove());res()},900);return}
+  w.textContent=NM[x[2]]||x[2]||'';fit(q,x[3]);
   q.insertAdjacentHTML('afterend','<div class="fb">✒ 命運之書，翻過了一頁</div><div class="tap">點一下畫面繼續</div>');
   setTimeout(()=>{o.onclick=()=>{o.onclick=null;o.classList.remove('on');o.querySelectorAll('.fb,.tap').forEach(e=>e.remove());res()}},350)};op.appendChild(b)});
  o.classList.add('on');sfx(523,.1,'triangle',.03)});
@@ -9603,7 +9611,7 @@ setInterval(()=>{try{const p=P0();if(!p)return;const t=p.t67=p.t67||{};let ch=0;
  if(got.length&&!busyNow()||got.length&&document.querySelector('#rhome.on')){const [n,r,f]=got[0];toast('<b style="color:'+RC[r]+'">獲得稱號：'+n+'</b>（'+r+'）<br><small>'+f+'</small>');sfx(880,.1,'sine',.04);sfx(1320,.18,'sine',.04,.09)}}catch(e){}},3000);
 /* ---------- 二周目：開啟二周目（重新入學） ---------- */
 const KEEP_MSG='鄧布嚕多校長遞來一張新的錄取通知書嚕！\n重新入學後，你辛苦收集的\n【魔法卡冊、結局圖鑑、稱號、更衣間外觀、一半星塵】都會好好留著；\n而【劇情、位階、阿茲卡班紀錄、道具、守護神、關係圖】會回到新生第一天，\n讓你安心嘗試別的選擇與結局！確定要啟程嗎？';
-const RESET=['hog','ch2','ch3','ch4','ch5','ch6','ch7','ch8','ch9','ch10','ch11','ch12','ch13','dk','pot','fox','foxFood','foxFriends','rel','goal','rankIdx','wearRank','gd','azArrested','azCaught','azDone','azKnow','endFilm','endSeen','egg66','kills','cast','lib','books57','alleyV','ch67','tr67','fate67','work66','joy','joyEvt','examTip66','vegLearned','wandGift','starterWand','claw','shield','stone','atkB','hurt'];
+const RESET=['hog','ch2','ch3','ch4','ch5','ch6','ch7','ch8','ch9','ch10','ch11','ch12','ch13','dk','pot','fox','foxFood','foxFriends','rel','goal','rankIdx','wearRank','gd','azArrested','azCaught','azDone','azKnow','endFilm','endSeen','egg66','kills','cast','lib','books57','alleyV','ch67','tr67','fate67','evLog68','ev68','work66','joy','joyEvt','examTip66','vegLearned','wandGift','starterWand','claw','shield','stone','atkB','hurt'];
 /* 雅雲 2026-12-01：周目會一直往上數（二周目、三周目…）；重新入學時先選這次想攻略哪個結局，劇情選項跟主畫面相關活動會發光指引 */
 const CN=n=>['零','一','二','三','四','五','六','七','八','九','十'][n]||String(n);
 const nextRound=p=>(p&&p.ng67||0)+2;/* 下一次是第幾周目 */
@@ -9647,6 +9655,121 @@ window.lunNewGameAsk=ngAsk;
  return base+'<p style="margin:0 0 12px;text-align:center"><button type="button" onclick="window.lunNewGameAsk()" style="font:400 14px DotGothic16,sans-serif;padding:8px 16px;background:#2e1c5a;color:#ffe9a8;border:2px solid #ffd56a;cursor:pointer;letter-spacing:.08em">'+ngLabel(p)+'</button>'+(cur?'<br>'+cur:'')+'</p>'}}
 /* DEV 測試用 */
 window.lunEnd67Dbg=()=>({pick:window.lunEndPick(),traits:window.lunTraits(),choices:(P0()||{}).ch67});
+})();
+
+/* ===== rpg68：事件流（雅雲 2026-12-01 劇情重構：方案 A「選了就往那走」）=====
+   · 沒有「第 1～12 章」：共同開頭（e01 分類帽 → e02 斜角巷 → e10 孵小狐狸 → e03 鼠內普的課）之後，
+     每個事件最後的選擇決定主畫面接下來冒出哪幾個事件（劇情重構提案.json 的 next）。
+   · 事件出現在主畫面場景左上角的泡泡（#ev68）；沒看過的（任何一個周目）標 NEW。
+   · 「劇情」按鈕改成「事件簿」：這一周目走過的事件＋現在可以去的＋還沒遇到幾個。
+   · 舊章節直接拿來當事件跑（window.__ev68＝true 時略過「先完成第 X 章」的限制）。
+   · 存檔：p.evLog68（這一周目完成順序）、p.ev68（新事件的完成記錄）、p.seen68（看過的事件，跨周目保留，NEW 用）。
+   · 新事件 e06／e09／e14／e15 先用短片＋選擇暫代（第三階段換成正式對話）。 */
+(()=>{
+const EVD=[{"id":"e01","t":"錄取信與歪歪分類帽","r":"common","who":["分類帽","鄧布嚕多"],"s":"倫收到火格華茲錄取信，分類帽快問快答決定學院後，鄧布嚕多發徽章並順口問倫「魔法最重要的是什麼」（沿用 c01）。","from":"序章（rpg17.js）","next":[["e02"],["e02"],["e02"]]},{"id":"e02","t":"斜角巷初探與開黑老友重逢","r":"common","who":["魔杖店老闆","雅雲","海狗"],"s":"挑完魔杖走進巫師商場，大學開黑戰友雅雲嘴硬講幹話，國高中老同學海狗剛好來找她串門子（三人打遊戲認識的默契瞬間拉滿），順手選斜角巷第一印象（沿用 c02）。","from":"第 1 章（rpg21.js 精簡版）","next":[["e03","e14"],["e03","e10"],["e03","e07"]]},{"id":"e03","t":"鼠內普的跨海黑魔法速成課","r":"common","who":["鼠內普","芳教授"],"s":"和芳芳一起住在加拿大的鼠內普，頂著時差滿口「不好意鼠」一口氣教完統統石化＆變形咒，老婆芳教授剛好路過叫他回家吃飯，下課後正式分岔四條路線！","from":"第 2 章（rpg64.js ch11＋rpg22.js 精簡版）","next":[["e04"],["e07"],["e10"],["e14"]],"c":{"w":"shu","q":"不好意鼠，加拿大那邊快半夜了，基礎咒語先教到這。下課後你想先去哪裡晃晃？","o":[["去食堂地下室找李志憲上正經的魔藥課",{"sage":2}],["留下來小聲問老師：剛才沒教的『不赦咒』是什麼？",{"dark":2}],["跟前同事芳教授去倫間仙境看加拿大空運來的神秘包裹",{"bond":2}],["去斜角巷幫雅雲尋寶兼看看有沒有絕版貨",{"collect":2}]]}},{"id":"e04","t":"排骨便當味的魔藥考驗","r":"sage","who":["李志憲","鄧布嚕多"],"s":"李志憲壓著理智線教倫調 2 瓶基礎藥水（精簡原版 5 瓶），鄧布嚕多從鍋後探頭偷吃材料並問能不能偷喝一口（沿用 c06）。","from":"第 4 章（rpg27.js 精簡版）","next":[["e16","e05"],["e16"],["e07"]]},{"id":"e05","t":"瘋火地獄體育場・金探子盃","r":"sage","who":["鄧布嚕多","李志憲","天彭星"],"s":"騎光倫1121 打 2 輪精華抓金探子（對手李志憲＋邊飛邊嚼的鄧布嚕多），觀眾席高處出現神祕黑斗篷觀戰。","from":"第 6 章（rpg28.js ch6 精簡版）","next":[["e06"],["e15"],["e18"]],"c":{"w":"天彭星","q":"（舉相機）奪冠了！這張封面照你想配哪一句冠軍感言？","o":[["「穩紮穩打，理智線帶我飛！」",{"sage":2}],["「把新光倫1220 放進我的神裝展示櫃！」",{"collect":2}],["「觀眾席最高那個黑斗篷，下次敢不敢下來單挑？」",{"dark":2}]]}},{"id":"e06","t":"校長室的深夜排骨會議","r":"sage","who":["鄧布嚕多","李志憲"],"s":"鄧布嚕多與李志憲私下約倫吃宵夜排骨便當，悄悄測試倫有沒有當「校長」的資格，還暗示 12/20 大禮堂藏著大秘密。","from":"new","next":[["e18"],["e18"],["e18"]],"c":{"w":"alu","q":"（撥了撥頭髮）如果有一天本宮想退休專心當大美女，你敢不敢接下這頂紫帽嚕？","o":[["「只要李志憲當副校長顧理智線，我就接！」",{"sage":3}],["「當校長可以天天幫大家辦慶生吃蛋糕嗎？」",{"bond":2,"sage":1}],["「那校長室裡收藏的稀有古物全歸我管喔！」",{"collect":2,"sage":1}]]}},{"id":"e07","t":"暗巷密會・不赦咒與禁藥紙條","r":"dark","who":["鼠內普"],"s":"鼠內普把倫叫進安靜暗巷，說出殺戮藥水與「啊哇呾喀呾啦」的秘密，並提醒碰了就永遠當不成賢者（沿用 c03）。","from":"第 2 章暗巷（rpg22.js）","next":[["e08"],["e04"],["e11"]]},{"id":"e08","t":"暗巷小鍋＆阿茲卡班越獄記","r":"dark","who":["海狗","佛達魔","李志憲"],"s":"倫在暗巷小鍋試煮禁藥被李志憲抓包送往阿茲卡班，展開三層越獄探險（救出莫名也被關進來的海狗，在頂樓撿到佛達魔留的誇獎紙條）！","from":"第 4 章暗巷＋阿茲卡班（rpg27.js/rpg59.js/rpg61.js）","next":[["e09"],["e09"],["e09"]],"c":{"w":"dog","q":"（邊逃獄邊喘氣）嗷！那個黑斗篷留紙條說『你做的藥味道不錯』，你該不會要跟他混吧？","o":[["「能把禁藥跟監獄當自家廚房走，聽起來滿酷的啊。」",{"dark":3}],["「才沒有，我只是順便把你救出來而已！」",{"bond":2,"dark":1}],["「這張佛達魔親筆簽名紙條先收好，超稀有！」",{"collect":2,"dark":1}]]}},{"id":"e09","t":"黑衣情侶的秘密約會","r":"dark","who":["佛達魔","湯姆瑞英"],"s":"倫半夜溜回暗巷，竟撞見穿黑色情侶裝的佛達魔和湯姆瑞英在偷喝熱可可，還為「誰把彩排稿忘在圖書館」鬥嘴，語氣莫名像倫的爸媽！","from":"new","next":[["e18"],["e18"],["e18"]],"c":{"w":"佛達魔","q":"（兩人發現被偷看，瞬間拉低兜帽裝高冷）咳……你剛才什麼都沒聽到吧？","o":[["「放心，暗巷的規矩我懂——封口費拿黑魔法來換！」",{"dark":3}],["「你們兩個穿情侶裝鬥嘴的樣子，怎麼有點眼熟……」",{"bond":2,"sage":1}],["「那杯暗巷限定熱可可哪裡買的？我也想收集一杯！」",{"collect":2}]]}},{"id":"e10","t":"倫間仙境・加拿大空運來的蛋","r":"bond","who":["芳教授","鼠內普"],"s":"倫的前同事芳芳從加拿大貓頭鷹空運來一顆會跑的蛋，倫摸蛋孵出小狐狸；一起住加拿大的老公鼠內普在後門探頭接下班，兩人公然放閃（沿用 c05）。","from":"第 3 章（rpg28.js ch3）","next":[["e11","e16"],["e16"],["e04","e16"]]},{"id":"e11","t":"迷途森林・前同事＆搜救隊重逢","r":"bond","who":["天彭星","海狗","不好意鼠","鼠內普","芳教授"],"s":"精簡版迷途森林：同事天彭星（天彭星）拍 1 張年鑑照＋海狗帶路打 1 隻怪，在灌木叢救回「不好意鼠」（沿用 c04）；出口遇見來領鼠的鼠內普＆芳芳，前同事同框互虧！","from":"第 2 章（rpg26.js 精簡版）","next":[["e16","e12"],["e15"],["e16"]]},{"id":"e12","t":"雪夜舞會・邀一位最想跳的人","r":"bond","who":["鄧布嚕多","全體已認識人物（自選舞伴）"],"s":"從已認識的人裡邀一位當舞伴（每個人舞步和台詞都超像本人！），跳完 6 拍精華節奏舞吃五層蛋糕塔，燈暗瞬間有人在舞池放下神秘暗示。","from":"第 10 章（rpg64.js ch10 精簡版）","next":[["e19"],["e19"],["e18"]],"c":{"w":"alu","q":"（切完五層蛋糕）跳完這支舞，今晚最讓你開心的是什麼嚕？","o":[["「跟喜歡的人一起亂跳踩腳、笑成一團！」",{"bond":3}],["「把剛才舞伴的搞笑表情全讓天彭星拍下來收藏！」",{"collect":2,"bond":1}],["「剛才熄燈時黑影說『剩下的日子不多了』，我得去查清楚。」",{"sage":2}]]}},{"id":"e13","t":"家長日・跟雅雲顧藥店收銀台","r":"collect","who":["雅雲","文英","金達"],"s":"跟狂對客人講幹話的雅雲一起賣藥水開收據，結果爸媽（文英＆金達）突然來買藥，付錢時露出一點黑墨水還掉了「彩排時間表」（沿用 c10）！","from":"第 12 章（rpg64.js ch12）","next":[["e17"],["e18"],["e17","e15"]]},{"id":"e14","t":"斜角巷限時尋寶大作戰","r":"collect","who":["雅雲","書店貓頭鷹","甜點店員貓頭鷹"],"s":"雅雲拿出藏在倉庫的限量尋寶單，帶倫串門子找書店貓頭鷹（《如何假裝讀完一本書》）和兼差賣『倫凍』的甜點貓頭鷹集章換稀有星塵福袋！","from":"new","next":[["e13"],["e13"],["e04"]],"c":{"w":"yun","q":"（遞出最後一枚閃亮印章）三家都集齊了，你打算怎麼花這包星塵？","o":[["「全部拿去星願噴泉抽卡、買稀有書跟限定品！」",{"collect":3}],["「買零食分給小狐狸跟海狗一起吃！」",{"bond":2,"collect":1}],["「留一半起來存著，理財要保持理智線！」",{"sage":2,"collect":1}]]}},{"id":"e15","t":"星願噴泉・開黑三人組的半夜玄學","r":"collect","who":["海狗","雅雲","天彭星"],"s":"老同學海狗拉著倫半夜開語音衝星願噴泉，說對水面念出大學戰友雅雲的名言『兄弟會背叛你，抽卡不會』必中 SSR，結果雅雲穿著睡衣衝出來抓包收版權費，路過的同事天彭星還順手喀嚓拍黑歷史！","from":"new","next":[["e19"],["e19"],["e19"]],"c":{"w":"yun","q":"（星願噴泉吐出一張發光的限定紀念票）說真的，從以前打遊戲到現在，你收這麼多道具到底想幹嘛？","o":[["「我要把全校所有的卡、書、藥水都收齊，開一間倫氏博物館！」",{"collect":3}],["「因為每一樣東西都代表我遇過的一個人啊。」",{"bond":2,"collect":1}],["「說不定裡面藏著能直接破關終極試煉的隱藏密技！」",{"dark":2,"collect":1}]]}},{"id":"e16","t":"倫生巔峰・銀白小狐狸降臨","r":"common","who":["鄧布嚕多","海狗"],"s":"在倫生巔峰學會守護神咒，喚出發光的銀白魔幻小狐狸趕跑專門吸快樂的「崔狂魔」（雅雲姓崔的梗！），遠處黑斗篷靜靜看了一眼消失（沿用 c07）。","from":"第 5 章（rpg28.js ch5）","next":[["e17","e12"],["e05","e06"],["e09","e18"]]},{"id":"e17","t":"吃倫之夜・請她吃菜!!!","r":"common","who":["噬倫雅雲","雅雲","海狗"],"s":"商場熄燈，吃完稜彩倫凍的雅雲變身「噬倫雅雲」狂追倫！躲貨架精簡為 2 回合，學會神技「請她吃菜!!!」丟青花菜打醒雅雲（沿用 c08）。","from":"第 9 章（rpg64.js ch9 精簡版）","next":[["e12"],["e18"],["e18"]]},{"id":"e18","t":"吃字日記與天文塔的戰帖","r":"common","who":["湯姆瑞英","佛達魔","鄧布嚕多","海狗"],"s":"合併原版兩次打佛達魔！倫手寫日記跟孤單的湯姆瑞英對話 → 墨水化作佛達魔一戰定勝負 → 打贏後他意外脫口「你長大了」並丟下 12/20 金信封（沿用 c09）。","from":"第 7 章＋第 13 章合併精簡（rpg28.js ch7＋rpg64.js ch13）","next":[["e19"],["e19"],["e19"]]},{"id":"e19","t":"12/20 終極試煉・生日驚喜與結局","r":"common","who":["鄧布嚕多","文英","金達","雅雲","李志憲","芳教授","鼠內普","天彭星","海狗"],"s":"砍掉前面重複的小考問答，直接揭曉黑衣情侶就是怕被留下的爸媽（文英＆金達），全體朋友推大蛋糕慶生吹蠟燭，緊接著依最高傾向分數播放對應結局短片（含戴紫帽的校長倫等 5 種結局）！","from":"第 8 章＋多結局（rpg28.js ch8＋rpg67.js 精簡版）","next":[[],[],[]]}];
+const CMAP={"e01":"c01","e02":"c02","e07":"c03","e11":"c04","e10":"c05","e04":"c06","e16":"c07","e17":"c08","e18":"c09","e13":"c10"};
+
+const G=id=>document.getElementById(id);
+const P0=()=>{try{return P()}catch(e){return null}};
+const sv=()=>{try{save()}catch(e){}};
+const toast=h=>{try{rToast(h)}catch(e){}};
+const sfx=(f,d,ty='sine',v=.04,dl=0)=>{try{A.tone(f,d,ty,v,dl)}catch(e){}};
+EVD.forEach(e=>{if(e.id==='e10')e.r='common'});/* 雅雲：孵小狐狸放進共同開頭 */
+const EV={};EVD.forEach(e=>EV[e.id]=e);window.lunEv68=EV;
+/* 新選項加進 rpg67 的選項表（沒有回話＝選完直接走） */
+try{const CD=window.lunChoiceData;if(CD)EVD.forEach(e=>{if(e.c)CD[e.id]={w:e.c.w,q:e.c.q,o:e.c.o.map(x=>[x[0],x[1]])}})}catch(e){}
+const RC={common:'#9a8fd0',sage:'#6f9bff',dark:'#cf6be0',bond:'#ef6f88',collect:'#e7b247'};
+const RN={common:'共同',sage:'賢者',dark:'黑暗',bond:'羈絆',collect:'收藏'};
+/* 主畫面泡泡上的提示（怎麼出現的） */
+const HOOK={e02:'斜角巷亮起來了',e10:'貓頭鷹叼來加拿大的包裹',e03:'地下教室有信（加拿大郵戳）',e04:'食堂地下室飄出藥水香',e05:'球場出現金色光球',e06:'金色貓頭鷹急件',e07:'暗巷亮起紫色的光',e08:'北海風暴貓頭鷹信',e09:'深夜暗巷傳來拌嘴聲',e11:'相機閃光（天彭星）',e12:'大禮堂飄起雪花邀請函',e13:'藥店「急徵打工仔」',e14:'巫師商場貼出尋寶圖',e15:'星願噴泉冒金光',e16:'雪山亮起銀光',e17:'深夜巫師商場的咀嚼聲',e18:'圖書館浮現黑色日記',e19:'12/20 終極試煉的金色邀請函'};
+const ICO={e02:'✦',e10:'✉',e03:'✉',e04:'⚗',e05:'●',e06:'✉',e07:'◆',e08:'✉',e09:'♪',e11:'✧',e12:'❄',e13:'✎',e14:'✦',e15:'✧',e16:'✧',e17:'♨',e18:'▣',e19:'★'};
+/* 完成判斷：舊章節看章節存檔，新事件看 p.ev68 */
+const R=k=>{const p=P0();return (p&&p[k])||{}};
+const broom=()=>{try{const r=rm();return !!(r&&r.own&&r.own.broom)}catch(e){return false}};
+const DONE={e01:p=>!!(p.hog&&p.hog.house),e02:()=>broom(),e03:()=>!!R('ch11').done,e04:()=>!!R('ch4').done,e05:()=>!!R('ch6').done,e07:p=>!!(p.dk&&p.dk.avad),e08:p=>!!p.azDone,
+ e10:()=>!!R('ch3').done,e11:()=>!!R('ch2').done,e12:()=>!!R('ch10').done,e13:()=>!!R('ch12').done,e16:()=>!!R('ch5').done,e17:()=>!!R('ch9').done,e18:()=>!!R('ch7').done,e19:()=>!!R('ch8').done};
+const isDone=id=>{const p=P0();if(!p)return false;if(DONE[id])try{return DONE[id](p)}catch(e){return false}return !!(p.ev68&&p.ev68[id])};
+const COMMON=['e01','e02','e10','e03'];
+const ORDER=['e01','e02','e10','e03','e04','e07','e11','e14','e16','e05','e08','e13','e17','e06','e09','e12','e15','e18','e19'];
+const cidOf=id=>CMAP[id]||id;
+const answer=id=>{const p=P0();const v=p&&p.ch67&&p.ch67[cidOf(id)];return v==null?null:v};
+/* 完成順序記錄 */
+const logSync=()=>{const p=P0();if(!p)return;const L=p.evLog68=p.evLog68||[];let ch=false;ORDER.forEach(id=>{if(!L.includes(id)&&isDone(id)){L.push(id);ch=true;p.seen68=p.seen68||{};p.seen68[id]=1}});if(ch)sv();return L};
+/* 現在可以去的事件 */
+const avail=()=>{const p=P0();if(!p||!isDone('e01'))return [];const L=logSync()||[];
+ for(const c of COMMON)if(!isDone(c))return [c];
+ /* 指到已經做完的事件（例如孵蛋改到共同開頭）→ 改看那個事件接下去的 */
+ const nxOf=(id,depth)=>{const e=EV[id];if(!e)return [];const an=answer(id);const raw=an==null?[].concat(...e.next):(e.next[an]||[]);let out=[];raw.forEach(n=>{if(!EV[n])return;if(!isDone(n))out.push(n);else if(depth<2)out=out.concat(nxOf(n,depth+1))});return [...new Set(out)]};
+ for(let i=L.length-1;i>=0;i--){const id=L[i];const e=EV[id];if(!e)continue;const a=answer(id);if(a==null&&i===L.length-1&&(e.c||CMAP[id])&&id!=='e01')return []/* 最新的事件還沒回答選擇 */;if(a==null)continue;
+  const nx=nxOf(id,0);if(nx.length)return nx}
+ return isDone('e19')?[]:['e19']};
+window.lunEvAvail=avail;
+/* 跑事件 */
+const enter=n=>{try{window.lunDev28.enter(n)}catch(e){console.error(e)}};
+const RUN={e02:()=>window.lunAlleyOpen&&window.lunAlleyOpen(),e10:()=>enter(3),e03:()=>enter(11),e04:()=>window.lunPotionOpen&&window.lunPotionOpen(),e05:()=>enter(6),
+ e07:()=>window.lunDarkLesson&&window.lunDarkLesson(3),
+ e08:()=>{const p=P0();if(p&&p.azArrested&&!p.azDone){window.lunAzOpen&&window.lunAzOpen();return}window.lunAzBrewTest&&window.lunAzBrewTest()},
+ e11:()=>window.lunForestOpen&&window.lunForestOpen(),e12:()=>enter(10),e13:()=>enter(12),e16:()=>enter(5),e17:()=>enter(9),e18:()=>enter(7),e19:()=>enter(8)};
+/* 新事件暫代：兩幕短片（內容摘要）＋選擇 */
+const putS=(g,k,x,y,s)=>{let im=null;try{im=k==='lun'?window.lunSPlow():window.lunDev28.spr(k)}catch(e){}if(!im)return;g.drawImage(im,Math.round(x-im.width*s/2),Math.round(y-im.height*s),im.width*s,im.height*s)};
+const WK={'鄧布嚕多':'alu','李志憲':'lzx','佛達魔':'vol','湯姆瑞英':'tom','雅雲':'yun','海狗':'dog','天彭星':'peng','書店貓頭鷹':'gowl','甜點店員貓頭鷹':'gowl'};
+const tempRun=id=>{const e=EV[id];const ks=e.who.map(w=>WK[w]).filter(Boolean).slice(0,3);
+ const draw=(t,u)=>{const g=G('if62c').getContext('2d');g.fillStyle='#120c22';g.fillRect(0,0,180,120);for(let i=0;i<26;i++)if(Math.sin(t*2+i)>-.2){g.fillStyle='#fff3c0';g.fillRect((i*53)%180,(i*29)%90,1,1)}g.fillStyle='#2a1a40';g.fillRect(0,100,180,20);
+  putS(g,'lun',40,112,1.1);ks.forEach((k,i)=>putS(g,k,90+i*34,112,1))};
+ const parts=e.s.split(/(?<=[。！？])/).filter(x=>x.trim());const half=Math.ceil(parts.length/2);
+ const sc=[[9,'<b>'+e.t+'</b>\n'+parts.slice(0,half).join(''),draw]];if(parts.length>half)sc.push([9,parts.slice(half).join(''),draw]);
+ const fin=()=>{const p=P0();if(p){p.ev68=p.ev68||{};p.ev68[id]=Date.now();sv()}Promise.resolve(window.lunChoice?window.lunChoice(id):0).then(()=>{try{rHome()}catch(x){}})};
+ try{window.lunPlayFilm(sc,fin)}catch(x){fin()}};
+const run=id=>{if(!EV[id])return;window.__ev68=true;setTimeout(()=>window.__ev68=false,1500);sfx(784,.08,'sine',.04);sfx(1175,.12,'sine',.04,.07);
+ if(RUN[id])RUN[id]();else tempRun(id)};
+window.lunEvRun=run;
+/* ---------- 主畫面泡泡 ---------- */
+document.head.insertAdjacentHTML('beforeend',`<style id="ev68css">
+#ev68{position:absolute;left:8px;top:8px;z-index:7;display:flex;flex-direction:column;gap:6px;max-width:62%;pointer-events:none}
+#ev68 button{pointer-events:auto;all:unset;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:6px;background:#140a2ce8;border:2px solid var(--c);box-shadow:0 0 0 2px #0008,0 0 10px var(--c);color:#efe9ff;font:400 12px DotGothic16,sans-serif;letter-spacing:.05em;padding:4px 8px 4px 6px;line-height:1.35;animation:ev68b 2.4s ease-in-out infinite}
+#ev68 button i{font-style:normal;color:var(--c);font-size:14px}
+#ev68 button em{font-style:normal;font-size:10px;background:#ffd56a;color:#241848;padding:0 4px;margin-left:2px}
+#ev68 button small{display:block;color:#b8acd9;font-size:10px}
+@keyframes ev68b{50%{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){#ev68 button{animation:none}}
+body.thB #ev68 button{background:#f6ead0ee;color:#3a2410}body.thB #ev68 button small{color:#7a5a3a}
+#eb68{position:fixed;inset:0;z-index:9000;background:rgba(6,3,18,.62);display:none;align-items:center;justify-content:center;font-family:DotGothic16,sans-serif}
+#eb68.on{display:flex}
+#eb68 .ui66dlg{width:min(94vw,440px);max-height:86vh;overflow:auto;background:#140a2cf6;border:2px solid #ffe9a8;color:#efe9ff;padding:16px;box-sizing:border-box}
+#eb68 h2{margin:0 0 8px;font-weight:400;font-size:18px;color:#ffd56a;letter-spacing:.15em;text-align:center}
+#eb68 h4{margin:12px 0 6px;font-weight:400;font-size:13px;color:#b8acd9;letter-spacing:.1em}
+#eb68 .it{all:unset;box-sizing:border-box;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 8px;margin:3px 0;border-left:4px solid var(--c);background:#ffffff08;font-size:14px;line-height:1.5}
+#eb68 .it.go{cursor:pointer;background:#ffd56a14;box-shadow:inset 0 0 0 1px #ffd56a66}
+#eb68 .it b{font-weight:400;color:var(--c);font-size:12px;flex:0 0 auto}
+#eb68 .it small{display:block;color:#a898d0;font-size:11px}
+#eb68 .cl{all:unset;display:block;margin:12px auto 0;padding:7px 22px;border:2px solid #ffe9a8;color:#ffe9a8;cursor:pointer;font-size:14px}
+</style>`);
+const homeOn=()=>{const h=G('rhome');return !!(h&&h.classList.contains('on'))};
+const busy=()=>!!document.querySelector('#ch67.on,#if62.on,#mg64.on,#sp20.on,#sc28.on,#rprint.on,#tp55.on,#sp32.on,#rhog.on,#go66,#gd55.on,#eb68.on,.rpop.on,#shop21.on,#dk22.on,#fr26.on,#pt27.on,#az61.on');
+const label=id=>{const p=P0();const nw=!(p&&p.seen68&&p.seen68[id]);const e=EV[id];return `<button type="button" data-ev68="${id}" style="--c:${RC[e.r]}"><i>${ICO[id]||'✦'}</i><span>${HOOK[id]||e.t}<small>${e.t}</small></span>${nw?'<em>NEW</em>':''}</button>`};
+let lastH='';
+setInterval(()=>{try{const cv=G('rhcv');if(!cv||!cv.parentElement)return;let d=G('ev68');if(!d){d=document.createElement('div');d.id='ev68';cv.parentElement.appendChild(d)}
+ if(!homeOn()){d.style.display='none';return}d.style.display='';const a=avail();const h=a.map(label).join('');if(h!==lastH){d.innerHTML=h;lastH=h}}catch(e){}},700);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ev68]');if(!b)return;e.stopPropagation();e.preventDefault();run(b.dataset.ev68)},true);
+/* 事件做完回主畫面：還沒回答的新選擇（e03／e05／e08／e12…）在主畫面問 */
+setInterval(()=>{try{if(!homeOn()||busy())return;const p=P0();if(!p)return;const L=logSync()||[];for(const id of L){const e=EV[id];if(e&&e.c&&answer(id)==null&&window.lunChoice){window.lunChoice(id);return}}}catch(e){}},1500);
+/* ---------- 事件簿（取代章節表） ---------- */
+document.body.insertAdjacentHTML('beforeend','<div id="eb68"><div class="ui66dlg" id="eb68b"></div></div>');
+const book=()=>{if(!P0())return;try{leaveHome&&leaveHome();closeSub&&closeSub()}catch(e){}const L=logSync()||[];const a=avail();const total=EVD.length;
+ const row=(id,go)=>{const e=EV[id];return `<button type="button" class="it${go?' go':''}" ${go?`data-run="${id}"`:(window.lunReplayOK&&window.lunReplayOK()?`data-run="${id}"`:'')} style="--c:${RC[e.r]}"><b>${go?'▶':'✓'} ${RN[e.r]}</b><span>${e.t}<small>${e.who.slice(0,4).join('、')}</small></span></button>`};
+ const unseen=EVD.filter(e=>!L.includes(e.id)).length;
+ G('eb68b').innerHTML='<h2>事件簿</h2>'+(window.lunReplayNote?window.lunReplayNote():'')+
+  (a.length?'<h4>現在可以去</h4>'+a.map(id=>row(id,true)).join(''):'')+
+  '<h4>這一周目走過（'+L.length+'）</h4>'+(L.length?L.slice().reverse().map(id=>row(id,false)).join(''):'<p style="font-size:13px;color:#a898d0">還沒有。</p>')+
+  '<p style="font-size:12px;color:#a898d0;margin:10px 0 0">還沒遇到的事件：'+unseen+'／'+total+'。選不同的選項，會遇到不一樣的人。</p><button type="button" class="cl" id="eb68x">關閉</button>';
+ G('eb68').classList.add('on')};
+G('eb68').addEventListener('click',e=>{const b=e.target.closest('[data-run]');if(b){G('eb68').classList.remove('on');setTimeout(()=>run(b.dataset.run),200);return}
+ if(e.target.id==='eb68x'||e.target.id==='eb68'){G('eb68').classList.remove('on');try{rHome()}catch(x){}}});
+window.lunEventBook=book;
+const hook=()=>{if(window.lunChaptersOpen&&!window.lunChaptersOpen.__ev68){window.lunChaptersOld=window.lunChaptersOpen;window.lunChaptersOpen=book;book.__ev68=1}};hook();setInterval(hook,2000);
+/* 主畫面「劇情」按鈕的字改成「事件簿」 */
+setInterval(()=>{try{const b=document.querySelector('.hm33 [data-r="chap"]');if(!b)return;const w=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.includes('劇情'));if(w)w.textContent=w.textContent.replace('劇情','事件簿');else{const s=[...b.querySelectorAll('*')].find(x=>x.children.length===0&&x.textContent.trim()==='劇情');if(s)s.textContent='事件簿'}}catch(e){}},1000);
+window.lunEv68Dbg=()=>({log:(P0()||{}).evLog68,avail:avail(),done:ORDER.filter(isDone)});
 })();
 
 /* ===== rpg25 卡池對話的模組（2026-11-28）：星願噴泉 =====
