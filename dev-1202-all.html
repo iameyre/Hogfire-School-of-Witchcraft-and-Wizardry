@@ -4569,7 +4569,7 @@ document.head.insertAdjacentHTML('beforeend',`<style id="dk22css">
 </style>`);
 const root=document.createElement('div');root.id='dk22';
 const XSVG='<svg viewBox="0 0 20 20"><path d="M3 3L17 17M17 3L3 17" stroke="#ffe9a8" stroke-width="2.6" fill="none"/></svg>';
-root.innerHTML='<canvas class="dkbg" id="dkBg" width="72" height="128"></canvas><div class="dkdim"></div><div class="dkt" id="dkT">黑魔法教學課</div><button class="dkx" id="dkX" aria-label="離開">'+XSVG+'</button><div class="dkmenu" id="dkMenu"></div><div class="dkhint" id="dkHint">點一堂課開始上課。學會的咒語，會出現在咒語戰鬥裡。</div><div class="dkgst" id="dkGst" style="display:none">客座嘉賓</div><div class="dkch" id="dkCh" style="display:none"><canvas id="dkN"></canvas><canvas id="dkG" style="display:none"></canvas><canvas id="dkL"></canvas></div><div class="dkbox" id="dkBox" style="display:none"><div class="dkw" id="dkW"></div><div class="dkx2" id="dkTx"></div><div class="dknx" id="dkNx"></div><div class="dkq" id="dkQ"></div></div><div class="dkban" id="dkBan"></div>';
+root.innerHTML='<canvas class="dkbg" id="dkBg" width="72" height="128"></canvas><div class="dkdim"></div><div class="dkt" id="dkT">黑魔法教學課</div><button class="dkx" id="dkX" aria-label="離開">'+XSVG+'</button><div class="dkmenu" id="dkMenu"></div><div class="dkhint" id="dkHint">點一堂課開始上課，學會的咒語戰鬥時就能用。</div><div class="dkgst" id="dkGst" style="display:none">客座嘉賓</div><div class="dkch" id="dkCh" style="display:none"><canvas id="dkN"></canvas><canvas id="dkG" style="display:none"></canvas><canvas id="dkL"></canvas></div><div class="dkbox" id="dkBox" style="display:none"><div class="dkw" id="dkW"></div><div class="dkx2" id="dkTx"></div><div class="dknx" id="dkNx"></div><div class="dkq" id="dkQ"></div></div><div class="dkban" id="dkBan"></div>';
 document.body.appendChild(root);
 const $$=id=>document.getElementById(id);
 /* ---------- 課表 ---------- */
@@ -4760,7 +4760,7 @@ document.head.insertAdjacentHTML('beforeend',`<style id="br23css">
 #br23 button{margin-top:6px;height:56px;width:min(80vw,300px);border:3px solid #6a4a1e;outline:2px solid #ffe9a8;outline-offset:2px;background:linear-gradient(180deg,#fff3d2,#d9ad5e);color:#4a2a10;font:400 20px DotGothic16,sans-serif;letter-spacing:.3em;border-radius:0}
 </style>`);
 const br=document.createElement('div');br.id='br23';
-br.innerHTML='<h2>第 1 章　通關！</h2><div class="sub">挑好魔杖、也見到雅雲了</div><canvas id="brC"></canvas><div class="nm">獲得坐騎：光倫1121</div><div class="sub">移動速度 ×1.3。<br>按下「太好了」，回到斜角巷就會騎上它。</div><button id="brOk">太好了</button>';
+br.innerHTML='<h2>第一章　完成！</h2><div class="sub">挑好魔杖、也見到雅雲了</div><canvas id="brC"></canvas><div class="nm">獲得坐騎：光倫1121</div><div class="sub">移動速度 ×1.3。<br>按下「太好了」，回到斜角巷就會騎上它。</div><button id="brOk">太好了</button>';
 document.body.appendChild(br);
 let brRaf=0;
 const showReward=()=>{try{const s0=br.querySelector('.sub');if(s0)s0.textContent='挑好魔杖、也見到雅雲了'}catch(e){}br.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>br.classList.add('vis')));
@@ -5114,7 +5114,7 @@ const showAlbum=(fromHome)=>{const c=ch();if(!c)return;const tt=(P().titles||[])
  pa.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>pa.classList.add('vis')));
  const x=()=>{pa.classList.remove('vis');setTimeout(()=>pa.classList.remove('on'),300)};
  $$('paX').onclick=x;const go=$$('paGo');if(go)go.onclick=()=>{x();open({fresh:true})}};
-const showReward=()=>{rw.innerHTML=`<h2>第 2 章　通關！</h2><div class="sub">迷途森林的夜間實習完成了</div>${polas()}<div class="nm">獲得稱號：見習生</div><div class="sub">${(()=>{const n=(ch()&&ch().ph||[]).filter(Boolean).length;return n?['','一','兩','三'][n]+'張拍立得相片已經放進相簿。':'這次沒拍到相片，下次再來拍。'})()}<br>可以在「夜間實習」的入口隨時看。</div><button id="rwOk">太好了</button>`;
+const showReward=()=>{rw.innerHTML=`<h2>第四章　完成！</h2><div class="sub">迷途森林的夜間實習完成了</div>${polas()}<div class="nm">獲得稱號：見習生</div><div class="sub">${(()=>{const n=(ch()&&ch().ph||[]).filter(Boolean).length;return n?['','一','兩','三'][n]+'張拍立得相片已經放進相簿。':'這次沒拍到相片，下次再來拍。'})()}<br>可以在「夜間實習」的入口隨時看。</div><button id="rwOk">太好了</button>`;
  rw.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>rw.classList.add('vis')));
  sfx(523,.12,'sine',.05);sfx(659,.12,'sine',.05,.1);sfx(784,.12,'sine',.05,.2);sfx(1047,.4,'sine',.05,.3);
  $$('rwOk').onclick=()=>{rw.classList.remove('vis');setTimeout(()=>{rw.classList.remove('on');try{rHome()}catch(e){}},300)}};
@@ -5130,7 +5130,7 @@ const enter=()=>{const p=P();if(!p)return;const c=ch();
  const r=typeof rm==='function'?rm():null;const unlocked=window.LUN_DEV||window.__ev68||(r&&r.own&&r.own.broom)||c.intro;
  if(!unlocked){try{rToast('先去斜角巷挑魔杖、逛逛巫師商場')}catch(e){}return}
  if(c.done)showAlbum(true);else open()};
-window.lunForestOpen=(...a)=>{return enter(...a)}
+window.lunForestOpen=(...a)=>{return enter(...a)};window.lunForestDbg=()=>{const k=ch()||{};return {x:PL.x,y:PL.y,TS,busy,lock,on,mk:k.mk,ph:k.ph,rat:k.rat,map:MAP}};/* 測試用：讀倫的位置（不影響遊戲） */
 window.lunForestEndTalk=()=>{enter();setTimeout(()=>{try{talk(END)}catch(e){}},1200)};/* DEV：森林出口鼠內普對話 */;
 const rg=$$('rhgo2');
 if(rg){rg.insertAdjacentHTML('beforeend','<button class="rq frb" id="frGo">夜間實習</button>');$$('frGo').onclick=()=>{try{A.S.tap()}catch(e){}enter()}}
@@ -5381,7 +5381,7 @@ const showBook=()=>{const c=ch(),q=pot();const bk=$$('ptBk');
  bk.innerHTML='<h3>配方簿　'+nRec()+' / '+REC.length+'</h3>'+REC.map(R=>{const have=c.rec[R.id];return have?`<div class="li">${(window.lunItemImg&&window.lunItemImg(R.id))||'<i style="background:'+R.c+'"></i>'}<div><b>${R.n}${q[R.id]?'　×'+q[R.id]:''}</b>${R.d}</div></div>`:`<div class="li no"><i></i><div><b>？？？${R.ban?'（禁藥）':''}</b>${R.ban&&REC.filter(x=>x.ban).indexOf(R)<(c.hint||0)?'紙條：'+R.h:'還沒做出來'}</div></div>`}).join('')+'<button id="ptBx">關閉</button>';
  bk.classList.add('on');$$('ptBx').onclick=()=>bk.classList.remove('on')};
 $$('ptB').onclick=()=>{if(!busy&&!brewing)showBook()};
-const showReward=()=>{const c=ch();rw.innerHTML=`<h2>第 4 章　通關！</h2><div class="sub">魔藥課通過了</div><div class="bt">${REC.filter(R=>c.rec[R.id]).map(R=>`<i style="--c:${R.c}">${R.n}</i>`).join('')}</div><div class="nm">魔藥課通過</div><div class="sub">獲得魔藥：十種合法藥水各 3 瓶<br>戰鬥選單的「藥水」可以用。用完到斜角巷的藥店調。<br>獲得坐騎：倫妃步輦（已自動騎上，移速 ×1.4）</div><button id="rwOk27">太好了</button>`;
+const showReward=()=>{const c=ch();rw.innerHTML=`<h2>第五章　完成！</h2><div class="sub">魔藥課通過了</div><div class="bt">${REC.filter(R=>c.rec[R.id]).map(R=>`<i style="--c:${R.c}">${R.n}</i>`).join('')}</div><div class="nm">魔藥課通過</div><div class="sub">獲得魔藥：十種合法藥水各 3 瓶<br>戰鬥選單的「藥水」可以用。用完到斜角巷的藥店調。<br>獲得坐騎：倫妃步輦（已自動騎上，移速 ×1.4）</div><button id="rwOk27">太好了</button>`;
  rw.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>rw.classList.add('vis')));
  sfx(523,.12,'sine',.05);sfx(659,.12,'sine',.05,.1);sfx(784,.12,'sine',.05,.2);sfx(1047,.4,'sine',.05,.3);
  $$('rwOk27').onclick=()=>{rw.classList.remove('vis');setTimeout(()=>rw.classList.remove('on'),300)}};
@@ -5650,7 +5650,7 @@ const snitch=(round,rk,rn)=>new Promise(res=>{
  sn.classList.add('on');$$('snT').textContent='第 '+round+' 輪　抓金探子';$$('snS').textContent='對手：'+rn;$$('snB').style.width='0';
  const rival=spImg(rk),rnd=(a,b)=>a+Math.random()*(b-a),M=10;
  const Pl={x:30,y:lh*.6},Sn={x:90,y:lh*.4,tx:90,ty:lh*.4,t:0,f:1,burst:0},Rv={x:105,y:lh*.72},trail=[];
- let tgt=null,K={u:0,d:0,l:0,r:0},hold=0,rh=0,time=C.time,last=performance.now(),fin=false,face=1,raf2=0;
+ window.__sn28=()=>({x:Sn.x,y:Sn.y,sc,r:cv2.getBoundingClientRect()});/* 測試用：讀金探子位置 */let tgt=null,K={u:0,d:0,l:0,r:0},hold=0,rh=0,time=C.time,last=performance.now(),fin=false,face=1,raf2=0;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const msg=(t,col)=>{const m=$$('snM');m.textContent=t;m.style.color=col;m.classList.remove('go');void m.offsetWidth;m.classList.add('go')};
  msg('開始！','#ffe9a8');sfx(660,.1);sfx(990,.14,'sine',.04,.08);
@@ -7868,7 +7868,7 @@ document.head.insertAdjacentHTML('beforeend',`<style id="rp55css">
 #st55{position:absolute;left:10px;top:8px;z-index:6;background:#140a2ccc;border:2px solid #ffe9a8;color:#ffe9a8;font:400 13px DotGothic16,sans-serif;padding:3px 8px;letter-spacing:.1em;pointer-events:none}
 #al19 .alsl button{white-space:nowrap!important;font-size:clamp(13px,4.2vw,18px)!important;letter-spacing:.04em!important;padding:0 6px!important;gap:6px!important}
 </style>`);
-document.body.insertAdjacentHTML('beforeend','<div id="bs55"><div class="bx"><h3>第 1 章　通關！</h3><canvas id="bs55c" width="36" height="16"></canvas><p>斜角巷採買完成了。<br>獲得：光倫1121（飛行坐騎）<br>回到斜角巷，就可以騎著它移動。</p><button id="bs55b">回到斜角巷</button></div></div><div id="gd55"><div class="bx"><h3>新生任務</h3><p>斜角巷郵局，有一封寄給你的信。<br>從主畫面的<span class="hl-r">「斜角巷」</span>進去，<br>到「郵局」收信，<br>再到<span class="hl-o">「註冊處」</span>完成入學註冊，<br>才拿得到<span class="hl-s">學生證</span>。</p><button id="gd55b">我知道了</button></div></div><div id="tp55"><div class="bx"><h3 id="tp55t"></h3><p id="tp55p"></p><button id="tp55b">我知道了</button></div></div><div id="tk55"><span id="tk55s"></span></div>');
+document.body.insertAdjacentHTML('beforeend','<div id="bs55"><div class="bx"><h3>第一章　完成！</h3><canvas id="bs55c" width="36" height="16"></canvas><p>斜角巷採買完成了。<br>獲得：光倫1121（飛行坐騎）<br>回到斜角巷，就可以騎著它移動。</p><button id="bs55b">回到斜角巷</button></div></div><div id="gd55"><div class="bx"><h3>新生任務</h3><p>斜角巷郵局，有一封寄給你的信。<br>從主畫面的<span class="hl-r">「斜角巷」</span>進去，<br>到「郵局」收信，<br>再到<span class="hl-o">「註冊處」</span>完成入學註冊，<br>才拿得到<span class="hl-s">學生證</span>。</p><button id="gd55b">我知道了</button></div></div><div id="tp55"><div class="bx"><h3 id="tp55t"></h3><p id="tp55p"></p><button id="tp55b">我知道了</button></div></div><div id="tk55"><span id="tk55s"></span></div>');
 {const al=G('al19');if(al){al.insertAdjacentHTML('beforeend','<button class="ah55" id="ah55">回宿舍</button>');G('ah55').onclick=()=>{const x=al.querySelector('.alx');if(x)x.click()}}}
 const busy='#shop21.on,#sc28.on,#rhog.on,#cd51.on,#fr26.on,#pt27.on,#sp32.on,#rg32.on,#sp20.on,#rbat.on,#rprint.on,#rinv.on,#rres.on,#bk57.on,#bs55.on,#gd55.on,#tp55.on,#rl35.on,#hb28.on,#rw28.on,#rw27.on';
 G('bs55b').onclick=()=>{const p=P(),r=rm();p.broomShown=1;if(r)r.use=p.bUse55||'broom';try{save()}catch(e){}G('bs55').classList.remove('on');if(!G('al19').classList.contains('on')){try{window.lunAlleyOpen&&window.lunAlleyOpen()}catch(e){}}};
@@ -10098,7 +10098,7 @@ const LISTS='#rl35,#ri66,#bk69,#eb68,#tt67,#fb67,#ch67,[id^="cb25"],[id^="rcard"
 const labelOK=el=>{if(window.__ng69&&Date.now()-window.__ng69<4000)return false;return !el.closest(LISTS)};
 const ANY=new RegExp(NAMES.map(x=>x[1]).join('|'));
 const walk=root=>{if(!P0())return;const it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=it.nextNode())){if(!ANY.test(n.data)||skip(n))continue;
-  const p=n.parentElement;if(p&&p.childElementCount===0&&LABEL.test(n.data)){if(labelOK(p))window.lunMeetName(n.data);continue}/* 說話者名牌＝遇到 */
+  const p=n.parentElement;if(p&&p.childElementCount===0&&LABEL.test(n.data)){if(labelOK(p)){window.lunMeetName(n.data);continue}{const v=window.lunMask(n.data);if(v!==n.data)n.data=v}continue}/* 說話者名牌＝遇到 */
   const v=window.lunMask(n.data);if(v!==n.data)n.data=v}};
 let q=false;const runW=()=>{q=false;try{walk(document.body)}catch(e){}};
 new MutationObserver(()=>{if(!q){q=true;setTimeout(runW,20)}}).observe(document.body,{subtree:true,childList:true,characterData:true});
@@ -10119,7 +10119,7 @@ h1,h2,h3,h4,.t,#cc69 .t,#cc69 .s,.rtitle{text-wrap:balance}
 /* #12 戰鬥技能副標：不要被省略號切掉，改成可以換行、字小一點 */
 #sp20 .sp-menu button small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:10px!important;line-height:1.25!important;display:block}
 /* #15 跑馬燈：左右淡出，不會看起來被切掉 */
-#shop21 .shx{bottom:calc(var(--sb,0px) + 14px + var(--bh,250px) + 58px)!important}
+#shop21 .shx{top:calc(var(--st,0px) + 10px)!important;bottom:auto!important;right:8px!important;height:36px!important;font-size:14px!important}
 .sp-run{height:32px!important;padding:0 8px!important;font-size:12px!important;opacity:.85}
 @media (min-width:700px){#if62 canvas{width:min(94vw,720px,calc((100vh - 220px)*1.5))!important}}
 #tk55{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
