@@ -7132,7 +7132,7 @@ const loc=()=>{const e=document.getElementById('rhLoc');if(!e)return;const f=()=
 /* 壁爐彩蛋（雅雲 2026-11-30）：火是隨機的（每 15～45 秒換一次，約六成時間有火）。有火時點壁爐＝壁爐通話；沒火點了只會說火熄了。 */
 /* 雅雲 2026-11-30：不是計時換，是每點一次任何按鈕，火就可能換（約六成有火） */
 window.__fire42=true;document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('button'))window.__fire42=Math.random()<.6},true);
-document.addEventListener('click',e=>{const cv=document.getElementById('rhcv');if(!cv||e.target!==cv||!window.__fireRect)return;const r=cv.getBoundingClientRect(),W=Math.round(cv.clientWidth/2)||195,H=150;const x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;const [fx,fy,fw,fh]=window.__fireRect;if(x<fx||x>fx+fw||y<fy||y>fy+fh)return;e.stopImmediatePropagation();e.preventDefault();
+document.addEventListener('click',e=>{const cv=document.getElementById('rhcv');if(!cv||e.target!==cv||!window.__fireRect)return;const r=cv.getBoundingClientRect(),W=Math.round(cv.clientWidth/((cv.clientHeight||300)/150))||195,H=150;const x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;const [fx,fy,fw,fh]=window.__fireRect;if(x<fx||x>fx+fw||y<fy||y>fy+fh)return;e.stopImmediatePropagation();e.preventDefault();
  if(window.__fire42){window.lunCallOpen&&window.lunCallOpen()}else{try{rToast('壁爐的火熄了……<br>等火升起再點點看吧。')}catch(x){}}},true);
 /* 拿掉其他電話入口：歡迎畫面「撥打客服倫員」、導覽列「更多→客服倫員」 */
 try{const more=NAV.find(x=>x[0]==='more');if(more)more[2]=more[2].filter(r=>r[0]!=='call')}catch(e){}
@@ -8750,7 +8750,7 @@ const paint=(cv,form,t,sc,walking)=>{const H=window.lunFoxH;if(!H)return;const j
 window.lunFoxPaintP=(c,form,t)=>{paint(c,form,t,7,false);c.style.transform=FS.face==='L'?'scaleX(-1)':''};
 window.lunFoxPaintM=(m,form,t)=>{const now=performance.now(),dt=Math.min(100,now-(FS.last||now));FS.last=now;
  const par=m.parentElement,cv=document.getElementById('rhcv');let minX=8,maxX=200;
- if(par&&cv){const pr=par.getBoundingClientRect(),cr=cv.getBoundingClientRect();const base=cr.left-pr.left;const W=Math.round(cv.clientWidth/2)||195,sc=cv.clientWidth/W;const fr=window.__fireRect;
+ if(par&&cv){const pr=par.getBoundingClientRect(),cr=cv.getBoundingClientRect();const base=cr.left-pr.left;const W=Math.round(cv.clientWidth/((cv.clientHeight||300)/150))||195,sc=cv.clientWidth/W;const fr=window.__fireRect;
   minX=base+(fr?(fr[0]+fr[2])*sc:0)+10;maxX=base+cv.clientWidth-(m.offsetWidth||84)-8;if(maxX<minX)maxX=minX}
  if(FS.x==null)FS.x=Math.max(minX,Math.min(maxX,(par?par.clientWidth:390)/2-138));
  if(FS.x<minX)FS.x=minX;if(FS.x>maxX)FS.x=maxX;
@@ -9007,7 +9007,7 @@ window.lunEggDraw=(k,g,W,H,tt)=>{const now=performance.now();
 const LINES_H=['願望籤：今天適合睡午覺。','願望籤：你會在意想不到的地方撿到星塵。','願望籤：多吃青菜，雅雲會怕你。','願望籤：理智線請放在身上。','願望籤：今天的魔藥不會爆炸。'];
 const LINES_L=['大烏賊用觸手跟你揮揮手。','大烏賊噴了你一臉水。……冷。','大烏賊丟給你一顆石頭。只是石頭。','大烏賊把觸手縮回去了，好像有點害羞。'];
 document.addEventListener('click',e=>{const cv=document.getElementById('rhcv');if(!cv||e.target!==cv)return;const k=window.lunHomeLoc&&window.lunHomeLoc();if(!k||k==='dorm')return;
- const r=cv.getBoundingClientRect(),W=Math.round(cv.clientWidth/2)||195,x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*150;let hit=false;
+ const r=cv.getBoundingClientRect(),W=Math.round(cv.clientWidth/((cv.clientHeight||300)/150))||195,x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*150;let hit=false;
  if(k==='field'){const s=window.__snitch;if(s&&Math.abs(x-s.x)<12&&Math.abs(y-s.y)<12){hit=true;st.snitchOff=performance.now()+12000;const ok=give('snitch',hour(),5);try{A.tone(1568,.1,'square',.04);A.tone(2093,.2,'sine',.04,.1)}catch(x){}try{rToast('抓到金探子了！'+(ok?'<br>星塵 +5':'<br><small>（這個整點已經領過獎勵了）</small>'))}catch(x){}}}
  else if(k==='hall'){if(y<40){hit=true;st.star=performance.now();const ok=give('hall',day(),3);try{A.tone(1320,.12,'sine',.04);A.tone(1760,.25,'sine',.03,.1)}catch(x){}try{rToast('魔法天花板劃過一顆流星。<br>'+LINES_H[Math.floor(Math.random()*LINES_H.length)]+(ok?'<br>星塵 +3':''))}catch(x){}}}
  else if(k==='lake'){const ox=window.__bgOX||0,oy=window.__bgOY||0;if(x>=ox+196&&x<=ox+240&&y>=oy+80&&y<=oy+130){hit=true;const ok=give('squid',day(),10);try{A.noise&&A.noise(.3,.08,900,0,'bandpass');A.tone(220,.2,'sine',.04)}catch(x){}try{rToast(ok?'大烏賊從湖裡丟給你一顆黑珍珠！<br>星塵 +10':LINES_L[Math.floor(Math.random()*LINES_L.length)])}catch(x){}}}
@@ -10118,6 +10118,8 @@ document.head.insertAdjacentHTML('beforeend',`<style id="rpg69fix1202f">
 body{text-wrap:pretty}
 h1,h2,h3,h4,.t,#cc69 .t,#cc69 .s,.rtitle{text-wrap:balance}
 #cc69 .n,#cc69 .s{text-wrap:wrap!important;white-space:nowrap;max-width:100%}
+#rhome .rhcv{height:clamp(220px,29vh,300px)!important}
+#rhome{top:var(--st,10px)!important}
 /* #12 戰鬥技能副標：不要被省略號切掉，改成可以換行、字小一點 */
 #sp20 .sp-menu button small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:10px!important;line-height:1.25!important;display:block}
 /* #15 跑馬燈：左右淡出，不會看起來被切掉 */
