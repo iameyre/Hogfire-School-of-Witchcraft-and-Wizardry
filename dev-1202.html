@@ -1296,6 +1296,7 @@ const takeFrom=rar0=>{const L=curLand,inL=c=>rar0==='SSSR'||(c.l||'sky')===L;con
   let [rar,list]=grab(rar0);if(!list.length){['N','R','SR','SSR','SP'].forEach(k=>pool[k].forEach(c=>used.delete(c.n)));[rar,list]=grab(rar0)}
   let c=wpick(list);used.add(c.n);if(rar==='SSSR')gotX=true;if(c.champ){rar='CHAMP';c=champ(c)}return{rar,c}};
 const pick=(zone,ltI)=>{if(kForce){const rr=kForce;kForce=null;let ci=kForceC||pool[rr==='CHAMP'?'SSR':rr].find(x=>rr!=='CHAMP'||x.champ);kForceC=null;used.add(ci.n);if(rr==='CHAMP')ci=champ(ci);if(LT.some(l=>l.r===rr)){col()[rr]=1;saveCol();setTimeout(()=>updQ(1),50)}if(rr==='SSSR')gotX=true;return{rar:rr,c:ci}}
+  {const eh=window.lunEndHook&&window.lunEndHook(zone);if(eh)return eh}/* 結局之卡（rpg25） */
   if(typeof zone==='string'&&zone.slice(0,4)==='fix:')return takeFrom(zone.slice(4));
   if(zone==='lt'){const rr=LT[ltI].r,ci=pool[rr][0];used.add(ci.n);col()[rr]=1;saveCol();setTimeout(()=>updQ(1),50);return{rar:rr,c:ci}}
   if(zone==='fire'&&!gotX)return takeFrom('SSSR');
@@ -10175,6 +10176,7 @@ setInterval(()=>{try{const t=document.querySelector('.th66');if(!t||G('rs69'))re
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
    抽卡頁左上角「‹ 回主畫面」：呼叫 rHome()。主畫面（#s-main.rh）時自動藏起來，抽卡中（kbusy）按了 rHome 自己會擋。
    注意：rpg34（劇情）沒有「打算離開主畫面」旗標時 450ms 後會自動 rHome()；劇情對話在 rpg34 提供 window.lunKeepAway，這裡開抽卡頁前會先呼叫。
+   1202a：結局之卡（一周目通關後才進卡池、3%＋十抽保底、抽完跳「觀看這個結局」呼叫劇情的 lunEndCardGot）。
    1201d：十連抽開放改成「通過守護神課」或「這一周目完成 6 個事件（p.evLog68）」，提示不再寫「章」（劇情改事件流）。
    1201c：抽卡頁跟著 ⚙ 設定的風格 A／B 換外觀（Antigravity 設計稿＋UI 零件）。
    1130a：抽卡稀有獎勵「黑狐（月影）」：每抽一張 1%，抽完後呼叫劇情的 window.lunFoxFriendGet('black')，只給一次（p.fox25）。
@@ -10812,7 +10814,40 @@ body:has(#kten.on) #fo25w,body:has(#kdet.on) #fo25w,body:has(#ktopup.on) #fo25w,
   let lastPulls=null;const foxCheck=()=>{try{let pl=0;try{pl=pulls}catch(x){return}if(lastPulls===null||pl<lastPulls){lastPulls=pl;return}if(busy()||pl===lastPulls)return;
       const n=pl-lastPulls;lastPulls=pl;const pr=window.__fox25p!=null?window.__fox25p:0.01;const p=P();if(!p||p.fox25||!window.lunFoxFriendGet)return;
       for(let i=0;i<n;i++)if(Math.random()<pr){p.fox25=1;save();setTimeout(()=>{try{window.lunFoxFriendGet('black')}catch(e){}},900);break}}catch(e){}};
-  starFix();setInterval(()=>{starFix();cmCheck();foxCheck()},1000);
+  /* 1202a：結局之卡（雅雲 12/02 定案，劇情對話提供 lunEndCardPool／lunEndCardGot／lunEndsInfo）。
+     一周目通關後才有；只出還沒看過的結局。每抽 3% 機率，保底：連續 10 抽沒出，第 10 抽一定出（p.endPity）。
+     主檔 pick() 開頭呼叫 window.lunEndHook(zone)；特殊牌（lt／fire）、劇情指定（fix:）不會被換掉。
+     抽到的先記在 p.endPend25，抽卡結束後跳出「觀看這個結局」，按了才呼叫 lunEndCardGot（一次播一個）。卡面先用暫代（「終」字），等 Antigravity 畫。 */
+  const END_RATE=.03,escE=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  const endPool=()=>{try{const a=window.lunEndCardPool?window.lunEndCardPool():[];return Array.isArray(a)?a:[]}catch(e){return []}};
+  const endName=k=>{try{const f=(window.lunEndsInfo?window.lunEndsInfo():[]).find(x=>x[0]===k);return f?f[1]:k}catch(e){return k}};
+  const endCard=k=>{const full=endName(k),sh=String(full).split('・');return {n:'結局之卡・'+sh[0],g:'終',k:[sh.length>1?sh.slice(1).join('・'):full,'抽完就能觀看這個結局'],f:'ENDING ・ 結局之卡',end25:k}};
+  window.lunEndHook=zone=>{try{if(zone==='lt'||zone==='fire'||(typeof zone==='string'&&zone.slice(0,4)==='fix:'))return null;
+      const p=P();if(!p)return null;const pl=endPool();if(!pl.length)return null;
+      const pend=p.endPend25=(Array.isArray(p.endPend25)?p.endPend25:[]).filter(k=>pl.includes(k));const av=pl.filter(k=>!pend.includes(k));if(!av.length)return null;
+      p.endPity=(+p.endPity||0)+1;const pr=window.__end25p!=null?window.__end25p:END_RATE;
+      if(p.endPity<10&&Math.random()>=pr){save();return null}
+      p.endPity=0;const k=av[Math.floor(Math.random()*av.length)];pend.push(k);const c=endCard(k);
+      queueMicrotask(()=>{try{if(p.dex)delete p.dex[c.n];save()}catch(e){}});save();return {rar:'SSR',c}}catch(e){return null}};
+  let endAsk=null;
+  const endCheck=()=>{try{const p=P(),m=$('s-main');if(!p||endAsk)return;const pl=endPool();const all=Array.isArray(p.endPend25)?p.endPend25:[];const pend=all.filter(k=>pl.includes(k));
+      if(pend.length!==all.length){p.endPend25=pend;save()}
+      if(!pend.length||!window.lunEndCardGot||!m||!m.classList.contains('g25')||busy())return;
+      const k=pend[0];endAsk=document.createElement('div');endAsk.id='end25';
+      endAsk.innerHTML=`<div class="bx"><small>✦ 抽到結局之卡 ✦</small><div class="gl">終</div><b>${escE(endName(k))}</b><p>按下去，就能看這個結局。${pend.length>1?`<br>（這次還抽到 ${pend.length-1} 張，看完會再出現）`:''}</p><button type="button">觀看這個結局</button></div>`;
+      document.body.appendChild(endAsk);
+      endAsk.querySelector('button').onclick=()=>{const q=P();if(q){q.endPend25=(q.endPend25||[]).filter(x=>x!==k);save()}endAsk.remove();endAsk=null;try{window.lunEndCardGot(k)}catch(e){}}}catch(e){}};
+  document.head.insertAdjacentHTML('beforeend',`<style id="end25css">#end25{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:#0008;animation:end25in .4s ease-out}
+#end25 .bx{width:min(84vw,320px);box-sizing:border-box;padding:18px 16px 16px;text-align:center;background:#1d0f3a;border:3px solid #ffe9a8;box-shadow:0 0 0 3px #b3182f,0 0 28px #ffe9a888;color:#ffe9a8;font:400 14px ${PX}}
+#end25 small{display:block;letter-spacing:.2em;color:#ffd862;font-size:13px}
+#end25 .gl{margin:10px auto;width:64px;height:64px;display:grid;place-items:center;border:2px solid #ffe9a8;font-size:38px;color:#fff4b8;text-shadow:0 0 12px #ffd862}
+#end25 b{display:block;font-weight:400;font-size:17px;line-height:1.5;color:#fff;text-wrap:balance}
+#end25 p{margin:8px 0 14px;font-size:13px;line-height:1.6;color:#cfc4ee}
+#end25 button{width:100%;min-height:46px;border:3px solid #fff;border-radius:0;background:linear-gradient(180deg,#ff3a5a,#b3182f);color:#fff;font:400 17px ${PX};letter-spacing:.12em;cursor:pointer}
+body.thB #end25 .bx{background:#f4e6c4;border-color:#8a5a2a;box-shadow:0 0 0 3px #4a2a14,0 0 28px #d8a84888;color:#3a2418}
+body.thB #end25 small{color:#9e5c14}body.thB #end25 .gl{border-color:#8a5a2a;color:#7a2a1a;text-shadow:none}body.thB #end25 b{color:#2e1a1e}body.thB #end25 p{color:#64483c}
+@keyframes end25in{from{opacity:0}}</style>`);
+  starFix();setInterval(()=>{starFix();cmCheck();foxCheck();endCheck()},1000);
   const refreshLack=()=>{const o=$('kmOne'),t=$('kmTen'),f=$('kmFive');if(!o||!t)return;[[o,false],[t,true],[f,5]].forEach(([b,ten])=>{if(!b)return;if(b.disabled)b.disabled=false;b.classList.toggle('fo25lack',!!lackOf(ten))});
     const lk=!tenOpen();t.classList.toggle('fo25lock',lk);if(lk){t.classList.remove('fo25lack');const sm=t.querySelector('small');if(sm&&sm.textContent!=='多經歷事件後開放')sm.textContent='多經歷事件後開放'}else{const sm=t.querySelector('small');if(sm&&sm.textContent==='多經歷事件後開放')sm.textContent='10 張・'+tenCost()+' 星塵'}
     let md='one';try{md=mode}catch(x){}if(f)f.classList.toggle('on',md==='five');if(md==='five'){o.classList.remove('on');t.classList.remove('on')}};
