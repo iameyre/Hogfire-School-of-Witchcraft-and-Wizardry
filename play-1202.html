@@ -10176,6 +10176,7 @@ setInterval(()=>{try{const t=document.querySelector('.th66');if(!t||G('rs69'))re
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
    抽卡頁左上角「‹ 回主畫面」：呼叫 rHome()。主畫面（#s-main.rh）時自動藏起來，抽卡中（kbusy）按了 rHome 自己會擋。
    注意：rpg34（劇情）沒有「打算離開主畫面」旗標時 450ms 後會自動 rHome()；劇情對話在 rpg34 提供 window.lunKeepAway，這裡開抽卡頁前會先呼叫。
+   1202b：劇情改回章節模式，十連抽鎖住的字改「多走幾章後開放」（條件不變：evLog68 照完成的章節記）。
    1202a：結局之卡（一周目通關後才進卡池、3%＋十抽保底、抽完跳「觀看這個結局」呼叫劇情的 lunEndCardGot）。
    1201d：十連抽開放改成「通過守護神課」或「這一周目完成 6 個事件（p.evLog68）」，提示不再寫「章」（劇情改事件流）。
    1201c：抽卡頁跟著 ⚙ 設定的風格 A／B 換外觀（Antigravity 設計稿＋UI 零件）。
@@ -10738,7 +10739,7 @@ body:has(#kten.on) #fo25w,body:has(#kdet.on) #fo25w,body:has(#ktopup.on) #fo25w,
       if(!busy()&&!sl&&!fz&&gs===1){const k=$('kmode');k.classList.remove('fo25nudge');void k.offsetWidth;k.classList.add('fo25nudge');try{A.S.kPoot()}catch(x){}return}
       let md0='one';try{md0=mode}catch(x){}if(md0==='five'&&!fz&&!busy()&&!sl){if(explain(5,fv))return;doFive();return}
       og&&og.call(g,e)};
-    const pickM=(f,ten)=>e=>{if(busy())return;seat();const el=e.currentTarget||(ten===true?t:ten===5?fv:o);if(ten===true&&!tenOpen()){pop('<b>十連抽還沒開放</b>再多經歷幾個事件後開放。<small>先用單抽或五連抽吧。</small>',el);return}if(explain(ten,el))return;f&&f.call(null,e);gs=2;stepUI();try{A.S.kCoin()}catch(x){}};
+    const pickM=(f,ten)=>e=>{if(busy())return;seat();const el=e.currentTarget||(ten===true?t:ten===5?fv:o);if(ten===true&&!tenOpen()){pop('<b>十連抽還沒開放</b>再多走幾章後開放。<small>先用單抽或五連抽吧。</small>',el);return}if(explain(ten,el))return;f&&f.call(null,e);gs=2;stepUI();try{A.S.kCoin()}catch(x){}};
     o.onclick=pickM(oo,false);t.onclick=pickM(ot,true);fv.onclick=pickM(()=>{mode='five';updCtl()},5);refreshLack();
     (document.querySelector('#s-main .kstage')||$('s-main')).insertAdjacentHTML('beforeend','<div id="fo25w"><span id="fo25wl">還有</span><b id="fo25wn">0</b><span>星塵</span><em id="fo25wa"></em></div>');
     $('kmode').insertAdjacentHTML('beforebegin','<div class="fo25st" id="fo25s1"><b>1</b>選擇：單抽、五連抽 或 十連抽</div>');
@@ -10849,7 +10850,7 @@ body.thB #end25 small{color:#9e5c14}body.thB #end25 .gl{border-color:#8a5a2a;col
 @keyframes end25in{from{opacity:0}}</style>`);
   starFix();setInterval(()=>{starFix();cmCheck();foxCheck();endCheck()},1000);
   const refreshLack=()=>{const o=$('kmOne'),t=$('kmTen'),f=$('kmFive');if(!o||!t)return;[[o,false],[t,true],[f,5]].forEach(([b,ten])=>{if(!b)return;if(b.disabled)b.disabled=false;b.classList.toggle('fo25lack',!!lackOf(ten))});
-    const lk=!tenOpen();t.classList.toggle('fo25lock',lk);if(lk){t.classList.remove('fo25lack');const sm=t.querySelector('small');if(sm&&sm.textContent!=='多經歷事件後開放')sm.textContent='多經歷事件後開放'}else{const sm=t.querySelector('small');if(sm&&sm.textContent==='多經歷事件後開放')sm.textContent='10 張・'+tenCost()+' 星塵'}
+    const lk=!tenOpen();t.classList.toggle('fo25lock',lk);if(lk){t.classList.remove('fo25lack');const sm=t.querySelector('small');if(sm&&sm.textContent!=='多走幾章後開放')sm.textContent='多走幾章後開放'}else{const sm=t.querySelector('small');if(sm&&sm.textContent==='多走幾章後開放')sm.textContent='10 張・'+tenCost()+' 星塵'}
     let md='one';try{md=mode}catch(x){}if(f)f.classList.toggle('on',md==='five');if(md==='five'){o.classList.remove('on');t.classList.remove('on')}};
 
   /* 1129c：魔法卡冊（舊倫寶閣不在了；主畫面加入口，劇情對話也可以呼叫 window.lunCardBookOpen()） */
