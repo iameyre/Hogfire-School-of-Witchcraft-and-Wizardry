@@ -10494,6 +10494,7 @@ window.lunTarot35=(list,done)=>{const T0=TJ();const T=T0&&(T0.themeA);const L=(l
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
    抽卡頁左上角「‹ 回主畫面」：呼叫 rHome()。主畫面（#s-main.rh）時自動藏起來，抽卡中（kbusy）按了 rHome 自己會擋。
    注意：rpg34（劇情）沒有「打算離開主畫面」旗標時 450ms 後會自動 rHome()；劇情對話在 rpg34 提供 window.lunKeepAway，這裡開抽卡頁前會先呼叫。
+   1203b：修手機翻牌破圖（翻到一半才換顯示的面，不靠 backface-visibility）。
    1203a：抽卡改成 Antigravity 的「星願封印信封＋魔法塔羅疊牌」（gacha_wrapped）：單抽／五連／十連都走信封→牌堆→翻牌；結局之卡卡面改用 end_cards。
  * 1202b：劇情改回章節模式，十連抽鎖住的字改「多走幾章後開放」（條件不變：evLog68 照完成的章節記）。
    1202a：結局之卡（一周目通關後才進卡池、3%＋十抽保底、抽完跳「觀看這個結局」呼叫劇情的 lunEndCardGot）。
@@ -11119,6 +11120,8 @@ body.thB #gwTag{color:#5e2c14;text-shadow:1px 1px 0 #faf2de}
 @keyframes gwSum{0%{transform:rotateY(0) scale(.82) translateY(18px)}46%{transform:rotateY(194deg) scale(1.08) translateY(-8px)}100%{transform:rotateY(180deg) scale(1) translateY(0)}}
 :is(#gwDeck,#gwDet) .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 :is(#gwDeck,#gwDet) .fc.ft{transform:rotateY(180deg)}
+:is(#gwDeck,#gwDet) .fc *{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+:is(#gwDeck,#gwDet) .gi:not(.sf) .fc.ft,:is(#gwDeck,#gwDet) .gi.sf .fc.bk{visibility:hidden}
 :is(#gwDeck,#gwDet) .fc canvas.bg,:is(#gwDeck,#gwDet) .fc canvas.gl,:is(#gwDeck,#gwDet) .fc canvas.vl{position:absolute;inset:0;width:236px;height:334px}
 :is(#gwDeck,#gwDet) .fc canvas.gl{pointer-events:none;z-index:12}
 :is(#gwDeck,#gwDet) .fc canvas.vl{z-index:15;pointer-events:none;transition:opacity .95s;opacity:0}
@@ -11184,6 +11187,7 @@ body.thB #gwDet{background:#1a100cf0}
       +'<div class="gwft" id="gwFt"></div><div id="gwSumm"><h3 id="gwSh"></h3><div class="sg" id="gwSg"></div><button type="button" class="cta" id="gwTake">收下</button></div><div id="gwDet"></div></div>';
     document.body.appendChild(gwEl);return gwEl};
   const gwSnd=(n,...a)=>{try{A.S[n]&&A.S[n](...a)}catch(e){}};
+  const gwFlip=(inn,toF,ms=280)=>{clearTimeout(inn._sfT);inn.classList.toggle('fl',toF);inn._sfT=setTimeout(()=>inn.classList.toggle('sf',toF),ms)};
   const wrapFlow=(out,base)=>new Promise(done=>{const G=GWD();const el=gwBuild();const th=gwTh();const key=document.body.classList.contains('thB')?'B':'A';if(key!==gwTheme){gwPart={};gwTheme=key}
     const $g=id=>document.getElementById(id);const app=$g('gwApp'),vfx=$g('gwVfx'),vg=vfx.getContext('2d');
     const isEnd=o=>!!(o.c&&o.c.end25),isSp=o=>isEnd(o)||RANK.indexOf(o.rar)>=4;
@@ -11268,15 +11272,15 @@ body.thB #gwDet{background:#1a100cf0}
       if(cur===N-1){ft.innerHTML='<div class="ht">點牌翻面・這次 '+N+' 張都揭曉了</div><button type="button" class="cta" id="gwEnd">'+(N>1?'看這次的 '+N+' 張':'收下')+'</button>';$g('gwEnd').onclick=()=>{gwSnd('tap');N>1?summ():close()};$g('gwSkip').style.visibility=N>1?'visible':'hidden'}
       else{ft.innerHTML='<div class="ht">點牌翻面・向右滑看下一張</div><button type="button" class="cta sec" id="gwNext">下一張（'+(cur+2)+'／'+N+'）</button>';$g('gwNext').onclick=()=>swipe(1)}};
     const intro=()=>{const d=deck[cur],sl=dk.querySelector('.gs[data-i="'+cur+'"]');if(!sl||!d)return;const inn=sl.querySelector('.gi');
-      if(isSp(d.o)){const vl=sl.querySelector('canvas.vl');if(vl)vl.classList.add('show');gwSnd('kSP');inn.classList.add('sum');
+      if(isSp(d.o)){const vl=sl.querySelector('canvas.vl');if(vl)vl.classList.add('show');gwSnd('kSP');inn.classList.add('sum');clearTimeout(inn._sfT);inn._sfT=setTimeout(()=>inn.classList.add('sf'),300);
         setTimeout(()=>{if(closed)return;flash(.55);if(vl)vl.classList.remove('show');finale(app.clientWidth/2,app.clientHeight/2-12)},700);
-        setTimeout(()=>{inn.classList.remove('sum');inn.classList.add('fl')},1450)}};
+        setTimeout(()=>{inn.classList.remove('sum');inn.classList.add('fl','sf')},1450)}};
     const swipe=(dir=1)=>{if(cur>=N-1)return;const sl=dk.querySelector('.gs[data-i="'+cur+'"]');if(!sl)return;gwSnd('tap');ring(app.clientWidth/2+dir*60,app.clientHeight/2,12,['#fff4b0','#cca4ff','#64d8ff']);sl.classList.add(dir>=0?'outR':'outL');cur++;lay();setTimeout(intro,240)};
     let gs=null;
     const gest=(sl,inn,idx)=>{sl.onpointerdown=e=>{if(idx!==cur)return;gs={sl,inn,idx,sx:e.clientX,dx:0};sl.classList.add('drag')}};
     const gMove=e=>{if(!gs||gs.idx!==cur)return;gs.dx=e.clientX-gs.sx;if(Math.abs(gs.dx)>6){gs.sl.style.transform='translateX('+gs.dx+'px) rotate('+gs.dx*.055+'deg)';if(Math.random()<.55){const a=app.getBoundingClientRect();dot(e.clientX-a.left,e.clientY-a.top,(Math.random()-.5)*1.2,-.8,'#fff4b0',22,3)}}};
     const gUp=()=>{if(!gs)return;const g0=gs;gs=null;g0.sl.classList.remove('drag');if(g0.idx!==cur)return;const mv=g0.dx;
-      if(Math.abs(mv)<12){const o=deck[cur].o;gwSnd('mflip',RANK.indexOf(o.rar));g0.inn.classList.remove('sum');g0.inn.classList.toggle('fl');ring(app.clientWidth/2,app.clientHeight/2-10,14,['#fff4b0','#ffd862','#cca4ff']);g0.sl.style.transform='translate(0,0) rotate(0) scale(1)'}
+      if(Math.abs(mv)<12){const o=deck[cur].o;gwSnd('mflip',RANK.indexOf(o.rar));g0.inn.classList.remove('sum');gwFlip(g0.inn,!g0.inn.classList.contains('fl'));ring(app.clientWidth/2,app.clientHeight/2-10,14,['#fff4b0','#ffd862','#cca4ff']);g0.sl.style.transform='translate(0,0) rotate(0) scale(1)'}
       else if(Math.abs(mv)>68&&cur<N-1)swipe(mv>0?1:-1);else g0.sl.style.transform='translate(0,0) rotate(0) scale(1)'};
     const pm=e=>{eMove(e);gMove(e)},pu=e=>{eUp(e);gUp(e)};
     addEventListener('pointermove',pm);addEventListener('pointerup',pu);addEventListener('pointercancel',pu);
@@ -11286,7 +11290,7 @@ body.thB #gwDet{background:#1a100cf0}
         if(e){if(!window.lunEndCardArt25(o.c.end25,cv))gwRows(cv,th.cards.ENDING_front,th.palette)}else gwRows(cv,th.cards[keyOf({o},'front')],th.palette);
         b.appendChild(cv);if(!e)b.insertAdjacentHTML('beforeend','<span class="sgl">'+escE(o.c.g||'倫')+'</span>');
         b.insertAdjacentHTML('beforeend','<small>'+escE(e?endName(o.c.end25):o.c.n)+'</small>'+(o.nw&&!e?'<em>NEW</em>':''));
-        b.onclick=()=>{gwSnd('kUnveil');const dt=$g('gwDet');dt.innerHTML='';const sl=mk({o,i},0);sl.querySelector('.gi').classList.add('fl');sl.onclick=ev=>{ev.stopPropagation();gwSnd('mflip',RANK.indexOf(o.rar));sl.querySelector('.gi').classList.toggle('fl')};dt.appendChild(sl);dt.insertAdjacentHTML('beforeend','<p>點卡片翻面・點旁邊關閉</p>');dt.classList.add('on')};sg.appendChild(b)});
+        b.onclick=()=>{gwSnd('kUnveil');const dt=$g('gwDet');dt.innerHTML='';const sl=mk({o,i},0);sl.querySelector('.gi').classList.add('fl','sf');sl.onclick=ev=>{ev.stopPropagation();gwSnd('mflip',RANK.indexOf(o.rar));{const gi=sl.querySelector('.gi');gwFlip(gi,!gi.classList.contains('fl'))}};dt.appendChild(sl);dt.insertAdjacentHTML('beforeend','<p>點卡片翻面・點旁邊關閉</p>');dt.classList.add('on')};sg.appendChild(b)});
       sm.classList.add('on');gwSnd('kUnveil')};
     $g('gwDet').onclick=()=>{const dt=$g('gwDet');dt.classList.remove('on');dt.innerHTML=''};
     $g('gwTake').onclick=()=>{gwSnd('tap');close()};
