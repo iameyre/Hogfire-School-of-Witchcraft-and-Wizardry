@@ -10692,6 +10692,7 @@ const hook=()=>{const f=G('if62');if(!f){setTimeout(hook,500);return}new Mutatio
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
    抽卡頁左上角「‹ 回主畫面」：呼叫 rHome()。主畫面（#s-main.rh）時自動藏起來，抽卡中（kbusy）按了 rHome 自己會擋。
    注意：rpg34（劇情）沒有「打算離開主畫面」旗標時 450ms 後會自動 rHome()；劇情對話在 rpg34 提供 window.lunKeepAway，這裡開抽卡頁前會先呼叫。
+   1203h：雅雲「翻卡不夠絲滑」：拖曳時卡片跟著手指即時翻（rotateY），放手依角度／速度補完或彈回；翻面時暫停光框重繪、魔法陣與發光動畫，抽卡畫面開著時把底下的遊戲畫面隱藏不繪製。
    1203g：雅雲：滑一下翻開、再滑一下換下一張；特殊卡也要玩家滑／點才召喚（不自動翻）；抽卡動畫特效整體放慢 1.5 倍。
    1203f：雅雲：滑動卡面＝翻到正面看卡（不是滑走）；換下一張用「下一張」按鈕。
    1203e：卡背改用 Antigravity 的 gacha_card_backs（先看神秘背面、點了才翻正面，說明移到卡片下方）；節慶卡 limited_cards 以 SSR 加進卡池，不限期。
@@ -11279,6 +11280,9 @@ body:has(#kten.on) #fo25w,body:has(#kdet.on) #fo25w,body:has(#ktopup.on) #fo25w,
   document.head.insertAdjacentHTML('beforeend',`<style id="gw25css">
 #gw25{position:fixed;inset:0;z-index:8800;display:none;background:#05030d;color:#fff4d6;font-family:${PX};-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #gw25.on{display:block}
+body.gw25on>*:not(#gw25){visibility:hidden!important}
+#gwApp.flp #gwCw{animation-play-state:paused}
+#gwApp.flp :is(#gwDeck,#gwDet) .gs.sS,#gwApp.flp :is(#gwDeck,#gwDet) .gs.sE{animation:none}
 #gw25 *{box-sizing:border-box}
 #gw25 .gwapp{position:relative;margin:0 auto;width:100%;max-width:440px;height:100%;background:radial-gradient(circle at 50% 42%,#1e1444,#0b071c 74%);overflow:hidden;display:flex;flex-direction:column}
 body.thB #gw25 .gwapp{background:radial-gradient(circle at 50% 42%,#4c2e20,#281812 74%)}
@@ -11326,7 +11330,7 @@ body.thB #gwTag{color:#5e2c14;text-shadow:1px 1px 0 #faf2de}
 :is(#gwDeck,#gwDet) .gs.sS{animation:gwGlS 1.95s ease-in-out infinite}
 @keyframes gwGlE{0%,100%{filter:drop-shadow(0 0 8px #64d8ff) drop-shadow(0 0 18px #a46cf2)}50%{filter:drop-shadow(0 0 16px #fff4b0) drop-shadow(0 0 30px #ff78c8)}}
 @keyframes gwGlS{0%,100%{filter:drop-shadow(0 0 8px #ff3858) drop-shadow(0 0 16px #ffd862)}50%{filter:drop-shadow(0 0 16px #fff4b0) drop-shadow(0 0 28px #ff3858)}}
-:is(#gwDeck,#gwDet) .gi{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .93s cubic-bezier(.22,.85,.28,1);cursor:pointer}
+:is(#gwDeck,#gwDet) .gi{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform;transition:transform .93s cubic-bezier(.2,.8,.2,1);cursor:pointer}
 :is(#gwDeck,#gwDet) .gi.fl{transform:rotateY(180deg)}
 :is(#gwDeck,#gwDet) .gi.sum{animation:gwSum 2.17s cubic-bezier(.2,.82,.26,1) forwards}
 @keyframes gwSum{0%{transform:rotateY(0) scale(.82) translateY(18px)}46%{transform:rotateY(194deg) scale(1.08) translateY(-8px)}100%{transform:rotateY(180deg) scale(1) translateY(0)}}
@@ -11428,7 +11432,7 @@ body.thB #gwDet{background:#1a100cf0}
       for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx*GSL;p.y+=p.vy*GSL;p.vx*=.98;p.vy+=(p.t?.045:.015)*GSL*GSL;p.life-=GSL;if(p.life<=0){parts.splice(i,1);continue}
         vg.globalAlpha=Math.min(1,p.life/(p.max*.45));if(!p.t){vg.fillStyle=p.col;vg.fillRect(Math.round(p.x),Math.round(p.y),p.sz,p.sz)}else{p.ang+=p.rot;vg.save();vg.translate(Math.round(p.x),Math.round(p.y));vg.rotate(p.ang);vg.drawImage(p.img,-p.img.width/2,-p.img.height/2);vg.restore()}}
       vg.globalAlpha=1;
-      if(tick%21===0){glT=(glT+1)%4;el.querySelectorAll(':is(#gwDeck,#gwDet) canvas.gl').forEach(cv=>{const k=cv.dataset.k;const fr=th.special_edge_glow[k];if(fr)gwRows(cv,fr[glT%fr.length],th.palette)});
+      if(tick%21===0&&!app.classList.contains('flp')){glT=(glT+1)%4;el.querySelectorAll(':is(#gwDeck,#gwDet) canvas.gl').forEach(cv=>{const k=cv.dataset.k;const fr=th.special_edge_glow[k];if(fr)gwRows(cv,fr[glT%fr.length],th.palette)});
         if(bth&&bth.anim)el.querySelectorAll('#gwDeck .gs[data-i="'+cur+'"] canvas.ba,#gwDet canvas.ba').forEach(cv=>{const b=cv.dataset.b,an=bth.anim[b];if(!an||!an.length)return;const seq=[bth.backs[b],an[0],bth.backs[b],an[1]||an[0]];gwRows(cv,seq[glT%4],bth.palette)})}
       raf=requestAnimationFrame(loop)};
     const hasSp=deck.some(d=>isSp(d.o));
@@ -11441,7 +11445,7 @@ body.thB #gwDet{background:#1a100cf0}
     h2.textContent=hasSp?'火漆微微發燙……信封裡藏著特殊魔力！':'劃過火漆印章解除封印，或點一下信封';
     ft.innerHTML='<div class="ht">劃過火漆印章（或點一下信封）喚醒魔法陣</div>';
     $g('gwSkip').style.visibility='visible';
-    el.classList.add('on');raf=requestAnimationFrame(loop);
+    el.classList.add('on');document.body.classList.add('gw25on');raf=requestAnimationFrame(loop);
     /* 信封 */
     const unseal=()=>{if(phase!=='env')return;phase='opening';gwSnd('kUnveil');env.classList.add('opening');seal.classList.remove('pulse');cw.className='flare';
       gwRows(seal,th.wax_seal[1],th.palette);setTimeout(()=>gwRows(seal,th.wax_seal[2],th.palette),165);
@@ -11489,21 +11493,26 @@ body.thB #gwDet{background:#1a100cf0}
       else{cw.className='spin';h1.className='';h1.textContent='第 '+(cur+1)+' 張／共 '+N+' 張';h2.textContent=rem>0?'後方牌堆有 '+rem+' 張特殊卡正在發光共鳴！':'滑一下（或點一下）翻開，再滑一下看下一張'}
       if(cur===N-1){ft.innerHTML='<div class="ht">'+(N>1?'滑一下翻開・再滑一下看這次的 '+N+' 張':'滑一下（或點一下）翻開')+'</div><button type="button" class="cta" id="gwEnd">'+(N>1?'看這次的 '+N+' 張':'收下')+'</button>';$g('gwEnd').onclick=()=>{gwSnd('tap');N>1?summ():close()};$g('gwSkip').style.visibility=N>1?'visible':'hidden'}
       else{ft.innerHTML='<div class="ht">滑一下翻開・再滑一下看下一張</div><button type="button" class="cta sec" id="gwNext">下一張（'+(cur+2)+'／'+N+'）</button>';$g('gwNext').onclick=()=>swipe(1)}};
+    const flpOn=ms=>{clearTimeout(app._flT);app._flT=setTimeout(()=>app.classList.remove('flp'),ms)};
     const setCap=()=>{if(cur>=N)return;const sl=dk.querySelector('.gs[data-i="'+cur+'"]'),h=ft.querySelector('.ht');if(!sl||!h)return;if(h.dataset.h==null)h.dataset.h=h.innerHTML;h.innerHTML=sl.querySelector('.gi').classList.contains('fl')?capOf(deck[cur].o):h.dataset.h};
     const intro=()=>{const d=deck[cur],sl=dk.querySelector('.gs[data-i="'+cur+'"]');if(!sl||!d)return;const inn=sl.querySelector('.gi');
       if(isSp(d.o)&&!inn._sumd){inn._need=1;gwSnd('kSP')}};
-    const summon=(sl,inn)=>{inn._need=0;inn._sumd=1;inn._busy=1;const vl=sl.querySelector('canvas.vl');if(vl)vl.classList.add('show');gwSnd('kSP');inn.classList.add('sum');clearTimeout(inn._sfT);inn._sfT=setTimeout(()=>inn.classList.add('sf'),450);
+    const summon=(sl,inn)=>{inn._need=0;app.classList.add('flp');flpOn(2400);inn._sumd=1;inn._busy=1;const vl=sl.querySelector('canvas.vl');if(vl)vl.classList.add('show');gwSnd('kSP');inn.classList.add('sum');clearTimeout(inn._sfT);inn._sfT=setTimeout(()=>inn.classList.add('sf'),450);
         setTimeout(()=>{if(closed)return;flash(.55);if(vl)vl.classList.remove('show');finale(app.clientWidth/2,app.clientHeight/2-12)},1050);
         setTimeout(()=>{inn.classList.remove('sum');inn.classList.add('fl','sf');inn._busy=0;setCap()},2180)};
     const swipe=(dir=1)=>{if(cur>=N-1)return;const sl=dk.querySelector('.gs[data-i="'+cur+'"]');if(!sl)return;gwSnd('tap');ring(app.clientWidth/2+dir*60,app.clientHeight/2,12,['#fff4b0','#cca4ff','#64d8ff']);sl.classList.add(dir>=0?'outR':'outL');cur++;lay();setTimeout(intro,360)};
     let gs=null;
-    const gest=(sl,inn,idx)=>{sl.onpointerdown=e=>{if(idx!==cur)return;gs={sl,inn,idx,sx:e.clientX,dx:0};sl.classList.add('drag')}};
-    const gMove=e=>{if(!gs||gs.idx!==cur)return;gs.dx=e.clientX-gs.sx;if(Math.abs(gs.dx)>6&&!gs.inn._busy){gs.sl.style.transform=gs.inn.classList.contains('fl')?'translateX('+gs.dx+'px) rotate('+gs.dx*.055+'deg)':'rotateY('+Math.max(-38,Math.min(38,gs.dx*.3))+'deg)';if(Math.random()<.55){const a=app.getBoundingClientRect();dot(e.clientX-a.left,e.clientY-a.top,(Math.random()-.5)*1.2,-.8,'#fff4b0',22,3)}}};
+    const gest=(sl,inn,idx)=>{sl.onpointerdown=e=>{if(idx!==cur||inn._busy)return;clearTimeout(inn._sfT);gs={sl,inn,idx,sx:e.clientX,dx:0,ang:null,v:0,pt:0,px:e.clientX};sl.classList.add('drag')}};
+    const gMove=e=>{if(!gs||gs.idx!==cur)return;gs.dx=e.clientX-gs.sx;{const nw=performance.now();if(gs.pt)gs.v=gs.v*.4+.6*(e.clientX-gs.px)/Math.max(1,nw-gs.pt);gs.pt=nw;gs.px=e.clientX}if(Math.abs(gs.dx)>6&&!gs.inn._busy){if(gs.inn.classList.contains('fl'))gs.sl.style.transform='translateX('+gs.dx+'px) rotate('+gs.dx*.055+'deg)';else if(!gs.inn._need){const a=Math.max(-180,Math.min(180,gs.dx*.75));gs.ang=a;gs.inn.style.transition='none';gs.inn.style.transform='rotateY('+a+'deg)';gs.inn.classList.toggle('sf',Math.abs(a)>90);app.classList.add('flp');clearTimeout(app._flT)}if(Math.random()<.55){const a=app.getBoundingClientRect();dot(e.clientX-a.left,e.clientY-a.top,(Math.random()-.5)*1.2,-.8,'#fff4b0',22,3)}}};
     const gUp=()=>{if(!gs)return;const g0=gs;gs=null;g0.sl.classList.remove('drag');if(g0.idx!==cur)return;const mv=g0.dx;
       const rs0=()=>{g0.sl.style.transform='translate(0,0) rotate(0) scale(1)'};if(g0.inn._busy){rs0();return}const isF=g0.inn.classList.contains('fl');
       if(isF&&Math.abs(mv)>40){if(cur<N-1)swipe(mv>0?1:-1);else{rs0();if(N>1)summ()}return}
       if(!isF&&g0.inn._need&&(Math.abs(mv)<12||Math.abs(mv)>40)){rs0();summon(g0.sl,g0.inn);return}
-      if(Math.abs(mv)<12||Math.abs(mv)>40){const o=deck[cur].o;gwSnd('mflip',RANK.indexOf(o.rar));g0.inn.classList.remove('sum');gwFlip(g0.inn,!g0.inn.classList.contains('fl'));setCap();ring(app.clientWidth/2,app.clientHeight/2-10,14,['#fff4b0','#ffd862','#cca4ff']);g0.sl.style.transform='translate(0,0) rotate(0) scale(1)'}
+      if(!isF&&g0.ang!=null&&Math.abs(mv)>=12){rs0();const inn=g0.inn,a=g0.ang,sg=a<0?-1:1,v=g0.v||0,go=Math.abs(a)>65||(Math.abs(v)>.45&&(v<0?-1:1)===sg),D=560;
+        inn._busy=1;inn.style.transition='transform '+D+'ms cubic-bezier(.2,.8,.2,1)';void inn.offsetWidth;inn.style.transform='rotateY('+(go?sg*180:0)+'deg)';clearTimeout(inn._sfT);
+        if(go){const p=Math.max(0,(90-Math.abs(a))/(180-Math.abs(a)));inn._sfT=setTimeout(()=>inn.classList.add('sf'),D*(1-Math.cbrt(1-p)));gwSnd('mflip',RANK.indexOf(deck[cur].o.rar));ring(app.clientWidth/2,app.clientHeight/2-10,14,['#fff4b0','#ffd862','#cca4ff'])}else inn.classList.remove('sf');
+        setTimeout(()=>{inn.style.transition='none';inn.style.transform='';inn.classList.toggle('fl',go);inn.classList.toggle('sf',go);void inn.offsetWidth;inn.style.transition='';inn._busy=0;setCap();flpOn(300)},D+30);return}
+      if(Math.abs(mv)<12||Math.abs(mv)>40){const o=deck[cur].o;app.classList.add('flp');flpOn(1100);gwSnd('mflip',RANK.indexOf(o.rar));g0.inn.classList.remove('sum');gwFlip(g0.inn,!g0.inn.classList.contains('fl'));setCap();ring(app.clientWidth/2,app.clientHeight/2-10,14,['#fff4b0','#ffd862','#cca4ff']);g0.sl.style.transform='translate(0,0) rotate(0) scale(1)'}
       else g0.sl.style.transform='translate(0,0) rotate(0) scale(1)'};
     const pm=e=>{eMove(e);gMove(e)},pu=e=>{eUp(e);gUp(e)};
     addEventListener('pointermove',pm);addEventListener('pointerup',pu);addEventListener('pointercancel',pu);
@@ -11519,7 +11528,7 @@ body.thB #gwDet{background:#1a100cf0}
     $g('gwTake').onclick=()=>{gwSnd('tap');close()};
     $g('gwSkip').onclick=()=>{gwSnd('tap');if(phase==='env'||phase==='opening'){phase='deck';env.style.display='none';enterDeck()}N>1?summ():(cur=N-1,lay())};
     const close=()=>{if(closed)return;closed=true;cancelAnimationFrame(raf);removeEventListener('pointermove',pm);removeEventListener('pointerup',pu);removeEventListener('pointercancel',pu);
-      el.classList.remove('on');sm.classList.remove('on');dk.innerHTML='';parts=[];try{$('kdet').classList.remove('on')}catch(x){}done()}});
+      el.classList.remove('on');document.body.classList.remove('gw25on');sm.classList.remove('on');dk.innerHTML='';parts=[];try{$('kdet').classList.remove('on')}catch(x){}done()}});
   window.__gw25demo=window.LUN_DEV?(n=>{const out=[];for(let i=0;i<(n||5);i++)out.push(pick('normal'));out.forEach(o=>{o.nw=true;o.sh=0});return wrapFlow(out,0)}):undefined;
   const doW=async n=>{kbusy=true;updCtl();const p=P();if(!p.st)p.st={spent:0,pulls:0,score:0};const cost=n===10?tenCost():n===5?50:10;p.wallet-=cost;p.st.spent+=cost;save();updCur();bump('kwalW');
     const old=$('kcardEl');$('kcap').classList.remove('on');if(old){old.classList.remove('in');await sleep(500)}$('kslot').innerHTML='';
