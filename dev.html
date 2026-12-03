@@ -10405,17 +10405,17 @@ L.forEach(gp=>{const mem=Object.keys(ND).filter(k=>{const q=ND[k];return q&&q[0]
   const samp=(p,u)=>{if(!p||!p.length)return [W/2,H/2];if(p.length===1)return p[0];const q=u*(p.length-1),i=Math.min(p.length-2,Math.floor(q)),f=q-i;return [p[i][0]+(p[i+1][0]-p[i][0])*f,p[i][1]+(p[i+1][1]-p[i][1])*f]};
   let PT=null;const mkPT=()=>{const p=sc.particles;PT=[];if(!p)return;const T=p.type,cols=p.colors&&p.colors.length?p.colors:['#fff6c0'];for(let i=0;i<(p.count||20);i++)PT.push({x:Math.random()*W,y:T==='bubbles'?90+Math.random()*60:Math.random()*140,vx:(Math.random()-.5)*(T==='confetti'||T==='paper'?28:18),vy:T==='bubbles'?-16-Math.random()*22:(T==='feathers'||T==='paper'||T==='confetti')?10+Math.random()*20:(Math.random()-.5)*26,col:cols[i%cols.length],sz:T==='bubbles'?3+i%3:2+i%2,ph:Math.random()*6.28,T})};
   let lastT=0;
-  return [sc.duration||4,(sc.subtitle||[]).join(String.fromCharCode(10)),(t,u)=>{const cv=G('if62c');if(!cv)return;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;cv.__egg2=1}const g=cv.getContext('2d');
+  return [sc.duration||4,(sc.subtitle||[]).join(String.fromCharCode(10)),(t,u)=>{const cv=G('if62c');if(!cv)return;const SS=3;/* 雅雲 12/03 21:30：畫布放大 3 倍畫，角色、鏡頭可以走 1/3 格，移動比較順 */if(cv.width!==W*SS||cv.height!==H*SS){cv.width=W*SS;cv.height=H*SS;cv.__egg2=1}const g=cv.getContext('2d');
    if(t<lastT||!PT)mkPT();const dt=Math.max(0,Math.min(.08,t-lastT))*(sc.slowMo||1);lastT=t;
    let cx=W/2,cy=H/2,z=1;if(sc.camera){const f=sc.camera.from,o=sc.camera.to,k=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;cx=f[0]+(o[0]-f[0])*k;cy=f[1]+(o[1]-f[1])*k;z=f[2]+(o[2]-f[2])*k}
    let sx=0,sy=0;if(sc.shake){const a=sc.shake*4,n=performance.now();sx=Math.sin(n*.075)*a;sy=Math.cos(n*.095)*a}
-   g.setTransform(1,0,0,1,0,0);g.fillStyle='#0c081a';g.fillRect(0,0,W,H);g.imageSmoothingEnabled=false;g.setTransform(z,0,0,z,W/2-cx*z+sx,H/2-cy*z+sy);
+   g.setTransform(1,0,0,1,0,0);g.fillStyle='#0c081a';g.fillRect(0,0,W*SS,H*SS);g.imageSmoothingEnabled=false;g.setTransform(z*SS,0,0,z*SS,Math.round((W/2-cx*z+sx)*SS),Math.round((H/2-cy*z+sy)*SS));const RD=v=>Math.round(v*SS)/SS;
    if(bgc)g.drawImage(bgc,0,0);
    const ac=t*(sc.slowMo||1);
-   (sc.actors||[]).forEach(a=>{const [x,y]=samp(a.path,u);let im=null;if(a.useGame){const fr=lunFr(a.pose||'idle');if(fr&&fr.length)im=fr[Math.floor(ac*5)%fr.length]}else{const fr=spr(a.sprite||a.id);if(fr.length)im=fr[Math.floor(ac*(a.fps||7))%fr.length]}
-    if(!im)return;const k=a.scale||1.2,dw=im.width*k,dh=im.height*k;if(a.useGame){g.fillStyle='rgba(10,6,20,.35)';g.fillRect(Math.round(x-dw*.32),Math.round(y+dh*.38),Math.round(dw*.64),4)}
-    g.drawImage(im,Math.round(x-dw/2),Math.round(y-dh/2),Math.round(dw),Math.round(dh))});
-   const n=performance.now();PT.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.T==='feathers'||p.T==='paper')p.x+=Math.sin(n*.005+p.ph)*.4;if(p.x<0)p.x+=W;if(p.x>W)p.x-=W;if(p.y<0)p.y+=H;if(p.y>H)p.y-=H;const px=Math.round(p.x),py=Math.round(p.y);g.fillStyle=p.col;
+   (sc.actors||[]).forEach(a=>{const [x,y]=samp(a.path,u);let im=null;if(a.useGame){const fr=lunFr(a.pose||'idle');if(fr&&fr.length)im=fr[Math.floor(ac*8)%fr.length]}else{const fr=spr(a.sprite||a.id);if(fr.length)im=fr[Math.floor(ac*(a.fps||7))%fr.length]}
+    if(!im)return;const k=a.scale||1.2,dw=im.width*k,dh=im.height*k;if(a.useGame){g.fillStyle='rgba(10,6,20,.35)';g.fillRect(RD(x-dw*.32),RD(y+dh*.38),RD(dw*.64),4)}
+    g.drawImage(im,RD(x-dw/2),RD(y-dh/2),RD(dw),RD(dh))});
+   const n=performance.now();PT.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.T==='feathers'||p.T==='paper')p.x+=Math.sin(n*.005+p.ph)*.4;if(p.x<0)p.x+=W;if(p.x>W)p.x-=W;if(p.y<0)p.y+=H;if(p.y>H)p.y-=H;const px=RD(p.x),py=RD(p.y);g.fillStyle=p.col;
     if(p.T==='bubbles'){g.strokeStyle=p.col;g.lineWidth=1;g.strokeRect(px,py,p.sz+2,p.sz+2);g.fillStyle='#fff';g.fillRect(px+1,py+1,1,1)}else if(p.T==='stars'){g.fillRect(px,py-1,1,3);g.fillRect(px-1,py,3,1)}else if(p.T==='hearts'){g.fillRect(px-1,py-1,1,1);g.fillRect(px+1,py-1,1,1);g.fillRect(px-1,py,3,1);g.fillRect(px,py+1,1,1)}else g.fillRect(px,py,p.sz,p.sz)});
    g.setTransform(1,0,0,1,0,0)}]};
  const scene=(e,sc,J)=>{if(sc.bg)return scene2(e,sc,J);const pal=Object.assign({},J.palette,sc.palette||{});const k='s'+e.id+'|'+e.scenes.indexOf(sc);const bgc=C[k]||(C[k]=build(sc.rows,pal));
@@ -10594,7 +10594,7 @@ window.lunTarot35=(list,done)=>{const T0=TJ();const T=T0&&(T0.themeA);const L=(l
     if(!read[k]&&!d.querySelector('.fb .tap'))d.querySelector('.fb').insertAdjacentHTML('beforeend','<div class="tap" style="bottom:-9%;color:#ffe9a8;animation:tr70h 1.2s ease-in-out infinite">點一下畫面，翻開檔案</div>');if(cre)addCfx(d,p);
     sfx(784,.1);sfx(1175,.18,'sine',.04,.08);rv.style.transition='opacity .25s';rv.style.opacity=0;setTimeout(()=>rv.remove(),260);busy=false;lay()},Math.max(950,caF.length*150+60))}};
  pv.onclick=e=>{e.stopPropagation();move(cur-1)};nx.onclick=e=>{e.stopPropagation();move(cur+1)};
- let sx=null,swT=0;tk.onpointerdown=e=>{sx=e.clientX};tk.onpointerup=e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){swT=Date.now();move(cur+(dx<0?1:-1))}};
+ let sx=null,swT=0;tk.onpointerdown=e=>{sx=e.clientX};tk.onpointerup=e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){swT=Date.now();/* 雅雲 12/03 21:30：滑卡面＝翻到正面看檔案，不是滑走 */const k=L[cur];if(!busy&&!o.querySelector('.rv,.sp70')&&!(RJ()&&!rev[k])&&!read[k]&&!cards[cur].__op)openCard(cur)}};
  /* 雅雲 12/03 20:10：點畫面任何空白處＝下一個動作（翻開檔案 → 下一位 → 收進關係圖），不用瞄準卡片 */
  o.onclick=e=>{if(e.target.closest('button'))return;if(Date.now()-swT<400)return;if(busy||o.querySelector('.rv,.sp70'))return;const k=L[cur];if(RJ()&&!rev[k])return;if(!read[k]){if(!cards[cur].__op)openCard(cur);return}if(cur<L.length-1){move(cur+1);return}if(!go.disabled&&go.style.visibility!=='hidden')go.onclick()};
  go.onclick=()=>{if(go.disabled||busy)return;busy=true;sfx(784,.1);sfx(1175,.16,'sine',.04,.1);sfx(1568,.3,'sine',.04,.22);
