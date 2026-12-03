@@ -4192,7 +4192,7 @@ document.head.insertAdjacentHTML('beforeend',`<style id="sp20css">
 #sp20 .sp-menu button.no{opacity:.3;filter:grayscale(.7)}
 </style>`);
 const root=document.createElement('div');root.id='sp20';
-root.innerHTML='<div class="sp-stg" id="spStg"><canvas id="spC"></canvas><div class="sp-eh"><b id="spEn">怪物</b><div class="sp-hp"><i id="spEh" style="width:100%"></i></div></div><div class="sp-chips" id="spChips"></div><div class="sp-top2"><div class="sp-wave" id="spWave"></div><button class="sp-run" id="spRun">逃跑離開</button></div><div class="sp-banner" id="spBan"></div></div><div class="sp-ps"><b>倫</b><div class="sp-hp g"><i id="spPh" style="width:100%"></i></div><div class="sp-mp" id="spMp"></div></div><div class="sp-tb" id="spTb"></div><div class="sp-menu" id="spMenu"></div>';
+root.innerHTML='<div class="sp-stg" id="spStg"><canvas id="spC"></canvas><div class="sp-eh"><b id="spEn">怪物</b><div class="sp-hp"><i id="spEh" style="width:100%"></i></div></div><div class="sp-chips" id="spChips"></div><div class="sp-top2"><div class="sp-wave" id="spWave"></div><button class="sp-run" id="spRun">逃跑離開</button></div><div class="sp-banner" id="spBan"></div></div><div class="sp-ps"><b id="spPn" style="max-width:7em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">倫</b><div class="sp-hp g"><i id="spPh" style="width:100%"></i></div><div class="sp-mp" id="spMp"></div></div><div class="sp-tb" id="spTb"></div><div class="sp-menu" id="spMenu"></div>';
 document.body.appendChild(root);
 const cvs=root.querySelector('#spC'),stg=root.querySelector('#spStg');
 const SPELLS=[
@@ -4386,6 +4386,9 @@ window.lunFightAuto=()=>{if(!ST||ST.over||!ST.m||ST.m.dead||busy)return false;bu
 setInterval(()=>{try{const sp=document.getElementById('sp20');if(!sp||!sp.classList.contains('on'))return;const S_=window.lunST&&window.lunST();const a=(S_&&S_.a)||null;const b=document.querySelector('#spMenu button[data-i]');if(a&&a.eat&&b&&b.style.display!=='none'){b.style.display='none';const x=document.createElement('div');x.textContent='（這個咒語被吃掉了）';x.style.cssText='color:#ff8ab0;font-size:13px;text-align:center;padding:6px';b.parentNode.insertBefore(x,b)}}catch(e){}},300);
 
 })();
+
+/* 雅雲 12/03：戰鬥血條上的名字用玩家自己取的名字 */
+setInterval(()=>{try{const b=document.getElementById("spPn");if(!b||!b.offsetParent)return;const n=window.lunPName?window.lunPName():"倫";if(b.textContent!==n)b.textContent=n}catch(e){}},500);
 
 window.lunShopLabel=window.lunShopLabel||(n=>n==='巫師商場'?'火格華茲福利社':n);/* 雅雲 12/03：巫師商場改名「火格華茲福利社」——存檔與程式裡的 key 不動，只換畫面上看到的名字 */
 /* ===== v21.0 斜角巷：進店場景（2026-11-27 雲指定）=====
@@ -5025,7 +5028,7 @@ const photoAt=async i=>{const c=ch();if(c.ph[i])return;busy=true;Object.keys(KS)
  const lines=PHL[i],cut=lines.findIndex(l=>l[1].startsWith('（喀'));
  await talk(lines.slice(0,cut));flash();await new Promise(r=>setTimeout(r,160));
  const url=capture();c.ph[i]=url;sv();setHud();
- $$('frPi').src=url;$$('frPc').textContent=PHCAP[i];const po=$$('frPo');po.classList.remove('on');void po.offsetWidth;po.classList.add('on');
+ $$('frPi').src=url;$('frPc').textContent=(window.lunPN?window.lunPN(PHCAP[i]):PHCAP[i]);const po=$$('frPo');po.classList.remove('on');void po.offsetWidth;po.classList.add('on');
  await new Promise(r=>setTimeout(r,900));
  await talk(lines.slice(cut+1).length?lines.slice(cut+1):[['p','好，下一個位置。']]);
  busy=false};
@@ -5116,7 +5119,7 @@ root.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>cv.addEventListener(t,()=>{if(act){act=false;stop()}}));}
 addEventListener('resize',()=>{if(on)resize()});
 /* ---------- 相簿與通關畫面 ---------- */
-window.lunForestPhotos=()=>{const c=ch();return c?c.ph.filter(Boolean):[]};const polas=()=>{const c=ch();return '<div class="pg26">'+[0,1,2].map(i=>`<div>${c.ph[i]?`<img src="${c.ph[i]}" alt="">`:'<i>?</i>'}<span>${c.ph[i]?PHCAP[i]:'還沒拍到'}</span></div>`).join('')+'</div>'};
+window.lunForestPhotos=()=>{const c=ch();return c?c.ph.filter(Boolean):[]};const polas=()=>{const c=ch();return '<div class="pg26">'+[0,1,2].map(i=>`<div>${c.ph[i]?`<img src="${c.ph[i]}" alt="">`:'<i>?</i>'}<span>${c.ph[i]?(window.lunPN?window.lunPN(PHCAP[i]):PHCAP[i]):'還沒拍到'}</span></div>`).join('')+'</div>'};
 const showAlbum=(fromHome)=>{const c=ch();if(!c)return;const tt=(P().titles||[]).includes('見習生');
  pa.innerHTML=`<h2>拍立得相簿</h2><div class="sub">夜間實習　${photoN()} / 3 張${tt?'<br>稱號：見習生':''}</div>${polas()}${fromHome?'<button id="paGo">再逛迷途森林</button>':''}<button class="g" id="paX">關閉</button>`;
  pa.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>pa.classList.add('vis')));
@@ -6156,7 +6159,7 @@ window.lunHomeDraw=(g,W,H,gy,tt,fr)=>{try{
  if(m==='sedan'&&window.lunRideDir){try{const RH=window.__rideH30||(window.__rideH30={});if(RH[m]==null){let mh=0;['front','back','left','right'].forEach(d=>{const v=window.lunRideDir(m,d,0);if(v&&v.height>mh)mh=v.height});RH[m]=mh}if(RH[m]>0)s=Math.max(1,Math.min(1.5,Math.floor((gy-6)/RH[m]*4)/4))}catch(e){}}
  if(wf&&!m&&window.lunSP&&window.lunSP.s){try{const arr=(wf==='L'&&window.lunSP.l)?window.lunSP.l:window.lunSP.s;const wi=arr[Math.floor(tt*6)&1];if(wi){const nw=window.lunNewSprOn&&window.lunNewSprOn()&&window.lunNewSprImg;const th=nw?nw.height*(nw.width>30?1:2):im.height*s;im=wi;s=Math.max(1,Math.round(th/wi.height));flip=(wf==='L'&&!window.lunSP.l);vw0=wf==='L'?'left':'right'}}catch(e){}}/* 走路用側面走路圖 */
  const bob=Math.round(Math.sin(tt*3)*1.2),dy=gy-im.height*s+2+bob;
- {const px=CX-im.width*s/2-14;if(petFlip){g.save();g.translate(px,0);g.scale(-1,1);g.translate(-px,0);drawPet(g,px,gy+1,tt,2);g.restore()}else drawPet(g,px,gy+1,tt,2);window.__petRect={x:px-26,y:gy-44,w:52,h:48};window.__homeW=W}
+ {const px=CX-im.width*s/2-14;if(petFlip){g.save();g.translate(px,0);g.scale(-1,1);g.translate(-px,0);drawPet(g,px,gy+1,tt,2);g.restore()}else drawPet(g,px,gy+1,tt,2);window.__petRect={x:px-26,y:gy-44,w:52,h:48};window.__homeW=W;window.__lunSpan=[(typeof petOn==='function'&&petOn())?Math.min(px-26,CX-im.width*s/2):CX-im.width*s/2,CX+im.width*s/2,CX]}
  g.fillStyle='rgba(0,0,0,.25)';g.fillRect(CX-18,gy-2,36,3);
  if(flip){g.save();g.translate(CX,0);g.scale(-1,1);g.drawImage(im,-im.width*s/2,dy,im.width*s,im.height*s);g.restore()}
  else g.drawImage(im,CX-im.width*s/2,dy,im.width*s,im.height*s);
@@ -6439,10 +6442,10 @@ const lib=()=>{const p=P();p.lib=p.lib||[];return p.lib};
 const mail=()=>{const p=P();p.mail=p.mail||{read:{}};if(!p.mail.read)p.mail.read={};return p.mail};
 /* ---------- 穿戴（用比例定位，主畫面的倫和預覽共用）---------- */
 const WJ=()=>window.LUN_SCENES&&window.LUN_SCENES.wear_items;const WC={};
-const wimg=(id,view)=>{const J=WJ();const it=J&&J.items&&J.items[id];const v=it&&it.views&&it.views[view];if(!v||!v.rows||!v.rows.length)return null;const k=id+'|'+view;if(WC[k])return WC[k];const c=document.createElement('canvas');c.width=v.rows[0].length;c.height=v.rows.length;const x=c.getContext('2d');v.rows.forEach((r,y)=>{for(let i=0;i<r.length;i++){const col=J.palette[r[i]];if(r[i]!=='.'&&col){x.fillStyle=col;x.fillRect(i,y,1,1)}}});return WC[k]={c,dx:v.dx||0,dy:v.dy||0}};
+const wimg=(id,view)=>{let J=WJ();let it=J&&J.items&&J.items[id];let v=it&&it.views&&it.views[view];/* 雅雲 12/03：精品館商品的穿戴圖在 shop_lux_items.json 的 wear，用它自己的色盤 */if(!it){const X=(window.LUN_SCENES||{}).shop_lux_items;const xi=X&&Array.isArray(X.items)&&X.items.find(x=>x.id===id);if(xi&&xi.wear){J={palette:X.palette};v=xi.wear[view]}}if(!v||!v.rows||!v.rows.length)return null;const k=id+'|'+view;if(WC[k])return WC[k];const c=document.createElement('canvas');c.width=v.rows[0].length;c.height=v.rows.length;const x=c.getContext('2d');v.rows.forEach((r,y)=>{for(let i=0;i<r.length;i++){const col=J.palette[r[i]];if(r[i]!=='.'&&col){x.fillStyle=col;x.fillRect(i,y,1,1)}}});return WC[k]={c,dx:v.dx||0,dy:v.dy||0}};
 const WORD=['back','waist','chest','face','hair','hat','hand'];
 window.lunWearOverlay=wimg;
-const wearDraw=(c,im,dx,dy,s,W,view)=>{W=W||wear();if(W.hat&&window.lunStyleNoHat&&window.lunStyleNoHat()){W=Object.assign({},W);delete W.hat}view=view||'front';{const J=WJ();if(J){const bw=(J.baseSize&&J.baseSize[0])||22,pad=(im.width===bw+2)?1:0,k=pad?s:im.width*s/bw;/* 倫圖外圈多 1 格外框（24×26），疊圖對齊 22×24 → 往內移 1 格 */const ox=dx+pad*s,oy=dy+pad*s;const rest=Object.assign({},W);c.imageSmoothingEnabled=false;WORD.forEach(sl=>{const id=W[sl];if(!id)return;const o=wimg(id,view);if(!o)return;delete rest[sl];c.drawImage(o.c,Math.round(ox+o.dx*k),Math.round(oy+o.dy*k),Math.round(o.c.width*k),Math.round(o.c.height*k))});W=rest;if(view!=='front')return}}const w=im.width*s,h=im.height*s;c.imageSmoothingEnabled=false;
+const wearDraw=(c,im,dx,dy,s,W,view)=>{W=W||wear();if(W.hat&&window.lunStyleNoHat&&window.lunStyleNoHat()){W=Object.assign({},W);delete W.hat}view=view||'front';{const J=WJ();if(J){const bw=(J.baseSize&&J.baseSize[0])||22,pad=(im.width===bw+2)?1:0,k=pad?s:im.width*s/bw;/* 倫圖外圈多 1 格外框（24×26），疊圖對齊 22×24 → 往內移 1 格 */const ox=dx+pad*s,oy=dy+pad*s;const rest=Object.assign({},W);c.imageSmoothingEnabled=false;WORD.forEach(sl=>{const id=W[sl];if(!id)return;let o=wimg(id,view);if(!o)return;delete rest[sl];/* 雅雲 12/03：披風、翅膀這類背後的東西，正面和側面只露出身體外面的部分（不蓋住身體） */if(sl==='back'&&view!=='back'){const kk='__bm'+view;const ca=o[kk]||(o[kk]=new WeakMap());let t=ca.get(im);if(!t){const cc=document.createElement('canvas');cc.width=o.c.width;cc.height=o.c.height;const x=cc.getContext('2d');x.drawImage(o.c,0,0);x.globalCompositeOperation='destination-out';x.drawImage(im,-o.dx-pad,-o.dy-pad,im.width*s/k,im.height*s/k);t={c:cc,dx:o.dx,dy:o.dy};ca.set(im,t)}o=t}c.drawImage(o.c,Math.round(ox+o.dx*k),Math.round(oy+o.dy*k),Math.round(o.c.width*k),Math.round(o.c.height*k))});W=rest;if(view!=='front')return}}const w=im.width*s,h=im.height*s;c.imageSmoothingEnabled=false;
  const put=(id,x,y,sz)=>c.drawImage(icon(id),Math.round(dx+x),Math.round(dy+y),Math.round(sz),Math.round(sz));
  if(W.waist)put(W.waist,w*.06,h*.64,w*.3);
  if(W.chest)put(W.chest,w*.5-w*.15,h*.6,w*.3);
@@ -6627,8 +6630,10 @@ window.lunUnread=()=>{try{return unread()}catch(e){return 0}};
 /* ---------- 主畫面名牌顯示位階 ---------- */
 {const j=g('rhJ');if(j){let busy=false;const f=()=>{if(busy)return;busy=true;try{if(P()){const r=window.lunRank();const m=j.textContent.split('・');const lv=m[0];const want=r;if(j.textContent!==want)j.textContent=want}}catch(e){}busy=false};new MutationObserver(f).observe(j,{childList:true,characterData:true,subtree:true});setTimeout(f,500)}}
 window.lunMailUnread=unread;
+/* ---------- 雅雲 12/03 23:00：拿到 VIP 卡後，主畫面資訊框右上角塞一張小 VIP 卡（鍍金流光），點了看大卡 ---------- */
+document.head.insertAdjacentHTML('beforeend','<style id="vipm32css">#vipM32{position:absolute;width:50px;aspect-ratio:var(--ar,1.6);z-index:8;transform:rotate(7deg);background:var(--u) center/100% 100% no-repeat;image-rendering:pixelated;border-radius:3px;box-shadow:0 0 0 1px #8a6420,0 0 0 2px #ffe9a8,0 2px 6px #000a,0 0 10px #f2c04888;cursor:pointer;overflow:hidden;animation:vipM32b 3.2s ease-in-out infinite}#vipM32::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#fff6c8cc 45%,#ffd56a99 50%,transparent 62%);background-size:260% 100%;animation:vipM32s 2.6s linear infinite;mix-blend-mode:screen}@keyframes vipM32s{0%{background-position:130% 0}60%,100%{background-position:-130% 0}}@keyframes vipM32b{0%,100%{box-shadow:0 0 0 1px #8a6420,0 0 0 2px #ffe9a8,0 2px 6px #000a,0 0 8px #f2c04866}50%{box-shadow:0 0 0 1px #8a6420,0 0 0 2px #fff3a8,0 2px 6px #000a,0 0 16px #f2c048cc}}#vipM32:active{transform:rotate(7deg) scale(.94)}</style>');
+setInterval(()=>{try{const p=P(),box=document.getElementById('inf66');if(!box||!box.parentElement)return;const hb=box.parentElement;let m=document.getElementById('vipM32');if(!p||!p.vip69){if(m)m.remove();return}const pos=()=>{m.style.left=(box.offsetLeft+box.offsetWidth-46)+'px';m.style.top=(box.offsetTop-4)+'px';m.style.display=box.offsetWidth?'':'none'};if(m&&m.parentElement===hb){pos();return}if(m)m.remove();const u=vipURL();if(!u)return;const J=window.LUN_SCENES.vip_card;m=document.createElement('div');m.id='vipM32';m.title='VIP 會員卡';m.style.setProperty('--u','url('+u+')');m.style.setProperty('--ar',J.w+'/'+J.h);if(getComputedStyle(hb).position==='static')hb.style.position='relative';m.onclick=e=>{e.stopPropagation();try{A.tone(1320,.06,'sine',.04);A.tone(1760,.1,'sine',.03,.05)}catch(x){}openP('<h3>VIP 會員卡</h3>'+vipCardHTML()+'<p class="lt">'+window.lunLuxName()+'的貴賓。<br>按「買東西」可以進'+window.lunLuxName()+'。</p><button class="cl" id="spX">收好</button>');g('spX').onclick=closeP};hb.appendChild(m);pos()}catch(e){}},500);
 })();
-
 /* ===== v33.0 新版主畫面（雅雲 2026-11-27 指定：整個主畫面重新設計）=====
    只改樣式與加一排「快捷磚」，不動主檔邏輯：
    · 場景加金色雙框、名牌改像素橫幅
@@ -8836,13 +8841,20 @@ const paint=(cv,form,t,sc,walking)=>{const H=window.lunFoxH;if(!H)return;const j
  const rows=pick(j,t,walking);const bob=(!walking&&FS.face!=='F')?0:0;H.paintJ(cv,j,rows,sc)};
 window.lunFoxPaintP=(c,form,t)=>{paint(c,form,t,7,false);c.style.transform=FS.face==='L'?'scaleX(-1)':''};
 window.lunFoxPaintM=(m,form,t)=>{const now=performance.now(),dt=Math.min(100,now-(FS.last||now));FS.last=now;
- const par=m.parentElement,cv=document.getElementById('rhcv');let minX=8,maxX=200;
- if(par&&cv){const pr=par.getBoundingClientRect(),cr=cv.getBoundingClientRect();const base=cr.left-pr.left;const W=Math.round(150*cv.clientWidth/(cv.clientHeight||300))||195,sc=cv.clientWidth/W;const fr=window.__fireRect;
+ const par=m.parentElement,cv=document.getElementById('rhcv');let minX=8,maxX=200,base0=0,sc0=1;
+ if(par&&cv){const pr=par.getBoundingClientRect(),cr=cv.getBoundingClientRect();const base=cr.left-pr.left;const W=Math.round(150*cv.clientWidth/(cv.clientHeight||300))||195,sc=cv.clientWidth/W;base0=base;sc0=sc;const fr=window.__fireRect;
   minX=base+(fr?(fr[0]+fr[2])*sc:0)+10;maxX=base+cv.clientWidth-(m.offsetWidth||84)-8;if(maxX<minX)maxX=minX}
  if(FS.x==null)FS.x=Math.max(minX,Math.min(maxX,(par?par.clientWidth:390)/2-138));
  if(FS.x<minX)FS.x=minX;if(FS.x>maxX)FS.x=maxX;
- if(!FS.walk&&now>FS.hold&&now>FS.next){FS.tx=minX+Math.random()*(maxX-minX);if(Math.abs(FS.tx-FS.x)>24){FS.walk=true;FS.face=FS.tx>FS.x?'R':'L'}else FS.next=now+2500}
- if(FS.walk){FS.tx=Math.max(minX,Math.min(maxX,FS.tx));const sp=.032*dt,d=FS.tx-FS.x;if(Math.abs(d)<=sp){FS.x=FS.tx;FS.walk=false;FS.next=now+3500+Math.random()*7000;const r=Math.random();FS.face=r<.45?'F':r<.6?'B':FS.face}else FS.x+=Math.sign(d)*sp}
+ /* 雅雲 12/03 23:00：主畫面人物跟守護神互卡 → 守護神不走進倫（含寵物）的位置、不穿過倫；倫走過來就先閃開 */
+ const fw=m.offsetWidth||84,pd=fw*.14,LS=window.__lunSpan,LM=window.lunHomeMove;let Z=[];
+ if(LS&&LM&&LM.x!=null&&par&&cv){const zN=[base0+LS[0]*sc0-6,base0+LS[1]*sc0+6];Z.push(zN);if(LM.walk&&LM.tx!=null){const dx=(LM.tx-LS[2])*sc0;Z.push([zN[0]+dx,zN[1]+dx])}}
+ const hit=x=>Z.some(z=>x+fw-pd>z[0]&&x+pd<z[1]);
+ window.__foxC=Z.length?{l:(FS.x+pd-base0)/sc0,r:(FS.x+fw-pd-base0)/sc0,t:now}:null;
+ if(Z.length&&now>FS.hold&&(hit(FS.x)||(FS.walk&&hit(FS.tx)))){const lo=Math.min(...Z.map(z=>z[0]))-fw+pd-2,hi=Math.max(...Z.map(z=>z[1]))-pd+2;const ok=[lo,hi].filter(x=>x>=minX&&x<=maxX&&!hit(x));let t=ok.length?ok.sort((a,b)=>Math.abs(a-FS.x)-Math.abs(b-FS.x))[0]:(lo-minX>maxX-hi?minX:maxX);t=Math.max(minX,Math.min(maxX,t));const lc=(Z[0][0]+Z[0][1])/2;if(!FS.tp&&Math.sign(t+fw/2-lc)!==Math.sign(FS.x+fw/2-lc)){FS.tp=now;FS.tx=t;FS.walk=false}else if(!FS.tp){FS.tx=t;FS.walk=Math.abs(t-FS.x)>1;FS.flee=1;if(FS.walk)FS.face=t>FS.x?'R':'L'}}
+ /* 要換到倫的另一邊：不從倫身上穿過去，淡出再從另一邊淡入 */if(FS.tp){if(now<FS.tp+260){m.style.transition='opacity .25s';m.style.opacity='0';FS.walk=false}else if(now<FS.tp+520){FS.x=FS.tx;m.style.opacity='1'}else{FS.tp=0;FS.next=now+3000}}
+ if(!FS.tp&&!FS.walk&&now>FS.hold&&now>FS.next){FS.tx=minX+Math.random()*(maxX-minX);const lc=Z.length?(Z[0][0]+Z[0][1])/2:null;const cross=lc!=null&&Math.sign(FS.tx+fw/2-lc)!==Math.sign(FS.x+fw/2-lc);if(Math.abs(FS.tx-FS.x)>24&&!hit(FS.tx)&&!cross){FS.walk=true;FS.face=FS.tx>FS.x?'R':'L'}else FS.next=now+1500}
+ if(FS.walk){FS.tx=Math.max(minX,Math.min(maxX,FS.tx));const sp=(FS.flee?.08:.032)*dt,d=FS.tx-FS.x;if(Math.abs(d)<=sp){FS.x=FS.tx;FS.walk=false;FS.flee=0;FS.next=now+3500+Math.random()*7000;const r=Math.random();FS.face=r<.45?'F':r<.6?'B':FS.face}else FS.x+=Math.sign(d)*sp}
  m.style.left=Math.round(FS.x)+'px';m.style.transform=FS.face==='L'?'scaleX(-1)':'';paint(m,form,t,3,FS.walk)};
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='rpetC')window.lunFoxTurn()});
 })();
@@ -9060,12 +9072,12 @@ const range=W=>{const fr=window.__fireRect;let a=fr?fr[0]+fr[2]+16:26,b=W-26;if(
 const STEP=50;
 window.lunHomeCX=(W,tt)=>{const now=performance.now();HM.last=now;HM.W=W;const [a,b]=range(W);
  if(HM.x==null)HM.x=Math.round(Math.max(a,Math.min(b,W/2)));if(HM.x<a)HM.x=Math.ceil(a);if(HM.x>b)HM.x=Math.floor(b);
- if(!HM.walk&&now>HM.next){HM.next=now+5000+Math.random()*9000;if(Math.random()<.55){const t=a+Math.random()*(b-a);if(Math.abs(t-HM.x)>20){HM.tx=t;HM.walk=true;HM.dir=t>HM.x?1:-1;HM.st=now;HM.sx=HM.x}}}
+ if(!HM.walk&&now>HM.next){HM.next=now+5000+Math.random()*9000;if(Math.random()<.55){const t=a+Math.random()*(b-a);const FC=window.__foxC,LS=window.__lunSpan;let bad=false;/* 雅雲 12/03：倫不走到守護神身上、不穿過守護神 */if(FC&&LS&&performance.now()-FC.t<500){const hl=LS[2]-LS[0]+4,hr=LS[1]-LS[2]+4,fm=(FC.l+FC.r)/2;bad=(t-hl<FC.r&&t+hr>FC.l)||Math.sign(t-fm)!==Math.sign(HM.x-fm)}if(!bad&&Math.abs(t-HM.x)>20){HM.tx=t;HM.walk=true;HM.dir=t>HM.x?1:-1;HM.st=now;HM.sx=HM.x}}}
  if(HM.walk){HM.tx=Math.round(Math.max(a,Math.min(b,HM.tx)));if(HM.st==null){HM.st=now;HM.sx=HM.x}
   const n=Math.floor((now-HM.st)/STEP),d=HM.tx-HM.sx;if(n>=Math.abs(d)||d===0){HM.x=HM.tx;HM.walk=false;HM.st=null;HM.next=Math.max(HM.next,now+4000+Math.random()*8000)}else{HM.x=HM.sx+Math.sign(d)*n;HM.dir=d>0?1:-1}}
  return Math.round(HM.x)};
 window.lunHomeWalkFace=()=>HM.walk?(HM.dir>0?'R':'L'):null;
-window.lunHomeTap=lx=>{if(HM.x==null)return false;if(Math.abs(lx-HM.x)<18)return false;const [a,b]=range(HM.W);const t=Math.max(a,Math.min(b,lx));if(Math.abs(t-HM.x)<6)return false;HM.tx=t;HM.walk=true;HM.dir=t>HM.x?1:-1;HM.st=performance.now();HM.sx=Math.round(HM.x);HM.next=performance.now()+12000;return true};
+window.lunHomeTap=lx=>{if(HM.x==null)return false;if(Math.abs(lx-HM.x)<18)return false;const [a,b]=range(HM.W);let t=Math.max(a,Math.min(b,lx));/* 雅雲 12/03：點到守護神那邊，倫走到牠旁邊就停 */{const FC=window.__foxC,LS=window.__lunSpan;if(FC&&LS&&performance.now()-FC.t<500){const hl=LS[2]-LS[0]+4,hr=LS[1]-LS[2]+4,fm=(FC.l+FC.r)/2;if(t-hl<FC.r&&t+hr>FC.l)t=HM.x<fm?Math.max(a,FC.l-hr):Math.min(b,FC.r+hl)}}if(Math.abs(t-HM.x)<6)return false;HM.tx=t;HM.walk=true;HM.dir=t>HM.x?1:-1;HM.st=performance.now();HM.sx=Math.round(HM.x);HM.next=performance.now()+12000;return true};
 })();
 /* ===== 雅雲 2026-12-01：左下角地點文字點了就換地點（宿舍→操場→大禮堂→黑湖邊），會記住選的地點 ===== */
 (()=>{
@@ -9151,7 +9163,7 @@ const render=(iv,kind,job)=>{let J=RC()[kind];const W=J.w||112;const items=iv.it
   txt(g,'手寫藥品收據單',25,12,5.6,'#3a3456');txt(g,'斜角巷藥店',(S['店名']||[72,14])[0]+17,(S['店名']||[72,14])[1],4.2,'#2a5a6a','center');
   txt(g,'品名：'+it[0],10,J.top.length+2,4.8,'#3a3456');
   txt(g,'金額：✦ '+iv.amt+' 星塵',10,J.top.length+12,4.8,'#3a3456');
-  txt(g,'客人：'+((job&&job.cust)||'路過的巫師'),10,B0+(S['客人']||[10,12])[1]-10,4.8,'#3a3456');try{const px=g.getImageData((W-4)*K,(B0+30)*K,1,1).data;g.fillStyle='rgb('+px[0]+','+px[1]+','+px[2]+')';g.fillRect(70*K,(B0+14)*K,38*K,34*K);const I=window.LUN_UIICONS;const st=I&&I.icons&&(I.icons['星塵']);if(st){const c=document.createElement('canvas');c.width=16;c.height=16;const x=c.getContext('2d');st.forEach((r,y)=>{for(let i=0;i<r.length;i++){const col=I.palette[r[i]];if(r[i]!=='.'&&col){x.fillStyle=col;x.fillRect(i,y,1,1)}}});g.imageSmoothingEnabled=false;g.drawImage(c,76*K,(B0+16)*K,26*K,26*K)}}catch(e){}txt(g,'經手人：倫',10,B0+(S['經手人']||[10,24])[1]-8,4.8,'#3a3456');try{const im=window.lunSPlow&&window.lunSPlow();if(im){const fy=B0+(S['經手人']||[10,24])[1]-14,fx=40,sz=16,sh=Math.min(im.height,Math.round(im.width*.95));g.fillStyle='#fff8f0';g.fillRect((fx-1)*K,(fy-1)*K,(sz+2)*K,(sz+2)*K);g.strokeStyle='#3a3456';g.lineWidth=K;g.strokeRect((fx-1)*K,(fy-1)*K,(sz+2)*K,(sz+2)*K);g.imageSmoothingEnabled=false;g.drawImage(im,0,0,im.width,sh,fx*K,fy*K,sz*K,sz*K)}}catch(e){}
+  txt(g,'客人：'+((job&&job.cust)||'路過的巫師'),10,B0+(S['客人']||[10,12])[1]-10,4.8,'#3a3456');try{const px=g.getImageData((W-4)*K,(B0+30)*K,1,1).data;g.fillStyle='rgb('+px[0]+','+px[1]+','+px[2]+')';g.fillRect(70*K,(B0+14)*K,38*K,34*K);const I=window.LUN_UIICONS;const st=I&&I.icons&&(I.icons['星塵']);if(st){const c=document.createElement('canvas');c.width=16;c.height=16;const x=c.getContext('2d');st.forEach((r,y)=>{for(let i=0;i<r.length;i++){const col=I.palette[r[i]];if(r[i]!=='.'&&col){x.fillStyle=col;x.fillRect(i,y,1,1)}}});g.imageSmoothingEnabled=false;g.drawImage(c,76*K,(B0+16)*K,26*K,26*K)}}catch(e){}txt(g,'經手人：'+(()=>{const n=(window.lunPName?window.lunPName():'倫');return [...n].length>6?[...n].slice(0,6).join('')+'…':n})(),10,B0+(S['經手人']||[10,24])[1]-8,4.8,'#3a3456');try{const im=window.lunSPlow&&window.lunSPlow();if(im){const fy=B0+(S['經手人']||[10,24])[1]-14,fx=40,sz=16,sh=Math.min(im.height,Math.round(im.width*.95));g.fillStyle='#fff8f0';g.fillRect((fx-1)*K,(fy-1)*K,(sz+2)*K,(sz+2)*K);g.strokeStyle='#3a3456';g.lineWidth=K;g.strokeRect((fx-1)*K,(fy-1)*K,(sz+2)*K,(sz+2)*K);g.imageSmoothingEnabled=false;g.drawImage(im,0,0,im.width,sh,fx*K,fy*K,sz*K,sz*K)}}catch(e){}
   {const t=YUN[Math.floor(Math.random()*YUN.length)];const L=window.lunSplitText?window.lunSplitText(t,14):[t];L.slice(0,3).forEach((l,i)=>txt(g,l,(S['幹話']||[10,36])[0],B0+(S['幹話']||[10,36])[1]+i*6,4,'#c03a5a'))}}
  else{const T=kind==='shop'&&RCT[iv.shop];const dark=T?T.tx:kind==='lux'?'#4a2a7a':'#4a3020',red=T?T.red:kind==='lux'?'#7a2aa0':'#b3182f';
   const nm=kind==='lux'?'★ 倫生精品館 ★':(T?T.nm:(iv.shop?'斜角巷・'+iv.shop:'斜角巷商店'));
@@ -9654,7 +9666,7 @@ const CH={
   ['有朋友一起耍廢、一起吃蛋糕才叫魔法',{bond:2},'alu','太有眼光了！蛋糕一定要留一塊給本宮嚕。']]},
  c02:{w:'yun',q:'（靠在櫃檯上）話說，你逛斜角巷都先看什麼？我順便決定要不要漲價。',o:[
   ['限量款跟會發光的，管它有沒有用先收再說',{collect:2},'yun','很好，你就是我最愛的那種客人。很不高興為你服務，請刷星塵。'],
-  ['先看哪家老闆好聊，順便幫海狗帶點心',{bond:2},'yun','……海狗已經吃很多了。不過算你有良心，絲帶給你打九九折。'],
+  ['先看哪家老闆好聊，順便買點心分給朋友',{bond:2},'yun','點心喔？我們家郵差海狗已經吃很多了，別再餵他。不過算你有良心，絲帶給你打九九折。'],
   ['剛才暗巷裡那個黑影好像在賣神秘東西，我有點好奇',{dark:2},'yun','兄弟會背叛你，暗巷也會。進去被抓去關別找我保釋喔。']]},
  c03:{w:'shu',q:'（壓低兜帽）不好意鼠，最後問你一句。知道代價之後，你怎麼想？',o:[
   ['力量本身沒有錯，關鍵時刻我不會手軟',{dark:3},'shu','……你眼神變了。拿好這張紙條，別被李志憲看到。'],
@@ -10551,7 +10563,8 @@ window.lunTarot35=(list,done)=>{const T0=TJ();const T=T0&&(T0.themeA);const L=(l
   setTimeout(()=>{fill(p,false);[0,1,2].forEach(j=>sfx(520+j*130,.05,'square',.02,.25+j*.18))},dl);
   setTimeout(()=>{const s=d.querySelector('.sl');s.classList.add('on');sfx(180,.12,'square',.05);sfx(1320,.2,'sine',.04,.05);read[k]=1;busy=false;lay();
    /* 雅雲 12/03 20:40：看完檔案不自動跳下一位，等玩家點 */0},dl+2300)};
- const move=i=>{if(i<0||i>=L.length||busy)return;if(i>cur&&!read[L[cur]])return;cur=i;sfx(880,.05,'triangle',.03);lay();if(RJ()&&!rev[L[i]])setTimeout(()=>reveal(i),880)};
+ /* 雅雲 12/03 23:00：人物登場也要等玩家點畫面才開始 */let wantRev=-1;const askRev=(i,D)=>{wantRev=-1;setTimeout(()=>{if(cur!==i||rev[L[i]]||!o.classList.contains('on'))return;wantRev=i;let h=o.querySelector('.wr70');if(!h){h=document.createElement('div');h.className='wr70';h.style.cssText='position:absolute;left:0;right:0;bottom:30%;text-align:center;font-size:15px;color:#ffe9a8;z-index:15;pointer-events:none;text-shadow:0 0 6px #000;animation:tr70h 1.2s ease-in-out infinite';o.appendChild(h)}h.textContent='點一下畫面，看倫物登場';h.style.display=''},D)};
+ const move=i=>{if(i<0||i>=L.length||busy)return;if(i>cur&&!read[L[cur]])return;cur=i;sfx(880,.05,'triangle',.03);lay();if(RJ()&&!rev[L[i]])askRev(i,880)};
  /* ===== 12/03 先看人，再變成卡（anti：char_unlock_reveal.json）：人物 4 倍站在聚光舞台中間 → 名字緞帶 → 停 1.6 秒（點畫面可提早）→ 卡框長出來、人物縮小飛進卡片視窗 =====
     雅雲、李志憲用創世星輝特效（creatorFx），變成卡後卡框持續閃。 */
  const rev={};
@@ -10596,7 +10609,7 @@ window.lunTarot35=(list,done)=>{const T0=TJ();const T=T0&&(T0.themeA);const L=(l
  pv.onclick=e=>{e.stopPropagation();move(cur-1)};nx.onclick=e=>{e.stopPropagation();move(cur+1)};
  let sx=null,swT=0;tk.onpointerdown=e=>{sx=e.clientX};tk.onpointerup=e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){swT=Date.now();move(cur+(dx<0?1:-1))}};
  /* 雅雲 12/03 20:10：點畫面任何空白處＝下一個動作（翻開檔案 → 下一位 → 收進關係圖），不用瞄準卡片 */
- o.onclick=e=>{if(e.target.closest('button'))return;if(Date.now()-swT<400)return;if(busy||o.querySelector('.rv,.sp70'))return;const k=L[cur];if(RJ()&&!rev[k])return;if(!read[k]){if(!cards[cur].__op)openCard(cur);return}if(cur<L.length-1){move(cur+1);return}if(!go.disabled&&go.style.visibility!=='hidden')go.onclick()};
+ o.onclick=e=>{if(e.target.closest('button'))return;if(Date.now()-swT<400)return;if(busy||o.querySelector('.rv,.sp70'))return;const k=L[cur];if(RJ()&&!rev[k]){if(wantRev===cur){wantRev=-1;const h=o.querySelector('.wr70');if(h)h.style.display='none';reveal(cur)}return}if(!read[k]){if(!cards[cur].__op)openCard(cur);return}if(cur<L.length-1){move(cur+1);return}if(!go.disabled&&go.style.visibility!=='hidden')go.onclick()};
  go.onclick=()=>{if(go.disabled||busy)return;busy=true;sfx(784,.1);sfx(1175,.16,'sine',.04,.1);sfx(1568,.3,'sine',.04,.22);
   cards.forEach((d,i)=>{const r=d.getBoundingClientRect();const st=document.createElement('div');st.className='star';st.textContent='✦';st.style.left=(r.left+r.width/2-11)+'px';st.style.top=(r.top+r.height/2-11)+'px';o.appendChild(st);
    d.style.transition='transform .6s,opacity .6s';d.style.transform+=' scale(.1)';d.style.opacity=0;
@@ -10607,7 +10620,7 @@ window.lunTarot35=(list,done)=>{const T0=TJ();const T=T0&&(T0.themeA);const L=(l
  const go0=()=>{sfx(523,.1);sfx(784,.1,'sine',.04,.1);sfx(1047,.25,'sine',.05,.2);
  setTimeout(()=>bn.classList.add('in'),60);
  setTimeout(()=>{bk.classList.add('op');sfx(330,.3,'triangle',.04)},700);
- if(RJ())setTimeout(()=>reveal(0),900);
+ if(RJ())askRev(0,1500);
  setTimeout(()=>{bk.classList.add('dim');cards.forEach(d=>{if(!d.__hid)d.style.visibility=''});pv.style.visibility=nx.style.visibility=go.style.visibility=''},1500)};
  SPL70(o,L.map(k=>prof(k).name),go0)};
 /* 雅雲 12/03 18:30：一開始先大大跳「解鎖新人物！」＋名字，再進人物登場；關係圖那邊就不再跳第二次 */
@@ -10692,6 +10705,7 @@ const hook=()=>{const f=G('if62');if(!f){setTimeout(hook,500);return}new Mutatio
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
    抽卡頁左上角「‹ 回主畫面」：呼叫 rHome()。主畫面（#s-main.rh）時自動藏起來，抽卡中（kbusy）按了 rHome 自己會擋。
    注意：rpg34（劇情）沒有「打算離開主畫面」旗標時 450ms 後會自動 rHome()；劇情對話在 rpg34 提供 window.lunKeepAway，這裡開抽卡頁前會先呼叫。
+   1203i：翻面改用 JS 逐幀動畫（角度和正反面切換同一幀，不再停頓）；牌堆下方加「全部翻開／只看稀有／只看新卡」，總覽也能切換；抽完展示的最佳卡 SP 家人卡排在 SR 之後。
    1203h：雅雲「翻卡不夠絲滑」：拖曳時卡片跟著手指即時翻（rotateY），放手依角度／速度補完或彈回；翻面時暫停光框重繪、魔法陣與發光動畫，抽卡畫面開著時把底下的遊戲畫面隱藏不繪製。
    1203g：雅雲：滑一下翻開、再滑一下換下一張；特殊卡也要玩家滑／點才召喚（不自動翻）；抽卡動畫特效整體放慢 1.5 倍。
    1203f：雅雲：滑動卡面＝翻到正面看卡（不是滑走）；換下一張用「下一張」按鈕。
@@ -11252,7 +11266,7 @@ body:has(#kten.on) #fo25w,body:has(#kdet.on) #fo25w,body:has(#ktopup.on) #fo25w,
   const doFive=async()=>{kbusy=true;updCtl();const p=P();if(!p.st)p.st={spent:0,pulls:0,score:0};p.wallet-=50;p.st.spent+=50;save();updCur();bump('kwalW');
     const old=$('kcardEl');$('kcap').classList.remove('on');if(old){old.classList.remove('in');await sleep(500)}$('kslot').innerHTML='';
     hint('五連抽');const base=pulls,out=[];for(let k=0;k<5;k++)out.push(pick('normal'));pulls+=5;
-    out.forEach(o=>{o.nw=markDex(o.c,o.rar);o.sh=lastSh;track(o.rar)});let bi=0;out.forEach((o,i)=>{if(RANK.indexOf(o.rar)>RANK.indexOf(out[bi].rar))bi=i});
+    out.forEach(o=>{o.nw=markDex(o.c,o.rar);o.sh=lastSh;track(o.rar)});const rk25=o=>o.rar==='SP'?1.5:RANK.indexOf(o.rar);let bi=0;out.forEach((o,i)=>{if(rk25(o)>rk25(out[bi]))bi=i});
     await nFlow(out,base,'FIVE DRAW');out.forEach(o=>{addDot(o.rar);res.push(o.rar)});
     const b=out[bi];$('kslot').innerHTML=cardHTML(b.rar,b.c,String(base+bi+1).padStart(2,'0'));$('kcardEl').classList.add('fast','in');$('kcap').innerHTML='這次五連抽最好的一張';$('kcap').classList.add('on');
     addLog('五連抽・'+LANDS[curLand].s+'・最佳 '+(NM[b.rar]||b.rar)+'「'+b.c.n+'」',-50);await afterDraw()};
@@ -11380,6 +11394,13 @@ body.thB #gw25 .cta.sec{background:#e8d4ac;color:#2e1a1e;border-color:#8a5a2a}
 #gwSumm{position:absolute;inset:0;z-index:35;display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:56px 14px 22px;background:radial-gradient(circle at 50% 42%,#1e1444,#0b071c 74%)}
 body.thB #gwSumm{background:radial-gradient(circle at 50% 42%,#4c2e20,#281812 74%)}
 #gwSumm.on{display:flex}
+#gw25 .gwrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+#gw25 .gwrow button{font:inherit;font-size:12px;padding:6px 10px;border:2px solid #eab848;background:#281d58;color:#fff4d6;box-shadow:2px 2px 0 #2a1620;cursor:pointer;letter-spacing:.04em}
+#gw25 .gwrow button.on{background:#c82444;color:#fff4b0}
+#gw25 .gwrow button:disabled{opacity:.4;cursor:default}
+body.thB #gw25 .gwrow button{background:#e8d4ac;border-color:#8a5a2a;color:#2e1a1e}body.thB #gw25 .gwrow button.on{background:#b8243c;color:#fff4d6}
+#gwTabs{margin:-4px 0 12px}
+#gwSg .emp{grid-column:1/-1;text-align:center;color:#c4b8e4;font-size:13px;margin:24px 0}
 #gwSumm h3{margin:0 0 12px;font-weight:400;font-size:16px;letter-spacing:.14em;color:#ffd862;text-shadow:2px 2px 0 #2a1620}
 #gwSumm .sg{display:grid;grid-template-columns:repeat(var(--c,5),1fr);gap:8px;width:100%;max-width:400px;overflow:auto;flex:0 1 auto;padding:6px 2px}
 #gwSumm .sc{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:#fff4d6}
@@ -11403,13 +11424,19 @@ body.thB #gwDet{background:#1a100cf0}
     gwEl.innerHTML='<div class="gwapp" id="gwApp"><div id="gwCw" class="spin"><canvas id="gwCircle" width="128" height="128"></canvas></div><canvas id="gwVfx"></canvas><div id="gwFlash"></div>'
       +'<div class="gwtop"><button type="button" id="gwSkip">全部翻開</button></div><div class="gwhdr"><div id="gwH1"></div><div id="gwH2"></div></div>'
       +'<div id="gwStage"><div id="gwEnv"><div id="gwAura"></div><canvas id="gwBeam" width="124" height="44"></canvas><canvas id="gwBody" width="124" height="140"></canvas><canvas id="gwFlap" width="124" height="58"></canvas><canvas id="gwSeal" class="pulse" width="28" height="28"></canvas><div id="gwTag"></div></div><div id="gwDeck"></div></div>'
-      +'<div class="gwft" id="gwFt"></div><div id="gwSumm"><h3 id="gwSh"></h3><div class="sg" id="gwSg"></div><button type="button" class="cta" id="gwTake">收下</button></div><div id="gwDet"></div></div>';
+      +'<div class="gwft" id="gwFt"></div><div id="gwSumm"><h3 id="gwSh"></h3><div id="gwTabs" class="gwrow"></div><div class="sg" id="gwSg"></div><button type="button" class="cta" id="gwTake">收下</button></div><div id="gwDet"></div></div>';
     document.body.appendChild(gwEl);return gwEl};
   const gwSnd=(n,...a)=>{try{A.S[n]&&A.S[n](...a)}catch(e){}};
-  const GSL=1/1.5;const gwFlip=(inn,toF,ms=420)=>{clearTimeout(inn._sfT);inn.classList.toggle('fl',toF);inn._sfT=setTimeout(()=>inn.classList.toggle('sf',toF),ms)};
+  const GSL=1/1.5;
+  /* 1203i：逐幀翻面：角度和 sf（正反面可見）在同一幀更新，iOS 不會先閃空白或停一下 */
+  const gwAnimFlip=(inn,a0,a1,D,done)=>{cancelAnimationFrame(inn._fr);clearTimeout(inn._sfT);inn.classList.remove('sum');inn.style.transition='none';const t0=performance.now();
+    const st=now=>{const t=Math.min(1,((now||performance.now())-t0)/D),e=1-Math.pow(1-t,3),a=a0+(a1-a0)*e;inn.style.transform='rotateY('+a.toFixed(2)+'deg)';const fv=Math.abs(a)>90;if(inn.classList.contains('sf')!==fv)inn.classList.toggle('sf',fv);
+      if(t<1){inn._fr=requestAnimationFrame(st);return}const F=Math.abs(a1)>90;inn.classList.toggle('fl',F);inn.classList.toggle('sf',F);inn.style.transform='';requestAnimationFrame(()=>{inn.style.transition=''});done&&done()};st()};
+  const gwFlip=(inn,toF)=>gwAnimFlip(inn,toF?0:180,toF?180:0,760);
   const wrapFlow=(out,base)=>new Promise(done=>{const G=GWD();const el=gwBuild();const th=gwTh();const key=document.body.classList.contains('thB')?'B':'A';if(key!==gwTheme){gwPart={};gwTheme=key}
     const $g=id=>document.getElementById(id);const app=$g('gwApp'),vfx=$g('gwVfx'),vg=vfx.getContext('2d');
     const isEnd=o=>!!(o.c&&o.c.end25),isSp=o=>isEnd(o)||RANK.indexOf(o.rar)>=4;
+    const isRare=o=>isSp(o)||o.rar==='SR'||o.rar==='SP',isNew=o=>isEnd(o)||!!o.nw;
     const bkKey=o=>isEnd(o)?'ENDING':isFest(o)?'LIMITED':RANK.indexOf(o.rar)>=4?'SSR':(o.rar==='SR'||o.rar==='SP')?'SR':'normal';const BKD=GBK(),bth=BKD&&BKD['theme'+key]&&BKD['theme'+key].backs?BKD['theme'+key]:null;
     const capOf=o=>{const c=o.c,e=isEnd(o);const ks=(c.k||[]).map(x=>window.lunPNCard?window.lunPNCard(x):x).join('');const hd=(e?'ENDING 結局之卡':isFest(o)?'節慶之卡・'+(NM[o.rar]||o.rar):(NM[o.rar]||o.rar)+' 魔法卡')+(o.nw&&!e?'・NEW 新卡':'')+(o.sh?'・星塵 +'+o.sh:'');return '<b class="cr">'+escE(hd)+'</b>'+(ks?'<br>'+escE(ks):'')};
     /* 特殊卡排到最後壓軸（順序不變），卡號照原本抽到的順序 */
@@ -11492,7 +11519,10 @@ body.thB #gwDet{background:#1a100cf0}
       if(isSp(d.o)){cw.className='flare';h1.className='sp';h1.textContent=isEnd(d.o)?'✦ 命運召喚・結局之卡 ✦':isFest(d.o)?'✦ 節慶之卡・'+(((GLM()||{}).cards||{})[d.o.c.fest25]||{}).ribbon+' ✦':'✦ 星願共鳴・'+(NM[d.o.rar]||d.o.rar)+' 降臨 ✦';h2.textContent='第 '+(cur+1)+' 張／共 '+N+' 張'}
       else{cw.className='spin';h1.className='';h1.textContent='第 '+(cur+1)+' 張／共 '+N+' 張';h2.textContent=rem>0?'後方牌堆有 '+rem+' 張特殊卡正在發光共鳴！':'滑一下（或點一下）翻開，再滑一下看下一張'}
       if(cur===N-1){ft.innerHTML='<div class="ht">'+(N>1?'滑一下翻開・再滑一下看這次的 '+N+' 張':'滑一下（或點一下）翻開')+'</div><button type="button" class="cta" id="gwEnd">'+(N>1?'看這次的 '+N+' 張':'收下')+'</button>';$g('gwEnd').onclick=()=>{gwSnd('tap');N>1?summ():close()};$g('gwSkip').style.visibility=N>1?'visible':'hidden'}
-      else{ft.innerHTML='<div class="ht">滑一下翻開・再滑一下看下一張</div><button type="button" class="cta sec" id="gwNext">下一張（'+(cur+2)+'／'+N+'）</button>';$g('gwNext').onclick=()=>swipe(1)}};
+      else{ft.innerHTML='<div class="ht">滑一下翻開・再滑一下看下一張</div><button type="button" class="cta sec" id="gwNext">下一張（'+(cur+2)+'／'+N+'）</button>';$g('gwNext').onclick=()=>swipe(1)}
+      if(N>1){$g('gwSkip').style.visibility='hidden';const nr=out.filter(isRare).length,nn=out.filter(isNew).length;
+        ft.insertAdjacentHTML('beforeend','<div class="gwrow"><button type="button" data-a="all">全部翻開</button><button type="button" data-a="rare"'+(nr?'':' disabled')+'>只看稀有（'+nr+'）</button><button type="button" data-a="new"'+(nn?'':' disabled')+'>只看新卡（'+nn+'）</button></div>');
+        ft.querySelectorAll('.gwrow button').forEach(b=>b.onclick=()=>{gwSnd('tap');summ(b.dataset.a)})}};
     const flpOn=ms=>{clearTimeout(app._flT);app._flT=setTimeout(()=>app.classList.remove('flp'),ms)};
     const setCap=()=>{if(cur>=N)return;const sl=dk.querySelector('.gs[data-i="'+cur+'"]'),h=ft.querySelector('.ht');if(!sl||!h)return;if(h.dataset.h==null)h.dataset.h=h.innerHTML;h.innerHTML=sl.querySelector('.gi').classList.contains('fl')?capOf(deck[cur].o):h.dataset.h};
     const intro=()=>{const d=deck[cur],sl=dk.querySelector('.gs[data-i="'+cur+'"]');if(!sl||!d)return;const inn=sl.querySelector('.gi');
@@ -11509,16 +11539,18 @@ body.thB #gwDet{background:#1a100cf0}
       if(isF&&Math.abs(mv)>40){if(cur<N-1)swipe(mv>0?1:-1);else{rs0();if(N>1)summ()}return}
       if(!isF&&g0.inn._need&&(Math.abs(mv)<12||Math.abs(mv)>40)){rs0();summon(g0.sl,g0.inn);return}
       if(!isF&&g0.ang!=null&&Math.abs(mv)>=12){rs0();const inn=g0.inn,a=g0.ang,sg=a<0?-1:1,v=g0.v||0,go=Math.abs(a)>65||(Math.abs(v)>.45&&(v<0?-1:1)===sg),D=560;
-        inn._busy=1;inn.style.transition='transform '+D+'ms cubic-bezier(.2,.8,.2,1)';void inn.offsetWidth;inn.style.transform='rotateY('+(go?sg*180:0)+'deg)';clearTimeout(inn._sfT);
-        if(go){const p=Math.max(0,(90-Math.abs(a))/(180-Math.abs(a)));inn._sfT=setTimeout(()=>inn.classList.add('sf'),D*(1-Math.cbrt(1-p)));gwSnd('mflip',RANK.indexOf(deck[cur].o.rar));ring(app.clientWidth/2,app.clientHeight/2-10,14,['#fff4b0','#ffd862','#cca4ff'])}else inn.classList.remove('sf');
-        setTimeout(()=>{inn.style.transition='none';inn.style.transform='';inn.classList.toggle('fl',go);inn.classList.toggle('sf',go);void inn.offsetWidth;inn.style.transition='';inn._busy=0;setCap();flpOn(300)},D+30);return}
+        inn._busy=1;const a1=go?sg*180:0,D2=go?Math.round(260+420*(180-Math.abs(a))/180):Math.round(180+260*Math.abs(a)/90);
+        if(go){gwSnd('mflip',RANK.indexOf(deck[cur].o.rar));ring(app.clientWidth/2,app.clientHeight/2-10,14,['#fff4b0','#ffd862','#cca4ff'])}
+        gwAnimFlip(inn,a,a1,D2,()=>{inn._busy=0;setCap();flpOn(300)});return}
       if(Math.abs(mv)<12||Math.abs(mv)>40){const o=deck[cur].o;app.classList.add('flp');flpOn(1100);gwSnd('mflip',RANK.indexOf(o.rar));g0.inn.classList.remove('sum');gwFlip(g0.inn,!g0.inn.classList.contains('fl'));setCap();ring(app.clientWidth/2,app.clientHeight/2-10,14,['#fff4b0','#ffd862','#cca4ff']);g0.sl.style.transform='translate(0,0) rotate(0) scale(1)'}
       else g0.sl.style.transform='translate(0,0) rotate(0) scale(1)'};
     const pm=e=>{eMove(e);gMove(e)},pu=e=>{eUp(e);gUp(e)};
     addEventListener('pointermove',pm);addEventListener('pointerup',pu);addEventListener('pointercancel',pu);
     /* 這次的 N 張 */
-    const summ=()=>{phase='sum';$g('gwSkip').style.visibility='hidden';$g('gwSh').textContent='這次的 '+N+' 張';const sg=$g('gwSg');sg.style.setProperty('--c',N>=5?5:N);sg.innerHTML='';
-      out.forEach((o,i)=>{const e=isEnd(o),sp=isSp(o);const b=document.createElement('button');b.type='button';b.className='sc'+(e?' ed':sp?' sp':'');const cv=document.createElement('canvas');
+    const tabs=fl=>{const t=$g('gwTabs');if(!t)return;if(N<2){t.innerHTML='';return}const nr=out.filter(isRare).length,nn=out.filter(isNew).length;t.innerHTML=[['all','全部 '+N],['rare','稀有 '+nr],['new','新卡 '+nn]].map(([k,l])=>'<button type="button" data-f="'+k+'"'+(k===fl?' class="on"':'')+'>'+l+'</button>').join('');t.querySelectorAll('button').forEach(b=>b.onclick=()=>{gwSnd('tap');summ(b.dataset.f)})};
+    const summ=(fl='all')=>{phase='sum';$g('gwSkip').style.visibility='hidden';$g('gwSh').textContent='這次的 '+N+' 張';tabs(fl);const sg=$g('gwSg');sg.style.setProperty('--c',N>=5?5:N);sg.innerHTML='';
+      const LS=out.map((o,i)=>({o,i})).filter(x=>fl==='rare'?isRare(x.o):fl==='new'?isNew(x.o):true);if(!LS.length)sg.innerHTML='<p class="emp">'+(fl==='rare'?'這次沒有稀有卡':'這次沒有新卡')+'</p>';
+      LS.forEach(({o,i})=>{const e=isEnd(o),sp=isSp(o);const b=document.createElement('button');b.type='button';b.className='sc'+(e?' ed':sp?' sp':'');const cv=document.createElement('canvas');
         const fz=isFest(o)&&window.lunFestArt25(o.c.fest25,cv);if(e){if(!window.lunEndCardArt25(o.c.end25,cv))gwRows(cv,th.cards.ENDING_front,th.palette)}else if(!fz)gwRows(cv,th.cards[keyOf({o},'front')],th.palette);
         b.appendChild(cv);if(!e&&!fz)b.insertAdjacentHTML('beforeend','<span class="sgl">'+escE(o.c.g||'倫')+'</span>');
         b.insertAdjacentHTML('beforeend','<small>'+escE(e?endName(o.c.end25):o.c.n)+'</small>'+(o.nw&&!e?'<em>NEW</em>':''));
@@ -11532,8 +11564,8 @@ body.thB #gwDet{background:#1a100cf0}
   window.__gw25demo=window.LUN_DEV?(n=>{const out=[];for(let i=0;i<(n||5);i++)out.push(pick('normal'));out.forEach(o=>{o.nw=true;o.sh=0});return wrapFlow(out,0)}):undefined;
   const doW=async n=>{kbusy=true;updCtl();const p=P();if(!p.st)p.st={spent:0,pulls:0,score:0};const cost=n===10?tenCost():n===5?50:10;p.wallet-=cost;p.st.spent+=cost;save();updCur();bump('kwalW');
     const old=$('kcardEl');$('kcap').classList.remove('on');if(old){old.classList.remove('in');await sleep(500)}$('kslot').innerHTML='';
-    const lab=n===10?'十連抽':n===5?'五連抽':'單抽';hint(lab);const base=pulls;const out=n===10?pickTen():Array.from({length:n},()=>pick('normal'));pulls+=n;
-    out.forEach(o=>{o.nw=markDex(o.c,o.rar);o.sh=lastSh;track(o.rar)});let bi=0;out.forEach((o,i)=>{if(RANK.indexOf(o.rar)>RANK.indexOf(out[bi].rar))bi=i});
+    const lab=n===10?'十連抽':n===5?'五連抽':'單抽';hint(lab);const base=pulls;const out=n===10?pickTen():Array.from({length:n},()=>pick('normal'));pulls+=n;window.__gwLast25=out.map(o=>o.rar+':'+o.c.n);
+    out.forEach(o=>{o.nw=markDex(o.c,o.rar);o.sh=lastSh;track(o.rar)});const rk25=o=>o.rar==='SP'?1.5:RANK.indexOf(o.rar);let bi=0;out.forEach((o,i)=>{if(rk25(o)>rk25(out[bi]))bi=i});
     try{await wrapFlow(out,base)}catch(e){console.error(e);try{$('gw25').classList.remove('on')}catch(x){}}
     out.forEach(o=>{addDot(o.rar);res.push(o.rar)});
     const b=out[bi];$('kslot').innerHTML=cardHTML(b.rar,b.c,String(base+bi+1).padStart(2,'0'));$('kcardEl').classList.add('fast','in');$('kcap').innerHTML=n===1?capHTML(b.nw,b.sh):'這次'+lab+'最好的一張';$('kcap').classList.add('on');
