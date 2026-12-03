@@ -6630,8 +6630,8 @@ window.lunUnread=()=>{try{return unread()}catch(e){return 0}};
 {const j=g('rhJ');if(j){let busy=false;const f=()=>{if(busy)return;busy=true;try{if(P()){const r=window.lunRank();const m=j.textContent.split('・');const lv=m[0];const want=r;if(j.textContent!==want)j.textContent=want}}catch(e){}busy=false};new MutationObserver(f).observe(j,{childList:true,characterData:true,subtree:true});setTimeout(f,500)}}
 window.lunMailUnread=unread;
 /* ---------- 雅雲 12/03 23:00：拿到 VIP 卡後，主畫面資訊框右上角塞一張小 VIP 卡（鍍金流光），點了看大卡 ---------- */
-document.head.insertAdjacentHTML('beforeend','<style id="vipm32css">#vipM32{position:absolute;width:50px;aspect-ratio:var(--ar,1.6);z-index:8;transform:rotate(7deg);background:var(--u) center/100% 100% no-repeat;image-rendering:pixelated;border-radius:3px;box-shadow:0 0 0 1px #8a6420,0 0 0 2px #ffe9a8,0 2px 6px #000a,0 0 10px #f2c04888;cursor:pointer;overflow:hidden;animation:vipM32b 3.2s ease-in-out infinite}#vipM32::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#fff6c8cc 45%,#ffd56a99 50%,transparent 62%);background-size:260% 100%;animation:vipM32s 2.6s linear infinite;mix-blend-mode:screen}@keyframes vipM32s{0%{background-position:130% 0}60%,100%{background-position:-130% 0}}@keyframes vipM32b{0%,100%{box-shadow:0 0 0 1px #8a6420,0 0 0 2px #ffe9a8,0 2px 6px #000a,0 0 8px #f2c04866}50%{box-shadow:0 0 0 1px #8a6420,0 0 0 2px #fff3a8,0 2px 6px #000a,0 0 16px #f2c048cc}}#vipM32:active{transform:rotate(7deg) scale(.94)}</style>');
-setInterval(()=>{try{const p=P(),box=document.getElementById('inf66');if(!box||!box.parentElement)return;const hb=box.parentElement;let m=document.getElementById('vipM32');if(!p||!p.vip69){if(m)m.remove();return}const pos=()=>{m.style.left=(box.offsetLeft+box.offsetWidth-46)+'px';m.style.top=(box.offsetTop-4)+'px';m.style.display=box.offsetWidth?'':'none'};if(m&&m.parentElement===hb){pos();return}if(m)m.remove();const u=vipURL();if(!u)return;const J=window.LUN_SCENES.vip_card;m=document.createElement('div');m.id='vipM32';m.title='VIP 會員卡';m.style.setProperty('--u','url('+u+')');m.style.setProperty('--ar',J.w+'/'+J.h);if(getComputedStyle(hb).position==='static')hb.style.position='relative';m.onclick=e=>{e.stopPropagation();try{A.tone(1320,.06,'sine',.04);A.tone(1760,.1,'sine',.03,.05)}catch(x){}openP('<h3>VIP 會員卡</h3>'+vipCardHTML()+'<p class="lt">'+window.lunLuxName()+'的貴賓。<br>按「買東西」可以進'+window.lunLuxName()+'。</p><button class="cl" id="spX">收好</button>');g('spX').onclick=closeP};hb.appendChild(m);pos()}catch(e){}},500);
+document.head.insertAdjacentHTML('beforeend','<style id="vipm32css">#vipM32{position:absolute;right:14px;top:-22px;width:50px;aspect-ratio:var(--ar,1.6);z-index:8;transform:rotate(7deg);background:var(--u) center/100% 100% no-repeat;image-rendering:pixelated;border-radius:3px;box-shadow:0 0 0 1px #8a6420,0 0 0 2px #ffe9a8,0 2px 6px #000a,0 0 10px #f2c04888;cursor:pointer;overflow:hidden;animation:vipM32b 3.2s ease-in-out infinite}#vipM32::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#fff6c8cc 45%,#ffd56a99 50%,transparent 62%);background-size:260% 100%;animation:vipM32s 2.6s linear infinite;mix-blend-mode:screen}@keyframes vipM32s{0%{background-position:130% 0}60%,100%{background-position:-130% 0}}@keyframes vipM32b{0%,100%{box-shadow:0 0 0 1px #8a6420,0 0 0 2px #ffe9a8,0 2px 6px #000a,0 0 8px #f2c04866}50%{box-shadow:0 0 0 1px #8a6420,0 0 0 2px #fff3a8,0 2px 6px #000a,0 0 16px #f2c048cc}}#vipM32:active{transform:rotate(7deg) scale(.94)}</style>');
+setInterval(()=>{try{const p=P(),sh=document.getElementById('shop21'),box=document.getElementById('shBox');let m=document.getElementById('vipM32');const show=p&&p.vip69&&sh&&sh.classList.contains('on')&&box&&window.lunCurShop==='巫師商場';/* 雅雲 12/04：小 VIP 卡常駐在福利社對話框右上角 */if(!show){if(m)m.remove();return}const hb=box;const pos=()=>{};if(m&&m.parentElement===hb)return;if(m)m.remove();const u=vipURL();if(!u)return;const J=window.LUN_SCENES.vip_card;m=document.createElement('div');m.id='vipM32';m.title='VIP 會員卡';m.style.setProperty('--u','url('+u+')');m.style.setProperty('--ar',J.w+'/'+J.h);m.onclick=e=>{e.stopPropagation();try{A.tone(1320,.06,'sine',.04);A.tone(1760,.1,'sine',.03,.05)}catch(x){}openP('<h3>VIP 會員卡</h3>'+vipCardHTML()+'<p class="lt">'+window.lunLuxName()+'的貴賓。<br>按「買東西」可以進'+window.lunLuxName()+'。</p><button class="cl" id="spX">收好</button>');g('spX').onclick=closeP};hb.appendChild(m);pos()}catch(e){}},500);
 })();
 /* ===== v33.0 新版主畫面（雅雲 2026-11-27 指定：整個主畫面重新設計）=====
    只改樣式與加一排「快捷磚」，不動主檔邏輯：
@@ -7967,7 +7967,7 @@ window.lunSCTIPS=()=>SC;const SC={al19:['斜角巷','按住方向鍵走路，也
  sp20:['咒語戰鬥','從下面選咒語攻擊。\n把怪物的血條打到 0 就贏了，\n打贏可以拿到星塵。'],
  pt27:['魔藥課','從藥櫃點 3 種材料放進鍋子，再攪拌。\n不同的材料組合會做出不同的藥水，\n做錯會變成「奇怪的泥」，可以重來。\n第一次做出來的藥水會記進配方簿。'],
  sn28:['抓金探子','騎著掃帚去碰金色的金探子，\n抓到就得分。']};
-setInterval(()=>{try{const p=P();if(!p||G('tp55').classList.contains('on'))return;p.tip55=p.tip55||{};for(const id in SC){const e=G(id);if(!e||!e.classList.contains('on')||p.tip55['s_'+id])continue;p.tip55['s_'+id]=1;try{save()}catch(x){}G('tp55t').textContent=SC[id][0];G('tp55p').innerHTML=(window.lunHL||(x=>x))(SC[id][1]).replace(/\n/g,'<br>');G('tp55').style.zIndex='450';G('tp55').classList.add('on');break}}catch(e){}},500);
+setInterval(()=>{try{const p=P();if(!p||G('tp55').classList.contains('on'))return;/* 雅雲 12/04：說明卡不要蓋在收據、商店、選項、演出上面跳出來，等那些關掉再說 */if(document.querySelector('#sp32.on,#rprint.on,#ch67.on,#tr70.on,#if62.on,#rl35.on,#cc69.on,#rg32.on,#bs55.on,#gd55.on,.rpop.on'))return;p.tip55=p.tip55||{};for(const id in SC){const e=G(id);if(!e||!e.classList.contains('on')||p.tip55['s_'+id])continue;if(id!=='shop21'&&G('shop21')&&G('shop21').classList.contains('on'))continue;p.tip55['s_'+id]=1;try{save()}catch(x){}G('tp55t').textContent=SC[id][0];G('tp55p').innerHTML=(window.lunHL||(x=>x))(SC[id][1]).replace(/\n/g,'<br>');G('tp55').style.zIndex='450';G('tp55').classList.add('on');break}}catch(e){}},500);
 })();
 
 /* ===== v56.0 速通版（雅雲 2026-11-29 複審 15：做一個完成的速通版本）=====
@@ -8161,7 +8161,7 @@ const BT=[
  ['13 看過的事件可以快轉','點左上角「食堂地下室」泡泡，會問「這個事件之前看過了」：快轉，直接到最後的選擇／重看一次。',()=>{devEv(BASE,{e03:0});const p=P();p.ng67=Math.max(1,p.ng67||0);p.seen68=Object.assign(p.seen68||{},{e04:1});sv0()}],
  ['15 借書逾期','先給你學生證、借一本《魔法生物小圖鑑》，借期設成已經過了。幾秒後書店貓頭鷹飛來把書收回；再去斜角巷書店按「借書」，會說 1 小時內不借你。',()=>{const p=P();if(!p.card)p.card={no:'1220',ts:Date.now(),sig:''};p.lib=['lC'];p.libDue={lC:Date.now()-1000};p.libBan=0;sv0();setTimeout(()=>window.lunLibCheck69&&window.lunLibCheck69(),2500)}],
  ['16 還書提醒','借一本《火格華茲校史》，2 小時後到期。幾秒後會跳「還書提醒」；回宿舍「我的書」會看到「借來的書」和還書期限。',()=>{const p=P();if(!p.card)p.card={no:'1220',ts:Date.now(),sig:''};p.lib=['lA'];p.libDue={lA:Date.now()+2*36e5};p.libRem={};p.libBan=0;sv0();setTimeout(()=>window.lunLibCheck69&&window.lunLibCheck69(),2500)}],
- ['17 VIP 雅雲私房金庫','火格華茲福利社累積消費先設成 290。進福利社買一樣 10 星塵以上的東西 → 收據收掉後跳「恭喜成為 VIP！」黑金卡。再按「買東西」會問要去火格華茲福利社還是雅雲私房金庫（8 樣 VIP 商品，上面有私房金庫的門面）。',()=>{const p=P();p.shard=(p.shard||0)+1500;p.mallSpent69=290;delete p.vip69;sv0();al('巫師商場')}],
+ ['17 VIP 雅雲私房金庫','火格華茲福利社累積消費先設成 290。進福利社買一樣 10 星塵以上的東西 → 收據收掉後跳「恭喜成為 VIP！」黑金卡。之後福利社對話框右上角會一直塞著一張小 VIP 卡（金光流動，點了看大卡）。再按「買東西」選雅雲私房金庫：8 樣 VIP 商品都能試穿；買了印出的是燙金收據（金框、VIP 封蠟章、流光），跟一般收據不一樣。',()=>{const p=P();p.shard=(p.shard||0)+1500;p.mallSpent69=290;delete p.vip69;sv0();al('巫師商場')}],
  ['18 商品輪流上架','進火格華茲福利社按「買東西」：架上 8 樣，每樣都有新圖示。離開再進來會換一批（每家 16 樣輪流，比較少出現的優先上）。點商品可以預覽穿在倫身上。',()=>{const p=P();p.shard=(p.shard||0)+500;sv0();al('巫師商場')}],
  ['19 斜角巷彩蛋','進書店。左上角書架每 3 秒會閃一下小星星，點它 → 閃兩下 → 播短片「走路下樓的小書」。每家店有 2 個彩蛋，全部看完拿稱號「斜角巷彩蛋獵人」。',()=>al('書店')],
  ['20 穿搭＋更衣間分類','送你 6 樣配件並穿上（貝雷帽、眼鏡、披肩、魔杖、圍巾、腰帶）→ 主畫面倫身上看得到。接著打開更衣間：長袍、坐騎、帽子、頭髮、臉上、胸前、手上、腰間、背上分區，點標題展開。',()=>{const p=P();p.items=p.items||{};['m_beret','m_glasses','m_cloak','w_star','m_scarf','m_belt'].forEach(k=>p.items[k]=1);p.wear={hat:'m_beret',face:'m_glasses',back:'m_cloak',hand:'w_star',chest:'m_scarf',waist:'m_belt'};sv0();home();setTimeout(()=>{try{window.lunRobeShop()}catch(e){}},900)}],
@@ -9146,6 +9146,9 @@ document.head.insertAdjacentHTML('beforeend',`<style id="rc66css">
 #rprint .rpclip{margin:-7.5% 16.6% 0!important}
 #rprint .rppaper.rc66p{padding:0!important;background:none!important;background-image:none!important;box-shadow:none!important;clip-path:none!important}
 #rprint .rppaper.rc66p img{display:block;width:100%;image-rendering:pixelated}
+#rpP.lux66{position:relative;overflow:hidden;filter:drop-shadow(0 0 6px #f2c048aa) drop-shadow(0 0 14px #b8285866)}
+#rpP.lux66::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 34%,#fff6c8aa 47%,#ffd56a77 52%,transparent 64%);background-size:260% 100%;animation:lux66s 2.6s linear infinite;mix-blend-mode:screen}
+@keyframes lux66s{0%{background-position:130% 0}65%,100%{background-position:-130% 0}}
 </style>`);
 const K=4;
 const paint=(g,pal,rows,ox,oy)=>{rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const ch=r[x];if(ch==='.')continue;const c=pal[ch];if(!c)continue;g.fillStyle=c;g.fillRect((ox+x)*K,(oy+y)*K,K,K)}})};
@@ -9156,7 +9159,7 @@ const nextHour=ts=>{const d=new Date((ts||Date.now())+36e5);return String(d.getH
 const render=(iv,kind,job)=>{let J=RC()[kind];const W=J.w||112;const items=iv.items||[];
  const n=kind==='job'?2:Math.max(1,items.length)+1;const H=J.top.length+n*J.mid.length+J.bottom.length;
  const c=document.createElement('canvas');c.width=W*K;c.height=H*K;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
- if(kind==='shop'){if(!iv.shop){iv.shop=window.lunCurShop||window.__shop69||'';window.__shop69=null;try{save()}catch(e){}}const T=RCT[iv.shop];if(T)J=Object.assign({},J,{palette:Object.assign({},J.palette,T.pal)})}paint(g,J.palette,J.top,0,0);for(let i=0;i<n;i++)paint(g,J.palette,J.mid,0,J.top.length+i*J.mid.length);const B0=J.top.length+n*J.mid.length;paint(g,J.palette,J.bottom,0,B0);
+ if(kind==='shop'){if(!iv.shop){iv.shop=window.__shop69||window.lunCurShop||'';window.__shop69=null;try{save()}catch(e){}}const T=RCT[iv.shop];if(T)J=Object.assign({},J,{palette:Object.assign({},J.palette,T.pal)})}paint(g,J.palette,J.top,0,0);for(let i=0;i<n;i++)paint(g,J.palette,J.mid,0,J.top.length+i*J.mid.length);const B0=J.top.length+n*J.mid.length;paint(g,J.palette,J.bottom,0,B0);
  const S=J.slots||{};
  if(kind==='job'){const it=items[0]||['藥水',0];
   txt(g,'手寫藥品收據單',25,12,5.6,'#3a3456');txt(g,'斜角巷藥店',(S['店名']||[72,14])[0]+17,(S['店名']||[72,14])[1],4.2,'#2a5a6a','center');
@@ -9165,19 +9168,24 @@ const render=(iv,kind,job)=>{let J=RC()[kind];const W=J.w||112;const items=iv.it
   txt(g,'客人：'+((job&&job.cust)||'路過的巫師'),10,B0+(S['客人']||[10,12])[1]-10,4.8,'#3a3456');try{const px=g.getImageData((W-4)*K,(B0+30)*K,1,1).data;g.fillStyle='rgb('+px[0]+','+px[1]+','+px[2]+')';g.fillRect(70*K,(B0+14)*K,38*K,34*K);const I=window.LUN_UIICONS;const st=I&&I.icons&&(I.icons['星塵']);if(st){const c=document.createElement('canvas');c.width=16;c.height=16;const x=c.getContext('2d');st.forEach((r,y)=>{for(let i=0;i<r.length;i++){const col=I.palette[r[i]];if(r[i]!=='.'&&col){x.fillStyle=col;x.fillRect(i,y,1,1)}}});g.imageSmoothingEnabled=false;g.drawImage(c,76*K,(B0+16)*K,26*K,26*K)}}catch(e){}txt(g,'經手人：'+(()=>{const n=(window.lunPName?window.lunPName():'倫');return [...n].length>6?[...n].slice(0,6).join('')+'…':n})(),10,B0+(S['經手人']||[10,24])[1]-8,4.8,'#3a3456');try{const im=window.lunSPlow&&window.lunSPlow();if(im){const fy=B0+(S['經手人']||[10,24])[1]-14,fx=40,sz=16,sh=Math.min(im.height,Math.round(im.width*.95));g.fillStyle='#fff8f0';g.fillRect((fx-1)*K,(fy-1)*K,(sz+2)*K,(sz+2)*K);g.strokeStyle='#3a3456';g.lineWidth=K;g.strokeRect((fx-1)*K,(fy-1)*K,(sz+2)*K,(sz+2)*K);g.imageSmoothingEnabled=false;g.drawImage(im,0,0,im.width,sh,fx*K,fy*K,sz*K,sz*K)}}catch(e){}
   {const t=YUN[Math.floor(Math.random()*YUN.length)];const L=window.lunSplitText?window.lunSplitText(t,14):[t];L.slice(0,3).forEach((l,i)=>txt(g,l,(S['幹話']||[10,36])[0],B0+(S['幹話']||[10,36])[1]+i*6,4,'#c03a5a'))}}
  else{const T=kind==='shop'&&RCT[iv.shop];const dark=T?T.tx:kind==='lux'?'#4a2a7a':'#4a3020',red=T?T.red:kind==='lux'?'#7a2aa0':'#b3182f';
-  const nm=kind==='lux'?'★ 倫生精品館 ★':(T?T.nm:(iv.shop?'斜角巷・'+iv.shop:'斜角巷商店'));
+  const nm=kind==='lux'?'★ '+(window.lunLuxName?window.lunLuxName():'雅雲私房金庫')+' ★':(T?T.nm:(iv.shop?'斜角巷・'+iv.shop:'斜角巷商店'));
   txt(g,nm,W/2,(S['店名']||[10,22])[1],6.2,dark,'center');
   txt(g,iv.d.replace(/-/g,'/')+' '+String(iv.t||'').slice(0,5),10,(S['日期']||[10,31])[1],4.2,'#8a6a4a');
   txt(g,(kind==='lux'?'VIP NO. ':'NO. ')+String(iv.no||''),10,(S['號碼']||[10,38])[1],4.2,'#8a6a4a');
   const L0=J.top.length;items.slice(0,8).forEach(([a,v],i)=>{{const nm=[...String(a)];const fz=Math.max(3.4,Math.min(4.8,64/Math.max(1,nm.length)));const nm2=nm.slice(0,Math.floor(64/fz)).join('');txt(g,nm2,10,L0+i*10+2.5+(4.8-fz)/2,fz,dark)}/* 雅雲 12/02：品名太長就縮小字，不再截掉 */txt(g,'✦ '+v,92,L0+i*10+2.5,4.8,dark,'right')});
   const st=J.stamps&&(iv.rich?J.stamps.rich:J.stamps.paid);if(st)paint(g,J.palette,st,W-st[0].length-6,B0+(S['合計']||[10,4])[1]-Math.round(st.length/2)+3);
   txt(g,'合計：✦ '+iv.amt+' 星塵',10,B0+(S['合計']||[10,4])[1],5.6,red);
-  txt(g,nextHour(iv.ts)+' 起可抽幸運魔法籤',W/2,B0+(S['幸運簽']||[10,50])[1],4.2,'#6a5a4a','center')}
+  txt(g,nextHour(iv.ts)+' 起可抽幸運魔法籤',W/2,B0+(S['幸運簽']||[10,50])[1],4.2,'#6a5a4a','center');
+  /* 雅雲 12/04：私房金庫的收據要比一般華麗：金色雙框、四角星芒、燙金 VIP 封蠟章、金粉 */
+  if(kind==='lux'){const Hh=c.height/K;g.save();g.lineWidth=K;g.strokeStyle='#e6b848';g.strokeRect(2.5*K,2.5*K,(W-5)*K,(Hh-5)*K);g.lineWidth=K/2;g.strokeStyle='#fff4b0';g.strokeRect(4.5*K,4.5*K,(W-9)*K,(Hh-9)*K);
+   [[3,3],[W-3,3],[3,Hh-3],[W-3,Hh-3]].forEach(([x,y])=>{g.fillStyle='#fff4b0';g.fillRect((x-.5)*K,(y-3)*K,K,6*K);g.fillRect((x-3)*K,(y-.5)*K,6*K,K);g.fillStyle='#e6b848';g.fillRect((x-1)*K,(y-1)*K,2*K,2*K)});
+   const sx=W-22,sy=B0+(S['幸運簽']||[10,50])[1]-20;g.beginPath();g.arc(sx*K,sy*K,9*K,0,7);g.fillStyle='#b82858';g.fill();g.lineWidth=K;g.strokeStyle='#e6b848';g.stroke();g.beginPath();g.arc(sx*K,sy*K,6.5*K,0,7);g.strokeStyle='#fff4b0';g.lineWidth=K/2;g.stroke();txt(g,'VIP',sx,sy-2.6,5,'#fff4b0','center');
+   let sd=(iv.no||7)*9301+49297;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;for(let i=0;i<70;i++){g.fillStyle=rnd()<.5?'#e6b848':'#fff4b0';g.globalAlpha=.35+rnd()*.45;g.fillRect(Math.round((6+rnd()*(W-12))*K),Math.round((6+rnd()*(Hh-12))*K),K,K)}g.restore()}}
  return c.toDataURL()};
 const fix=()=>{const P0=G('rpP');if(!P0||P0.querySelector('img.rc66'))return;let iv=null;try{const L=window.lunP().inv||[];iv=L[L.length-1]}catch(e){}if(!iv)return;
- const job=window.__rcptJob;delete window.__rcptJob;const kind=job?'job':(iv.lux?'lux':'shop');if(!RC()[kind])return;
+ const job=window.__rcptJob;delete window.__rcptJob;if(!job&&!iv.lux&&(window.__shop69==='精品館'||iv.shop==='精品館')){iv.lux=1;iv.shop='精品館';window.__shop69=null;try{save()}catch(e){}}const kind=job?'job':(iv.lux?'lux':'shop');if(!RC()[kind])return;P0.classList.toggle('lux66',kind==='lux');
  let src='';try{src=render(iv,kind,job)}catch(e){console.error('rc66',e);return}P0.classList.add('rc66p');P0.innerHTML='<img class="rc66" alt="收據" src="'+src+'">';
- const tp=G('rpTip');if(tp)tp.textContent=job?'打工收據印好了。雅雲在旁邊盯著。':(iv.rich?'你真是有錢倫！收據可以拿去抽「幸運魔法籤」。':'收據印好了，可以拿去抽「幸運魔法籤」。')};
+ const tp=G('rpTip');if(tp)tp.textContent=job?'打工收據印好了。雅雲在旁邊盯著。':kind==='lux'?'VIP 燙金收據印好了，閃閃發亮。可以拿去抽「幸運魔法籤」。':(iv.rich?'你真是有錢倫！收據可以拿去抽「幸運魔法籤」。':'收據印好了，可以拿去抽「幸運魔法籤」。')};
 const start=()=>{const P0=G('rpP');if(!P0)return false;new MutationObserver(fix).observe(P0,{childList:true});
  /* 收據機 */const J=RC().printer,body=document.querySelector('#rprint .rpbody');if(J&&body&&!body.querySelector('canvas.pr66')){const c=document.createElement('canvas');c.className='pr66';c.width=J.w*3;c.height=J.h*3;body.appendChild(c);const g=c.getContext('2d');
   let st0=0;const draw=t=>{/* 雅雲 12/03 20:50：收據機沒打開時不要每一格都逐點重畫（彩蛋、影片會卡） */const on0=!!document.querySelector('#rprint.on');if(!on0&&st0){requestAnimationFrame(draw);return}st0=on0?0:1;g.clearRect(0,0,c.width,c.height);const S3=(rows,ox,oy)=>rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const ch=r[x];if(ch==='.')continue;const col=J.palette[ch];if(!col)continue;g.fillStyle=col;g.fillRect((ox+x)*3,(oy+y)*3,3,3)}});S3(J.rows,0,0);
@@ -10704,6 +10712,7 @@ const hook=()=>{const f=G('if62');if(!f){setTimeout(hook,500);return}new Mutatio
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
    抽卡頁左上角「‹ 回主畫面」：呼叫 rHome()。主畫面（#s-main.rh）時自動藏起來，抽卡中（kbusy）按了 rHome 自己會擋。
    注意：rpg34（劇情）沒有「打算離開主畫面」旗標時 450ms 後會自動 rHome()；劇情對話在 rpg34 提供 window.lunKeepAway，這裡開抽卡頁前會先呼叫。
+   1204a：雅雲：SP 家人卡（英倫瘋、金達）太常出現 → 倫間仙境的 SP 機率從 4～7%（平均約 6%）降到 1.5%，扣掉的給 R；天賦「天倫之光」加倍後約 3%。
    1203i：翻面改用 JS 逐幀動畫（角度和正反面切換同一幀，不再停頓）；牌堆下方加「全部翻開／只看稀有／只看新卡」，總覽也能切換；抽完展示的最佳卡 SP 家人卡排在 SR 之後。
    1203h：雅雲「翻卡不夠絲滑」：拖曳時卡片跟著手指即時翻（rotateY），放手依角度／速度補完或彈回；翻面時暫停光框重繪、魔法陣與發光動畫，抽卡畫面開著時把底下的遊戲畫面隱藏不繪製。
    1203g：雅雲：滑一下翻開、再滑一下換下一張；特殊卡也要玩家滑／點才召喚（不自動翻）；抽卡動畫特效整體放慢 1.5 倍。
@@ -10728,6 +10737,9 @@ const hook=()=>{const f=G('if62');if(!f){setTimeout(hook,500);return}new Mutatio
    1128b：抽卡頁換成遊戲統一的像素風格（DotGothic16、方角、金框 #ffe9a8＋紅外框 #b3182f、深紫底、3px 黑硬陰影、大紅主按鈕），
           加像素噴泉動畫與「星願噴泉」標題牌；按鈕文字改成許願語境（名稱等雅雲定，改 WORDS 即可）。 */
 (()=>{
+  /* 1204a：SP 家人卡機率調低到 1.5%（多出來的給 R） */
+  const SP25=.015;try{const fix=W=>{if(W&&W.SP>0){W.R+=W.SP-SP25;W.SP=SP25}};fix(LANDR.sky);for(const k in ZWO)fix(ZWO[k]);}catch(e){console.warn("SP25",e)}
+  window.__sp25=(n=20000)=>{const c={};for(let i=0;i<n;i++){const r=roll("early");c[r]=(c[r]||0)+1}return {sky:LANDR.sky.SP,land:curLand,c}};
   const PX='DotGothic16,var(--A),sans-serif';
   const css=document.createElement('style');css.id='fo25css';
   css.textContent=`
