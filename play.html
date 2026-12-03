@@ -10691,6 +10691,7 @@ const hook=()=>{const f=G('if62');if(!f){setTimeout(hook,500);return}new Mutatio
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
    抽卡頁左上角「‹ 回主畫面」：呼叫 rHome()。主畫面（#s-main.rh）時自動藏起來，抽卡中（kbusy）按了 rHome 自己會擋。
    注意：rpg34（劇情）沒有「打算離開主畫面」旗標時 450ms 後會自動 rHome()；劇情對話在 rpg34 提供 window.lunKeepAway，這裡開抽卡頁前會先呼叫。
+   1203f：雅雲：滑動卡面＝翻到正面看卡（不是滑走）；換下一張用「下一張」按鈕。
    1203e：卡背改用 Antigravity 的 gacha_card_backs（先看神秘背面、點了才翻正面，說明移到卡片下方）；節慶卡 limited_cards 以 SSR 加進卡池，不限期。
    1203c：卡片說明裡指主角的「倫」換成玩家名字（劇情的 window.lunPN；主檔 cardHTML 同步）。
    1203b：修手機翻牌破圖（翻到一半才換顯示的面，不靠 backface-visibility）。
@@ -11483,9 +11484,9 @@ body.thB #gwDet{background:#1a100cf0}
     const lay=()=>{dk.querySelectorAll('.gs').forEach((sl,i)=>{const dp=i-cur;if(dp<0)return;const m=Math.min(dp,4);sl.style.zIndex=100-dp;sl.style.transform='translate('+m*11+'px,'+m*6+'px) rotate('+m*2.2+'deg) scale('+(1-m*.032)+')';sl.style.opacity=dp>4?0:1;sl.style.pointerEvents=dp===0?'auto':'none'});hud()};
     const hud=()=>{if(cur>=N)return;const d=deck[cur];const rem=deck.slice(cur+1).filter(x=>isSp(x.o)).length;
       if(isSp(d.o)){cw.className='flare';h1.className='sp';h1.textContent=isEnd(d.o)?'✦ 命運召喚・結局之卡 ✦':isFest(d.o)?'✦ 節慶之卡・'+(((GLM()||{}).cards||{})[d.o.c.fest25]||{}).ribbon+' ✦':'✦ 星願共鳴・'+(NM[d.o.rar]||d.o.rar)+' 降臨 ✦';h2.textContent='第 '+(cur+1)+' 張／共 '+N+' 張'}
-      else{cw.className='spin';h1.className='';h1.textContent='第 '+(cur+1)+' 張／共 '+N+' 張';h2.textContent=rem>0?'後方牌堆有 '+rem+' 張特殊卡正在發光共鳴！':'點牌翻面，左右滑看下一張'}
+      else{cw.className='spin';h1.className='';h1.textContent='第 '+(cur+1)+' 張／共 '+N+' 張';h2.textContent=rem>0?'後方牌堆有 '+rem+' 張特殊卡正在發光共鳴！':'點一下或左右滑動卡片，翻到正面看卡'}
       if(cur===N-1){ft.innerHTML='<div class="ht">點牌翻面・這次 '+N+' 張都揭曉了</div><button type="button" class="cta" id="gwEnd">'+(N>1?'看這次的 '+N+' 張':'收下')+'</button>';$g('gwEnd').onclick=()=>{gwSnd('tap');N>1?summ():close()};$g('gwSkip').style.visibility=N>1?'visible':'hidden'}
-      else{ft.innerHTML='<div class="ht">點牌翻面・向右滑看下一張</div><button type="button" class="cta sec" id="gwNext">下一張（'+(cur+2)+'／'+N+'）</button>';$g('gwNext').onclick=()=>swipe(1)}};
+      else{ft.innerHTML='<div class="ht">點一下或滑動卡片翻面・看完按「下一張」</div><button type="button" class="cta sec" id="gwNext">下一張（'+(cur+2)+'／'+N+'）</button>';$g('gwNext').onclick=()=>swipe(1)}};
     const setCap=()=>{if(cur>=N)return;const sl=dk.querySelector('.gs[data-i="'+cur+'"]'),h=ft.querySelector('.ht');if(!sl||!h)return;if(h.dataset.h==null)h.dataset.h=h.innerHTML;h.innerHTML=sl.querySelector('.gi').classList.contains('fl')?capOf(deck[cur].o):h.dataset.h};
     const intro=()=>{const d=deck[cur],sl=dk.querySelector('.gs[data-i="'+cur+'"]');if(!sl||!d)return;const inn=sl.querySelector('.gi');
       if(isSp(d.o)){const vl=sl.querySelector('canvas.vl');if(vl)vl.classList.add('show');gwSnd('kSP');inn.classList.add('sum');clearTimeout(inn._sfT);inn._sfT=setTimeout(()=>inn.classList.add('sf'),300);
@@ -11494,10 +11495,10 @@ body.thB #gwDet{background:#1a100cf0}
     const swipe=(dir=1)=>{if(cur>=N-1)return;const sl=dk.querySelector('.gs[data-i="'+cur+'"]');if(!sl)return;gwSnd('tap');ring(app.clientWidth/2+dir*60,app.clientHeight/2,12,['#fff4b0','#cca4ff','#64d8ff']);sl.classList.add(dir>=0?'outR':'outL');cur++;lay();setTimeout(intro,240)};
     let gs=null;
     const gest=(sl,inn,idx)=>{sl.onpointerdown=e=>{if(idx!==cur)return;gs={sl,inn,idx,sx:e.clientX,dx:0};sl.classList.add('drag')}};
-    const gMove=e=>{if(!gs||gs.idx!==cur)return;gs.dx=e.clientX-gs.sx;if(Math.abs(gs.dx)>6){gs.sl.style.transform='translateX('+gs.dx+'px) rotate('+gs.dx*.055+'deg)';if(Math.random()<.55){const a=app.getBoundingClientRect();dot(e.clientX-a.left,e.clientY-a.top,(Math.random()-.5)*1.2,-.8,'#fff4b0',22,3)}}};
+    const gMove=e=>{if(!gs||gs.idx!==cur)return;gs.dx=e.clientX-gs.sx;if(Math.abs(gs.dx)>6){gs.sl.style.transform='rotateY('+Math.max(-38,Math.min(38,gs.dx*.3))+'deg)';if(Math.random()<.55){const a=app.getBoundingClientRect();dot(e.clientX-a.left,e.clientY-a.top,(Math.random()-.5)*1.2,-.8,'#fff4b0',22,3)}}};
     const gUp=()=>{if(!gs)return;const g0=gs;gs=null;g0.sl.classList.remove('drag');if(g0.idx!==cur)return;const mv=g0.dx;
-      if(Math.abs(mv)<12){const o=deck[cur].o;gwSnd('mflip',RANK.indexOf(o.rar));g0.inn.classList.remove('sum');gwFlip(g0.inn,!g0.inn.classList.contains('fl'));setCap();ring(app.clientWidth/2,app.clientHeight/2-10,14,['#fff4b0','#ffd862','#cca4ff']);g0.sl.style.transform='translate(0,0) rotate(0) scale(1)'}
-      else if(Math.abs(mv)>68&&cur<N-1)swipe(mv>0?1:-1);else g0.sl.style.transform='translate(0,0) rotate(0) scale(1)'};
+      if(Math.abs(mv)<12||Math.abs(mv)>40){const o=deck[cur].o;gwSnd('mflip',RANK.indexOf(o.rar));g0.inn.classList.remove('sum');gwFlip(g0.inn,!g0.inn.classList.contains('fl'));setCap();ring(app.clientWidth/2,app.clientHeight/2-10,14,['#fff4b0','#ffd862','#cca4ff']);g0.sl.style.transform='translate(0,0) rotate(0) scale(1)'}
+      else g0.sl.style.transform='translate(0,0) rotate(0) scale(1)'};
     const pm=e=>{eMove(e);gMove(e)},pu=e=>{eUp(e);gUp(e)};
     addEventListener('pointermove',pm);addEventListener('pointerup',pu);addEventListener('pointercancel',pu);
     /* 這次的 N 張 */
