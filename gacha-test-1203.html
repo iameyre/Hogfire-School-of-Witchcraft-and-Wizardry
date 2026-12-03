@@ -11503,6 +11503,12 @@ setInterval(()=>{let p=null;try{p=window.lunP&&window.lunP()}catch(e){}if(!p||ty
  if(!(p.wallet>=99999)){p.wallet=99999;try{save()}catch(e){}}
  if(!(p.ch5&&p.ch5.done)){p.ch5=Object.assign(p.ch5||{},{done:true})}
  const g=document.getElementById('s-main');b.style.display=((g&&g.classList.contains('g25'))||document.querySelector('#tr70.on'))?'none':'block'},800);
-})();</script><script>(function(){let n=0;const t=setInterval(()=>{n++;if(n>60){clearInterval(t);return}let p=null;try{p=window.lunP&&window.lunP()}catch(e){}const h=document.getElementById('rhome');
- if(p&&typeof p.wallet==='number'&&h&&h.classList.contains('on')&&!document.querySelector('#tr70.on')&&window.lunGachaOpen){clearInterval(t);document.querySelectorAll('.rpop.on .cl').forEach(x=>{try{x.click()}catch(e){}});setTimeout(()=>{try{window.lunGachaOpen()}catch(e){}},400)}},500)})();</script></body>
+})();</script><script>(function(){let n=0,opened=0,cv=0;const t=setInterval(()=>{n++;if(n>120){clearInterval(t);return}
+ /* 封面「歡迎回來／開始冒險」：有存檔（沒有輸入名字欄）才自動按 */
+ const cover=document.getElementById('cover');if(cover&&cover.classList.contains('on')){const go=document.getElementById('cvGo');if(go&&!document.getElementById('cvName')&&!go.disabled&&cv<3){cv++;go.click()}return}
+ let p=null;try{p=window.lunP&&window.lunP()}catch(e){}
+ if(!p||typeof p.wallet!=='number')return;if(!p.fate67){p.fate67=1;try{save()}catch(e){}}
+ const ch=document.getElementById('ch67');if(ch&&ch.classList.contains('on')&&/命運之書/.test((ch.querySelector('.w')||{}).textContent||'')){ch.classList.remove('on')}
+ const g=document.getElementById('s-main');if(g&&g.classList.contains('g25')){opened++;if(opened>12)clearInterval(t);return}
+ const h=document.getElementById('rhome');if(h&&h.classList.contains('on')&&!document.querySelector('#tr70.on')&&window.lunGachaOpen){document.querySelectorAll('.rpop.on .cl').forEach(x=>{try{x.click()}catch(e){}});try{window.lunGachaOpen()}catch(e){}}},500)})();</script></body>
 </html>
