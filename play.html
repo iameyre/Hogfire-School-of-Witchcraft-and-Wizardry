@@ -6630,7 +6630,7 @@ window.lunUnread=()=>{try{return unread()}catch(e){return 0}};
 {const j=g('rhJ');if(j){let busy=false;const f=()=>{if(busy)return;busy=true;try{if(P()){const r=window.lunRank();const m=j.textContent.split('・');const lv=m[0];const want=r;if(j.textContent!==want)j.textContent=want}}catch(e){}busy=false};new MutationObserver(f).observe(j,{childList:true,characterData:true,subtree:true});setTimeout(f,500)}}
 window.lunMailUnread=unread;
 /* ---------- 雅雲 12/03 23:00：拿到 VIP 卡後，主畫面資訊框右上角塞一張小 VIP 卡（鍍金流光），點了看大卡 ---------- */
-document.head.insertAdjacentHTML('beforeend','<style id="vipm32css">#vipM32{position:absolute;right:14px;top:-22px;width:50px;aspect-ratio:var(--ar,1.6);z-index:8;transform:rotate(7deg);background:var(--u) center/100% 100% no-repeat;image-rendering:pixelated;border-radius:3px;box-shadow:0 0 0 1px #8a6420,0 0 0 2px #ffe9a8,0 2px 6px #000a,0 0 10px #f2c04888;cursor:pointer;overflow:hidden;animation:vipM32b 3.2s ease-in-out infinite}#vipM32::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#fff6c8cc 45%,#ffd56a99 50%,transparent 62%);background-size:260% 100%;animation:vipM32s 2.6s linear infinite;mix-blend-mode:screen}@keyframes vipM32s{0%{background-position:130% 0}60%,100%{background-position:-130% 0}}@keyframes vipM32b{0%,100%{box-shadow:0 0 0 1px #8a6420,0 0 0 2px #ffe9a8,0 2px 6px #000a,0 0 8px #f2c04866}50%{box-shadow:0 0 0 1px #8a6420,0 0 0 2px #fff3a8,0 2px 6px #000a,0 0 16px #f2c048cc}}#vipM32:active{transform:rotate(7deg) scale(.94)}</style>');
+document.head.insertAdjacentHTML('beforeend','<style id="vipm32css">#vipM32{position:absolute;right:14px;top:-22px;width:50px;aspect-ratio:var(--ar,1.6);z-index:8;transform:rotate(7deg);background:var(--u) center/100% 100% no-repeat;image-rendering:pixelated;border-radius:3px;box-shadow:0 0 0 1px #8a6420,0 0 0 2px #ffe9a8,0 2px 6px #000a,0 0 10px #f2c04888;cursor:pointer;overflow:hidden;animation:vipM32b 5s ease-in-out infinite}#vipM32::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#fff6c8cc 45%,#ffd56a99 50%,transparent 62%);background-size:260% 100%;animation:vipM32s 5.5s ease-in-out infinite;mix-blend-mode:screen}@keyframes vipM32s{0%{background-position:130% 0}60%,100%{background-position:-130% 0}}@keyframes vipM32b{0%,100%{box-shadow:0 0 0 1px #8a6420,0 0 0 2px #ffe9a8,0 2px 6px #000a,0 0 8px #f2c04866}50%{box-shadow:0 0 0 1px #8a6420,0 0 0 2px #fff3a8,0 2px 6px #000a,0 0 16px #f2c048cc}}#vipM32:active{transform:rotate(7deg) scale(.94)}</style>');
 setInterval(()=>{try{const p=P(),sh=document.getElementById('shop21'),box=document.getElementById('shBox');let m=document.getElementById('vipM32');const show=p&&p.vip69&&sh&&sh.classList.contains('on')&&box&&window.lunCurShop==='巫師商場';/* 雅雲 12/04：小 VIP 卡常駐在福利社對話框右上角 */if(!show){if(m)m.remove();return}const hb=box;const pos=()=>{};if(m&&m.parentElement===hb)return;if(m)m.remove();const u=vipURL();if(!u)return;const J=window.LUN_SCENES.vip_card;m=document.createElement('div');m.id='vipM32';m.title='VIP 會員卡';m.style.setProperty('--u','url('+u+')');m.style.setProperty('--ar',J.w+'/'+J.h);m.onclick=e=>{e.stopPropagation();try{A.tone(1320,.06,'sine',.04);A.tone(1760,.1,'sine',.03,.05)}catch(x){}openP('<h3>VIP 會員卡</h3>'+vipCardHTML()+'<p class="lt">'+window.lunLuxName()+'的貴賓。<br>按「買東西」可以進'+window.lunLuxName()+'。</p><button class="cl" id="spX">收好</button>');g('spX').onclick=closeP};hb.appendChild(m);pos()}catch(e){}},500);
 })();
 /* ===== v33.0 新版主畫面（雅雲 2026-11-27 指定：整個主畫面重新設計）=====
@@ -9147,7 +9147,7 @@ document.head.insertAdjacentHTML('beforeend',`<style id="rc66css">
 #rprint .rppaper.rc66p{padding:0!important;background:none!important;background-image:none!important;box-shadow:none!important;clip-path:none!important}
 #rprint .rppaper.rc66p img{display:block;width:100%;image-rendering:pixelated}
 #rpP.lux66{position:relative;overflow:hidden;filter:drop-shadow(0 0 6px #f2c048aa) drop-shadow(0 0 14px #b8285866)}
-#rpP.lux66::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 34%,#fff6c8aa 47%,#ffd56a77 52%,transparent 64%);background-size:260% 100%;animation:lux66s 2.6s linear infinite;mix-blend-mode:screen}
+#rpP.lux66::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 34%,#fff6c8aa 47%,#ffd56a77 52%,transparent 64%);background-size:260% 100%;animation:lux66s 5.5s ease-in-out infinite;mix-blend-mode:screen}
 @keyframes lux66s{0%{background-position:130% 0}65%,100%{background-position:-130% 0}}
 </style>`);
 const K=4;
@@ -10146,6 +10146,11 @@ body.thB #cp69 .pl{background:#f4e6c4;color:#3a2418;border-color:#8a5a2a}body.th
 #bk69 h2{margin:0 0 8px;font-weight:400;font-size:18px;color:#ffd56a;letter-spacing:.2em;text-align:center}
 #bk69 .r{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:baseline;width:100%;padding:7px 9px;margin:3px 0;border-left:4px solid #3a2c6a;background:#ffffff08;font-size:14px;line-height:1.5}
 #bk69 .r em{font-style:normal;font-size:12px;color:#a898d0;flex:0 0 62px}
+#bk69 .ex69{margin:4px 0 8px;padding:8px 10px;border:1px solid #ffd56a;background:#ffd56a14;font-size:13px;line-height:1.6;color:#ffe9a8}
+#bk69 .ex69 button,#bk69 .ex69q button{all:unset;cursor:pointer;display:inline-block;margin:6px 6px 0 0;padding:5px 12px;border:1px solid #ffd56a;color:#ffd56a;font-size:13px}
+#bk69 .ex69 button.p,#bk69 .ex69q button.p{background:#ffd56a;color:#2a1a08}
+#bk69 .ex69q{font-size:15px;line-height:1.8;padding:4px 2px}
+#bk69 .ex69q b{color:#ffd56a;font-weight:400}
 #bk69 .r.d{border-color:#7fd8a8}#bk69 .r.d span{color:#bfeed4}
 #bk69 .r.c{border-color:#ffd56a;background:#ffd56a1c;cursor:pointer}#bk69 .r.c span{color:#ffd56a}
 #bk69 .r.c small{display:block;color:#cfc4ee;font-size:12px}
@@ -10186,10 +10191,17 @@ const book=()=>{if(!P0())return;try{leaveHome&&leaveHome();closeSub&&closeSub()}
  const rows=MAIN.map((id,i)=>{if(id==='e19'&&done(id))return '<button type="button" class="r d rp" data-end69="1"><em>'+CN[i]+'</em><span>'+NM[id]+'<small style="display:block;color:#cfc4ee;font-size:12px">點一下重看結局短片</small></span></button>';if(done(id))return '<button type="button" class="r d'+(rp?' rp':'')+'"'+(rp?' data-r69="'+id+'"':'')+'><em>'+CN[i]+'</em><span>'+NM[id]+'</span></button>';
   if(id===n)return '<button type="button" class="r c" data-r69="'+id+'"><em>'+CN[i]+'</em><span>'+NM[id]+'　← 現在'+(hook(id)?'<small>'+hook(id)+'</small>':'')+'</span></button>';
   return '<div class="r l"><em>'+CN[i]+'</em><span>？？？</span></div>'}).join('');
- G('bk69b').innerHTML='<h2>章節</h2>'+(window.lunReplayNote?window.lunReplayNote():'')+'<div style="font-size:13px;color:#a898d0;margin:0 0 6px">主線進度 '+nDone()+'／'+MAIN.length+'</div>'+rows+'<button type="button" class="cl" id="bk69x">關閉</button>';
+ G('bk69b').innerHTML='<h2>章節</h2>'+(window.lunReplayNote?window.lunReplayNote():'')+'<div style="font-size:13px;color:#a898d0;margin:0 0 6px">主線進度 '+nDone()+'／'+MAIN.length+'</div>'+exBan69()+rows+'<button type="button" class="cl" id="bk69x">關閉</button>';
  const o=G('bk69');o.style.display='flex';o.classList.add('on')};
+const exCan69=()=>{try{const rn=window.lunRankNext&&window.lunRankNext();return rn&&rn.can?rn:null}catch(e){return null}};
+const exBan69=()=>{const rn=exCan69();return rn?'<div class="ex69">晉階考核開放了：你可以考<b style="color:#ffd56a">「'+rn.n+'」</b>了。<br><button type="button" class="p" data-ex69="1">去考晉階</button></div>':''};
 const closeBk=()=>{const o=G('bk69');o.classList.remove('on');o.style.display='none'};
-G('bk69').addEventListener('click',e=>{const be=e.target.closest('[data-end69]');if(be){closeBk();const p=P0()||{};const E=Object.keys(p.endings||{});let k='';try{k=window.lunEndPick()}catch(x){}if(!E.includes(k))k=E[E.length-1]||k||'normal';setTimeout(()=>{try{window.lunEndingOnly(k)}catch(x){console.error(x)}},200);return}const b=e.target.closest('[data-r69]');if(b){closeBk();const id=b.dataset.r69;setTimeout(()=>window.lunEvRun(id),200);return}
+G('bk69').addEventListener('click',e=>{const be=e.target.closest('[data-end69]');if(be){closeBk();const p=P0()||{};const E=Object.keys(p.endings||{});let k='';try{k=window.lunEndPick()}catch(x){}if(!E.includes(k))k=E[E.length-1]||k||'normal';setTimeout(()=>{try{window.lunEndingOnly(k)}catch(x){console.error(x)}},200);return}if(e.target.closest('[data-ex69]')){closeBk();setTimeout(()=>{try{window.lunProfile()}catch(x){}},200);return}if(e.target.closest('[data-exl69]')){book();return}
+ const b=e.target.closest('[data-r69]');if(b){const id=b.dataset.r69;
+  /* 雅雲 12/04：主線要提醒去考晉階——按「現在」這章出發前，每一階攔一次 */
+  if(id===nextId()&&!b.dataset.go69){const rn=exCan69(),p=P0();if(rn&&p&&p.exNag69!==rn.n){p.exNag69=rn.n;sv();
+   G('bk69b').innerHTML='<h2>出發前</h2><div class="ex69q"><b>鄧布嚕多校長：</b>等一下，'+window.lunPName()+'。<br>你現在已經可以參加<b>「'+rn.n+'」</b>的晉階考核了。<br>只顧著往前衝，回頭一看還是「'+window.lunRankName()+'」，那多可惜。<br>'+(rn.n==='織法者'?'升上織法者，<b>星願噴泉</b>和<b>魔法卡冊</b>就會開放。':'考過還有星塵 +30，可以換新的長袍。')+'</div><div class="ex69q"><button type="button" class="p" data-ex69="1">先去考晉階</button><button type="button" data-r69="'+id+'" data-go69="1">先繼續劇情</button></div>';return}}
+  closeBk();setTimeout(()=>window.lunEvRun(id),200);return}
  if(e.target.id==='bk69x'||e.target.id==='bk69'){closeBk();try{rHome()}catch(x){}}});
 book.__ev68=1;window.lunChapterBook69=book;
 const hookBook=()=>{if(window.lunEventBook!==book){window.lunEventBook=book}if(window.lunChaptersOpen!==book){window.lunChaptersOpen=book}};hookBook();setInterval(hookBook,800);
