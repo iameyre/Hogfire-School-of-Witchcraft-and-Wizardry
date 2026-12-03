@@ -9169,7 +9169,7 @@ const fix=()=>{const P0=G('rpP');if(!P0||P0.querySelector('img.rc66'))return;let
  const tp=G('rpTip');if(tp)tp.textContent=job?'打工收據印好了。雅雲在旁邊盯著。':(iv.rich?'你真是有錢倫！收據可以拿去抽「幸運魔法籤」。':'收據印好了，可以拿去抽「幸運魔法籤」。')};
 const start=()=>{const P0=G('rpP');if(!P0)return false;new MutationObserver(fix).observe(P0,{childList:true});
  /* 收據機 */const J=RC().printer,body=document.querySelector('#rprint .rpbody');if(J&&body&&!body.querySelector('canvas.pr66')){const c=document.createElement('canvas');c.className='pr66';c.width=J.w*3;c.height=J.h*3;body.appendChild(c);const g=c.getContext('2d');
-  const draw=t=>{g.clearRect(0,0,c.width,c.height);const S3=(rows,ox,oy)=>rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const ch=r[x];if(ch==='.')continue;const col=J.palette[ch];if(!col)continue;g.fillStyle=col;g.fillRect((ox+x)*3,(oy+y)*3,3,3)}});S3(J.rows,0,0);
+  let st0=0;const draw=t=>{/* 雅雲 12/03 20:50：收據機沒打開時不要每一格都逐點重畫（彩蛋、影片會卡） */const on0=!!document.querySelector('#rprint.on');if(!on0&&st0){requestAnimationFrame(draw);return}st0=on0?0:1;g.clearRect(0,0,c.width,c.height);const S3=(rows,ox,oy)=>rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const ch=r[x];if(ch==='.')continue;const col=J.palette[ch];if(!col)continue;g.fillStyle=col;g.fillRect((ox+x)*3,(oy+y)*3,3,3)}});S3(J.rows,0,0);
    const on=document.querySelector('#rprint.on');(J.anim||[]).forEach(a=>{const fr=a.frames[on?Math.floor(t/150)%a.frames.length:0];if(fr)S3(fr,a.x,a.y)});requestAnimationFrame(draw)};requestAnimationFrame(draw)}
  return true};
 if(!start()){const iv=setInterval(()=>{if(start())clearInterval(iv)},500)}
@@ -10550,7 +10550,7 @@ window.lunTarot35=(list,done)=>{const T0=TJ();const T=T0&&(T0.themeA);const L=(l
   const was=d.classList.contains('fl');if(!was){d.classList.add('fl');setTimeout(()=>{const f0=d.querySelector('.fa0');if(f0)f0.style.visibility='hidden'},350)}sfx(660,.08);sfx(990,.12,'sine',.04,.08);const dl=was?60:380;
   setTimeout(()=>{fill(p,false);[0,1,2].forEach(j=>sfx(520+j*130,.05,'square',.02,.25+j*.18))},dl);
   setTimeout(()=>{const s=d.querySelector('.sl');s.classList.add('on');sfx(180,.12,'square',.05);sfx(1320,.2,'sine',.04,.05);read[k]=1;busy=false;lay();
-   if(i<L.length-1)setTimeout(()=>{if(cur===i&&!busy)move(i+1)},1400)},dl+1500)};
+   /* 雅雲 12/03 20:40：看完檔案不自動跳下一位，等玩家點 */0},dl+1500)};
  const move=i=>{if(i<0||i>=L.length||busy)return;if(i>cur&&!read[L[cur]])return;cur=i;sfx(880,.05,'triangle',.03);lay();if(RJ()&&!rev[L[i]])setTimeout(()=>reveal(i),560)};
  /* ===== 12/03 先看人，再變成卡（anti：char_unlock_reveal.json）：人物 4 倍站在聚光舞台中間 → 名字緞帶 → 停 1.6 秒（點畫面可提早）→ 卡框長出來、人物縮小飛進卡片視窗 =====
     雅雲、李志憲用創世星輝特效（creatorFx），變成卡後卡框持續閃。 */
@@ -10574,14 +10574,14 @@ window.lunTarot35=(list,done)=>{const T0=TJ();const T=T0&&(T0.themeA);const L=(l
   const rb=document.createElement('div');rb.className='rb';const rc=cvs('rb',RB);rc.style.position='static';rc.style.width=(112*u)+'px';rc.style.height=(22*u)+'px';rb.appendChild(rc);
   rb.insertAdjacentHTML('beforeend','<b style="height:'+(22*u)+'px">'+esc(p.name)+'</b><i>'+esc(String(p.role||'').split('・')[0])+'</i>');rb.style.left=cx+'px';rb.style.top=(top+H+4)+'px';rv.appendChild(rb);
   let crb=null;if(cre){crb=document.createElement('div');crb.className='cr';crb.textContent=k==='yun'?'創世星輝・遊戲製作人特效':'神祕星輝・特別演出';crb.style.top=(top+4)+'px';rv.appendChild(crb)}
-  const hn=document.createElement('div');hn.className='hn';hn.textContent='點一下畫面，馬上變成卡片';hn.style.top=(top+H+22*u+34)+'px';rv.appendChild(hn);
+  const hn=document.createElement('div');hn.className='hn';hn.textContent='點一下畫面，變成卡片';hn.style.top=(top+H+22*u+34)+'px';rv.appendChild(hn);
   let fi=0;const iv=setInterval(()=>{if(!rv.isConnected){clearInterval(iv);return}pgx.clearRect(0,0,pg.width,pg.height);pgx.drawImage(pgF[fi++%pgF.length],0,0)},180);
   sfx(392,.25,'triangle',.04);sfx(587,.3,'sine',.03,.12);
   requestAnimationFrame(()=>{sp.style.opacity=1;pg.style.opacity=1});
   skF.forEach((f,j)=>setTimeout(()=>{skx.clearRect(0,0,sk.width,sk.height);skx.drawImage(f,0,0)},150+j*110));setTimeout(()=>{sk.style.transition='opacity .3s';sk.style.opacity=0},150+skF.length*110+120);
   setTimeout(()=>{if(ps)ps.style.opacity=1;sfx(1047,.18,'sine',.04);sfx(1568,.25,'sine',.03,.08);if(cre){sfx(1319,.3,'sine',.03,.2);sfx(1760,.4,'sine',.03,.32)}},450);
   setTimeout(()=>{rb.classList.add('in');if(crb)crb.classList.add('in');hn.classList.add('in')},650);
-  let gone=false,can=false;setTimeout(()=>{can=true},700);const tap=()=>{if(can)morph()};o.addEventListener('pointerdown',tap);const ht=setTimeout(()=>morph(),650+1600);
+  let gone=false,can=false;setTimeout(()=>{can=true},700);const tap=()=>{if(can)morph()};o.addEventListener('pointerdown',tap);const ht=0;/* 雅雲 12/03 20:40：人物登場後不自動變卡，等玩家點 */
   const morph=()=>{if(gone)return;gone=true;clearTimeout(ht);o.removeEventListener('pointerdown',tap);hn.classList.remove('in');rb.style.opacity=0;if(crb)crb.style.opacity=0;sp.style.opacity=0;pg.style.opacity=0;
    const cr=d.getBoundingClientRect(),kc=cr.width/104;const ac=document.createElement('canvas');const caF=CA.map((f,j)=>img('ca|'+p.group+'|'+j,f,palOf(RT,p.group)));ac.width=caF[0].width;ac.height=caF[0].height;const acx=ac.getContext('2d');put(ac,cr.left,cr.top,cr.width,cr.height);rv.appendChild(ac);
    caF.forEach((f,j)=>setTimeout(()=>{acx.clearRect(0,0,ac.width,ac.height);acx.drawImage(f,0,0);sfx(660+j*90,.04,'square',.015)},j*150));
@@ -10615,7 +10615,7 @@ const SPL70=(o,names,cb)=>{if(!document.getElementById('sp70css'))document.head.
  const nm=names.join('、'),chs=[...nm];const d=document.createElement('div');d.className='sp70';d.innerHTML='<b>解鎖新倫物！</b><span>'+chs.map((c,i)=>'<u style="animation-delay:'+(.9+i*.12).toFixed(2)+'s">'+esc(c)+'</u>').join('')+'</span><i>點一下畫面繼續</i>';o.appendChild(d);
  try{A.tone(660,.1,'square',.04);A.tone(990,.15,'square',.04,.1);A.tone(1320,.2,'sine',.04,.2)}catch(e){}
  let gone=false,can=false;const fin=()=>{if(gone)return;gone=true;clearTimeout(ht);o.removeEventListener('pointerdown',tp);d.style.opacity=0;setTimeout(()=>{d.remove();cb()},350)};const tp=()=>{if(can)fin()};
- setTimeout(()=>{can=true},800);o.addEventListener('pointerdown',tp);const ht=setTimeout(fin,Math.round((1.6+chs.length*.12+1.6)*1000))};
+ setTimeout(()=>{can=true},800);o.addEventListener('pointerdown',tp);const ht=0/* 雅雲 12/03 20:40：不自動往下，一律等玩家點 */};
 })();
 
 /* ===== rpg69name1203：雅雲 12/03——所有人物劇情、影片裡的主角「倫」改成玩家第一次輸入的名字（DB.cur）=====
@@ -10678,6 +10678,15 @@ const O=window.lunRobeShop;if(O)window.lunRobeShop=()=>{O();setTimeout(()=>{try{
 
 /* ===== rpg69relTag1203：雅雲 12/03 18:30——關係圖「校長」標籤原本貼在海狗頭上，像海狗的職稱；移到鄧布嚕多和主角之間的紅線上 ===== */
 (()=>{const fix=()=>{try{const RP=window.LUN_SCENES&&window.LUN_SCENES.rel_parts;if(RP&&RP.layout&&RP.layout.tags){RP.layout.tags['lun-alu']=[57,109];return true}}catch(e){}return false};if(!fix())setTimeout(fix,500)})();
+
+/* ===== rpg69film1203：雅雲 12/03 20:50「16 支斜角巷彩蛋非常卡」=====
+   原因：影片（#if62，全螢幕不透明）播放時，後面的主畫面、各種動畫圖層還在每一格合成（實測 3 秒內合成 2.7 秒）。
+   做法：影片蓋滿 0.5 秒後（淡入跑完），把 body 底下其他東西暫時 display:none；影片一關立刻還原。畫面看起來一樣，只是後面不再白算。 */
+(()=>{const G=id=>document.getElementById(id);
+document.head.insertAdjacentHTML('beforeend','<style id="film69css">body.film69>*:not(#if62):not(script):not(style){display:none!important}</style>');
+let tm=0;const sync=()=>{const f=G('if62');const on=!!(f&&f.classList.contains('on'));clearTimeout(tm);if(on){if(!document.body.classList.contains('film69'))tm=setTimeout(()=>{const f2=G('if62');if(f2&&f2.classList.contains('on'))document.body.classList.add('film69')},500)}else document.body.classList.remove('film69')};
+const hook=()=>{const f=G('if62');if(!f){setTimeout(hook,500);return}new MutationObserver(sync).observe(f,{attributes:true,attributeFilter:['class']});sync()};hook();
+})();
 
 /* ===== rpg25 卡池對話的模組（2026-11-28）：星願噴泉 =====
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
