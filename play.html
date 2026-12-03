@@ -11204,6 +11204,7 @@ body:has(#kten.on) #fo25w,body:has(#kdet.on) #fo25w,body:has(#ktopup.on) #fo25w,
   window.lunFestArt25=(k,cv)=>{const L=GLM();const d=L&&L.cards&&L.cards[k];if(!d||!d.rows)return false;gwRows(cv,d.rows,L.palette);return true};
   let festOn=false;const festAdd=()=>{if(festOn)return;const L=GLM();if(!L||!L.cards||!pool.SSR)return;festOn=true;for(const k in L.cards){const d=L.cards[k];if(pool.SSR.some(c=>c.fest25===k))continue;const t=String(d.title||k);const c={n:t,g:t==='可愛麋鹿'?'鹿':t.slice(0,1),k:(d.lines||[]).slice(0,3),f:'FESTIVAL ・ '+(d.ribbon||'節慶卡'),fest25:k};Object.defineProperty(c,'l',{get:()=>{try{return curLand}catch(e){return 'sky'}},set:()=>{},enumerable:true});pool.SSR.push(c)}};
   try{festAdd()}catch(e){}
+  /* 測試用：下一抽指定稀有度／節慶卡 */window.__gwForce25=(r,k)=>{try{festAdd();kForce=r;kForceC=k?pool.SSR.find(c=>c.fest25===k)||null:null;return true}catch(e){return String(e)}};window.__festList25=()=>pool.SSR.filter(c=>c.fest25).map(c=>[c.n,c.g,c.l,c.f]);
   const gwRows=(cv,rows,pal)=>{const w=rows[0].length,h=rows.length;cv.width=w;cv.height=h;const g=cv.getContext('2d');g.clearRect(0,0,w,h);
     rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const ch=r[x];if(ch==='.')continue;const c=pal[ch];if(c){g.fillStyle=c;g.fillRect(x,y,1,1)}}})};
   const gwSpr=(rows,pal,sc)=>{const c=document.createElement('canvas');c.width=rows[0].length*sc;c.height=rows.length*sc;const g=c.getContext('2d');
