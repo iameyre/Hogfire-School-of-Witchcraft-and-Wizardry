@@ -10948,6 +10948,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
    抽卡頁左上角「‹ 回主畫面」：呼叫 rHome()。主畫面（#s-main.rh）時自動藏起來，抽卡中（kbusy）按了 rHome 自己會擋。
    注意：rpg34（劇情）沒有「打算離開主畫面」旗標時 450ms 後會自動 rHome()；劇情對話在 rpg34 提供 window.lunKeepAway，這裡開抽卡頁前會先呼叫。
+   1205c：雅雲 iPhone Safari：瘋火倫上方按鈕被切掉（100vh 比看得到的高）→ 舞台高度改用實際看得到的高度（visualViewport／innerHeight 寫進 --fhvh，後備 100dvh），扣掉上下安全區。
    1205b：劇情實跑回報：拿掉 Emoji（🔥🔒 改像素火焰小圖／文字）；五連抽小珠格子沒亮的只顯示「?」不劇透；珠子面板點任何地方都能亮下一顆／進翻卡；瘋火倫牌堆標題改「瘋火共鳴」。
    1205a：雅雲 12/04：星願噴泉多一個進階卡池「瘋火倫」（Antigravity 的 fenghuolun_gacha_B）：畫圈→狂轉→爆開→珠子→翻卡；單抽 30／五連抽 150（保底 SR），金珠約 14%；N4／R6／SR7／SSR5 張移到瘋火倫才抽得到；共鳴巫師開放；魔法卡冊標出哪張在瘋火倫。
    1204a：雅雲：SP 家人卡（英倫瘋、金達）太常出現 → 倫間仙境的 SP 機率從 4～7%（平均約 6%）降到 1.5%，扣掉的給 R；天賦「天倫之光」加倍後約 3%。
@@ -12011,9 +12012,9 @@ body.thB #end25 small{color:#9e5c14}body.thB #end25 .gl{border-color:#8a5a2a;col
       bead:{gold:D.beads.gold.map(rc),silver:D.beads.silver.map(rc),red:D.beads.red.map(rc),white:D.beads.white.map(rc)},
       trail:D.particles.flame_trail.map(rc),wood:D.particles.wood_chip.map(rc),star:D.particles.gold_star.map(rc),finger:D.particles.finger_hint.map(rc)};
     document.head.insertAdjacentHTML('beforeend',`<style id="fh25css">
-#fh25{position:fixed;inset:0;z-index:8700;display:none;background:#0c0610;justify-content:center;align-items:center;font-family:${PX};color:#fff4b8;touch-action:none;user-select:none;-webkit-user-select:none}
+#fh25{position:fixed;left:0;top:0;right:0;width:100%;height:100vh;height:100dvh;height:var(--fhvh,100dvh);box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);z-index:8700;display:none;background:#0c0610;justify-content:center;align-items:center;font-family:${PX};color:#fff4b8;touch-action:none;user-select:none;-webkit-user-select:none}
 #fh25.on{display:flex}
-#fh25 .fhph{position:relative;width:min(100vw,480px,calc(100vh * 390 / 844));aspect-ratio:390/844;overflow:hidden;container-type:inline-size;border-radius:0;margin:0;padding:0}
+#fh25 .fhph{position:relative;width:min(100vw,480px,calc(100vh * 390 / 844));width:min(100vw,480px,calc((var(--fhvh,100dvh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * 390 / 844));flex:none;aspect-ratio:390/844;overflow:hidden;container-type:inline-size;border-radius:0;margin:0;padding:0}
 #fh25 canvas.fhst{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
 #fh25 .fhbx{position:absolute;box-sizing:border-box;background:#201a3c;border:2px solid #e8c468;border-radius:0;box-shadow:inset 0 0 0 2px #2a1620,0 0 0 2px #2a1620,0 4px 12px #0008;color:#fff4b8;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-family:inherit;padding:0 2cqw;margin:0}
 #fh25 button.fhbx{cursor:pointer}#fh25 button.fhbx:active{transform:translateY(2px)}
@@ -12055,6 +12056,7 @@ body.thB #end25 small{color:#9e5c14}body.thB #end25 .gl{border-color:#8a5a2a;col
 <div class="fhaw"><div class="fhbx fhac"><canvas width="172" height="172"></canvas><div class="fhal"></div><div class="fhah"></div><div class="fhfr"></div></div><button type="button" class="fhbx fhab">點一下進入翻卡</button></div>
 <div class="fhlk"><b>瘋火倫還沒開放</b><p>升到「共鳴巫師」就能抽瘋火倫。<br>先在星願噴泉抽吧。</p><button type="button" class="fhbx">回星願噴泉</button></div></div>`;
     document.body.appendChild(el);
+    {const fit=()=>{const vv=window.visualViewport,H=Math.round(vv&&vv.height?vv.height:innerHeight);if(H>0)el.style.setProperty('--fhvh',H+'px');if(vv)el.style.top=Math.round(vv.offsetTop||0)+'px'};fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit)}el._fit=fit}
     const q=s=>el.querySelector(s),cv=q('canvas.fhst'),ctx=cv.getContext('2d'),aw=q('.fhaw'),acv=q('.fhac canvas'),actx=acv.getContext('2d');ctx.imageSmoothingEnabled=false;actx.imageSmoothingEnabled=false;
     const S={st:'idle',mode:1,ang:0,vel:.7,dir:1,chg:0,tot:0,chimed:0,fastT:0,burstT:0,shake:0,rat:0,drag:0,lastA:0,trail:[],parts:[],beads:[],job:null,ri:0,raf:0,lastNow:0,waitTap:0};
     const CX=195,CY=374,TR=172;
@@ -12119,7 +12121,7 @@ body.thB #end25 small{color:#9e5c14}body.thB #end25 .gl{border-color:#8a5a2a;col
       S.raf=requestAnimationFrame(loop)};
     fh={el,S,start:()=>{if(!S.raf){S.lastNow=0;S.raf=requestAnimationFrame(loop)}},reset,idleP,updSD,lock:()=>q('.fhlk').classList.toggle('on',!fhOpen())};return fh};
   const fhClose=()=>{if(!fh)return;fh.el.classList.remove('on');try{A.S.tap()}catch(e){}};
-  window.lunFhOpen25=()=>{let k=false;try{k=kbusy}catch(e){}if(k)return 'busy';const F=fhBuild();if(!F)return 'nodata';F.lock();F.reset();F.updSD();F.el.classList.add('on');F.start();try{A.init()}catch(e){}return 'ok'};
+  window.lunFhOpen25=()=>{let k=false;try{k=kbusy}catch(e){}if(k)return 'busy';const F=fhBuild();if(!F)return 'nodata';F.lock();F.reset();F.updSD();F.el.classList.add('on');try{F.el._fit()}catch(e){}F.start();try{A.init()}catch(e){}return 'ok'};
   let fhIc=0;const fhIcon=()=>{if(fhIc)return;try{const rows=['...r....','...Fr...','..rFF...','..FfF.r.','.rFfFrF.','.FfyfFF.','rFfyyfFr','FfyYyfF.','FfyYYyfF','.FfyyfF.','..FFFF..'],P2={r:'#d6223c',F:'#ff6a28',f:'#ffa434',y:'#ffe66a',Y:'#fff6b8'},c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const x=c.getContext('2d');rows.forEach((r,y)=>{for(let i=0;i<r.length;i++){const ch=r[i];if(ch==='.'||!P2[ch])continue;x.fillStyle=P2[ch];x.fillRect(i,y,1,1)}});document.documentElement.style.setProperty('--fh25i','url('+c.toDataURL()+')');fhIc=1}catch(e){}};
   const fhBtn=()=>{const m=$('s-main');if(!m)return;let b=$('fh25go');if(!b){if(!FHD())return;m.insertAdjacentHTML('beforeend','<button type="button" id="fh25go"></button>');b=$('fh25go');b.onclick=e=>{e.stopPropagation();if(!fhOpen()){try{pop('<b>瘋火倫還沒開放</b>升到「共鳴巫師」就能抽。<small>進階卡池：單抽 '+FH1+'、五連抽 '+FH5+' 星塵，好卡比較多。</small>',b)}catch(x){}return}try{A.S.tap()}catch(x){}window.lunFhOpen25()}}
     fhIcon();const o=fhOpen(),h=o?'<i class="fh25i"></i>瘋火倫<small>進階抽卡</small>':'瘋火倫<small>共鳴巫師開放</small>';if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h;b.classList.toggle('lock',!o)}};
