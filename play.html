@@ -3945,7 +3945,8 @@ document.head.insertAdjacentHTML('beforeend',`<style id="al19css">
 #al19 .alsl h3{font:400 20px DotGothic16,sans-serif;color:#ffe9a8;letter-spacing:.3em;margin-bottom:4px}
 #al19 .alsl .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(92%,380px)}
 #al19 .alsl button{height:72px;border:2px solid var(--gc,#ffe9a8);background:#140a2c;color:#fff;font-size:20px;letter-spacing:.15em;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 0 12px var(--gc,#ffe9a8)55,inset 0 0 14px var(--gc,#ffe9a8)22}
-#al19 .alsl button canvas{width:32px;height:32px;image-rendering:pixelated;background:none}
+#al19 .alsl button canvas{width:32px;height:32px;image-rendering:pixelated;background:none;flex:none}
+#al19 .alsl button{position:relative;min-width:0;padding:0 8px}#al19 .alsl button .nm{white-space:nowrap}#al19 .alsl button .nm.lg{font-size:15px;line-height:1.2;letter-spacing:.06em;text-align:left;margin-top:4px}#al19 .alsl button .ck{position:absolute;right:4px;top:2px;color:#6aff9a;font-style:normal;font-size:14px;letter-spacing:0;line-height:1}
 #al19 .alsl button.cx{grid-column:1/3;border-color:#ffffff66;color:#ffffffbb;height:52px;font-size:17px;box-shadow:none}
 #rres .rbox{border:3px solid #ffe9a8;box-shadow:0 0 0 3px #b3182f,0 0 0 6px #ffe9a8,0 10px 30px #000a;background:#140a2cf5;border-radius:0;font-family:DotGothic16,sans-serif}
 #rres h3{font:400 24px DotGothic16,sans-serif;letter-spacing:.3em;color:#ffe9a8}
@@ -4096,7 +4097,7 @@ const close=toBattle=>{on=false;cancelAnimationFrame(raf);root.classList.remove(
 draw0();document.fonts&&document.fonts.ready&&document.fonts.ready.then(()=>{draw0();if(on)buildSprites()});
 /* 店家目錄：一鍵傳送到店門口 */
 const sl=$('alsl');
-const showList=()=>{const vv=(P()&&P().alleyV)||{},nv=DOORS.filter(d=>vv[d.name]).length;sl.innerHTML='<h3>要去哪一家？　已逛 '+nv+' / '+DOORS.length+'</h3><div class="g">'+DOORS.map((d,i)=>`<button data-i="${i}" style="--gc:${d.s.glow}"><canvas width="8" height="8"></canvas>${window.lunShopLabel(d.name)}${vv[d.name]?'<i style="color:#6aff9a;font-style:normal">　✓</i>':''}</button>`).join('')+'<button class="cx" data-i="x">不用了，繼續逛</button><button class="cx" data-i="home">回宿舍</button></div>';
+const showList=()=>{const vv=(P()&&P().alleyV)||{},nv=DOORS.filter(d=>vv[d.name]).length;sl.innerHTML='<h3>要去哪一家？　已逛 '+nv+' / '+DOORS.length+'</h3><div class="g">'+DOORS.map((d,i)=>`<button data-i="${i}" style="--gc:${d.s.glow}"><canvas width="8" height="8"></canvas>${(()=>{const t=window.lunShopLabel(d.name);return t.length>=6?'<span class="nm lg">'+t.slice(0,Math.ceil(t.length/2))+'<br>'+t.slice(Math.ceil(t.length/2))+'</span>':'<span class="nm">'+t+'</span>'})()}${vv[d.name]?'<i class="ck">✓</i>':''}</button>`).join('')+'<button class="cx" data-i="x">不用了，繼續逛</button><button class="cx" data-i="home">回宿舍</button></div>';
  sl.querySelectorAll('button[data-i]').forEach((b,i)=>{const c=b.querySelector('canvas');if(c&&DOORS[i])c.getContext('2d').drawImage(DOORS[i].s.ic,0,0)});sl.classList.add('on');sfx(520,.08)};
 sl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sl.classList.remove('on');if(b.dataset.i==='home'){close();return}if(b.dataset.i!=='x')goDoor(DOORS[+b.dataset.i])});
 $('alBig').onclick=showList;$('alTop').onclick=showList;$('alYes').onclick=enterShop;$('alNo').onclick=noShop;
