@@ -10947,6 +10947,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
    抽卡頁左上角「‹ 回主畫面」：呼叫 rHome()。主畫面（#s-main.rh）時自動藏起來，抽卡中（kbusy）按了 rHome 自己會擋。
    注意：rpg34（劇情）沒有「打算離開主畫面」旗標時 450ms 後會自動 rHome()；劇情對話在 rpg34 提供 window.lunKeepAway，這裡開抽卡頁前會先呼叫。
+   1205b：劇情實跑回報：拿掉 Emoji（🔥🔒 改像素火焰小圖／文字）；五連抽小珠格子沒亮的只顯示「?」不劇透；珠子面板點任何地方都能亮下一顆／進翻卡；瘋火倫牌堆標題改「瘋火共鳴」。
    1205a：雅雲 12/04：星願噴泉多一個進階卡池「瘋火倫」（Antigravity 的 fenghuolun_gacha_B）：畫圈→狂轉→爆開→珠子→翻卡；單抽 30／五連抽 150（保底 SR），金珠約 14%；N4／R6／SR7／SSR5 張移到瘋火倫才抽得到；共鳴巫師開放；魔法卡冊標出哪張在瘋火倫。
    1204a：雅雲：SP 家人卡（英倫瘋、金達）太常出現 → 倫間仙境的 SP 機率從 4～7%（平均約 6%）降到 1.5%，扣掉的給 R；天賦「天倫之光」加倍後約 3%。
    1203i：翻面改用 JS 逐幀動畫（角度和正反面切換同一幀，不再停頓）；牌堆下方加「全部翻開／只看稀有／只看新卡」，總覽也能切換；抽完展示的最佳卡 SP 家人卡排在 SR 之後。
@@ -11426,7 +11427,7 @@ body:has(#kten.on) #fo25w,body:has(#kdet.on) #fo25w,body:has(#ktopup.on) #fo25w,
 #s-main:not(.rh) #kmode .kmb{flex:1;min-width:0!important;padding:0 4px!important;font-size:15px!important;letter-spacing:.08em!important}
 #s-main:not(.rh) #kmode .kmb small{font-size:10px!important;letter-spacing:0!important}
 #s-main .kmb.fo25lock{opacity:.4!important;filter:grayscale(.7);animation:none!important}
-#s-main .kmb.fo25lock::before{content:'🔒';font-size:11px;margin-right:2px}
+#s-main .kmb.fo25lock::before{content:none;font-size:11px;margin-right:2px}
 #kmFive.on{opacity:1!important;background:#3a1a5e!important;box-shadow:0 0 0 3px #b3182f,3px 3px 0 3px #000!important}
 #s-main[data-gs="1"] #kmFive.on{opacity:.62!important;background:#1d0f3a!important;box-shadow:3px 3px 0 #000!important}
 /* 1129c：魔法卡冊（主畫面入口；取代舊倫寶閣） */
@@ -11434,7 +11435,8 @@ body:has(#kten.on) #fo25w,body:has(#kdet.on) #fo25w,body:has(#ktopup.on) #fo25w,
 #cb25.on{display:flex}
 #cb25 .cbh{display:flex;align-items:center;gap:10px;padding:12px 12px 8px}
 #cb25 .cbh b{flex:1;text-align:center;font:400 20px ${PX};letter-spacing:.35em;padding-left:.35em;background:#140a2c;border:3px solid #ffe9a8;box-shadow:0 0 0 3px #b3182f,4px 5px 0 3px #000a;padding:6px 0}
-#cb25 .kmini[data-fh]{position:relative}#cb25 .kmini[data-fh]::after{content:'🔥';position:absolute;right:-3px;top:-5px;font-size:12px;line-height:1;filter:drop-shadow(1px 1px 0 #000);pointer-events:none}
+#cb25 .kmini[data-fh]{position:relative}#cb25 .kmini[data-fh]::after{content:'';position:absolute;right:-4px;top:-6px;width:14px;height:14px;background:var(--fh25i) center/14px 14px no-repeat;image-rendering:pixelated;filter:drop-shadow(1px 1px 0 #000);pointer-events:none}
+.fh25i{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.18em;margin-right:2px;background:var(--fh25i) center/contain no-repeat;image-rendering:pixelated}
 #cb25 .fhl{letter-spacing:.05em;color:#ffb070}
 #cb25 .cbx{width:40px;height:40px;border:2px solid #ffe9a8;background:#1d0f3a;color:#ffe9a8;font:400 18px ${PX};box-shadow:3px 3px 0 #000}
 #cb25 .cbn{text-align:center;font-size:12px;letter-spacing:.2em;color:#c9b8ff;margin:6px 0 4px;text-shadow:2px 2px 0 #000}
@@ -11765,7 +11767,7 @@ body.thB #gwDet{background:#1a100cf0}
       lay();intro()};
     const lay=()=>{dk.querySelectorAll('.gs').forEach((sl,i)=>{const dp=i-cur;if(dp<0)return;const m=Math.min(dp,4);sl.style.zIndex=100-dp;sl.style.transform='translate('+m*11+'px,'+m*6+'px) rotate('+m*2.2+'deg) scale('+(1-m*.032)+')';sl.style.opacity=dp>4?0:1;sl.style.pointerEvents=dp===0?'auto':'none'});hud()};
     const hud=()=>{if(cur>=N)return;const d=deck[cur];const rem=deck.slice(cur+1).filter(x=>isSp(x.o)).length;
-      if(isSp(d.o)){cw.className='flare';h1.className='sp';h1.textContent=isEnd(d.o)?'✦ 命運召喚・結局之卡 ✦':isFest(d.o)?'✦ 節慶之卡・'+(((GLM()||{}).cards||{})[d.o.c.fest25]||{}).ribbon+' ✦':'✦ 星願共鳴・'+(NM[d.o.rar]||d.o.rar)+' 降臨 ✦';h2.textContent='第 '+(cur+1)+' 張／共 '+N+' 張'}
+      if(isSp(d.o)){cw.className='flare';h1.className='sp';h1.textContent=isEnd(d.o)?'✦ 命運召喚・結局之卡 ✦':isFest(d.o)?'✦ 節慶之卡・'+(((GLM()||{}).cards||{})[d.o.c.fest25]||{}).ribbon+' ✦':'✦ '+(noEnv?'瘋火共鳴・':'星願共鳴・')+(NM[d.o.rar]||d.o.rar)+' 降臨 ✦';h2.textContent='第 '+(cur+1)+' 張／共 '+N+' 張'}
       else{cw.className='spin';h1.className='';h1.textContent='第 '+(cur+1)+' 張／共 '+N+' 張';h2.textContent=rem>0?'後方牌堆有 '+rem+' 張特殊卡正在發光共鳴！':'滑一下（或點一下）翻開，再滑一下看下一張'}
       if(cur===N-1){ft.innerHTML='<div class="ht">'+(N>1?'滑一下翻開・再滑一下看這次的 '+N+' 張':'滑一下（或點一下）翻開')+'</div><button type="button" class="cta" id="gwEnd">'+(N>1?'看這次的 '+N+' 張':'收下')+'</button>';$g('gwEnd').onclick=()=>{gwSnd('tap');N>1?summ():close()};$g('gwSkip').style.visibility=N>1?'visible':'hidden'}
       else{ft.innerHTML='<div class="ht">滑一下翻開・再滑一下看下一張</div><button type="button" class="cta sec" id="gwNext">下一張（'+(cur+2)+'／'+N+'）</button>';$g('gwNext').onclick=()=>swipe(1)}
@@ -11949,11 +11951,11 @@ body.thB #end25 small{color:#9e5c14}body.thB #end25 .gl{border-color:#8a5a2a;col
     let have=0,tot=0,h='';groups.forEach(([title,ks])=>{let n=0,m=0,cells='';ks.forEach(r=>{const L=pool[r]||[];L.forEach((c,i)=>{const own=!!dex[c.n];if(own)n++;m++;
       cells+=miniHTML(r,c,i,!own,own?c.n:(NM[r]||r),false).replace('<button class="kmini ','<button type="button" data-k="'+r+'|'+i+'"'+(c.l==='fh'&&!c.fest25?' data-fh="1"':'')+' class="kmini '+(own?'up ':''))})});
       if(!m)return;have+=n;tot+=m;h+='<h4>'+title+' <small>'+n+'／'+m+'</small></h4><div class="cbg">'+cells+'</div>'});
-    $('cb25s').innerHTML=h;$('cb25n').innerHTML='已收集 '+have+'／'+tot+' 張<br><span class="fhl">🔥＝只有「瘋火倫」抽得到・其他在星願噴泉</span>';$('cb25b').style.width=(tot?have/tot*100:0)+'%'};
+    $('cb25s').innerHTML=h;$('cb25n').innerHTML='已收集 '+have+'／'+tot+' 張<br><span class="fhl"><i class="fh25i"></i>＝只有「瘋火倫」抽得到・其他在星願噴泉</span>';$('cb25b').style.width=(tot?have/tot*100:0)+'%'};
   const bookOpen=()=>{let o=$('cb25');if(!o){document.body.insertAdjacentHTML('beforeend','<div id="cb25"><div class="cbh"><b>魔法卡冊</b><button class="cbx" type="button" aria-label="關閉">✕</button></div><div class="cbn" id="cb25n"></div><div class="cbbar"><i id="cb25b"></i></div><div class="cbs" id="cb25s"></div></div><div id="cb25d"></div>');o=$('cb25');
       o.querySelector('.cbx').onclick=()=>{o.classList.remove('on');try{A.S.tap&&A.S.tap()}catch(x){}};
       $('cb25s').onclick=e=>{const m=e.target.closest('.kmini');if(!m)return;if(m.classList.contains('lock')){try{rToast('還沒抽到這張，去星願噴泉試試手氣')}catch(x){}return}
-        const [r,i]=m.dataset.k.split('|'),c=pool[r][+i],d=$('cb25d');d.innerHTML=cardHTML(r,c,String(+i+1).padStart(2,'0'),false)+'<p>'+(c.fest25?'星願噴泉、瘋火倫都抽得到':c.l==='fh'?'🔥 只有「瘋火倫」抽得到':'在「星願噴泉」抽得到')+'</p><p>點旁邊關閉</p>';d.classList.add('on');
+        const [r,i]=m.dataset.k.split('|'),c=pool[r][+i],d=$('cb25d');d.innerHTML=cardHTML(r,c,String(+i+1).padStart(2,'0'),false)+'<p>'+(c.fest25?'星願噴泉、瘋火倫都抽得到':c.l==='fh'?'<i class="fh25i"></i>只有「瘋火倫」抽得到':'在「星願噴泉」抽得到')+'</p><p>點旁邊關閉</p>';d.classList.add('on');
         const cd=d.querySelector('.kcard');requestAnimationFrame(()=>requestAnimationFrame(()=>cd.classList.add('in')));try{A.S.kUnveil()}catch(x){}};
       $('cb25d').onclick=e=>{if(e.target.closest('.kcard'))return;$('cb25d').classList.remove('on')}}
     bookRender();o.classList.add('on');return 'ok'};
@@ -12081,10 +12083,10 @@ body.thB #end25 small{color:#9e5c14}body.thB #end25 .gl{border-color:#8a5a2a;col
       S.beads=out.map((o,i)=>({k:o.bead,x:CX+(Math.random()-.5)*10,y:486,vx:(out.length===1?0:(i-2)*34)*1.45+(Math.random()-.5)*18,vy:40+i*20,b:0,ok:0,fy:556+(i%2)*4}))};
     const showB=i=>{S.ri=i;const out=S.job.out,k=out[i].bead,[t,c]=LBL[k];SFX.ding(k);const al=q('.fhal');al.textContent=t;al.style.color=c;const last=i>=out.length-1;
       q('.fhah').textContent=out.length>1?(last?'第 '+out.length+' / '+out.length+' 顆壓軸揭曉！':'第 '+(i+1)+' / '+out.length+' 顆（最好的留在最後亮）'):(k==='gold'?'最高大獎！翻開看看是哪張 SSR':'珠子的顏色就是卡片的稀有度');
-      q('.fhab').textContent=last?'點一下進入翻卡':'亮出下一顆（'+(i+2)+'/'+out.length+'）';el.querySelectorAll('.fhfr i').forEach((s,j)=>{s.classList.toggle('fhsh',j<=i);s.classList.toggle('fhac2',j===i)})};
+      q('.fhab').textContent=last?'點一下進入翻卡':'點一下亮出下一顆（'+(i+2)+'/'+out.length+'）';el.querySelectorAll('.fhfr i').forEach((s,j)=>{s.classList.toggle('fhsh',j<=i);s.classList.toggle('fhac2',j===i);if(j<=i&&!s.dataset.on){s.dataset.on=1;const b=out[j].bead;s.querySelector('canvas').getContext('2d').drawImage(IMG.bead[b][0],0,0);const sp=s.querySelector('span');sp.textContent=LBL[b][0].split('・')[1];sp.style.color=LBL[b][1]}})};
     const openAw=()=>{S.st='reveal';aw.classList.add('on');const fr=q('.fhfr'),out=S.job.out;fr.innerHTML='';
-      if(out.length>1)out.forEach(o=>{const s=document.createElement('i'),c=document.createElement('canvas');c.width=c.height=12;c.getContext('2d').drawImage(IMG.bead[o.bead][0],0,0);s.appendChild(c);s.insertAdjacentHTML('beforeend','<span style="color:'+LBL[o.bead][1]+'">'+LBL[o.bead][0].split('・')[1]+'</span>');fr.appendChild(s)});showB(0)};
-    q('.fhab').onclick=async()=>{if(S.st!=='reveal')return;const out=S.job.out;if(S.ri+1<out.length){showB(S.ri+1);return}
+      if(out.length>1)out.forEach(o=>{const s=document.createElement('i'),c=document.createElement('canvas');c.width=c.height=12;s.appendChild(c);s.insertAdjacentHTML('beforeend','<span>?</span>');fr.appendChild(s)});showB(0)};
+    aw.onclick=async()=>{if(S.st!=='reveal')return;const out=S.job.out;if(S.ri+1<out.length){showB(S.ri+1);return}
       const J=S.job;S.st='cards';aw.classList.remove('on');try{A.S.tap()}catch(e){}try{await fhFin(J)}catch(e){console.error(e);try{kbusy=false;updCtl()}catch(x){}}reset();updSD()};
     q('.fhbk').onclick=()=>{if(S.st!=='idle'&&S.st!=='draw')return;S.drag=0;reset();fhClose()};
     q('.fhlk .fhbx').onclick=()=>fhClose();
@@ -12117,8 +12119,9 @@ body.thB #end25 small{color:#9e5c14}body.thB #end25 .gl{border-color:#8a5a2a;col
     fh={el,S,start:()=>{if(!S.raf){S.lastNow=0;S.raf=requestAnimationFrame(loop)}},reset,idleP,updSD,lock:()=>q('.fhlk').classList.toggle('on',!fhOpen())};return fh};
   const fhClose=()=>{if(!fh)return;fh.el.classList.remove('on');try{A.S.tap()}catch(e){}};
   window.lunFhOpen25=()=>{let k=false;try{k=kbusy}catch(e){}if(k)return 'busy';const F=fhBuild();if(!F)return 'nodata';F.lock();F.reset();F.updSD();F.el.classList.add('on');F.start();try{A.init()}catch(e){}return 'ok'};
+  let fhIc=0;const fhIcon=()=>{if(fhIc)return;try{const rows=['...r....','...Fr...','..rFF...','..FfF.r.','.rFfFrF.','.FfyfFF.','rFfyyfFr','FfyYyfF.','FfyYYyfF','.FfyyfF.','..FFFF..'],P2={r:'#d6223c',F:'#ff6a28',f:'#ffa434',y:'#ffe66a',Y:'#fff6b8'},c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const x=c.getContext('2d');rows.forEach((r,y)=>{for(let i=0;i<r.length;i++){const ch=r[i];if(ch==='.'||!P2[ch])continue;x.fillStyle=P2[ch];x.fillRect(i,y,1,1)}});document.documentElement.style.setProperty('--fh25i','url('+c.toDataURL()+')');fhIc=1}catch(e){}};
   const fhBtn=()=>{const m=$('s-main');if(!m)return;let b=$('fh25go');if(!b){if(!FHD())return;m.insertAdjacentHTML('beforeend','<button type="button" id="fh25go"></button>');b=$('fh25go');b.onclick=e=>{e.stopPropagation();if(!fhOpen()){try{pop('<b>瘋火倫還沒開放</b>升到「共鳴巫師」就能抽。<small>進階卡池：單抽 '+FH1+'、五連抽 '+FH5+' 星塵，好卡比較多。</small>',b)}catch(x){}return}try{A.S.tap()}catch(x){}window.lunFhOpen25()}}
-    const o=fhOpen(),h=o?'🔥 瘋火倫<small>進階抽卡</small>':'🔒 瘋火倫<small>共鳴巫師開放</small>';if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h;b.classList.toggle('lock',!o)}};
+    fhIcon();const o=fhOpen(),h=o?'<i class="fh25i"></i>瘋火倫<small>進階抽卡</small>':'瘋火倫<small>共鳴巫師開放</small>';if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h;b.classList.toggle('lock',!o)}};
   document.head.insertAdjacentHTML('beforeend','<style id="fh25btn">'+`#fh25go{display:none;position:absolute;z-index:7;right:10px;top:10px;padding:5px 10px 5px 8px;border:2px solid #ffe66a;border-radius:0;background:linear-gradient(180deg,#d83254,#8a142a);color:#fff4b8;font:400 13px ${PX};letter-spacing:.08em;box-shadow:2px 2px 0 #2a1620,0 0 12px #ff5a2899;cursor:pointer;line-height:1.25;text-align:center}
 #fh25go small{display:block;font-size:10px;color:#ffdca0;letter-spacing:0}
 #fh25go.lock{background:#3a2430;border-color:#a27c3e;color:#cfb8a8;box-shadow:2px 2px 0 #2a1620}
