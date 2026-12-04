@@ -8173,7 +8173,7 @@ const BT=[
  ['5b 只看學期回顧（不播短片）','直接打開學期回顧，用現在這個存檔的資料。之後在「章節」最上面的結局圖鑑也有「重看學期回顧」。',()=>window.lunWrapSemester(()=>home())],
  ['6 五個結局全看過：全結局回顧（短版）','把五個結局都設成看過，直接打開短版回顧：五張結局卡點開翻面、從第一個結局到最後一個幾天、最後一張分享卡。正式遊戲是第五個結局短片播完時自動出現；章節的結局圖鑑會多一顆「重看全結局回顧」。',()=>{const p=P();const t=Date.now();p.endings={sage:t-4*864e5,dark:t-3*864e5,bond:t-2*864e5,collect:t-864e5,normal:t};p.endFilm=1;sv0();window.lunWrapAll(()=>home())}],
  ['3 VIP 燙金特效（放慢）','福利社累積消費先設成 290。進福利社買一樣 10 星塵以上的東西 → 收據收掉後跳「恭喜成為 VIP！」。①福利社對話框右上角的小 VIP 卡：金光大約 5～6 秒才慢慢掃過一次，光暈也比較慢；②再按「買東西」選雅雲私房金庫買一樣：燙金收據上的流光也變慢了。',()=>{const p=P();p.shard=(p.shard||0)+1500;p.mallSpent69=290;delete p.vip69;sv0();al('巫師商場')}]
- ,['7 歡迎頁：殘影換頁＋背景推進','重播全新存檔第一個看到的歡迎畫面。要看：①四句「地球好無聊／沒有龍、沒有巫師、沒有精靈、／沒有半獸人、沒有魔法／對吧.....?」一句一句浮出來，唸完下面才出現「點一下畫面繼續」；②點一下：整段字往左滑走，後面拖著紫、藍、粉三層殘影，接著「現在，讓我帶妳進入一個魔法世界。」從右邊帶著殘影滑進來；③同時背景星空開始慢慢往前推進：星星從畫面中間往外散開、越靠近越大，中間微微亮起來；④再點一下出現「準備好進入魔法世界了嗎？」＋啟程，背景一直推進；按啟程進星際穿梭。',()=>window.lunGo66()]
+ ,['7 歡迎頁：殘影換頁＋背景推進','重播全新存檔第一個看到的歡迎畫面。要看：①四句「地球好無聊／沒有龍、沒有巫師、沒有精靈、／沒有半獸人、沒有魔法／對吧......?」一句一句浮出來，唸完下面才出現「點一下畫面繼續」；②點一下：整段字往左滑走，後面拖著紫、藍、粉三層殘影，接著「現在，讓我帶妳進入一個魔法世界。」從右邊帶著殘影滑進來；③同時背景星空開始慢慢往前推進：星星從畫面中間往外散開、越靠近越大，中間微微亮起來；④再點一下出現「準備好進入魔法世界了嗎？」＋啟程，背景一直推進；按啟程進星際穿梭。',()=>window.lunGo66()]
 ];
 const L=G('dv60');{const h=document.createElement('div');h.style.cssText='font:400 12px DotGothic16,sans-serif;color:#cfc4ee;padding:6px 8px;line-height:1.6;letter-spacing:.05em';h.textContent='這一輪要測的：按一顆，畫面上方會留一張卡，寫著你應該看到什麼。測完按卡片的 ✕。想從頭正常玩，按「⓪ 重新開始」。';L.appendChild(h)}
 document.head.insertAdjacentHTML('beforeend','<style>#dvb60{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 6px);transform:translateX(-50%);z-index:100000;width:min(94vw,420px);background:#1b0f3af2;border:2px solid #ffd56a;color:#efe9ff;font:400 13px DotGothic16,sans-serif;line-height:1.6;padding:8px 34px 8px 10px;box-shadow:0 4px 16px #000a;pointer-events:none}#dvb60 b{color:#ffd56a;font-weight:400;display:block}#dvb60 button{pointer-events:auto;position:absolute;right:4px;top:4px;width:26px;height:26px;border:1px solid #ffd56a;background:#2a1d55;color:#ffd56a;font:inherit;cursor:pointer}</style>');
@@ -9056,7 +9056,7 @@ window.lunWarp=(cb,dur)=>{dur=dur||3400;const o0=G('wp66');if(o0)o0.remove();con
  requestAnimationFrame(loop)};
 window.lunGo66=()=>{const o0=G('go66');if(o0)o0.remove();const o=document.createElement('div');o.id='go66';
  /* 雅雲 12/04 原句（標點照她打的，不要改）。第 1 頁四句 → 點一下「殘影換頁」→ 第 2 頁一句，背景開始慢慢往前推進 → 點一下 → 第 3 頁啟程 */
- const L=['地球好無聊','沒有龍、沒有巫師、沒有精靈、','沒有半獸人、沒有魔法','對吧.....?'],LA='現在，讓我帶妳進入一個魔法世界。';
+ const L=['地球好無聊','沒有龍、沒有巫師、沒有精靈、','沒有半獸人、沒有魔法','對吧......?'],LA='現在，讓我帶妳進入一個魔法世界。';
  o.innerHTML='<canvas class="sky66"></canvas><div class="pg pg1"><div class="tx66">'+L.map((t,i)=>'<p class="l66" style="animation-delay:'+(.8+i*2.0)+'s">'+t+'</p>').join('')+'</div><div class="tap66">點一下畫面繼續</div></div><div class="pg pgA"><div class="tx66"><p class="l66 la66">'+LA+'</p></div><div class="tap66">點一下畫面繼續</div></div><div class="pg pg2">'+((window.lunSceneURL&&window.lunSceneURL('title_logo',3))?'<img class="logo66" alt="火格華茲魔法學校" src="'+window.lunSceneURL('title_logo',3)+'">':'')+'<h1>準備好進入<br>魔法世界了嗎？</h1><button id="go66b">啟程</button></div>';
  document.body.appendChild(o);const sk=sky(o.querySelector('canvas'));o.__sky=sk;setTimeout(()=>{window.lunGoBtn&&window.lunGoBtn(G('go66b'))},0);
  const p1=o.querySelector('.pg1'),pA=o.querySelector('.pgA'),p2=o.querySelector('.pg2'),t1=p1.querySelector('.tap66'),tA=pA.querySelector('.tap66');let st=0;/* 0 第一頁唸字 1 等點 2 換頁中 3 第二頁唸字 4 等點 5 第三頁 */
