@@ -4128,7 +4128,7 @@ if(rr){new MutationObserver(()=>{if(!rr.classList.contains('on'))return;const mp
    else if(t==='倫倒下了')$('rrS').textContent='體力用完了，這次沒有獎勵。休息一下再來吧。'}
   else{mp.style.display=hm.style.display='';mp.textContent='回地圖';hm.textContent='回主畫面';mp.style.flex=hm.style.flex='';$('rrW').style.display=''}}).observe(rr,{attributes:true,attributeFilter:['class']});
  ['rrHome','rresX'].forEach(id=>{const e=$(id);e&&e.addEventListener('click',()=>{const fr=window.lunFightFrom;if(fr==='alley')setTimeout(open,120);else if(fr==='map'&&id==='rresX')setTimeout(()=>$('rrMap').click(),120)})})}
-window.lunAlleyShops=SHOPS;window.lunAlleyOpen=open;window.lunAlleyFight=fight;window.lunAlleyDbg=()=>({PL,cam,LH,K});
+window.lunAlleyShops=SHOPS;window.lunAlleySay=t=>{try{if(on)say(t)}catch(e){}};window.lunAlleyOpen=open;window.lunAlleyFight=fight;window.lunAlleyDbg=()=>({PL,cam,LH,K});
 const rg=$('rhgo2');
 if(rg){rg.insertAdjacentHTML('beforeend','<button class="rq alb" id="alGo">斜角巷</button>');$('alGo').onclick=()=>{try{A.S.tap()}catch(e){}open()}}
 const top=$('kdTop');
@@ -4456,7 +4456,7 @@ const NPCS={
  '暗巷':{k:null,n:'？？？',once:true,s:[
   [['n','……你來了。'],['l','你是誰？'],['n','時候未到。下次再來。'],['l','（……算了，下次再來碰碰運氣好了。）']],
   [['n','這條巷子，白天不太對外。'],['l','那晚上呢？'],['n','晚上更不對外。'],['l','（等我變得更強，再來看看吧。）']],
-  [['n','……等你學會調藥，再來找我。'],['l','你怎麼知道我還不會？'],['n','這裡有一口鍋，沒有人登記。別讓李志憲知道。'],['n','做的是「不能做」的那種，也行。被抓到的話，就是阿茲卡班。']]]}};
+  [['n','……等你學會調藥，再來找我。'],['l','你怎麼知道我還不會？'],['n','這裡有一口鍋，沒有人登記。別讓教授們知道。'],['n','做的是「不能做」的那種，也行。被抓到的話，就是阿茲卡班。']]]}};
 /* 對話審稿登記 */
 try{window.lunDlg=window.lunDlg||[];const KM2={lzx:'lzx',yun:'yun',fang:'fang',peng:'peng',dog:'dog',alu:'alu'};Object.keys(NPCS).forEach(nm=>{const d=NPCS[nm];d.s.forEach((sc,i)=>window.lunDlg.push({id:'ch1.'+nm+'.'+(i+1),chap:'第 1 章 斜角巷採買',title:nm+'　'+d.n+'（第 '+(i+1)+' 段）',bg:'night',names:{n:d.n,l:'倫'},portrait:{n:KM2[d.k]||null,l:'lun'},lines:sc}))})}catch(e){}
 /* ---------- 圖 ---------- */
@@ -4765,17 +4765,19 @@ document.head.insertAdjacentHTML('beforeend',`<style id="br23css">
 #br23 button{margin-top:6px;height:56px;width:min(80vw,300px);border:3px solid #6a4a1e;outline:2px solid #ffe9a8;outline-offset:2px;background:linear-gradient(180deg,#fff3d2,#d9ad5e);color:#4a2a10;font:400 20px DotGothic16,sans-serif;letter-spacing:.3em;border-radius:0}
 </style>`);
 const br=document.createElement('div');br.id='br23';
-br.innerHTML='<h2>第一章　完成！</h2><div class="sub">挑好魔杖、也見到雅雲了</div><canvas id="brC"></canvas><div class="nm">獲得坐騎：光倫1121</div><div class="sub">移動速度 ×1.3。<br>按下「太好了」，回到斜角巷就會騎上它。</div><button id="brOk">太好了</button>';
+br.innerHTML='<h2>第一章　完成！</h2><div class="sub">挑好魔杖、也見到雅雲了</div><canvas id="brC"></canvas><div class="nm">獲得坐騎：光倫1121</div><div class="sub">移動速度 ×1.3。<br>下次去斜角巷，就會騎著它移動。</div><button id="brOk">太好了</button>';
 document.body.appendChild(br);
 let brRaf=0;
-const showReward=()=>{try{const s0=br.querySelector('.sub');if(s0)s0.textContent='挑好魔杖、也見到雅雲了'}catch(e){}br.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>br.classList.add('vis')));
+const showReward=()=>{try{const s0=br.querySelector('.sub');if(s0)s0.textContent='斜角巷 '+names().length+' 家店都逛過了'}catch(e){}br.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>br.classList.add('vis')));
  try{A.tone(523,.12,'sine',.05);A.tone(659,.12,'sine',.05,.1);A.tone(784,.12,'sine',.05,.2);A.tone(1047,.4,'sine',.05,.3)}catch(e){}
  const cv=document.getElementById('brC');cancelAnimationFrame(brRaf);
  const tk=t=>{if(!br.classList.contains('on'))return;try{const f=(window.lunRiderFrame&&window.lunRiderFrame('broom',t/1000))||rideCanvas('broom',LB(),Object.values(ensureAv().eq||{}),t/1000);if(f){if(cv.width!==f.width){cv.width=f.width;cv.height=f.height}const g=cv.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,cv.width,cv.height);g.drawImage(f,0,0)}}catch(e){}brRaf=requestAnimationFrame(tk)};brRaf=requestAnimationFrame(tk)};
 document.getElementById('brOk').onclick=()=>{br.classList.remove('vis');setTimeout(()=>br.classList.remove('on'),300);try{const r=rm();r.use='broom';save()}catch(e){}};
-const grant=()=>{const r=rm();r.own.broom=1;r.use='';try{P().broomShown=1}catch(e){}try{save()}catch(e){}try{renderHome&&homeOn&&renderHome()}catch(e){}};
+const grant=()=>{window.__brHold=Date.now();const r=rm();r.own.broom=1;r.use='';try{P().broomShown=1}catch(e){}try{save()}catch(e){}try{renderHome&&homeOn&&renderHome()}catch(e){}};
 /* 離開商店後檢查是否逛完 */
-window.lunAlleyAfter=()=>{const r=rm();if(r.own.broom)return;const v=(P()&&P().alleyV)||{};if((v["魔杖店"]&&v["巫師商場"])||(window.lunAlleyCount()>=names().length&&names().length)){/* 雅雲 2026-12-01：挑完魔杖＋進巫師商場就算完成 */grant();setTimeout(showReward,400)}};
+/* 雅雲 12/04：要 8 家店全部逛完，而且回到宿舍（按「回宿舍」或自己離開斜角巷）才跳出拿到光倫1121的畫面 */
+window.lunAlleyAllSeen=()=>names().length>0&&window.lunAlleyCount()>=names().length;
+window.lunAlleyAfter=()=>{const r=rm();if(r.own.broom)return;if(!window.lunAlleyAllSeen())return;const al=document.getElementById('al19');if(al&&al.classList.contains('on'))return;const h=document.getElementById('rhome');if(!h||!h.classList.contains('on'))return;grant();setTimeout(showReward,400)};
 /* DEV */
 const top=$('kdTop');
 if(top){top.insertAdjacentHTML('afterbegin','<button id="kdBr">④ 直接拿到光倫1121並騎上</button><button id="kdBr2">④b 清掉逛店進度與掃帚</button>');
@@ -6001,7 +6003,7 @@ const sedanBtn0=()=>{const r=(typeof rm==='function'&&rm())||{own:{}};return (r.
 window.lunCHreg=o=>Object.assign(CH,o);window.lunCHall=CH;window.lunCHutil={R,S,addArea,spImg};
 const hubOpen=()=>{if(!P())return;try{leaveHome&&leaveHome();closeSub&&closeSub()}catch(e){}
  const p=P(),r=(typeof rm==='function'&&rm())||{own:{}};
- const rows=[[1,'斜角巷採買','逛完 8 家店',!!(r.own&&r.own.broom),true],[2,'夜間實習','迷途森林',!!R('ch2').done,!!R('ch11').done||!!(window.LUN_DEV&&location.hash==='#dev')],[3,'領養生物課',CH[3].loc,!!R('ch3').done,!!R('ch2').done||!!(window.LUN_DEV&&location.hash==='#dev')],[4,'魔藥課','食堂地下室',!!R('ch4').done,!!R('ch3').done||!!(window.LUN_DEV&&location.hash==='#dev')],[5,'守護神課',CH[5].loc,!!R('ch5').done,!!R('ch4').done||!!(window.LUN_DEV&&location.hash==='#dev')],[6,'學院盃（金探子）',CH[6].loc,!!R('ch6').done,!!R('ch5').done||!!(window.LUN_DEV&&location.hash==='#dev')],[7,'日記',CH[7].loc,!!R('ch7').done,!!R('ch10').done||!!(window.LUN_DEV&&location.hash==='#dev')],[8,'終極試煉','12/20 開放',!!R('ch8').done,!!R('ch13').done||!!(window.LUN_DEV&&location.hash==='#dev')]];
+ const rows=[[1,'斜角巷採買','逛完 8 家店，再回宿舍',!!(r.own&&r.own.broom),true],[2,'夜間實習','迷途森林',!!R('ch2').done,!!R('ch11').done||!!(window.LUN_DEV&&location.hash==='#dev')],[3,'領養生物課',CH[3].loc,!!R('ch3').done,!!R('ch2').done||!!(window.LUN_DEV&&location.hash==='#dev')],[4,'魔藥課','食堂地下室',!!R('ch4').done,!!R('ch3').done||!!(window.LUN_DEV&&location.hash==='#dev')],[5,'守護神課',CH[5].loc,!!R('ch5').done,!!R('ch4').done||!!(window.LUN_DEV&&location.hash==='#dev')],[6,'學院盃（金探子）',CH[6].loc,!!R('ch6').done,!!R('ch5').done||!!(window.LUN_DEV&&location.hash==='#dev')],[7,'日記',CH[7].loc,!!R('ch7').done,!!R('ch10').done||!!(window.LUN_DEV&&location.hash==='#dev')],[8,'終極試煉','12/20 開放',!!R('ch8').done,!!R('ch13').done||!!(window.LUN_DEV&&location.hash==='#dev')]];
  /* 雅雲 2026-12-01：12 章＋終極試煉，照 window.lunChOrder 排、顯示新的章號 */
  {const dv=!!(window.LUN_DEV&&location.hash==='#dev');[[9,6],[10,9],[11,0],[12,7],[13,12]].forEach(([n,prev])=>{if(CH[n])rows.push([n,CH[n].n,CH[n].loc,!!R('ch'+n).done,(prev===0?!!(r.own&&r.own.broom):!!R('ch'+prev).done)||dv])});const O=window.lunChOrder||[];rows.sort((a,b)=>O.indexOf(a[0])-O.indexOf(b[0]))}
  rows.forEach(x=>{const h=window.lunNeed51&&!(window.LUN_DEV&&location.hash==='#dev')?window.lunNeed51(x[0]):'';if(h&&x[4]){x[4]=false;x[6]=h}});
@@ -7765,8 +7767,8 @@ const CHS=[
  ['第 11 章',()=>!!(window.lunDev28&&window.lunDev28.done(12)),50],
  ['第 12 章',()=>!!(window.lunDev28&&window.lunDev28.done(13)),50],
  ['終極試煉',()=>!!(window.lunDev28&&window.lunDev28.done(8)),100]];
-const busy='#mg64.on,#sc28.on,#fr26.on,#al19.on,#pt27.on,#rhog.on,#cd51.on,#rw28.on';
-setInterval(()=>{try{const p=P();if(!p||document.querySelector(busy))return;p.starPaid=p.starPaid||{};let got=0,names=[];
+const busy='#mg64.on,#sc28.on,#fr26.on,#al19.on,#pt27.on,#rhog.on,#cd51.on,#rw28.on,#br23.on,#bs55.on,#if62.on';
+setInterval(()=>{try{const p=P();if(!p||document.querySelector(busy))return;if(window.__brHold&&Date.now()-window.__brHold<2500)return;p.starPaid=p.starPaid||{};let got=0,names=[];
  CHS.forEach(([n,f,v])=>{if(p.starPaid[n])return;let ok=false;try{ok=f()}catch(e){}if(ok){p.starPaid[n]=1;p.wallet=(p.wallet||0)+v;got+=v;names.push(n)}});
  if(got){save();try{updWallet&&updWallet()}catch(e){}try{rToast('完成：星塵 +'+got)}catch(e){}}}catch(e){}},1500);
 })();
@@ -8146,7 +8148,7 @@ const BASE=['e01','e02','e10','e03'];
 /* 雅雲 2026-12-01：DEV 改成「測試導覽」：每一顆都寫清楚要看什麼，按下去上方會留一張說明卡 */
 const EVR=id=>setTimeout(()=>window.lunEvRun(id),900);
 const BT=[
- ['1 斜角巷變短','逛「魔杖店」跟「火格華茲福利社」兩家就好（福利社會問 c02 那題），離開後跳出「斜角巷初探與打電動老友重逢　完成！」，拿到掃帚。',()=>{devEv(['e01']);try{const p=P();p.alleyV={};sv0()}catch(e){}EVR('e02')}],
+ ['1 斜角巷逛完 8 家才拿掃帚','（12/04 改）斜角巷 8 家店都要進去逛過一次（福利社會問 c02 那題）；逛完時斜角巷會說「八家店都逛過了」，沒逛完不能回宿舍。按「回宿舍」回到主畫面，才跳出「第一章 完成！獲得光倫1121」。',()=>{devEv(['e01']);try{const p=P();p.alleyV={};sv0()}catch(e){}EVR('e02')}],
  ['2 森林變短','上方寫「照片 0/1　鼠 0/1　夜行怪 0/1」。拍 1 張照、打 1 隻怪（另一隻會一起跑掉）、找到不好意鼠，就能出森林。',()=>{devEv(BASE,{e03:2});const p=P();p.ch2={intro:1,ph:[null,null,null],rat:0,mk:[0,0],done:0,pos:null};sv0();EVR('e11')}],
  ['3 魔藥課 2 瓶','做出安眠藥水、提神藥水兩瓶就通過。李志憲會說「兩瓶都做出來了」，接著校長問要不要偷喝（c06）。',()=>{devEv(BASE,{e03:0});const p=P();p.ch4={intro:0,stage:0,rec:{},done:0};sv0();EVR('e04')}],
  ['4 學院盃 2 輪','只抓兩輪金探子；校長那輪變成「先補個妝」（大美女梗，沒有吃東西）；最後天彭星問冠軍感言（新選擇）。',()=>{devEv(BASE.concat(['e04','e16']),{e03:0});EVR('e05')}],
@@ -8389,7 +8391,7 @@ const on=id=>{const e=document.getElementById(id);return !!(e&&e.classList.conta
 const R=[
  ['#shBye,#shX',()=>on('shop21')&&(()=>{const g=document.getElementById('shGo');return !g||g.style.display!=='flex'})(),'話還沒講完，先聽完再離開。'],
  ['#rpX,#rpOk44',()=>{const l=document.querySelector('#rprint .rplcd');return on('rprint')&&l&&/印製中/.test(l.textContent)},'收據還在印，等印完再收下。'],
- ['#al19 .alx,#ah55',()=>{try{return on('al19')&&!(rm().own&&rm().own.broom)}catch(e){return false}},'先去「魔杖店」挑一支魔杖，再去「火格華茲福利社」看看，就可以回宿舍了。'],
+ /* 雅雲 12/04：8 家店都逛過才可以回宿舍，回到宿舍才拿到光倫1121 */['#al19 .alx,#ah55',()=>{try{return on('al19')&&!(rm().own&&rm().own.broom)&&!(window.lunAlleyAllSeen&&window.lunAlleyAllSeen())}catch(e){return false}},'斜角巷的 8 家店都要逛過一次，才可以回宿舍。按「店家」可以看還差哪幾家。'],
  ['#frX',()=>{try{const p=P();return on('fr26')&&!(p.ch2&&p.ch2.done)}catch(e){return false}},'夜間實習還沒完成：照上面的目標走完森林。'],
  ['#ptX',()=>{try{const p=P();return on('pt27')&&!(p.ch4&&p.ch4.done)}catch(e){return false}},'魔藥課還沒上完，先把魔藥做完。']];/* 雅雲 2026-12-02：#scX 是對話框的「下一步」箭頭，不是離開鍵，不能鎖 */
 setInterval(()=>{R.forEach(([sel,cond,msg])=>{let L=false;try{L=!!cond()}catch(e){}document.querySelectorAll(sel).forEach(b=>{if(L){if(b.dataset.lock62!==msg){b.dataset.lock62=msg;b.style.opacity='.35'}}else if(b.dataset.lock62){delete b.dataset.lock62;b.style.opacity=''}})})},250);
@@ -10325,8 +10327,11 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 (()=>{const w=()=>{const o=window.lunRelMeet;if(!o||o.__ord69)return;const f=k=>{try{const p=window.lunP&&window.lunP();const r=(p&&p.rel)||{};if(k==='alu'&&!r.alu){if(!r.mom)o('mom');if(!r.dad)o('dad')}}catch(e){}return o(k)};f.__ord69=1;window.lunRelMeet=f};w();setInterval(w,1000)})();
 
 /* ===== rpg69broom1202：雅雲 12/02——逛過魔杖店＋巫師商場就給掃帚（之前要從商店按「離開」才會判斷，從別的路出來就要逛完全部） ===== */
-setInterval(()=>{try{const al=document.getElementById('al19');if(!al||!al.classList.contains('on'))return;if(document.querySelector('#shop21.on,#sp32.on,.rpop.on,#bs55.on,#rprint.on'))return;
- const p=window.lunP&&window.lunP();const v=(p&&p.alleyV)||{};if(v['魔杖店']&&v['巫師商場'])window.lunAlleyAfter&&window.lunAlleyAfter()}catch(e){}},800);
+/* 雅雲 12/04：改成 8 家店全逛完＋回宿舍才給；在斜角巷逛完時先提醒一句 */
+setInterval(()=>{try{const p=window.lunP&&window.lunP();if(!p||!window.lunAlleyAllSeen||!window.lunAlleyAllSeen())return;
+ const al=document.getElementById('al19');if(al&&al.classList.contains('on')){if(!p.alAll69&&!document.querySelector('#shop21.on')){p.alAll69=1;try{save()}catch(e){}window.lunAlleySay&&window.lunAlleySay('八家店都逛過了！回宿舍休息一下吧。')}return}
+ if(document.querySelector('#shop21.on,#sp32.on,.rpop.on,#bs55.on,#rprint.on,#rl35.on,#tp55.on,#gd55.on,#ch67.on,#if62.on,#tr70.on,#br23.on'))return;
+ window.lunAlleyAfter&&window.lunAlleyAfter()}catch(e){}},800);
 
 /* ===== rpg69coin1202：雅雲 12/02——商店的持有星塵要明顯、要看得到買了剩多少 ===== */
 document.head.insertAdjacentHTML('beforeend','<style>.sd69{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0 8px;padding:7px 10px;border:2px solid #ffd56a;background:#2a1a55;color:#efe9ff;font-size:14px;line-height:1.4}.sd69 i{font-style:normal;color:#ffd56a;font-size:18px;text-shadow:0 0 8px #ffd56a99}.sd69 b{color:#ffd56a;font-weight:400;font-size:17px;margin:0 6px 0 2px}.sd69 em{font-style:normal;color:#ff8aa0}body.thB .sd69{background:#f4e6c4;color:#3a2418;border-color:#8a5a2a}body.thB .sd69 b{color:#8a4a10}</style>');
