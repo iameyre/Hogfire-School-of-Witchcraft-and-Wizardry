@@ -10955,6 +10955,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
    抽卡頁左上角「‹ 回主畫面」：呼叫 rHome()。主畫面（#s-main.rh）時自動藏起來，抽卡中（kbusy）按了 rHome 自己會擋。
    注意：rpg34（劇情）沒有「打算離開主畫面」旗標時 450ms 後會自動 rHome()；劇情對話在 rpg34 提供 window.lunKeepAway，這裡開抽卡頁前會先呼叫。
+   1207b：雅雲 12/07：星願噴泉翻卡換成 Antigravity 的 3D 點陣抽卡（three-preview-1206b.html 第 1 分頁）：一張一張 3D 召喚、點一下才換下一張、可 360° 拖曳；多抽看完接原本「這次的 N 張」總覽。瘋火倫亮珠面板之後也走這個 3D 翻卡。Three.js 載不到就照舊 2D。
+   1207a：雅雲 12/07：瘋火倫換成 Antigravity 的 3D 點陣搖獎機（three-fenghuolun-1206c.html，Three.js 0.160 從 CDN 載入；載不到就用原本 2D）。價格、機率、亮珠面板、翻卡照舊。
    1205c：雅雲 iPhone Safari：瘋火倫上方按鈕被切掉（100vh 比看得到的高）→ 舞台高度改用實際看得到的高度（visualViewport／innerHeight 寫進 --fhvh，後備 100dvh），扣掉上下安全區。
    1205b：劇情實跑回報：拿掉 Emoji（🔥🔒 改像素火焰小圖／文字）；五連抽小珠格子沒亮的只顯示「?」不劇透；珠子面板點任何地方都能亮下一顆／進翻卡；瘋火倫牌堆標題改「瘋火共鳴」。
    1205a：雅雲 12/04：星願噴泉多一個進階卡池「瘋火倫」（Antigravity 的 fenghuolun_gacha_B）：畫圈→狂轉→爆開→珠子→翻卡；單抽 30／五連抽 150（保底 SR），金珠約 14%；N4／R6／SR7／SSR5 張移到瘋火倫才抽得到；共鳴巫師開放；魔法卡冊標出哪張在瘋火倫。
@@ -11693,7 +11695,7 @@ body.thB #gwDet{background:#1a100cf0}
     const st=now=>{const t=Math.min(1,((now||performance.now())-t0)/D),e=1-Math.pow(1-t,3),a=a0+(a1-a0)*e;inn.style.transform='rotateY('+a.toFixed(2)+'deg)';const fv=Math.abs(a)>90;if(inn.classList.contains('sf')!==fv)inn.classList.toggle('sf',fv);
       if(t<1){inn._fr=requestAnimationFrame(st);return}const F=Math.abs(a1)>90;inn.classList.toggle('fl',F);inn.classList.toggle('sf',F);inn.style.transform='';requestAnimationFrame(()=>{inn.style.transition=''});done&&done()};st()};
   const gwFlip=(inn,toF)=>gwAnimFlip(inn,toF?0:180,toF?180:0,760);
-  const wrapFlow=(out,base)=>new Promise(done=>{const noEnv=!!window.__gwNoEnv25;window.__gwNoEnv25=0;const G=GWD();const el=gwBuild();const th=gwTh();const key=document.body.classList.contains('thB')?'B':'A';if(key!==gwTheme){gwPart={};gwTheme=key}
+  const wrapFlow=(out,base)=>new Promise(done=>{const noEnv=!!window.__gwNoEnv25;window.__gwNoEnv25=0;const sumOnly=!!window.__gwSum25;window.__gwSum25=0;const G=GWD();const el=gwBuild();const th=gwTh();const key=document.body.classList.contains('thB')?'B':'A';if(key!==gwTheme){gwPart={};gwTheme=key}
     const $g=id=>document.getElementById(id);const app=$g('gwApp'),vfx=$g('gwVfx'),vg=vfx.getContext('2d');
     const isEnd=o=>!!(o.c&&o.c.end25),isSp=o=>isEnd(o)||RANK.indexOf(o.rar)>=4;
     const isRare=o=>isSp(o)||o.rar==='SR'||o.rar==='SP',isNew=o=>isEnd(o)||!!o.nw;
@@ -11819,15 +11821,131 @@ body.thB #gwDet{background:#1a100cf0}
     $g('gwDet').onclick=()=>{const dt=$g('gwDet');dt.classList.remove('on');dt.innerHTML=''};
     $g('gwTake').onclick=()=>{gwSnd('tap');close()};
     $g('gwSkip').onclick=()=>{gwSnd('tap');if(phase==='env'||phase==='opening'){phase='deck';env.style.display='none';enterDeck()}N>1?summ():(cur=N-1,lay())};
-    if(noEnv){phase='deck';env.style.display='none';cw.className='spin';enterDeck()}
+    if(sumOnly){phase='deck';env.style.display='none';cw.className='spin';enterDeck();summ()}else if(noEnv){phase='deck';env.style.display='none';cw.className='spin';enterDeck()}
     const close=()=>{if(closed)return;closed=true;cancelAnimationFrame(raf);removeEventListener('pointermove',pm);removeEventListener('pointerup',pu);removeEventListener('pointercancel',pu);
       el.classList.remove('on');document.body.classList.remove('gw25on');sm.classList.remove('on');dk.innerHTML='';parts=[];try{$('kdet').classList.remove('on')}catch(x){}done()}});
   window.__gw25demo=window.LUN_DEV?(n=>{const out=[];for(let i=0;i<(n||5);i++)out.push(pick('normal'));out.forEach(o=>{o.nw=true;o.sh=0});return wrapFlow(out,0)}):undefined;
+  /* ===== 1207b：星願噴泉 3D 點陣翻卡（Antigravity three-preview-1206b.html 第 1 分頁「3D 抽卡」，雅雲 12/07 定案）=====
+     抽完先在 3D 舞台一張一張召喚（光柱→旋轉飛出→拉近→+ 星四散），每張都等玩家點一下才換下一張（不自動跳），可 360° 拖曳轉卡；
+     五連／十連看完接原本的「這次的 N 張」總覽（全部／稀有／新卡）。Three.js 載不到就照舊用 2D 信封＋牌堆。瘋火倫翻卡也走這裡。 */
+  let G3=null;
+  const g3Esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  const g3Build=THREE=>{
+    const css='#g325{position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;height:var(--g3vh,100dvh);z-index:8800;display:none;background:#130928;font-family:DotGothic16,sans-serif;color:#f7f3e8;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}'+
+      '#g325.on{display:block}#g325 canvas.g3c{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}'+
+      '#g325 .g3top{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 14px);text-align:center;pointer-events:none}'+
+      '#g325 .g3tt{display:inline-block;font-size:18px;letter-spacing:3px;color:#f0d78c;text-shadow:2px 2px 0 #090414;padding:6px 16px;border:2px solid #f0d78c;background:#1b1138e6;box-shadow:0 0 0 2px #090414}'+
+      '#g325 .g3ct{margin-top:6px;font-size:12px;color:#c9b8f0;text-shadow:1px 1px 0 #090414}'+
+      '#g325 .g3bot{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}'+
+      '#g325 .g3inf{width:min(86%,340px);box-sizing:border-box;padding:8px 12px;text-align:center;background:#1b1138ee;border:2px solid #f0d78c;box-shadow:0 0 0 2px #090414;font-size:12px;line-height:1.6;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}'+
+      '#g325 .g3inf.on{opacity:1;transform:none}#g325 .g3inf b{display:block;font-weight:400;font-size:15px;color:#f0d78c}#g325 .g3inf em{font-style:normal;color:#ff6d8a;margin-left:6px}#g325 .g3inf small{display:block;color:#d8ccf4;font-size:12px}'+
+      '#g325 .g3ht{font-size:13px;color:#f0d78c;text-shadow:1px 1px 0 #090414;animation:g3bl 1.6s steps(2) infinite}@keyframes g3bl{50%{opacity:.55}}'+
+      '#g325 .g3row{display:flex;gap:8px;pointer-events:auto}#g325 .g3row button{font:inherit;font-size:13px;color:#f7f3e8;background:#2a1a52;border:2px solid #9a6be8;box-shadow:0 0 0 2px #090414;padding:6px 14px;cursor:pointer}#g325 .g3row button:active{transform:translateY(1px)}'+
+      '#g325.fh{background:#12060c}#g325.fh .g3tt{background:#2a0a16e6}';
+    document.head.insertAdjacentHTML('beforeend','<style id="g325css">'+css+'</style>');
+    const el=document.createElement('div');el.id='g325';el.innerHTML='<canvas class="g3c"></canvas><div class="g3top"><div class="g3tt">星願召喚</div><div class="g3ct"></div></div><div class="g3bot"><div class="g3inf"></div><div class="g3ht"></div><div class="g3row"><button type="button" class="g3sk">全部跳過</button></div></div>';
+    document.body.appendChild(el);
+    const q=s=>el.querySelector(s),cv=q('canvas.g3c'),inf=q('.g3inf'),ht=q('.g3ht'),ct=q('.g3ct'),tt=q('.g3tt'),sk=q('.g3sk');
+    const fit=()=>{const vv=window.visualViewport,H=Math.round(vv&&vv.height?vv.height:innerHeight);if(H>0)el.style.setProperty('--g3vh',H+'px');if(vv)el.style.top=Math.round(vv.offsetTop||0)+'px';if(R)resize()};
+    addEventListener('resize',()=>{if(el.classList.contains('on'))fit()});if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(el.classList.contains('on'))fit()});
+    const R=new THREE.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'});R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    const resize=()=>{const w=el.clientWidth||390,h=el.clientHeight||844;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=44;cam.position.z=w/h<.62?(h<720?9.6:8.8):6.8;cam.updateProjectionMatrix()};
+    const pixT=c=>{const t=new THREE.CanvasTexture(c);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.NearestFilter;t.generateMipmaps=false;t.colorSpace=THREE.SRGBColorSpace;return t};
+    const starT=col=>{const c=document.createElement('canvas');c.width=c.height=16;const g=c.getContext('2d');g.fillStyle=col;g.fillRect(7,2,2,12);g.fillRect(2,7,12,2);g.fillStyle='#fff';g.fillRect(7,7,2,2);return pixT(c)};
+    const brickT=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle='#251c3d';g.fillRect(0,0,64,64);const cs=['#382c54','#433563','#32264b','#4a3b6e'];for(let r=0;r<4;r++){const y=r*16,off=(r%2)*16;for(let k=-1;k<3;k++){const x=k*32+off;g.fillStyle=cs[(r*3+k+4)%4];g.fillRect(x+2,y+2,28,12);g.fillStyle='rgba(255,255,255,0.06)';g.fillRect(x+2,y+2,28,2)}}const t=pixT(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t})();
+    const scene=new THREE.Scene();const BG={sky:0x130928,fh:0x12060c};scene.background=new THREE.Color(BG.sky);scene.fog=new THREE.Fog(BG.sky,8,22);
+    const cam=new THREE.PerspectiveCamera(44,1,.1,60);cam.position.set(0,.55,6.8);
+    scene.add(new THREE.AmbientLight(0xdccfff,1));const dl=new THREE.DirectionalLight(0xfff1cc,1.4);dl.position.set(3,6,5);scene.add(dl);
+    const floorTex=red=>{const c=document.createElement('canvas');c.width=c.height=160;const g=c.getContext('2d');g.fillStyle=red?'#1a0a12':'#1b1136';g.fillRect(0,0,160,160);g.strokeStyle=red?'#33101f':'#291b4d';g.lineWidth=2;
+      for(let i=0;i<=160;i+=20){g.beginPath();g.moveTo(i,0);g.lineTo(i,160);g.stroke();g.beginPath();g.moveTo(0,i);g.lineTo(160,i);g.stroke()}
+      g.translate(80,80);g.strokeStyle='#f0d78c';g.beginPath();g.arc(0,0,68,0,6.2832);g.stroke();g.strokeStyle='#d92344';g.beginPath();g.arc(0,0,58,0,6.2832);g.stroke();g.strokeStyle=red?'#ff4d6d':'#9a6be8';
+      for(let s=0;s<2;s++){g.beginPath();for(let i=0;i<=3;i++){const a=i*2*Math.PI/3+s*Math.PI/3,x=Math.round(Math.cos(a)*56),y=Math.round(Math.sin(a)*56);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}return pixT(c)};
+    const FT={sky:floorTex(false),fh:floorTex(true)};
+    const floorM=new THREE.MeshBasicMaterial({map:FT.sky});const floor=new THREE.Mesh(new THREE.PlaneGeometry(7.2,7.2),floorM);floor.rotation.x=-Math.PI/2;floor.position.y=-2.15;scene.add(floor);
+    const pilM=new THREE.MeshStandardMaterial({map:brickT,roughness:.9}),torM=new THREE.MeshBasicMaterial({color:0xffb838}),torches=[];
+    for(const x of [-4.2,4.2]){const p=new THREE.Mesh(new THREE.BoxGeometry(1.1,7.5,1.1),pilM);p.position.set(x,1.4,-3.5);const t=new THREE.Mesh(new THREE.BoxGeometry(.24,.24,.24),torM);t.position.set(x>0?-.65:.65,.5,.5);p.add(t);scene.add(p);torches.push(t)}
+    const SN=46,sp=new Float32Array(SN*3),sv=[];for(let i=0;i<SN;i++){sp[i*3]=(Math.random()-.5)*9.5;sp[i*3+1]=-1.6+Math.random()*5.6;sp[i*3+2]=-2.2-Math.random()*4.5;sv.push({x:0,y:.12+Math.random()*.2,z:0,b:0})}
+    const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));const STX={gold:starT('#f0d78c'),red:starT('#ff4d6d'),white:starT('#ffffff')};
+    const stM=new THREE.PointsMaterial({size:.24,map:STX.gold,transparent:true,alphaTest:.2,depthWrite:false});scene.add(new THREE.Points(sg,stM));
+    /* 卡面：用卡池真實資料畫（字、名字、說明、稀有度）；節慶／結局卡用原本的點陣卡圖 */
+    const STY={N:{bg:'#160d30',ban:'#4a3b6e',out:'#1b1138'},R:{bg:'#101a38',ban:'#2a5fb8',out:'#1b1138'},SR:{bg:'#160d30',ban:'#7b2fd4',out:'#1b1138'},SP:{bg:'#1e0c2a',ban:'#c2378f',out:'#1b1138'},
+      SSR:{bg:'#ede0b8',ban:'#b81d38',out:'#5e1422',par:1},FEST:{bg:'#240a18',ban:'#d92344',out:'#1b1138'}};
+    const wrapL=(g,t,w)=>{const L=[];let s='';for(const ch of String(t)){if(ch==='\n'){L.push(s);s='';continue}if(g.measureText(s+ch).width>w&&s){L.push(s);s=ch}else s+=ch}if(s)L.push(s);return L};
+    const front=(o,no)=>{const c=document.createElement('canvas');c.width=256;c.height=384;const g=c.getContext('2d');g.imageSmoothingEnabled=false;const e=!!(o.c&&o.c.end25),fz=!!(o.c&&o.c.fest25);
+      const rk=RANK.indexOf(o.rar),st=e||fz?STY.FEST:rk>=4?STY.SSR:STY[o.rar]||STY.N;
+      g.fillStyle=st.out;g.fillRect(0,0,256,384);g.strokeStyle='#f0d78c';g.lineWidth=4;g.strokeRect(6,6,244,372);g.lineWidth=2;g.strokeRect(12,12,232,360);
+      if(e||fz){const a=document.createElement('canvas');const ok=e?window.lunEndCardArt25(o.c.end25,a):window.lunFestArt25(o.c.fest25,a);
+        if(ok&&a.width){const s=Math.min(224/a.width,352/a.height);const w=Math.round(a.width*s),h=Math.round(a.height*s);g.fillStyle=st.bg;g.fillRect(16,16,224,352);g.drawImage(a,128-w/2|0,192-h/2|0,w,h)}
+        else{g.fillStyle=st.bg;g.fillRect(16,16,224,352)}
+        g.fillStyle='#120a24';g.fillRect(16,330,224,38);g.fillStyle='#f0d78c';g.font='16px DotGothic16, monospace';g.textAlign='center';g.textBaseline='middle';g.fillText(e?endName(o.c.end25):o.c.n,128,349);return pixT(c)}
+      g.fillStyle=st.bg;g.fillRect(16,16,224,352);
+      const lab=NM[o.rar]||o.rar;g.font='16px DotGothic16, monospace';const lw=Math.max(76,g.measureText(lab).width+24);g.fillStyle='#120a24';g.fillRect(128-lw/2,22,lw,26);g.strokeStyle='#f0d78c';g.lineWidth=2;g.strokeRect(128-lw/2,22,lw,26);
+      g.fillStyle='#f0d78c';g.textAlign='center';g.textBaseline='middle';g.fillText(lab,128,35);
+      g.strokeStyle=st.par?'#8c6d3f':'#f0d78c';g.strokeRect(26,56,204,152);g.save();g.translate(128,132);g.strokeStyle=st.par?'rgba(130,90,40,0.45)':'rgba(240,215,140,0.28)';g.beginPath();g.arc(0,0,54,0,6.2832);g.stroke();
+      for(let s=0;s<2;s++){g.beginPath();for(let i=0;i<=3;i++){const a=i*2*Math.PI/3+s*Math.PI/3;i?g.lineTo(Math.cos(a)*52,Math.sin(a)*52):g.moveTo(Math.cos(a)*52,Math.sin(a)*52)}g.stroke()}
+      const gl=String(o.c.g||'倫');g.font=(gl.length>1?Math.max(40,Math.floor(150/gl.length)):84)+'px DotGothic16, monospace';g.fillStyle='#090414';g.fillText(gl,4,8);g.fillStyle=st.par?'#3d2514':'#f5e19c';g.fillText(gl,0,4);g.restore();
+      g.fillStyle=st.ban;g.fillRect(22,218,212,32);g.strokeStyle='#f0d78c';g.strokeRect(22,218,212,32);g.fillStyle='#fff';let fs=18;g.font=fs+'px DotGothic16, monospace';while(g.measureText(o.c.n).width>200&&fs>11){fs--;g.font=fs+'px DotGothic16, monospace'}g.fillText(o.c.n,128,234);
+      g.strokeStyle=st.par?'#8c6d3f':'#f0d78c';g.strokeRect(26,260,204,74);g.fillStyle=st.par?'#382515':'#f7f3e8';g.font='13px DotGothic16, monospace';
+      const ks=(o.c.k||[]).map(x=>window.lunPNCard?window.lunPNCard(x):x).join('');const L=wrapL(g,ks,190).slice(0,3);L.forEach((ln,i)=>g.fillText(ln,128,297+(i-(L.length-1)/2)*21));
+      g.fillStyle=st.par?'#6e522c':'#c9b88a';g.font='11px DotGothic16, monospace';g.fillText('NO.'+String(no).padStart(2,'0')+' • 火格華茲魔法學院',128,354);return pixT(c)};
+    const back=(()=>{const c=document.createElement('canvas');c.width=256;c.height=384;const g=c.getContext('2d');g.fillStyle='#1b1138';g.fillRect(0,0,256,384);g.strokeStyle='#f0d78c';g.lineWidth=4;g.strokeRect(8,8,240,368);g.strokeStyle='#d92344';g.lineWidth=2;g.strokeRect(18,18,220,348);
+      g.translate(128,192);g.strokeStyle='#f0d78c';g.beginPath();g.arc(0,0,62,0,6.2832);g.stroke();g.fillStyle='#f0d78c';g.font='44px DotGothic16, monospace';g.textAlign='center';g.textBaseline='middle';g.fillText('倫生',0,-10);g.fillStyle='#ff4d6d';g.font='14px DotGothic16, monospace';g.fillText('火格華茲魔法學院',0,32);return c})();
+    let backTex=null;
+    const U={uMap:{value:null},uTime:{value:0}};
+    const frontM=new THREE.ShaderMaterial({uniforms:U,vertexShader:'varying vec2 vUv;varying vec3 vN;void main(){vUv=uv;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+      fragmentShader:'uniform sampler2D uMap;uniform float uTime;varying vec2 vUv;varying vec3 vN;void main(){vec4 b=texture2D(uMap,vUv);vec2 p=floor(vUv*vec2(64.0,96.0))/vec2(64.0,96.0);float s=p.x+p.y*0.65+vN.x*1.4-fract(uTime*0.22)*2.4+0.6;float gl=step(0.0,s)*step(s,0.14)*0.15;gl_FragColor=vec4(b.rgb+vec3(1.0,0.92,0.65)*gl,1.0);\n#include <colorspace_fragment>\n}'});
+    frontM.toneMapped=false;
+    const edgeM=new THREE.MeshStandardMaterial({color:0xf0d78c,metalness:.6,roughness:.35}),backM=new THREE.MeshStandardMaterial({roughness:.5});
+    const card=new THREE.Mesh(new THREE.BoxGeometry(2.2,3.3,.06),[edgeM,edgeM,edgeM,edgeM,frontM,backM]);card.position.y=.25;scene.add(card);
+    const beamM=new THREE.MeshBasicMaterial({color:0xf0d78c,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false});const beam=new THREE.Mesh(new THREE.BoxGeometry(2.3,10,2.3),beamM);beam.position.y=2.8;scene.add(beam);
+    /* 狀態 */
+    let run=false,raf=0,last=0,T=0,st='wait',sumT=-1,sumD=1.5,big=false,rotY=Math.PI,rotX=0,tY=Math.PI,tX=0,shake=0,list=[],idx=0,base0=0,done=null,N=0;
+    const ptr={down:false,x:0,y:0,sx:0,sy:0};
+    const isEnd=o=>!!(o.c&&o.c.end25),isSp=o=>isEnd(o)||RANK.indexOf(o.rar)>=4||isFest(o);
+    const burst=(col)=>{stM.map=STX[col]||STX.gold;stM.needsUpdate=true;for(let i=0;i<SN;i++){sp[i*3]=(Math.random()-.5)*.8;sp[i*3+1]=-1.2+Math.random()*1.4;sp[i*3+2]=(Math.random()-.5)*.8;const a=Math.random()*6.2832,v=1.8+Math.random()*3.5;sv[i].x=Math.cos(a)*v;sv[i].y=1.4+Math.random()*3.2;sv[i].z=Math.sin(a)*v;sv[i].b=1}};
+    const info=o=>{const e=isEnd(o);const ks=(o.c.k||[]).map(x=>window.lunPNCard?window.lunPNCard(x):x).join('');const hd=e?'ENDING 結局之卡':isFest(o)?'節慶之卡・'+(NM[o.rar]||o.rar):(NM[o.rar]||o.rar)+' 魔法卡';
+      inf.innerHTML='<b>'+g3Esc(e?endName(o.c.end25):o.c.n)+(o.nw&&!e?'<em>NEW</em>':'')+'</b><small>'+g3Esc(hd)+(o.sh?'・星塵 +'+o.sh:'')+'</small>'+(ks&&!e?'<small>'+g3Esc(ks)+'</small>':'')};
+    const setCard=()=>{const {o,i}=list[idx];if(U.uMap.value)U.uMap.value.dispose();U.uMap.value=front(o,base0+i+1);big=isSp(o);
+      st='wait';rotY=tY=Math.PI;rotX=tX=0;card.scale.setScalar(.62);card.position.y=0;inf.classList.remove('on');
+      ct.textContent=N>1?'第 '+(idx+1)+' 張／共 '+N+' 張':'';ht.textContent=big?'後面有特別的光……點一下召喚':'點一下畫面，召喚倫物';sk.style.visibility=N>1?'visible':'hidden';beamM.opacity=big?.12:0};
+    const summon=()=>{if(st!=='wait')return;st='sum';sumT=0;const o=list[idx].o;sumD=big?2.2:1.5;burst(big?(isEnd(o)||isFest(o)?'red':'gold'):'white');shake=big?.5:0;ht.textContent='';
+      try{gwSnd(big?'kSP':'kUnveil',RANK.indexOf(o.rar))}catch(e){}};
+    const shown=()=>{st='shown';sumT=-1;beamM.opacity=0;rotY=tY=0;rotX=tX=0;card.scale.setScalar(1);info(list[idx].o);inf.classList.add('on');
+      ht.textContent=idx<N-1?'拖曳可以轉卡片・點一下看下一張':N>1?'點一下看這次的 '+N+' 張':'點一下收下'};
+    const finish=r=>{if(!done)return;const d=done;done=null;stop();el.classList.remove('on');d(r)};
+    const next=()=>{try{gwSnd('tap')}catch(e){}if(idx<N-1){idx++;setCard()}else finish(N>1?'sum':'done')};
+    const tap=()=>{if(st==='wait')summon();else if(st==='shown')next()};
+    cv.addEventListener('pointerdown',e=>{if(!run)return;ptr.down=true;ptr.x=ptr.sx=e.clientX;ptr.y=ptr.sy=e.clientY});
+    addEventListener('pointermove',e=>{if(!run||!ptr.down)return;const dx=e.clientX-ptr.x,dy=e.clientY-ptr.y;ptr.x=e.clientX;ptr.y=e.clientY;if(st==='shown'||st==='wait'){tY+=dx*.012;tX=Math.max(-.7,Math.min(.7,tX+dy*.01))}});
+    addEventListener('pointerup',e=>{if(!run||!ptr.down)return;ptr.down=false;if(Math.hypot(e.clientX-ptr.sx,e.clientY-ptr.sy)<14)tap()});
+    sk.onclick=e=>{e.stopPropagation();try{gwSnd('tap')}catch(x){}finish('sum')};
+    const loop=now=>{if(!run){raf=0;return}cam.lookAt(0,.35,0);raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-(last||now))/1000);last=now;T+=dt;U.uTime.value=T;
+      floor.rotation.z+=dt*(st==='sum'?2.2:.2);torches.forEach((t,i)=>t.scale.setScalar(.85+Math.floor((Math.sin(T*14+i*3)+1)*2)*.1));
+      if(st==='sum'){sumT+=dt;const p=Math.min(sumT/sumD,1),ea=1-Math.pow(1-p,3);beamM.opacity=Math.sin(p*Math.PI)*(big?.42:.28);beam.rotation.y+=dt*4;
+        card.position.y=-2.6+ea*3.15;card.scale.setScalar(.35+ea*.65);card.rotation.y=Math.PI*(big?6:4)*(1-ea);card.rotation.x=(1-ea)*.5;if(p>=1)shown()}
+      else{if(!ptr.down)tY+=Math.sin(T*.9)*dt*.12;rotY+=(tY-rotY)*Math.min(1,dt*8);rotX+=(tX-rotX)*Math.min(1,dt*8);card.rotation.y=rotY;card.rotation.x=rotX;
+        if(st==='wait'){card.position.y=Math.sin(T*2)*.09;if(big)beam.rotation.y+=dt*1.2}else card.position.y=.55+Math.sin(T*2)*.07}
+      if(shake>0){shake=Math.max(0,shake-dt);cam.position.x=(Math.random()-.5)*shake*.3;cam.position.y=.55+(Math.random()-.5)*shake*.3}else{cam.position.x=0;cam.position.y=.55}
+      const a=sg.attributes.position.array;for(let i=0;i<SN;i++){const v=sv[i];if(v.b>0){a[i*3]+=v.x*dt;a[i*3+1]+=v.y*dt;a[i*3+2]+=v.z*dt;v.x*=.95;v.z*=.95;v.y=Math.max(.15,v.y-dt*2);v.b-=dt*.7;if(v.b<=0){stM.map=STX.gold}}
+        else{a[i*3+1]+=v.y*dt;if(a[i*3+1]>4.2){a[i*3]=(Math.random()-.5)*9.5;a[i*3+1]=-1.6;a[i*3+2]=-2.2-Math.random()*4.5}}}sg.attributes.position.needsUpdate=true;
+      R.render(scene,cam)};
+    const stop=()=>{run=false;if(raf)cancelAnimationFrame(raf);raf=0};
+    const play=(out,base,fh)=>new Promise(res=>{done=res;base0=base||0;list=out.map((o,i)=>({o,i})).sort((a,b)=>(isSp(a.o)?1:0)-(isSp(b.o)?1:0)||a.i-b.i);N=list.length;idx=0;
+      if(!backTex){backTex=pixT(back);backM.map=backTex;backM.needsUpdate=true}
+      const k=fh?'fh':'sky';scene.background.setHex(BG[k]);scene.fog.color.setHex(BG[k]);floorM.map=FT[k];floorM.needsUpdate=true;el.classList.toggle('fh',!!fh);tt.textContent=fh?'瘋火共鳴':'星願召喚';
+      el.classList.add('on');fit();resize();setCard();run=true;last=0;raf=requestAnimationFrame(loop)});
+    return {play,el};
+  };
+  /* 回傳 'done'（單抽看完）／'sum'（多抽→接總覽）／null（3D 不能用→走原本 2D） */
+  const g3Play=async(out,base,fh)=>{if(window.__no3d25)return null;
+    try{const T=await Promise.race([loadThree(),new Promise((_,j)=>setTimeout(()=>j(new Error('three timeout')),8000))]);try{await Promise.race([document.fonts.load('16px DotGothic16'),sleep(1500)])}catch(e){}
+      if(!G3)G3=g3Build(T);return await G3.play(out,base,fh)}catch(e){console.warn('g3',e);return null}};
+  const revealFlow=async(out,base,fh)=>{const r=await g3Play(out,base,fh);if(r==='done'){window.__gwNoEnv25=0;return}if(r==='sum')window.__gwSum25=1;return wrapFlow(out,base)};
   const doW=async n=>{kbusy=true;updCtl();const p=P();if(!p.st)p.st={spent:0,pulls:0,score:0};const cost=n===10?tenCost():n===5?50:10;p.wallet-=cost;p.st.spent+=cost;save();updCur();bump('kwalW');
     const old=$('kcardEl');$('kcap').classList.remove('on');if(old){old.classList.remove('in');await sleep(500)}$('kslot').innerHTML='';
     const lab=n===10?'十連抽':n===5?'五連抽':'單抽';hint(lab);const base=pulls;const out=n===10?pickTen():Array.from({length:n},()=>pick('normal'));pulls+=n;window.__gwLast25=out.map(o=>o.rar+':'+o.c.n);
     out.forEach(o=>{o.nw=markDex(o.c,o.rar);o.sh=lastSh;track(o.rar)});const rk25=o=>o.rar==='SP'?1.5:RANK.indexOf(o.rar);let bi=0;out.forEach((o,i)=>{if(rk25(o)>rk25(out[bi]))bi=i});
-    try{await wrapFlow(out,base)}catch(e){console.error(e);try{$('gw25').classList.remove('on')}catch(x){}}
+    try{await revealFlow(out,base)}catch(e){console.error(e);try{$('gw25').classList.remove('on')}catch(x){}}
     out.forEach(o=>{addDot(o.rar);res.push(o.rar)});
     const b=out[bi];$('kslot').innerHTML=cardHTML(b.rar,b.c,String(base+bi+1).padStart(2,'0'));$('kcardEl').classList.add('fast','in');$('kcap').innerHTML=n===1?capHTML(b.nw,b.sh):'這次'+lab+'最好的一張';$('kcap').classList.add('on');
     addLog(n===1?'單抽・'+LANDS[curLand].s+'・'+(NM[b.rar]||b.rar)+'「'+b.c.n+'」':lab+'・'+LANDS[curLand].s+'・最佳 '+(NM[b.rar]||b.rar)+'「'+b.c.n+'」',-cost);await afterDraw()};
@@ -11999,7 +12117,7 @@ body.thB #end25 small{color:#9e5c14}body.thB #end25 .gl{border-color:#8a5a2a;col
     out.forEach(o=>{o.nw=markDex(o.c,o.rar);o.sh=lastSh;track(o.rar)});return {n,cost,base,out}};
   const fhFin=async J=>{const {n,cost,base,out}=J,lab='瘋火倫'+(n===5?'五連抽':'單抽');const rk25=o=>o.rar==='SP'?1.5:RANK.indexOf(o.rar);let bi=0;out.forEach((o,i)=>{if(rk25(o)>=rk25(out[bi]))bi=i});
     const old=$('kcardEl');$('kcap').classList.remove('on');if(old)old.classList.remove('in');$('kslot').innerHTML='';hint(lab);
-    window.__gwNoEnv25=1;try{await wrapFlow(out,base)}catch(e){console.error(e);try{$('gw25').classList.remove('on')}catch(x){}}
+    window.__gwNoEnv25=1;try{await revealFlow(out,base,1)}catch(e){console.error(e);try{$('gw25').classList.remove('on')}catch(x){}}
     out.forEach(o=>{addDot(o.rar);res.push(o.rar)});
     const b=out[bi];$('kslot').innerHTML=cardHTML(b.rar,b.c,String(base+bi+1).padStart(2,'0'));$('kcardEl').classList.add('fast','in');$('kcap').innerHTML=n===1?capHTML(b.nw,b.sh):'這次'+lab+'最好的一張';$('kcap').classList.add('on');
     addLog(n===1?lab+'・'+(NM[b.rar]||b.rar)+'「'+b.c.n+'」':lab+'・最佳 '+(NM[b.rar]||b.rar)+'「'+b.c.n+'」',-cost);await afterDraw()};
@@ -12011,6 +12129,1016 @@ body.thB #end25 small{color:#9e5c14}body.thB #end25 .gl{border-color:#8a5a2a;col
     bounce:()=>fs(520,.06,'sine',.06,0,280),
     ding:k=>(k==='gold'?[1046,1318,1568,2093]:k==='silver'?[784,1046,1318]:k==='red'?[587,784]:[440,523]).forEach((f,i)=>fs(f,k==='gold'?.36:.2,k==='gold'?'sine':'triangle',.085,i*.075))};
   const LBL={gold:['金珠・SSR','#ffe66a'],silver:['銀珠・SR','#e4ecf8'],red:['紅珠・R','#ff5c72'],white:['白珠・N','#f6f2ec']};
+
+  /* Three.js：第一次要用才載入（CDN），全部 3D 共用這一份；window.__no3d25 可強制用 2D */
+  let T3P=null;const loadThree=()=>{if(window.__no3d25)return Promise.reject(new Error('no3d'));return T3P||(T3P=import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').catch(e=>{T3P=null;throw e}))};window.__loadThree25=loadThree;
+  /* ===== 1207a：瘋火倫 3D 點陣搖獎機（Antigravity three-fenghuolun-1206c.html，雅雲 12/07 定案）=====
+     由 scratchpad/mk_fh3d.js 自動轉換：CSS／DOM 放進 shadow DOM（不會跟遊戲的 class 撞名）；扣星塵、抽卡、亮珠面板、翻卡都走瘋火倫原本的 fhPrep／openAw／fhFin。 */
+  const FH3D_CSS="\n  :host {\n    --bg: #0c071a;\n    --panel: #150e2b;\n    --panel-hi: #221742;\n    --gold: #e8cb84;\n    --gold-hi: #fff0bd;\n    --crimson: #c81d3d;\n    --crimson-dk: #520919;\n    --ink: #f6f1e6;\n    --px: \"DotGothic16\", monospace;\n    --st: 10px;\n    --sb: 12px;\n  }\n  * {\n    box-sizing: border-box;\n    -webkit-tap-highlight-color: transparent;\n    user-select: none;\n    -webkit-user-select: none;\n    font-family: var(--px);\n  }\n  :host {\n    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;\n    background: var(--bg); color: var(--ink);\n    touch-action: none;\n    image-rendering: pixelated;\n  }\n  #gl {\n    position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1;\n  }\n\n  .topwrap {\n    position: absolute; left: 0; right: 0; top: 0; z-index: 10;\n    max-width: 460px; margin: 0 auto;\n    padding: calc(var(--st) + 6px) 12px 0;\n    display: flex; flex-direction: column; align-items: center; gap: 8px;\n    pointer-events: none;\n  }\n  .toprow {\n    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;\n    pointer-events: auto;\n  }\n  .pxbox {\n    background: rgba(21, 14, 43, 0.94);\n    border: 2px solid var(--gold);\n    box-shadow: 0 3px 0 #070412;\n    padding: 5px 10px; font-size: 12px; color: var(--gold-hi);\n    letter-spacing: 0.08em; text-decoration: none; cursor: pointer;\n  }\n  .titleblock { text-align: center; }\n  .titleblock h1 {\n    margin: 0; font-size: 24px; font-weight: 400; letter-spacing: 0.24em;\n    color: var(--gold-hi); text-shadow: 2px 2px 0 #090414, 0 0 14px rgba(200,29,61,0.55);\n  }\n  .titleblock p {\n    margin: 2px 0 0; font-size: 11px; letter-spacing: 0.14em; color: #c7b8e6;\n  }\n  .modes {\n    width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;\n    pointer-events: auto;\n  }\n  .modebtn {\n    background: rgba(21, 14, 43, 0.92);\n    border: 2px solid #483775; color: #b9abd9;\n    box-shadow: 0 3px 0 #070412;\n    padding: 7px 6px; cursor: pointer; text-align: center;\n  }\n  .modebtn b { display: block; font-size: 14px; font-weight: 400; letter-spacing: 0.14em; }\n  .modebtn small { display: block; font-size: 10px; opacity: 0.85; margin-top: 2px; }\n  .modebtn.on {\n    background: linear-gradient(180deg, #c81d3d, #7a0f25);\n    border-color: var(--gold-hi); color: #fff;\n    box-shadow: 0 3px 0 var(--crimson-dk);\n  }\n\n  .bottomwrap {\n    position: absolute; left: 0; right: 0; bottom: var(--sb); z-index: 10;\n    max-width: 440px; margin: 0 auto; padding: 0 14px;\n    display: flex; flex-direction: column; align-items: center; gap: 7px;\n    pointer-events: none;\n  }\n  .promptbox {\n    width: 100%; text-align: center;\n    background: rgba(21, 14, 43, 0.95);\n    border: 2px solid var(--gold);\n    box-shadow: 0 4px 0 #070412;\n    padding: 8px 12px 7px; font-size: 14px; letter-spacing: 0.14em; color: #fff;\n    text-shadow: 2px 2px 0 #090414;\n    display: flex; flex-direction: column; gap: 6px;\n  }\n  .promptbox.hot {\n    background: linear-gradient(180deg, #8a132c, #4a0a1a);\n    border-color: var(--gold-hi);\n  }\n  .promptbox.flash {\n    background: var(--gold-hi); color: #1a0914; text-shadow: none; border-color: #fff;\n    animation: blinkBox 0.35s steps(2) infinite;\n  }\n  @keyframes blinkBox { 50% { background: #c81d3d; color: #fff; } }\n\n  /* Pixel RPG segmented progress bar inside prompt box */\n  .pxbar-wrap {\n    width: 100%; height: 10px;\n    background: #0c071a; border: 2px solid rgba(232,203,132,0.65);\n    padding: 1px; display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px;\n  }\n  .pxbar-seg {\n    background: #221742; height: 100%;\n    transition: background 0.08s;\n  }\n  .pxbar-seg.on { background: #c81d3d; }\n  .pxbar-seg.gold { background: #e8cb84; }\n  .pxbar-seg.hi { background: #fff0bd; }\n\n  .subhint {\n    font-size: 11px; letter-spacing: 0.1em; color: #b9abd9;\n    text-shadow: 1px 1px 0 #070412; text-align: center;\n  }\n  .ctrlrow {\n    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;\n    pointer-events: auto;\n  }\n  .actbtn {\n    background: var(--panel-hi); color: #f6f1e6; border: 2px solid var(--gold);\n    box-shadow: 0 3px 0 #070412; padding: 7px 14px; font-size: 12px;\n    letter-spacing: 0.1em; cursor: pointer;\n  }\n  .actbtn:active { transform: translateY(2px); }\n  .actbtn.red {\n    background: linear-gradient(180deg, #c81d3d, #7a0f25);\n    border-color: var(--gold-hi);\n  }\n\n  .award {\n    position: absolute; inset: 0; z-index: 20;\n    background: rgba(12, 7, 26, 0.86);\n    display: none; flex-direction: column; align-items: center; justify-content: center;\n    padding: 20px; gap: 12px;\n  }\n  .award.on { display: flex; }\n  .awardcard {\n    width: min(88%, 330px);\n    background: #150e2b; border: 3px solid var(--gold);\n    box-shadow: 0 6px 0 #070412, inset 0 0 0 2px #34245e;\n    padding: 20px 16px; text-align: center;\n    display: flex; flex-direction: column; align-items: center; gap: 10px;\n  }\n  .beadstage {\n    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;\n    margin: 6px 0;\n  }\n  .beadicon {\n    width: 44px; height: 44px; border: 2px solid #0c071a;\n    display: grid; place-items: center; font-size: 11px;\n    box-shadow: inset -4px -4px 0 rgba(0,0,0,0.35), inset 4px 4px 0 rgba(255,255,255,0.45);\n  }\n  .beadicon.big { width: 72px; height: 72px; font-size: 15px; border-color: #fff; }\n  .bead-gold { background: #e8cb84; color: #1b0c12; }\n  .bead-silver { background: #c5d4ec; color: #150e2b; }\n  .bead-red { background: #c81d3d; color: #fff; }\n  .bead-white { background: #f6f1e6; color: #150e2b; }\n  .awardtitle { font-size: 22px; letter-spacing: 0.16em; color: var(--gold-hi); text-shadow: 2px 2px 0 #090414; }\n  .awarddesc { font-size: 13px; color: #dcd2f2; letter-spacing: 0.08em; line-height: 1.6; }\n\n:host{position:absolute;inset:0;display:block;overflow:hidden}\n",FH3D_HTML="\n<canvas id=\"gl\"></canvas>\n\n<div class=\"topwrap\">\n  <div class=\"toprow\">\n    <button class=\"pxbox\" id=\"backBtn\" type=\"button\">＜ 回星願噴泉</button>\n    <div class=\"pxbox\" id=\"walletBox\">還有 0 星塵</div>\n  </div>\n  <div class=\"titleblock\">\n    <h1>瘋火倫</h1>\n    <p>進階抽卡・好卡比較多</p>\n  </div>\n  <div class=\"modes\">\n    <button class=\"modebtn on\" id=\"mSingle\"><b>單抽</b><small>1 張・30 星塵</small></button>\n    <button class=\"modebtn\" id=\"mFive\"><b>五連抽</b><small>5 張・150 星塵・保底 SR</small></button>\n  </div>\n</div>\n\n<div class=\"bottomwrap\">\n  <div class=\"promptbox\" id=\"promptBox\">\n    <span id=\"promptLabel\">在瘋火倫上畫圈</span>\n    <div class=\"pxbar-wrap\" id=\"pxBar\"></div>\n  </div>\n  <div class=\"subhint\" id=\"subHint\">順時針或逆時針畫圈，背後星陣進度環滿格即引爆！</div>\n  \n</div>\n\n<div class=\"award\" id=\"awardModal\">\n  <div class=\"awardcard\">\n    <div style=\"font-size:11px;color:#e8cb84;letter-spacing:0.18em\">瘋火倫開獎結果</div>\n    <div class=\"beadstage\" id=\"beadStage\"></div>\n    <div class=\"awardtitle\" id=\"awardTitle\">金珠・SSR</div>\n    <div class=\"awarddesc\" id=\"awardDesc\">最高大獎！點一下進入翻卡</div>\n    <div class=\"ctrlrow\" style=\"margin-top:6px\">\n      <button class=\"actbtn red\" id=\"toCardBtn\">點一下進入翻卡</button>\n      <button class=\"actbtn\" id=\"againBtn\">再抽一次</button>\n    </div>\n  </div>\n</div>\n\n";
+  const fh3dMake=(THREE,host,H)=>{const root=host.attachShadow({mode:'open'});root.innerHTML='<style>'+FH3D_CSS+'</style>'+FH3D_HTML;
+    const document={getElementById:id=>root.getElementById(id),createElement:t=>window.document.createElement(t)};
+    const HW=()=>host.clientWidth||390,HH=()=>host.clientHeight||844;let RUN=false,RAF=0,curJob=null;
+
+
+
+// Build 16-segment bottom pixel RPG progress bar
+const pxBar = document.getElementById('pxBar');
+const barSegs = [];
+for (let i = 0; i < 16; i++) {
+  const d = document.createElement('div');
+  d.className = 'pxbar-seg';
+  pxBar.append(d);
+  barSegs.push(d);
+}
+function updateBottomBar(pct, isSpinning = false) {
+  const lit = Math.round((pct / 100) * 16);
+  barSegs.forEach((el, i) => {
+    el.className = 'pxbar-seg';
+    if (i < lit) {
+      if (isSpinning || pct >= 100) el.classList.add('hi');
+      else if (i >= 11) el.classList.add('gold');
+      else el.classList.add('on');
+    }
+  });
+}
+
+// Web Audio 8-bit SFX
+let actx = null;
+function ensureAudio() {
+  if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+  if (actx.state === 'suspended') actx.resume();
+}
+function playTone(freq, dur = 0.06, type = 'square', vol = 0.07, slideTo = null) {
+  try {
+    ensureAudio();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, actx.currentTime);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, actx.currentTime + dur);
+    g.gain.setValueAtTime(vol, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + dur);
+  } catch (_) {}
+}
+function playBoom(isGold) {
+  playTone(120, 0.35, 'sawtooth', 0.12, 30);
+  setTimeout(() => playTone(isGold ? 880 : 520, 0.18, 'square', 0.09, isGold ? 1320 : 660), 120);
+  if (isGold) setTimeout(() => playTone(1320, 0.35, 'triangle', 0.11, 1760), 260);
+}
+function playBounce(idx) { playTone(360 + idx * 70, 0.08, 'triangle', 0.08, 540 + idx * 75); }
+
+// Three.js Setup
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(HW(), HH());
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0c071a);
+
+const camera = new THREE.PerspectiveCamera(44, HW() / HH(), 0.1, 80);
+camera.position.set(0, 0.25, 9.6);
+camera.lookAt(0, -0.35, 0);
+
+scene.add(new THREE.AmbientLight(0xd9ccf2, 1.0));
+const keyL = new THREE.DirectionalLight(0xfff1d0, 1.35);
+keyL.position.set(3, 6, 6);
+scene.add(keyL);
+const rimCrimson = new THREE.PointLight(0xc81d3d, 14, 15);
+rimCrimson.position.set(-3.2, -1.2, 2.5);
+scene.add(rimCrimson);
+const rimGold = new THREE.PointLight(0xe8cb84, 10, 14);
+rimGold.position.set(3.2, 1.8, 2.5);
+scene.add(rimGold);
+
+function pixelTex(c) {
+  const t = new THREE.CanvasTexture(c);
+  t.magFilter = THREE.NearestFilter;
+  t.minFilter = THREE.NearestFilter;
+  t.generateMipmaps = false;
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makeStarTex(col = '#f5dc93') {
+  const c = document.createElement('canvas');
+  c.width = c.height = 16;
+  const g = c.getContext('2d');
+  g.fillStyle = col;
+  g.fillRect(7, 2, 2, 12);
+  g.fillRect(2, 7, 12, 2);
+  g.fillStyle = '#ffffff';
+  g.fillRect(7, 7, 2, 2);
+  return pixelTex(c);
+}
+const goldStarTex = makeStarTex('#f5dc93');
+
+// Gothic Midnight-Indigo Dithered Backdrop
+function makeBackdropTex() {
+  const c = document.createElement('canvas');
+  c.width = 128; c.height = 224;
+  const g = c.getContext('2d');
+  const bands = ['#0a0617', '#100924', '#170d30', '#211033', '#2e1028'];
+  for (let y = 0; y < 224; y++) {
+    const idx = Math.min(bands.length - 1, Math.floor((y / 224) * bands.length));
+    g.fillStyle = bands[idx];
+    g.fillRect(0, y, 128, 1);
+    if (y % 44 < 10 && idx > 0) {
+      g.fillStyle = bands[idx - 1];
+      for (let x = (y % 2) * 2; x < 128; x += 4) g.fillRect(x, y, 2, 1);
+    }
+  }
+  const waves = [
+    ['#4a0d22', 194, 7, 0.14],
+    ['#7a122e', 204, 5, 0.19],
+    ['#b51c3c', 213, 4, 0.25]
+  ];
+  for (const [col, baseY, amp, freq] of waves) {
+    g.fillStyle = col;
+    for (let x = 0; x < 128; x += 2) {
+      const wy = Math.round(baseY + Math.sin(x * freq) * amp);
+      g.fillRect(x, wy, 2, 224 - wy);
+    }
+  }
+  return pixelTex(c);
+}
+const bgPlane = new THREE.Mesh(
+  new THREE.PlaneGeometry(18, 26),
+  new THREE.MeshBasicMaterial({ map: makeBackdropTex() })
+);
+bgPlane.position.set(0, 0, -8);
+scene.add(bgPlane);
+
+// Sparse "+" pixel stars
+const bgStars = (() => {
+  const g = new THREE.BufferGeometry();
+  const n = 36, pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    pos[i * 3] = (Math.random() - 0.5) * 11;
+    pos[i * 3 + 1] = -2 + Math.random() * 7;
+    pos[i * 3 + 2] = -4.5 - Math.random() * 2;
+  }
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  return new THREE.Points(g, new THREE.PointsMaterial({
+    size: 0.26, map: goldStarTex, transparent: true, opacity: 0.75, alphaTest: 0.2, depthWrite: false
+  }));
+})();
+scene.add(bgStars);
+
+// ============================================================
+// DYNAMIC PIXEL-ART BACKGROUND PROGRESS RING (背景星陣蓄力進度環!)
+// ============================================================
+const gaugeCanvas = document.createElement('canvas');
+gaugeCanvas.width = gaugeCanvas.height = 192;
+const gaugeCtx = gaugeCanvas.getContext('2d');
+const gaugeTex = pixelTex(gaugeCanvas);
+
+let lastGaugeKey = '';
+function drawArcaneGauge(pct, isSpinning, pulsePhase, dir = 1) {
+  const segs = 24;
+  const lit = isSpinning ? segs : Math.round((pct / 100) * segs);
+  const pulseStep = isSpinning ? Math.floor(pulsePhase * 6) % 2 : 0;
+  const d = dir < 0 ? -1 : 1;
+  const key = `${lit}_${isSpinning ? 1 : 0}_${pulseStep}_${d}`;
+  if (key === lastGaugeKey) return;
+  lastGaugeKey = key;
+
+  const g = gaugeCtx;
+  g.clearRect(0, 0, 192, 192);
+  g.save();
+  g.translate(96, 96);
+
+  // Subtle dark outer track ring (always visible, antique astronomical dial feel)
+  g.strokeStyle = 'rgba(232, 203, 132, 0.28)';
+  g.lineWidth = 2;
+  g.beginPath(); g.arc(0, 0, 82, 0, Math.PI * 2); g.stroke();
+  g.beginPath(); g.arc(0, 0, 68, 0, Math.PI * 2); g.stroke();
+
+  // 8 cardinal pixel diamond ticks around the outer track
+  for (let i = 0; i < 8; i++) {
+    const a = -Math.PI / 2 + d * (i / 8) * Math.PI * 2;
+    const tx = Math.round(Math.cos(a) * 88);
+    const ty = Math.round(Math.sin(a) * 88);
+    const activeCorner = (i / 8) * segs < lit;
+    g.fillStyle = activeCorner ? '#fff0bd' : 'rgba(232,203,132,0.4)';
+    g.fillRect(tx - 2, ty - 2, 4, 4);
+  }
+
+  // 24 crisp segmented progress blocks filling in the player's spin direction (CW or CCW)
+  for (let i = 0; i < segs; i++) {
+    const stepA = (Math.PI * 2) / segs;
+    const startA = -Math.PI / 2 + d * i * stepA;
+    const endA = -Math.PI / 2 + d * (i + 1) * stepA;
+    const a0 = d > 0 ? startA + 0.04 : endA + 0.04;
+    const a1 = d > 0 ? endA - 0.04 : startA - 0.04;
+    const mid = (startA + endA) * 0.5;
+    const isLit = i < lit;
+
+    g.beginPath();
+    g.arc(0, 0, 75, a0, a1);
+    g.lineWidth = 9;
+    if (isLit) {
+      if (isSpinning) {
+        g.strokeStyle = (i + pulseStep) % 2 === 0 ? '#fff0bd' : '#e8cb84';
+      } else if (i >= segs - 6) {
+        g.strokeStyle = '#e8cb84'; // Last quarter turns antique gold
+      } else {
+        g.strokeStyle = '#c81d3d'; // Crimson build-up
+      }
+    } else {
+      g.strokeStyle = 'rgba(38, 26, 72, 0.72)';
+    }
+    g.stroke();
+
+    // Bright pixel spark on the leading edge of the progress bar
+    if (isLit && i === lit - 1 && !isSpinning) {
+      const sx = Math.round(Math.cos(mid) * 75);
+      const sy = Math.round(Math.sin(mid) * 75);
+      g.fillStyle = '#ffffff';
+      g.fillRect(sx - 3, sy - 3, 6, 6);
+    }
+  }
+
+  // Subtle radial pixel rays when spinning or high charge (>50%)
+  if (isSpinning || pct >= 50) {
+    const rayCount = 12;
+    const alpha = isSpinning ? (pulseStep ? 0.55 : 0.35) : ((pct - 50) / 50) * 0.35;
+    g.strokeStyle = `rgba(232, 203, 132, ${alpha.toFixed(2)})`;
+    g.lineWidth = 2;
+    for (let i = 0; i < rayCount; i++) {
+      const a = (i / rayCount) * Math.PI * 2 + (pulseStep * 0.13);
+      g.beginPath();
+      g.moveTo(Math.cos(a) * 84, Math.sin(a) * 84);
+      g.lineTo(Math.cos(a) * 94, Math.sin(a) * 94);
+      g.stroke();
+    }
+  }
+
+  g.restore();
+  gaugeTex.needsUpdate = true;
+}
+drawArcaneGauge(0, false, 0);
+
+// Ebony-Lacquer & Antique-Gold Drum Materials
+function makeEbonyLacquerTex() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 32;
+  const g = c.getContext('2d');
+  g.fillStyle = '#1e1633';
+  g.fillRect(0, 0, 32, 32);
+  g.fillStyle = '#7a122e';
+  g.fillRect(0, 12, 32, 8);
+  g.fillStyle = '#c81d3d';
+  g.fillRect(0, 14, 32, 4);
+  g.strokeStyle = '#e8cb84';
+  g.lineWidth = 2;
+  g.strokeRect(1, 1, 30, 30);
+  return pixelTex(c);
+}
+const lacquerMat = new THREE.MeshStandardMaterial({ map: makeEbonyLacquerTex(), roughness: 0.55, metalness: 0.25 });
+const ebonyMat = new THREE.MeshStandardMaterial({ color: 0x171128, roughness: 0.65, metalness: 0.2 });
+const goldMat = new THREE.MeshStandardMaterial({ color: 0xe8cb84, metalness: 0.7, roughness: 0.28 });
+
+// ============================================================
+// LIVE SMOOTH PIXEL-ART YUN FACE RIG (Continuous Damped Pixel Transitions!)
+// ============================================================
+const yunCanvas = document.createElement('canvas');
+yunCanvas.width = yunCanvas.height = 64;
+const yunCtx = yunCanvas.getContext('2d');
+const yunTexLive = pixelTex(yunCanvas);
+
+// Static base layer (octagon clip + royal plum checker + hair + skin + gold border)
+const yunBaseCanvas = document.createElement('canvas');
+yunBaseCanvas.width = yunBaseCanvas.height = 64;
+(() => {
+  const g = yunBaseCanvas.getContext('2d');
+  g.clearRect(0, 0, 64, 64);
+  g.save();
+  g.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+    const x = 32 + Math.cos(a) * 30, y = 32 + Math.sin(a) * 30;
+    if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+  }
+  g.closePath(); g.clip();
+  g.fillStyle = '#191133'; g.fillRect(0, 0, 64, 64);
+  g.fillStyle = '#251a48';
+  for (let y = 0; y < 64; y += 4) for (let x = (y % 8 === 0 ? 0 : 4); x < 64; x += 8) g.fillRect(x, y, 4, 4);
+  const pal = {
+    O: '#1e1024', H: '#17131f', h: '#3f3652', v: '#5c5274', S: '#fae0d0'
+  };
+  const baseRows = [
+    '......OOOOOOOOOOOO......',
+    '....OOHHHHhhhhHHHHOO....',
+    '...OHHHhhhHHHHhhhHHHO...',
+    '..OHHvvHHHHHHHHHHvvHHO..',
+    '..OHHHHHHHHHHHHHHHHHHO..',
+    '..OHHHHHHHHHHHHHHHHHHO..',
+    '..OHHHSSSSSSSSSSSSHHHO..',
+    '..OHHHSSSSSSSSSSSSHHHO..',
+    '..OHHHSSSSSSSSSSSSHHHO..',
+    '..OHHHSSSSSSSSSSSSHHHO..',
+    '..OHHHSSSSSSSSSSSSHHHO..',
+    '...OHHHSSSSSSSSSSHHHO...',
+    '....OHHHSSSSSSSSHHHO....',
+    '.....OOOHHHHHHHHOOO.....'
+  ];
+  const ox = 8, oy = 11;
+  for (let r = 0; r < baseRows.length; r++) {
+    for (let col = 0; col < baseRows[r].length; col++) {
+      const ch = baseRows[r][col];
+      if (pal[ch]) { g.fillStyle = pal[ch]; g.fillRect(ox + col * 2, oy + r * 3, 2, 3); }
+    }
+  }
+  g.restore();
+  g.strokeStyle = '#e8cb84'; g.lineWidth = 3;
+  g.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+    const x = 32 + Math.cos(a) * 29, y = 32 + Math.sin(a) * 29;
+    if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+  }
+  g.closePath(); g.stroke();
+})();
+
+// Continuous damped expression parameters (0..1)
+const face = {
+  squint: 0, targetSquint: 0,
+  shock: 0, targetShock: 0,
+  deadpan: 0, targetDeadpan: 0,
+  blink: 0, blinkTimer: 2.2,
+  lookX: 0, lookY: 0, targetLookX: 0, targetLookY: 0,
+  sweatY: 0
+};
+let lastFaceKey = '';
+
+function drawLiveYunFace(t) {
+  // Quantize to crisp pixel steps so we only upload texture when pixels actually change
+  const sq = Math.round(face.squint * 6);
+  const sh = Math.round(face.shock * 6);
+  const dp = Math.round(face.deadpan * 6);
+  const bl = Math.round(face.blink * 4);
+  const lx = Math.round(face.lookX * 2);
+  const ly = Math.round(face.lookY);
+  const sw = dp >= 4 ? Math.floor(face.sweatY * 4) : 0;
+  const key = `${sq}_${sh}_${dp}_${bl}_${lx}_${ly}_${sw}`;
+  if (key === lastFaceKey) return;
+  lastFaceKey = key;
+
+  const g = yunCtx;
+  g.clearRect(0, 0, 64, 64);
+  g.drawImage(yunBaseCanvas, 0, 0);
+
+  // Blush cheeks (deepen slightly when squinting or shocked)
+  g.fillStyle = (sq >= 3 || sh >= 3) ? '#ff7a98' : '#f48fa6';
+  g.fillRect(20, 41, 4, 3);
+  g.fillRect(40, 41, 4, 3);
+
+  // Draw Left & Right Eyes using Yun's EXACT original 6x9 chibi eyes (x=20 & x=38, y=32..41)
+  // with smooth pixel-by-pixel eyelid/morph transitions!
+  const eyeLefts = [20, 38];
+  const eyeTop = 32; // Original row 7: y = 32..40 (height 9px)
+
+  for (let side = 0; side < 2; side++) {
+    const ex = eyeLefts[side];
+    const dir = side === 0 ? 1 : -1; // Left '>' points right, Right '<' points left
+
+    if (sh >= 2) {
+      // Cute rounded-corner chibi O-eyes smoothly widening (sh = 2..6)
+      const h = 5 + Math.min(4, sh - 1); // 6px -> 9px tall
+      const top = eyeTop + Math.floor((9 - h) / 2);
+      g.fillStyle = '#1e1024';
+      // Rounded chibi O outline (trim 1px corners so it's NOT a boxy square!)
+      g.fillRect(ex + 1, top, 4, h);
+      g.fillRect(ex, top + 1, 6, Math.max(2, h - 2));
+      g.fillStyle = '#ffffff';
+      g.fillRect(ex + 1, top + 1, 4, Math.max(2, h - 2));
+      // Cute tiny shocked pupil dot in center (shrinks as shock peaks)
+      if (sh <= 4) {
+        g.fillStyle = '#1e1024';
+        g.fillRect(ex + 2, top + Math.floor(h / 2) - 1, 2, 2);
+      }
+    } else if (sq >= 2) {
+      // Smooth transition into crisp, cute chibi > < chevron (aligned at x=20..26 & x=38..44)
+      g.fillStyle = '#1e1024';
+      if (sq <= 3) {
+        // Half-squint transition: cute curved squinting lash
+        g.fillRect(ex, eyeTop + 3, 6, 2);
+        g.fillRect(dir > 0 ? ex + 3 : ex + 1, eyeTop + 5, 2, 2);
+      } else {
+        // Full crisp 6x7 chibi > <
+        const midX = dir > 0 ? ex + 4 : ex;
+        const outX = dir > 0 ? ex : ex + 4;
+        g.fillRect(outX, eyeTop + 1, 2, 2);
+        g.fillRect(ex + 2, eyeTop + 2, 2, 2);
+        g.fillRect(midX, eyeTop + 4, 2, 2);
+        g.fillRect(ex + 2, eyeTop + 6, 2, 2);
+        g.fillRect(outX, eyeTop + 7, 2, 2);
+      }
+    } else {
+      // EXACT original fenghuolun_gacha_B.json chibi eyes (OOO / WOI / Oii)
+      const pxShift = Math.max(-1, Math.min(1, Math.round(lx * 0.5)));
+      // Row 1 (y=32..34): Dark upper lash
+      g.fillStyle = '#1e1024';
+      g.fillRect(ex, eyeTop, 6, 3);
+      // Row 2 (y=35..37): White sparkle + dark pupil + deep lavender iris
+      g.fillStyle = '#ffffff';
+      g.fillRect(ex, eyeTop + 3, 2, 3);
+      g.fillStyle = '#1e1024';
+      g.fillRect(ex + 2 + Math.max(0, pxShift), eyeTop + 3, 2, 3);
+      g.fillStyle = '#645882';
+      g.fillRect(ex + 4, eyeTop + 3, 2, 3);
+      if (pxShift < 0) {
+        g.fillStyle = '#1e1024';
+        g.fillRect(ex + 1, eyeTop + 3, 2, 3);
+      }
+      // Row 3 (y=38..40): Dark corner + bright soft lavender lower iris
+      g.fillStyle = '#1e1024';
+      g.fillRect(ex, eyeTop + 6, 2, 3);
+      g.fillStyle = '#9486b8';
+      g.fillRect(ex + 2, eyeTop + 6, 4, 3);
+
+      // Smooth skin-colored upper eyelid lowering down over the real chibi eyes (blink OR deadpan -_-)!
+      const droopPx = Math.min(7, Math.max(Math.round(dp * 1.15), Math.round(bl * 1.75)));
+      if (droopPx > 0) {
+        g.fillStyle = '#fae0d0';
+        g.fillRect(ex, eyeTop, 6, droopPx);
+        g.fillStyle = '#1e1024';
+        g.fillRect(ex, eyeTop + droopPx, 6, 2);
+      }
+    }
+  }
+
+  // Smooth Progressive Mouth
+  if (sh >= 2) {
+    // Smoothly opens from tiny 'o' -> big '口'
+    const mh = Math.min(6, 2 + (sh - 1));
+    const mw = sh >= 4 ? 6 : 4;
+    const mx = 32 - Math.floor(mw / 2);
+    const my = 42;
+    g.fillStyle = '#1e1024';
+    g.fillRect(mx, my, mw, mh);
+    g.fillStyle = '#d46c84';
+    if (mh >= 3) g.fillRect(mx + 1, my + 1, mw - 2, mh - 2);
+  } else if (dp >= 3) {
+    // Flat deadpan '_' mouth
+    g.fillStyle = '#1e1024';
+    g.fillRect(29, 43, 6, 2);
+  } else {
+    // Cute normal pink mouth (slightly pinched when squinting)
+    g.fillStyle = '#d46c84';
+    g.fillRect(sq >= 4 ? 30 : 30, 42, 4, sq >= 4 ? 2 : 3);
+  }
+
+  // Cute tiny pixel sweatdrop sliding down temple when deadpan (-_-)!
+  if (dp >= 4) {
+    const sy = 28 + sw;
+    g.fillStyle = '#98e2ff';
+    g.fillRect(43, sy, 2, 4);
+    g.fillStyle = '#ffffff';
+    g.fillRect(43, sy + 1, 1, 1);
+  }
+
+  yunTexLive.needsUpdate = true;
+}
+
+function setYunExpr(expr) {
+  face.targetSquint = expr === 'squint' ? 1 : 0;
+  face.targetShock = expr === 'shock' ? 1 : 0;
+  face.targetDeadpan = expr === 'deadpan' ? 1 : 0;
+}
+
+function updateYunExprAnim(dt, t) {
+  // Smooth damped interpolation so every expression glides organically!
+  const k = Math.min(1, dt * 8.5);
+  face.squint += (face.targetSquint - face.squint) * k;
+  face.shock += (face.targetShock - face.shock) * k;
+  face.deadpan += (face.targetDeadpan - face.deadpan) * Math.min(1, dt * 6.0);
+  face.lookX += (face.targetLookX - face.lookX) * Math.min(1, dt * 10);
+  face.lookY += (face.targetLookY - face.lookY) * Math.min(1, dt * 10);
+
+  // Natural idle blink every ~3.2s
+  if (face.targetSquint === 0 && face.targetShock === 0 && face.targetDeadpan === 0) {
+    face.blinkTimer -= dt;
+    if (face.blinkTimer <= 0) {
+      const bp = -face.blinkTimer / 0.16; // 160ms smooth blink
+      if (bp < 0.5) face.blink = bp * 2;
+      else if (bp < 1.0) face.blink = (1 - bp) * 2;
+      else { face.blink = 0; face.blinkTimer = 2.6 + Math.random() * 2.2; }
+    }
+  } else {
+    face.blink *= 0.8;
+  }
+
+  if (face.deadpan > 0.5) face.sweatY = (face.sweatY + dt * 1.4) % 1;
+  else face.sweatY = 0;
+
+  // Subtle organic breathing / micro-squash tied directly to smooth expression values
+  const sx = 1 + face.squint * 0.045 - face.shock * 0.045;
+  const sy = 1 - face.squint * 0.045 + face.shock * 0.055 - face.deadpan * 0.03;
+  const dy = face.shock * 0.03 - face.deadpan * 0.04;
+  yunPlate.scale.set(sx, sy, 1);
+  yunPlate.position.y = dy;
+
+  drawLiveYunFace(t);
+}
+drawLiveYunFace(0);
+
+// ============================================================
+// 3D DRUM + BACKGROUND PROGRESS RING
+// ============================================================
+const drumAnchor = new THREE.Group();
+drumAnchor.position.set(0, 0.15, 0);
+scene.add(drumAnchor);
+
+// Background Segmented Pixel Progress Ring (stays facing camera cleanly behind drum!)
+const gaugePlane = new THREE.Mesh(
+  new THREE.PlaneGeometry(5.35, 5.35),
+  new THREE.MeshBasicMaterial({ map: gaugeTex, transparent: true, depthWrite: false })
+);
+gaugePlane.position.set(0, 0.15, -1.05);
+scene.add(gaugePlane);
+
+const standPost = new THREE.Mesh(new THREE.BoxGeometry(0.36, 1.35, 0.36), ebonyMat);
+standPost.position.set(0, -1.6, -0.15);
+drumAnchor.add(standPost);
+
+const sideWheels = [];
+for (const sx of [-1.72, 1.72]) {
+  const wg = new THREE.Group();
+  wg.position.set(sx, -1.28, -0.35);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.055, 6, 8), goldMat);
+  const s1 = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.06, 0.06), goldMat);
+  const s2 = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.72, 0.06), goldMat);
+  const hub = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.14), new THREE.MeshBasicMaterial({ color: 0xc81d3d }));
+  wg.add(rim, s1, s2, hub);
+  drumAnchor.add(wg);
+  sideWheels.push(wg);
+}
+
+const drumSpin = new THREE.Group();
+drumAnchor.add(drumSpin);
+
+const drumPanels = [];
+const radius = 1.54;
+for (let i = 0; i < 8; i++) {
+  const a = (i / 8) * Math.PI * 2;
+  const panel = new THREE.Mesh(new THREE.BoxGeometry(1.28, 0.24, 1.25), lacquerMat);
+  panel.position.set(Math.cos(a) * radius, Math.sin(a) * radius, 0);
+  panel.rotation.z = a + Math.PI / 2;
+  panel.userData = { origPos: panel.position.clone(), origRot: panel.rotation.clone(), vel: new THREE.Vector3() };
+  drumSpin.add(panel);
+  drumPanels.push(panel);
+}
+
+const faceBack = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 0.12, 8), ebonyMat);
+faceBack.rotation.x = Math.PI / 2; faceBack.position.z = -0.56;
+drumSpin.add(faceBack);
+
+const faceFront = new THREE.Mesh(new THREE.CylinderGeometry(1.52, 1.52, 0.12, 8), ebonyMat);
+faceFront.rotation.x = Math.PI / 2; faceFront.position.z = 0.56;
+drumSpin.add(faceFront);
+
+const outerGoldRing = new THREE.Mesh(new THREE.TorusGeometry(1.46, 0.055, 6, 8), goldMat);
+outerGoldRing.position.z = 0.64;
+drumSpin.add(outerGoldRing);
+
+const yunPlate = new THREE.Mesh(
+  new THREE.PlaneGeometry(2.02, 2.02),
+  new THREE.MeshBasicMaterial({ map: yunTexLive, transparent: true, alphaTest: 0.2 })
+);
+yunPlate.position.z = 0.68;
+drumSpin.add(yunPlate);
+
+const crank = new THREE.Group();
+crank.position.set(1.6, 0, 0);
+const rod = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.1, 0.1), goldMat);
+rod.position.x = 0.39;
+const knob = new THREE.Mesh(
+  new THREE.BoxGeometry(0.24, 0.24, 0.3),
+  new THREE.MeshStandardMaterial({ color: 0xc81d3d, emissive: 0x520919, roughness: 0.3 })
+);
+knob.position.set(0.82, 0, 0.1);
+crank.add(rod, knob);
+drumSpin.add(crank);
+
+// Delicate rising embers
+const emberCount = 26;
+const emberPos = new Float32Array(emberCount * 3);
+const emberCol = new Float32Array(emberCount * 3);
+const emberSp = [];
+for (let i = 0; i < emberCount; i++) {
+  const a = Math.random() * Math.PI * 2, r = 1.6 + Math.random() * 0.7;
+  emberPos[i * 3] = Math.cos(a) * r;
+  emberPos[i * 3 + 1] = Math.sin(a) * r;
+  emberPos[i * 3 + 2] = -0.3 + Math.random() * 0.4;
+  const isGold = i % 2 === 0;
+  emberCol[i * 3] = isGold ? 0.96 : 0.88;
+  emberCol[i * 3 + 1] = isGold ? 0.85 : 0.18;
+  emberCol[i * 3 + 2] = isGold ? 0.56 : 0.3;
+  emberSp.push(0.45 + Math.random() * 0.7);
+}
+const emberGeo = new THREE.BufferGeometry();
+emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPos, 3));
+emberGeo.setAttribute('color', new THREE.BufferAttribute(emberCol, 3));
+const embers = new THREE.Points(emberGeo, new THREE.PointsMaterial({
+  size: 0.13, vertexColors: true, transparent: true, opacity: 0.85, depthWrite: false
+}));
+drumAnchor.add(embers);
+
+// Bead Tray
+const trayGroup = new THREE.Group();
+trayGroup.position.set(0, -2.35, 0.6);
+scene.add(trayGroup);
+const trayBase = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.44, 1.15), ebonyMat);
+const trayVelvet = new THREE.Mesh(new THREE.BoxGeometry(3.26, 0.14, 0.94), new THREE.MeshStandardMaterial({ color: 0x2a1c4d, roughness: 0.9 }));
+trayVelvet.position.y = 0.22;
+const trayTrim = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.06, 1.22), goldMat);
+trayTrim.position.y = 0.24;
+const plusH = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.06, 0.05), new THREE.MeshBasicMaterial({ color: 0xe8cb84 }));
+plusH.position.set(0, 0, 0.59);
+const plusV = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.24, 0.05), new THREE.MeshBasicMaterial({ color: 0xe8cb84 }));
+plusV.position.set(0, 0, 0.59);
+trayGroup.add(trayBase, trayVelvet, trayTrim, plusH, plusV);
+
+// Sparks & Gold Star Ring
+const sparkMeshes = [];
+for (let i = 0; i < 52; i++) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.12), new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xf5dc93 : 0xc81d3d }));
+  m.visible = false; m.userData = { vel: new THREE.Vector3(), life: 0 };
+  scene.add(m); sparkMeshes.push(m);
+}
+const starRing = new THREE.Points(
+  (() => {
+    const g = new THREE.BufferGeometry();
+    const pos = new Float32Array(24 * 3);
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2;
+      pos[i * 3] = Math.cos(a) * 1.8; pos[i * 3 + 1] = Math.sin(a) * 1.8; pos[i * 3 + 2] = 0.8;
+    }
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    return g;
+  })(),
+  new THREE.PointsMaterial({ size: 0.5, map: goldStarTex, transparent: true, alphaTest: 0.2, depthWrite: false })
+);
+starRing.position.set(0, 0.15, 0); starRing.visible = false;
+scene.add(starRing);
+
+const BEAD_META = {
+  gold:   { name: '金珠・SSR', cls: 'bead-gold',   hex: 0xf5d77f, rank: 4, card: 'SSR 瘋火倫・紅蓮降臨' },
+  silver: { name: '銀珠・SR',  cls: 'bead-silver', hex: 0xc5d4ec, rank: 3, card: 'SR 熟倫生巧克力' },
+  red:    { name: '紅珠・R',   cls: 'bead-red',    hex: 0xc81d3d, rank: 2, card: 'R 光倫 1121' },
+  white:  { name: '白珠・N',   cls: 'bead-white',  hex: 0xf6f1e6, rank: 1, card: 'N 迷途星塵' }
+};
+const activeBeads = [];
+
+// States: 'idle' | 'charging' | 'autocharge' | 'spinning' | 'burst' | 'award'
+let mode = 1, wallet = 939, state = 'idle', charge = 0, spinVel = 0, spinTimer = 0, burstTimer = 0, shake = 0;
+let spinDir = 0; // +1 = CW, -1 = CCW, 0 = unlocked (set by first swirl direction)
+let forceGoldNext = false, currentResults = [], lastTickAngle = 0;
+
+const walletBox = document.getElementById('walletBox');
+const promptBox = document.getElementById('promptBox');
+const promptLabel = document.getElementById('promptLabel');
+const subHint = document.getElementById('subHint');
+const mSingle = document.getElementById('mSingle');
+const mFive = document.getElementById('mFive');
+const awardModal = document.getElementById('awardModal');
+const beadStage = document.getElementById('beadStage');
+const awardTitle = document.getElementById('awardTitle');
+const awardDesc = document.getElementById('awardDesc');
+
+function setPrompt(text, cls = '') {
+  promptLabel.textContent = text;
+  promptBox.className = 'promptbox' + (cls ? ' ' + cls : '');
+}
+
+function rollResults() {
+  const out = [];
+  for (let i = 0; i < mode; i++) {
+    const r = Math.random();
+    if (r < 0.14) out.push('gold');
+    else if (r < 0.42) out.push('silver');
+    else if (r < 0.78) out.push('red');
+    else out.push('white');
+  }
+  if (mode === 5 && !out.some(k => k === 'gold' || k === 'silver')) out[4] = 'silver';
+  if (forceGoldNext) { out[out.length - 1] = 'gold'; forceGoldNext = false; }
+  out.sort((a, b) => BEAD_META[a].rank - BEAD_META[b].rank);
+  return out;
+}
+
+function resetDrum() {
+  state = 'idle'; charge = 0; spinVel = 0; spinDir = 0;
+  starRing.visible = false;
+  awardModal.classList.remove('on');
+  faceBack.visible = faceFront.visible = outerGoldRing.visible = yunPlate.visible = crank.visible = true;
+  gaugePlane.visible = true;
+  drumAnchor.rotation.set(0, 0, 0);
+  for (const p of drumPanels) { p.position.copy(p.userData.origPos); p.rotation.copy(p.userData.origRot); }
+  for (const b of activeBeads) scene.remove(b.mesh);
+  activeBeads.length = 0;
+  setPrompt('在瘋火倫上畫圈');
+  updateBottomBar(0, false);
+  drawArcaneGauge(0, false, 0, 1);
+  subHint.textContent = '順時針或逆時針都可以，往回轉蓄力會倒扣喔！';
+}
+
+function startAutoCharge() {
+  if (state !== 'idle' && state !== 'charging') return;
+  ensureAudio();
+  state = 'autocharge';
+  setPrompt('蓄力旋轉中…… 0%', 'hot');
+}
+
+function triggerFastSpin() {
+  const job = H.prep(mode);
+  if (!job) { state = 'idle'; charge = 0; spinDir = 0; updateBottomBar(0, false); setPrompt('星塵不夠'); subHint.textContent = H.lackText(mode); return; }
+  curJob = job; currentResults = job.out.map(o => o.bead);
+  walletBox.textContent = H.walletText();
+  state = 'spinning'; spinTimer = 1.45; spinVel = 24;
+  setPrompt('極速狂轉中！！！', 'hot');
+  updateBottomBar(100, true);
+  subHint.textContent = '星陣滿載！準備爆出珠子……';
+}
+
+function triggerBurst() {
+  state = 'burst'; burstTimer = 1.55; shake = 0.6;
+  const hasGold = currentResults.includes('gold');
+  playBoom(hasGold);
+  faceBack.visible = faceFront.visible = outerGoldRing.visible = yunPlate.visible = crank.visible = gaugePlane.visible = false;
+  drumPanels.forEach((p, i) => {
+    const a = (i / 8) * Math.PI * 2;
+    p.userData.vel.set(Math.cos(a) * (4.5 + Math.random() * 2.2), Math.sin(a) * (4.5 + Math.random() * 2.2) + 1.5, (Math.random() - 0.5) * 4);
+  });
+  sparkMeshes.forEach((m) => {
+    m.visible = true; m.position.set(0, 0.15, 0.4);
+    const a = Math.random() * Math.PI * 2, sp = 2.8 + Math.random() * 6;
+    m.userData.vel.set(Math.cos(a) * sp, Math.sin(a) * sp + 2.0, (Math.random() - 0.5) * 4);
+    m.userData.life = 1.1;
+  });
+  if (hasGold) {
+    starRing.visible = true; starRing.scale.setScalar(0.3);
+    setPrompt('砰！！耀眼金光炸開了！', 'flash');
+  } else {
+    setPrompt('砰！珠子噴出來了！', 'hot');
+  }
+  subHint.textContent = '看看接珠盤裡滾出了什麼顏色……';
+
+  const n = currentResults.length;
+  currentResults.forEach((key, idx) => {
+    const meta = BEAD_META[key];
+    const mesh = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.27, 0),
+      new THREE.MeshStandardMaterial({
+        color: meta.hex,
+        emissive: key === 'gold' ? 0x8a6418 : 0x000000,
+        metalness: key === 'gold' || key === 'silver' ? 0.78 : 0.18,
+        roughness: 0.25, flatShading: true
+      })
+    );
+    const targetX = n === 1 ? 0 : (-1.12 + idx * 0.56);
+    mesh.position.set(targetX * 0.25, 0.4 + idx * 0.15, 0.65);
+    scene.add(mesh);
+    activeBeads.push({ mesh, key, targetX, vx: (targetX - mesh.position.x) * 2.4, vy: 2.8 + idx * 0.5, bounces: 0 });
+  });
+}
+
+function showAwardModal() {
+  state = 'award'; H.award(curJob); return;
+  state = 'award';
+  const best = currentResults[currentResults.length - 1];
+  const bestMeta = BEAD_META[best];
+  beadStage.innerHTML = '';
+  currentResults.forEach((k, i) => {
+    const m = BEAD_META[k];
+    const div = document.createElement('div');
+    div.className = `beadicon ${m.cls}` + (i === currentResults.length - 1 ? ' big' : '');
+    div.textContent = k === 'gold' ? 'SSR' : k === 'silver' ? 'SR' : k === 'red' ? 'R' : 'N';
+    beadStage.append(div);
+  });
+  awardTitle.textContent = bestMeta.name;
+  awardDesc.textContent = currentResults.length === 5
+    ? `五連抽最高大獎：${bestMeta.card}！`
+    : `獲得卡片：${bestMeta.card}！`;
+  awardModal.classList.add('on');
+}
+
+// Swirl detection (supports CW or CCW; reversing unwinds & drains progress!)
+let swDown = false, prevAngle = 0;
+function getAng(e) { const r = host.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height * 0.46, e.clientX - r.left - r.width * 0.5); }
+canvas.addEventListener('pointerdown', (e) => {
+  if (state !== 'idle' && state !== 'charging') return;
+  if (!H.canPay(mode)) { setPrompt('星塵不夠'); subHint.textContent = H.lackText(mode); return; }
+  ensureAudio(); swDown = true; prevAngle = getAng(e); state = 'charging';
+});
+window.addEventListener('pointermove', (e) => {
+  if (!RUN) return;
+  // Subtle eye tracking toward cursor/finger even before spinning!
+  face.targetLookX = Math.max(-1, Math.min(1, (e.clientX / HW()) * 2 - 1));
+  face.targetLookY = Math.max(-1, Math.min(1, (e.clientY / HH()) * 2 - 1));
+  if (!swDown || state !== 'charging') return;
+  const ang = getAng(e);
+  let delta = ang - prevAngle;
+  if (delta > Math.PI) delta -= Math.PI * 2;
+  if (delta < -Math.PI) delta += Math.PI * 2;
+  prevAngle = ang;
+
+  if (Math.abs(delta) < 0.004) return;
+  drumSpin.rotation.z -= delta;
+  spinVel = Math.max(-18, Math.min(18, -delta * 26));
+
+  // Lock onto the player's initial swirl direction (+1 CW or -1 CCW)
+  const moveDir = delta > 0 ? 1 : -1;
+  if (spinDir === 0 || charge <= 0.5) spinDir = moveDir;
+
+  const isForward = (moveDir === spinDir);
+  if (isForward) {
+    charge = Math.min(100, charge + Math.abs(delta) * 16);
+  } else {
+    // Reversing direction unwinds the spring and drains the progress bar!
+    charge = Math.max(0, charge - Math.abs(delta) * 19);
+    if (charge <= 0) spinDir = 0;
+  }
+
+  updateBottomBar(charge, false);
+  if (Math.abs(drumSpin.rotation.z - lastTickAngle) > 0.55) {
+    lastTickAngle = drumSpin.rotation.z;
+    if (isForward) playTone(230 + charge * 4, 0.035, 'square', 0.045);
+    else playTone(Math.max(120, 180 + charge * 1.8), 0.04, 'triangle', 0.04, 110);
+  }
+
+  if (charge >= 100) {
+    setYunExpr('squint');
+    setPrompt('100% 滿格！放開狂轉！ ', 'flash');
+    subHint.textContent = '放開手指，讓瘋火倫引爆！';
+  } else if (!isForward) {
+    setYunExpr('deadpan');
+    setPrompt(`往回轉了！蓄力倒退中 ${Math.floor(charge)}%`);
+    subHint.textContent = '保持原本方向繼續畫圈才會蓄力喔！';
+  } else {
+    face.targetSquint = 0.35 + (charge / 100) * 0.65;
+    face.targetShock = 0;
+    face.targetDeadpan = 0;
+    setPrompt(`繼續畫圈！蓄力 ${Math.floor(charge)}%`, 'hot');
+    subHint.textContent = spinDir > 0 ? '順時針蓄力中（往回轉會掉進度喔）' : '逆時針蓄力中（往回轉會掉進度喔）';
+  }
+});
+window.addEventListener('pointerup', () => {
+  if (!RUN) return;
+  if (!swDown) return;
+  swDown = false;
+  if (state === 'charging') {
+    if (charge >= 95) triggerFastSpin();
+    else { setPrompt(`蓄力 ${Math.floor(charge)}%・放開會慢慢洩氣！`); state = 'idle'; }
+  }
+});
+
+mSingle.onclick = () => { if (state !== 'idle' || charge > 0) return; mode = 1; mSingle.classList.add('on'); mFive.classList.remove('on'); };
+mFive.onclick = () => { if (state !== 'idle' || charge > 0) return; mode = 5; mFive.classList.add('on'); mSingle.classList.remove('on'); };
+document.getElementById('backBtn').onclick = () => { if (state === 'idle') H.back(); };
+
+function fit() {
+  camera.aspect = HW() / HH();
+  camera.updateProjectionMatrix();
+  renderer.setSize(HW(), HH());
+}
+window.addEventListener('resize', () => { if (RUN) fit(); });
+
+const clock = new THREE.Clock();
+function animate() {
+  if (!RUN) { RAF = 0; return; }
+  RAF = requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.elapsedTime;
+
+  const wheelSp = state === 'spinning' ? 14 : (state === 'charging' || state === 'autocharge' ? 7 : 1.6);
+  sideWheels[0].rotation.z += dt * wheelSp;
+  sideWheels[1].rotation.z -= dt * wheelSp;
+
+  // Animate Yun live smooth pixel face transitions + natural blink
+  updateYunExprAnim(dt, t);
+
+  // Update background pixel progress ring (fills CW or CCW matching player's spin direction!)
+  drawArcaneGauge(charge, state === 'spinning', t, spinDir || 1);
+  if (state === 'spinning') {
+    gaugePlane.scale.setScalar(1.06 + Math.sin(t * 20) * 0.025);
+  } else {
+    gaugePlane.scale.setScalar(1.0 + (charge / 100) * 0.05);
+  }
+
+  // Rising ember sparks
+  const ep = emberGeo.attributes.position.array;
+  for (let i = 0; i < emberCount; i++) {
+    ep[i * 3 + 1] += emberSp[i] * dt * (state === 'spinning' ? 2.8 : 1.0);
+    if (ep[i * 3 + 1] > 2.5) {
+      const a = Math.random() * Math.PI * 2, r = 1.5 + Math.random() * 0.6;
+      ep[i * 3] = Math.cos(a) * r;
+      ep[i * 3 + 1] = -1.6 + Math.random() * 1.2;
+    }
+  }
+  emberGeo.attributes.position.needsUpdate = true;
+
+  if (state === 'idle') {
+    // Gentle spring unwind if user released before 100%
+    if (charge > 0) {
+      setYunExpr('deadpan');
+      charge = Math.max(0, charge - dt * 14);
+      drumSpin.rotation.z += (spinDir || 1) * dt * 2.2;
+      updateBottomBar(charge, false);
+      if (charge <= 0) {
+        spinDir = 0;
+        setYunExpr('idle');
+        setPrompt('在瘋火倫上畫圈');
+        subHint.textContent = '順時針或逆時針都可以，往回轉蓄力會倒扣喔！';
+      } else {
+        setPrompt(`蓄力回退中 ${Math.floor(charge)}%・繼續畫圈！`);
+      }
+    } else {
+      setYunExpr('idle');
+      drumSpin.rotation.z += dt * 0.3;
+    }
+    drumAnchor.rotation.y = Math.sin(t * 1.3) * 0.16;
+    yunPlate.rotation.z = -drumSpin.rotation.z;
+  } else if (state === 'charging') {
+    drumAnchor.rotation.y = Math.sin(t * 4) * 0.2;
+    yunPlate.rotation.z = -drumSpin.rotation.z;
+  } else if (state === 'autocharge') {
+    // Smoothly fills the background progress ring 0 -> 100% over ~0.9s so user sees it build up!
+    setYunExpr('squint');
+    charge = Math.min(100, charge + dt * 115);
+    drumSpin.rotation.z += dt * (6 + charge * 0.14);
+    drumAnchor.rotation.y = Math.sin(t * 6) * 0.24;
+    yunPlate.rotation.z = -drumSpin.rotation.z;
+    updateBottomBar(charge, false);
+    setPrompt(`星陣蓄力中…… ${Math.floor(charge)}%`, 'hot');
+    if (Math.abs(drumSpin.rotation.z - lastTickAngle) > 0.6) {
+      lastTickAngle = drumSpin.rotation.z;
+      playTone(240 + charge * 4.5, 0.03, 'square', 0.04);
+    }
+    if (charge >= 100) triggerFastSpin();
+  } else if (state === 'spinning') {
+    // Stay tightly squeezed in cute >< while hyper-spinning!
+    setYunExpr('squint');
+    spinTimer -= dt;
+    drumSpin.rotation.z += spinVel * dt;
+    drumAnchor.rotation.y = Math.sin(t * 9) * 0.32;
+    yunPlate.rotation.z = -drumSpin.rotation.z;
+    if (Math.random() < 0.3) playTone(320 + Math.random() * 440, 0.03, 'square', 0.035);
+    if (spinTimer <= 0) triggerBurst();
+  } else if (state === 'burst') {
+    burstTimer -= dt;
+    for (const p of drumPanels) {
+      p.position.addScaledVector(p.userData.vel, dt);
+      p.userData.vel.y -= 10 * dt;
+      p.rotation.x += dt * 7; p.rotation.y += dt * 5;
+    }
+    if (starRing.visible) { starRing.scale.addScalar(dt * 1.8); starRing.rotation.z += dt * 2.5; }
+    const trayTopY = -1.86;
+    for (let i = 0; i < activeBeads.length; i++) {
+      const b = activeBeads[i];
+      b.vy -= 18 * dt;
+      b.mesh.position.x += b.vx * dt;
+      b.mesh.position.y += b.vy * dt;
+      b.mesh.rotation.x += dt * 6; b.mesh.rotation.z += dt * 4;
+      if (b.mesh.position.y <= trayTopY) {
+        b.mesh.position.y = trayTopY;
+        if (Math.abs(b.vy) > 1.2) {
+          b.vy = -b.vy * 0.48; b.vx *= 0.65; b.bounces++;
+          if (b.bounces <= 2) playBounce(i);
+        } else {
+          b.vy = 0; b.vx *= 0.8;
+          b.mesh.position.x += (b.targetX - b.mesh.position.x) * dt * 8;
+        }
+      }
+    }
+    if (burstTimer <= 0) showAwardModal();
+  }
+
+  for (const m of sparkMeshes) {
+    if (!m.visible) continue;
+    m.userData.life -= dt;
+    m.position.addScaledVector(m.userData.vel, dt);
+    m.userData.vel.y -= 11 * dt;
+    m.rotation.x += dt * 9;
+    m.scale.setScalar(Math.max(0.01, m.userData.life));
+    if (m.userData.life <= 0) m.visible = false;
+  }
+
+  if (shake > 0) {
+    shake = Math.max(0, shake - dt);
+    camera.position.set((Math.random() - 0.5) * shake * 0.5, 0.25 + (Math.random() - 0.5) * shake * 0.5, 9.6);
+  } else {
+    camera.position.set(0, 0.25, 9.6);
+  }
+  camera.lookAt(0, -0.35, 0);
+
+  renderer.render(scene, camera);
+}
+
+    return {start(){if(RUN)return;RUN=true;fit();walletBox.textContent=H.walletText();clock.getDelta();RAF=requestAnimationFrame(animate)},stop(){RUN=false;if(RAF)cancelAnimationFrame(RAF);RAF=0},reset(){resetDrum();walletBox.textContent=H.walletText()},wallet(){walletBox.textContent=H.walletText()},state:()=>state};
+  };
 
   let fh=null;
   const fhBuild=()=>{if(fh)return fh;const D=FHD();if(!D)return null;const PAL=D.palette;
@@ -12041,6 +13169,8 @@ body.thB #end25 small{color:#9e5c14}body.thB #end25 .gl{border-color:#8a5a2a;col
 #fh25 .fhps{font-size:3.2cqw;color:#ffdca0;text-shadow:.3cqw .3cqw 0 #2a1620;text-align:center;padding:0 4cqw;line-height:1.5}
 #fh25 .fhaw{position:absolute;inset:0;z-index:3;display:none;flex-direction:column;align-items:center;justify-content:center;gap:3.6cqw;background:#100612c7}
 #fh25 .fhaw.on{display:flex}
+#fh25 .fh3host{position:absolute;inset:0;z-index:2}
+#fh25.is3d canvas.fhst,#fh25.is3d .fhbk,#fh25.is3d .fhsd,#fh25.is3d .fhtt,#fh25.is3d .fhmd,#fh25.is3d .fhpw{display:none}
 #fh25 .fhph:has(.fhaw.on) .fhpw{visibility:hidden}
 #fh25 .fhac{position:relative;width:88cqw;flex-direction:column;gap:2.6cqw;padding:5cqw 4cqw 4.6cqw;background:radial-gradient(circle at 50% 38%,#34245e,#1c1438);white-space:normal}
 #fh25 .fhac canvas{width:44cqw;height:44cqw;image-rendering:pixelated}
@@ -12065,7 +13195,7 @@ body.thB #end25 small{color:#9e5c14}body.thB #end25 .gl{border-color:#8a5a2a;col
     document.body.appendChild(el);
     {const fit=()=>{const vv=window.visualViewport,H=Math.round(vv&&vv.height?vv.height:innerHeight);if(H>0)el.style.setProperty('--fhvh',H+'px');if(vv)el.style.top=Math.round(vv.offsetTop||0)+'px'};fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit)}el._fit=fit}
     const q=s=>el.querySelector(s),cv=q('canvas.fhst'),ctx=cv.getContext('2d'),aw=q('.fhaw'),acv=q('.fhac canvas'),actx=acv.getContext('2d');ctx.imageSmoothingEnabled=false;actx.imageSmoothingEnabled=false;
-    const S={st:'idle',mode:1,ang:0,vel:.7,dir:1,chg:0,tot:0,chimed:0,fastT:0,burstT:0,shake:0,rat:0,drag:0,lastA:0,trail:[],parts:[],beads:[],job:null,ri:0,raf:0,lastNow:0,waitTap:0};
+    let f3=null,f3on=false;const S={st:'idle',mode:1,ang:0,vel:.7,dir:1,chg:0,tot:0,chimed:0,fastT:0,burstT:0,shake:0,rat:0,drag:0,lastA:0,trail:[],parts:[],beads:[],job:null,ri:0,raf:0,lastNow:0,waitTap:0};
     const CX=195,CY=374,TR=172;
     const prompt=(t,s='',rd=false)=>{const pb=q('.fhpb');pb.textContent=t;pb.classList.toggle('fhrd',rd);q('.fhps').textContent=s};
     const cost=()=>S.mode===5?FH5:FH1;
@@ -12097,10 +13227,10 @@ body.thB #end25 small{color:#9e5c14}body.thB #end25 .gl{border-color:#8a5a2a;col
     const openAw=()=>{S.st='reveal';aw.classList.add('on');const fr=q('.fhfr'),out=S.job.out;fr.innerHTML='';
       if(out.length>1)out.forEach(o=>{const s=document.createElement('i'),c=document.createElement('canvas');c.width=c.height=12;s.appendChild(c);s.insertAdjacentHTML('beforeend','<span>?</span>');fr.appendChild(s)});showB(0)};
     aw.onclick=async()=>{if(S.st!=='reveal')return;const out=S.job.out;if(S.ri+1<out.length){showB(S.ri+1);return}
-      const J=S.job;S.st='cards';aw.classList.remove('on');try{A.S.tap()}catch(e){}try{await fhFin(J)}catch(e){console.error(e);try{kbusy=false;updCtl()}catch(x){}}reset();updSD()};
+      const J=S.job;S.st='cards';aw.classList.remove('on');try{A.S.tap()}catch(e){}if(f3)try{f3.stop()}catch(e){}try{await fhFin(J)}catch(e){console.error(e);try{kbusy=false;updCtl()}catch(x){}}reset();updSD();if(f3)try{f3.reset();if(el.classList.contains('on'))f3.start()}catch(e){}};
     q('.fhbk').onclick=()=>{if(S.st!=='idle'&&S.st!=='draw')return;S.drag=0;reset();fhClose()};
     q('.fhlk .fhbx').onclick=()=>fhClose();
-    const loop=now=>{S.raf=0;if(!el.classList.contains('on'))return;const dt=Math.min(.05,(now-(S.lastNow||now))/1000);S.lastNow=now;const t=now/1000;updSD();
+    const loop=now=>{S.raf=0;if(!el.classList.contains('on'))return;if(f3on&&S.st!=='reveal'){S.raf=requestAnimationFrame(loop);return}const dt=Math.min(.05,(now-(S.lastNow||now))/1000);S.lastNow=now;const t=now/1000;updSD();
       if(S.st==='idle'){S.vel+=(.75*S.dir-S.vel)*Math.min(1,dt*3);S.ang+=S.vel*dt}
       else if(S.st==='draw'){if(Math.abs(S.vel)>.6)S.chg+=dt;S.vel*=Math.pow(.25,dt);const pct=Math.min(1,Math.min(S.chg/1.15,S.tot/(Math.PI*1.9))),rd=S.chg>=1.15&&S.tot>=Math.PI*1.9;
         if(rd&&!S.chimed){S.chimed=1;SFX.ready();prompt('放開！','蓄力完成！放開手指讓瘋火倫暴走',true)}else if(!rd)prompt('繼續畫圈！火勢 '+Math.round(pct*100)+'%','外圈火焰燒滿一圈就能放開')}
@@ -12126,9 +13256,13 @@ body.thB #end25 small{color:#9e5c14}body.thB #end25 .gl{border-color:#8a5a2a;col
       if(S.st==='reveal'&&S.job){actx.clearRect(0,0,172,172);const k=S.job.out[S.ri].bead,col=LBL[k][1],pu=1+Math.sin(t*5)*.08;[76,56,40].forEach((r,i)=>{actx.fillStyle=col;actx.globalAlpha=[.14,.24,.34][i];actx.beginPath();actx.arc(86,86,r*pu,0,Math.PI*2);actx.fill()});actx.globalAlpha=1;
         const a=IMG.bead[k];actx.drawImage(a[Math.floor(t*7)%a.length],38,38,96,96);if(k==='gold'||k==='silver'){const n=k==='gold'?6:3;for(let i=0;i<n;i++){const an=t*1.6+i/n*Math.PI*2;actx.drawImage(IMG.star[(i+Math.floor(t*6))%2],Math.round(86+Math.cos(an)*64-12),Math.round(86+Math.sin(an)*64-12),24,24)}}}
       S.raf=requestAnimationFrame(loop)};
-    fh={el,S,start:()=>{if(!S.raf){S.lastNow=0;S.raf=requestAnimationFrame(loop)}},reset,idleP,updSD,lock:()=>q('.fhlk').classList.toggle('on',!fhOpen())};return fh};
-  const fhClose=()=>{if(!fh)return;fh.el.classList.remove('on');try{A.S.tap()}catch(e){}};
-  window.lunFhOpen25=()=>{let k=false;try{k=kbusy}catch(e){}if(k)return 'busy';const F=fhBuild();if(!F)return 'nodata';F.lock();F.reset();F.updSD();F.el.classList.add('on');try{F.el._fit()}catch(e){}F.start();try{A.init()}catch(e){}return 'ok'};
+    const try3d=()=>{if(f3)return;loadThree().then(T=>{if(f3)return;const host=document.createElement('div');host.className='fh3host';q('.fhph').insertBefore(host,aw);
+      f3=fh3dMake(T,host,{canPay:n=>wal()>=(n===5?FH5:FH1),lackText:n=>(n===5?'五連抽':'單抽')+'要 '+(n===5?FH5:FH1)+' 星塵，你現在只有 '+wal()+'。',walletText:()=>'還有 '+wal()+' 星塵',
+        prep:n=>{if(wal()<(n===5?FH5:FH1))return null;S.mode=n;return fhPrep(n)},award:job=>{S.job=job;openAw()},back:()=>fhClose()});
+      f3on=true;el.classList.add('is3d');if(el.classList.contains('on'))f3.start()}).catch(e=>{console.warn('fh3d',e)})};
+    fh={el,S,try3d,f3:()=>f3,start:()=>{if(!S.raf){S.lastNow=0;S.raf=requestAnimationFrame(loop)}},reset,idleP,updSD,lock:()=>q('.fhlk').classList.toggle('on',!fhOpen())};return fh};
+  const fhClose=()=>{if(!fh)return;fh.el.classList.remove('on');try{const g=fh.f3();g&&g.stop()}catch(e){}try{A.S.tap()}catch(e){}};
+  window.lunFhOpen25=()=>{let k=false;try{k=kbusy}catch(e){}if(k)return 'busy';const F=fhBuild();if(!F)return 'nodata';F.lock();F.reset();F.updSD();F.el.classList.add('on');try{F.try3d();const g=F.f3();if(g){g.reset();g.start()}}catch(e){}try{F.el._fit()}catch(e){}F.start();try{A.init()}catch(e){}return 'ok'};
   let fhIc=0;const fhIcon=()=>{if(fhIc)return;try{const rows=['...r....','...Fr...','..rFF...','..FfF.r.','.rFfFrF.','.FfyfFF.','rFfyyfFr','FfyYyfF.','FfyYYyfF','.FfyyfF.','..FFFF..'],P2={r:'#d6223c',F:'#ff6a28',f:'#ffa434',y:'#ffe66a',Y:'#fff6b8'},c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const x=c.getContext('2d');rows.forEach((r,y)=>{for(let i=0;i<r.length;i++){const ch=r[i];if(ch==='.'||!P2[ch])continue;x.fillStyle=P2[ch];x.fillRect(i,y,1,1)}});document.documentElement.style.setProperty('--fh25i','url('+c.toDataURL()+')');fhIc=1}catch(e){}};
   const fhBtn=()=>{const m=$('s-main');if(!m)return;let b=$('fh25go');if(!b){if(!FHD())return;m.insertAdjacentHTML('beforeend','<button type="button" id="fh25go"></button>');b=$('fh25go');b.onclick=e=>{e.stopPropagation();if(!fhOpen()){try{pop('<b>瘋火倫還沒開放</b>升到「共鳴巫師」就能抽。<small>進階卡池：單抽 '+FH1+'、五連抽 '+FH5+' 星塵，好卡比較多。</small>',b)}catch(x){}return}try{A.S.tap()}catch(x){}window.lunFhOpen25()}}
     fhIcon();const o=fhOpen(),h=o?'<i class="fh25i"></i>瘋火倫<small>進階抽卡</small>':'瘋火倫<small>共鳴巫師開放</small>';if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h;b.classList.toggle('lock',!o)}};
