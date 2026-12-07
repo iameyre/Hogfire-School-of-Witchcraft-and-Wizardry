@@ -10955,6 +10955,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
    抽卡頁左上角「‹ 回主畫面」：呼叫 rHome()。主畫面（#s-main.rh）時自動藏起來，抽卡中（kbusy）按了 rHome 自己會擋。
    注意：rpg34（劇情）沒有「打算離開主畫面」旗標時 450ms 後會自動 rHome()；劇情對話在 rpg34 提供 window.lunKeepAway，這裡開抽卡頁前會先呼叫。
+   1207e：雅雲 12/07「轉完掉珠子很卡、版面很奇怪」：珠子改成開機時先做好、shader 先暖好（爆開不再當場編譯）；爆開物理改固定小步長；鏡頭依螢幕寬度拉遠，轉鼓整台放得進手機；爆開時中柱一起藏起來，珠子落在接珠盤上；瘋火倫／3D 翻卡開著時，被蓋住的背景動畫（主畫面噴泉、寵物等）改成每 0.25 秒才動一次。
    1207b：雅雲 12/07：星願噴泉翻卡換成 Antigravity 的 3D 點陣抽卡（three-preview-1206b.html 第 1 分頁）：一張一張 3D 召喚、點一下才換下一張、可 360° 拖曳；多抽看完接原本「這次的 N 張」總覽。瘋火倫亮珠面板之後也走這個 3D 翻卡。Three.js 載不到就照舊 2D。
    1207a：雅雲 12/07：瘋火倫換成 Antigravity 的 3D 點陣搖獎機（three-fenghuolun-1206c.html，Three.js 0.160 從 CDN 載入；載不到就用原本 2D）。價格、機率、亮珠面板、翻卡照舊。
    1205c：雅雲 iPhone Safari：瘋火倫上方按鈕被切掉（100vh 比看得到的高）→ 舞台高度改用實際看得到的高度（visualViewport／innerHeight 寫進 --fhvh，後備 100dvh），扣掉上下安全區。
@@ -10985,6 +10986,12 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
    1128b：抽卡頁換成遊戲統一的像素風格（DotGothic16、方角、金框 #ffe9a8＋紅外框 #b3182f、深紫底、3px 黑硬陰影、大紅主按鈕），
           加像素噴泉動畫與「星願噴泉」標題牌；按鈕文字改成許願語境（名稱等雅雲定，改 WORDS 即可）。 */
 (()=>{
+if(!window.__RAF25){const R0=window.requestAnimationFrame.bind(window),C0=window.cancelAnimationFrame.bind(window),park=new Map();let pid=1e9,fl=0,last=0;
+ const heavy=()=>{const a=document.getElementById('fh25'),b=document.getElementById('g325');return !!((a&&a.classList.contains('on'))||(b&&b.classList.contains('on')))};
+ const flush=now=>{fl=0;if(!park.size)return;if(heavy()&&now-last<250){fl=R0(flush);return}last=now;const l=[...park.values()];park.clear();for(const f of l){try{f(now)}catch(e){console.error(e)}}};
+ window.requestAnimationFrame=cb=>{if(!heavy())return R0(cb);const id=++pid;park.set(id,cb);if(!fl)fl=R0(flush);return id};
+ window.cancelAnimationFrame=id=>{if(park.delete(id))return;C0(id)};window.__RAF25=R0}
+const RAF25=window.__RAF25;
   /* 1204a：SP 家人卡機率調低到 1.5%（多出來的給 R） */
   const SP25=.015;try{const fix=W=>{if(W&&W.SP>0){W.R+=W.SP-SP25;W.SP=SP25}};fix(LANDR.sky);for(const k in ZWO)fix(ZWO[k]);}catch(e){console.warn("SP25",e)}
   window.__sp25=(n=20000)=>{const c={};for(let i=0;i<n;i++){const r=roll("early");c[r]=(c[r]||0)+1}return {sky:LANDR.sky.SP,land:curLand,c}};
@@ -11693,7 +11700,7 @@ body.thB #gwDet{background:#1a100cf0}
   /* 1203i：逐幀翻面：角度和 sf（正反面可見）在同一幀更新，iOS 不會先閃空白或停一下 */
   const gwAnimFlip=(inn,a0,a1,D,done)=>{cancelAnimationFrame(inn._fr);clearTimeout(inn._sfT);inn.classList.remove('sum');inn.style.transition='none';const t0=performance.now();
     const st=now=>{const t=Math.min(1,((now||performance.now())-t0)/D),e=1-Math.pow(1-t,3),a=a0+(a1-a0)*e;inn.style.transform='rotateY('+a.toFixed(2)+'deg)';const fv=Math.abs(a)>90;if(inn.classList.contains('sf')!==fv)inn.classList.toggle('sf',fv);
-      if(t<1){inn._fr=requestAnimationFrame(st);return}const F=Math.abs(a1)>90;inn.classList.toggle('fl',F);inn.classList.toggle('sf',F);inn.style.transform='';requestAnimationFrame(()=>{inn.style.transition=''});done&&done()};st()};
+      if(t<1){inn._fr=RAF25(st);return}const F=Math.abs(a1)>90;inn.classList.toggle('fl',F);inn.classList.toggle('sf',F);inn.style.transform='';requestAnimationFrame(()=>{inn.style.transition=''});done&&done()};st()};
   const gwFlip=(inn,toF)=>gwAnimFlip(inn,toF?0:180,toF?180:0,760);
   const wrapFlow=(out,base)=>new Promise(done=>{const noEnv=!!window.__gwNoEnv25;window.__gwNoEnv25=0;const sumOnly=!!window.__gwSum25;window.__gwSum25=0;const G=GWD();const el=gwBuild();const th=gwTh();const key=document.body.classList.contains('thB')?'B':'A';if(key!==gwTheme){gwPart={};gwTheme=key}
     const $g=id=>document.getElementById(id);const app=$g('gwApp'),vfx=$g('gwVfx'),vg=vfx.getContext('2d');
@@ -11723,7 +11730,7 @@ body.thB #gwDet{background:#1a100cf0}
       vg.globalAlpha=1;
       if(tick%21===0&&!app.classList.contains('flp')){glT=(glT+1)%4;el.querySelectorAll(':is(#gwDeck,#gwDet) canvas.gl').forEach(cv=>{const k=cv.dataset.k;const fr=th.special_edge_glow[k];if(fr)gwRows(cv,fr[glT%fr.length],th.palette)});
         if(bth&&bth.anim)el.querySelectorAll('#gwDeck .gs[data-i="'+cur+'"] canvas.ba,#gwDet canvas.ba').forEach(cv=>{const b=cv.dataset.b,an=bth.anim[b];if(!an||!an.length)return;const seq=[bth.backs[b],an[0],bth.backs[b],an[1]||an[0]];gwRows(cv,seq[glT%4],bth.palette)})}
-      raf=requestAnimationFrame(loop)};
+      raf=RAF25(loop)};
     const hasSp=deck.some(d=>isSp(d.o));
     /* 版面歸零 */
     const env=$g('gwEnv'),dk=$g('gwDeck'),seal=$g('gwSeal'),beam=$g('gwBeam'),cw=$g('gwCw'),h1=$g('gwH1'),h2=$g('gwH2'),ft=$g('gwFt'),sm=$g('gwSumm');
@@ -11734,7 +11741,7 @@ body.thB #gwDet{background:#1a100cf0}
     h2.textContent=hasSp?'火漆微微發燙……信封裡藏著特殊魔力！':'劃過火漆印章解除封印，或點一下信封';
     ft.innerHTML='<div class="ht">劃過火漆印章（或點一下信封）喚醒魔法陣</div>';
     $g('gwSkip').style.visibility='visible';
-    el.classList.add('on');document.body.classList.add('gw25on');raf=requestAnimationFrame(loop);
+    el.classList.add('on');document.body.classList.add('gw25on');raf=RAF25(loop);
     /* 信封 */
     const unseal=()=>{if(phase!=='env')return;phase='opening';gwSnd('kUnveil');env.classList.add('opening');seal.classList.remove('pulse');cw.className='flare';
       gwRows(seal,th.wax_seal[1],th.palette);setTimeout(()=>gwRows(seal,th.wax_seal[2],th.palette),165);
@@ -11919,7 +11926,7 @@ body.thB #gwDet{background:#1a100cf0}
     addEventListener('pointermove',e=>{if(!run||!ptr.down)return;const dx=e.clientX-ptr.x,dy=e.clientY-ptr.y;ptr.x=e.clientX;ptr.y=e.clientY;if(st==='shown'||st==='wait'){tY+=dx*.012;tX=Math.max(-.7,Math.min(.7,tX+dy*.01))}});
     addEventListener('pointerup',e=>{if(!run||!ptr.down)return;ptr.down=false;if(Math.hypot(e.clientX-ptr.sx,e.clientY-ptr.sy)<14)tap()});
     sk.onclick=e=>{e.stopPropagation();try{gwSnd('tap')}catch(x){}finish('sum')};
-    const loop=now=>{if(!run){raf=0;return}cam.lookAt(0,.35,0);raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-(last||now))/1000);last=now;T+=dt;U.uTime.value=T;
+    const loop=now=>{if(!run){raf=0;return}cam.lookAt(0,.35,0);raf=RAF25(loop);const dt=Math.min(.05,(now-(last||now))/1000);last=now;T+=dt;U.uTime.value=T;
       floor.rotation.z+=dt*(st==='sum'?2.2:.2);torches.forEach((t,i)=>t.scale.setScalar(.85+Math.floor((Math.sin(T*14+i*3)+1)*2)*.1));
       if(st==='sum'){sumT+=dt;const p=Math.min(sumT/sumD,1),ea=1-Math.pow(1-p,3);beamM.opacity=Math.sin(p*Math.PI)*(big?.42:.28);beam.rotation.y+=dt*4;
         card.position.y=-2.6+ea*3.15;card.scale.setScalar(.35+ea*.65);card.rotation.y=Math.PI*(big?6:4)*(1-ea);card.rotation.x=(1-ea)*.5;if(p>=1)shown()}
@@ -11933,7 +11940,7 @@ body.thB #gwDet{background:#1a100cf0}
     const play=(out,base,fh)=>new Promise(res=>{done=res;base0=base||0;list=out.map((o,i)=>({o,i})).sort((a,b)=>(isSp(a.o)?1:0)-(isSp(b.o)?1:0)||a.i-b.i);N=list.length;idx=0;
       if(!backTex){backTex=pixT(back);backM.map=backTex;backM.needsUpdate=true}
       const k=fh?'fh':'sky';scene.background.setHex(BG[k]);scene.fog.color.setHex(BG[k]);floorM.map=FT[k];floorM.needsUpdate=true;el.classList.toggle('fh',!!fh);tt.textContent=fh?'瘋火共鳴':'星願召喚';
-      el.classList.add('on');fit();resize();setCard();run=true;last=0;raf=requestAnimationFrame(loop)});
+      el.classList.add('on');fit();resize();setCard();run=true;last=0;raf=RAF25(loop)});
     return {play,el};
   };
   /* 回傳 'done'（單抽看完）／'sum'（多抽→接總覽）／null（3D 不能用→走原本 2D） */
@@ -12083,7 +12090,7 @@ body.thB #end25 small{color:#9e5c14}body.thB #end25 .gl{border-color:#8a5a2a;col
       o.querySelector('.cbx').onclick=()=>{o.classList.remove('on');try{A.S.tap&&A.S.tap()}catch(x){}};
       $('cb25s').onclick=e=>{const m=e.target.closest('.kmini');if(!m)return;if(m.classList.contains('lock')){try{rToast('還沒抽到這張，去星願噴泉試試手氣')}catch(x){}return}
         const [r,i]=m.dataset.k.split('|'),c=pool[r][+i],d=$('cb25d');d.innerHTML=cardHTML(r,c,String(+i+1).padStart(2,'0'),false)+'<p>'+(c.fest25?'星願噴泉、瘋火倫都抽得到':c.l==='fh'?'<i class="fh25i"></i>只有「瘋火倫」抽得到':'在「星願噴泉」抽得到')+'</p><p>點旁邊關閉</p>';d.classList.add('on');
-        const cd=d.querySelector('.kcard');requestAnimationFrame(()=>requestAnimationFrame(()=>cd.classList.add('in')));try{A.S.kUnveil()}catch(x){}};
+        const cd=d.querySelector('.kcard');RAF25(()=>RAF25(()=>cd.classList.add('in')));try{A.S.kUnveil()}catch(x){}};
       $('cb25d').onclick=e=>{if(e.target.closest('.kcard'))return;$('cb25d').classList.remove('on')}}
     bookRender();o.classList.add('on');return 'ok'};
   window.lunCardBookOpen=bookOpen;
@@ -12198,7 +12205,8 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c071a);
 
 const camera = new THREE.PerspectiveCamera(44, HW() / HH(), 0.1, 80);
-camera.position.set(0, 0.25, 9.6);
+let camZ = 9.6;
+camera.position.set(0, 0.25, camZ);
 camera.lookAt(0, -0.35, 0);
 
 scene.add(new THREE.AmbientLight(0xd9ccf2, 1.0));
@@ -12792,6 +12800,19 @@ const BEAD_META = {
   white:  { name: '白珠・N',   cls: 'bead-white',  hex: 0xf6f1e6, rank: 1, card: 'N 迷途星塵' }
 };
 const activeBeads = [];
+const beadGeo = new THREE.IcosahedronGeometry(0.27, 0);
+const beadMats = {};
+for (const k in BEAD_META) beadMats[k] = new THREE.MeshStandardMaterial({ color: BEAD_META[k].hex, emissive: k === 'gold' ? 0x8a6418 : k === 'silver' ? 0x3a4458 : 0x000000, metalness: k === 'gold' ? 0.78 : k === 'silver' ? 0.4 : 0.18, roughness: 0.25, flatShading: true });
+const beadPool = [];
+for (let i = 0; i < 5; i++) { const m = new THREE.Mesh(beadGeo, beadMats.white); m.visible = false; scene.add(m); beadPool.push(m); }
+let warmed = false;
+function warmShaders() {
+  if (warmed) return; warmed = true;
+  const vis = [starRing.visible, ...beadPool.map(m => m.visible), ...sparkMeshes.map(m => m.visible)];
+  starRing.visible = true; beadPool.forEach((m, i) => { m.visible = true; m.material = beadMats[Object.keys(beadMats)[i % 4]]; }); sparkMeshes.forEach(m => m.visible = true);
+  try { renderer.compile(scene, camera); renderer.render(scene, camera); } catch (e) {}
+  starRing.visible = vis[0]; beadPool.forEach((m, i) => m.visible = vis[1 + i]); sparkMeshes.forEach((m, i) => m.visible = vis[6 + i]);
+}
 
 // States: 'idle' | 'charging' | 'autocharge' | 'spinning' | 'burst' | 'award'
 let mode = 1, wallet = 939, state = 'idle', charge = 0, spinVel = 0, spinTimer = 0, burstTimer = 0, shake = 0;
@@ -12837,8 +12858,9 @@ function resetDrum() {
   gaugePlane.visible = true;
   drumAnchor.rotation.set(0, 0, 0);
   for (const p of drumPanels) { p.position.copy(p.userData.origPos); p.rotation.copy(p.userData.origRot); }
-  for (const b of activeBeads) scene.remove(b.mesh);
+  for (const b of activeBeads) b.mesh.visible = false;
   activeBeads.length = 0;
+  standPost.visible = true; sideWheels.forEach(w => w.visible = true);
   setPrompt('在瘋火倫上畫圈');
   updateBottomBar(0, false);
   drawArcaneGauge(0, false, 0, 1);
@@ -12867,7 +12889,8 @@ function triggerBurst() {
   state = 'burst'; burstTimer = 1.55; shake = 0.6;
   const hasGold = currentResults.includes('gold');
   playBoom(hasGold);
-  faceBack.visible = faceFront.visible = outerGoldRing.visible = yunPlate.visible = crank.visible = gaugePlane.visible = false;
+  faceBack.visible = faceFront.visible = outerGoldRing.visible = yunPlate.visible = crank.visible = gaugePlane.visible = standPost.visible = false;
+  sideWheels.forEach(w => w.visible = false);
   drumPanels.forEach((p, i) => {
     const a = (i / 8) * Math.PI * 2;
     p.userData.vel.set(Math.cos(a) * (4.5 + Math.random() * 2.2), Math.sin(a) * (4.5 + Math.random() * 2.2) + 1.5, (Math.random() - 0.5) * 4);
@@ -12889,19 +12912,12 @@ function triggerBurst() {
   const n = currentResults.length;
   currentResults.forEach((key, idx) => {
     const meta = BEAD_META[key];
-    const mesh = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.27, 0),
-      new THREE.MeshStandardMaterial({
-        color: meta.hex,
-        emissive: key === 'gold' ? 0x8a6418 : 0x000000,
-        metalness: key === 'gold' || key === 'silver' ? 0.78 : 0.18,
-        roughness: 0.25, flatShading: true
-      })
-    );
+    const mesh = beadPool[idx]; mesh.material = beadMats[key] || beadMats.white; mesh.visible = true; mesh.rotation.set(0, 0, 0);
     const targetX = n === 1 ? 0 : (-1.12 + idx * 0.56);
     mesh.position.set(targetX * 0.25, 0.4 + idx * 0.15, 0.65);
-    scene.add(mesh);
-    activeBeads.push({ mesh, key, targetX, vx: (targetX - mesh.position.x) * 2.4, vy: 2.8 + idx * 0.5, bounces: 0 });
+    const vy0 = 2.8 + idx * 0.5, y0 = mesh.position.y, yL = -1.86;
+    const tL = (vy0 + Math.sqrt(vy0 * vy0 + 36 * (y0 - yL))) / 18;
+    activeBeads.push({ mesh, key, targetX, vx: (targetX - mesh.position.x) / tL, vy: vy0, bounces: 0 });
   });
 }
 
@@ -13001,6 +13017,7 @@ document.getElementById('backBtn').onclick = () => { if (state === 'idle') H.bac
 
 function fit() {
   camera.aspect = HW() / HH();
+  camZ = Math.max(9.6, 2.35 / (Math.tan(22 * Math.PI / 180) * camera.aspect));
   camera.updateProjectionMatrix();
   renderer.setSize(HW(), HH());
 }
@@ -13009,8 +13026,9 @@ window.addEventListener('resize', () => { if (RUN) fit(); });
 const clock = new THREE.Clock();
 function animate() {
   if (!RUN) { RAF = 0; return; }
-  RAF = requestAnimationFrame(animate);
-  const dt = Math.min(clock.getDelta(), 0.05);
+  RAF = RAF25(animate);
+  const dt = Math.min(clock.getDelta(), 0.1);
+  const nSub = Math.max(1, Math.ceil(dt / 0.0167)), sdt = dt / nSub;
   const t = clock.elapsedTime;
 
   const wheelSp = state === 'spinning' ? 14 : (state === 'charging' || state === 'autocharge' ? 7 : 1.6);
@@ -13089,15 +13107,15 @@ function animate() {
     if (spinTimer <= 0) triggerBurst();
   } else if (state === 'burst') {
     burstTimer -= dt;
-    for (const p of drumPanels) {
-      p.position.addScaledVector(p.userData.vel, dt);
-      p.userData.vel.y -= 10 * dt;
-      p.rotation.x += dt * 7; p.rotation.y += dt * 5;
+    for (let k = 0; k < nSub; k++) for (const p of drumPanels) {
+      p.position.addScaledVector(p.userData.vel, sdt);
+      p.userData.vel.y -= 10 * sdt;
+      p.rotation.x += sdt * 7; p.rotation.y += sdt * 5;
     }
     if (starRing.visible) { starRing.scale.addScalar(dt * 1.8); starRing.rotation.z += dt * 2.5; }
     const trayTopY = -1.86;
-    for (let i = 0; i < activeBeads.length; i++) {
-      const b = activeBeads[i];
+    for (let k = 0; k < nSub; k++) for (let i = 0; i < activeBeads.length; i++) {
+      const b = activeBeads[i]; const dt = sdt;
       b.vy -= 18 * dt;
       b.mesh.position.x += b.vx * dt;
       b.mesh.position.y += b.vy * dt;
@@ -13105,7 +13123,7 @@ function animate() {
       if (b.mesh.position.y <= trayTopY) {
         b.mesh.position.y = trayTopY;
         if (Math.abs(b.vy) > 1.2) {
-          b.vy = -b.vy * 0.48; b.vx *= 0.65; b.bounces++;
+          b.vy = -b.vy * 0.48; b.vx = 0; b.mesh.position.x = b.targetX; b.bounces++;
           if (b.bounces <= 2) playBounce(i);
         } else {
           b.vy = 0; b.vx *= 0.8;
@@ -13119,8 +13137,7 @@ function animate() {
   for (const m of sparkMeshes) {
     if (!m.visible) continue;
     m.userData.life -= dt;
-    m.position.addScaledVector(m.userData.vel, dt);
-    m.userData.vel.y -= 11 * dt;
+    for (let k = 0; k < nSub; k++) { m.position.addScaledVector(m.userData.vel, sdt); m.userData.vel.y -= 11 * sdt; }
     m.rotation.x += dt * 9;
     m.scale.setScalar(Math.max(0.01, m.userData.life));
     if (m.userData.life <= 0) m.visible = false;
@@ -13128,16 +13145,16 @@ function animate() {
 
   if (shake > 0) {
     shake = Math.max(0, shake - dt);
-    camera.position.set((Math.random() - 0.5) * shake * 0.5, 0.25 + (Math.random() - 0.5) * shake * 0.5, 9.6);
+    camera.position.set((Math.random() - 0.5) * shake * 0.5, 0.25 + (Math.random() - 0.5) * shake * 0.5, camZ);
   } else {
-    camera.position.set(0, 0.25, 9.6);
+    camera.position.set(0, 0.25, camZ);
   }
   camera.lookAt(0, -0.35, 0);
 
   renderer.render(scene, camera);
 }
 
-    return {start(){if(RUN)return;RUN=true;fit();walletBox.textContent=H.walletText();clock.getDelta();RAF=requestAnimationFrame(animate)},stop(){RUN=false;if(RAF)cancelAnimationFrame(RAF);RAF=0},reset(){resetDrum();walletBox.textContent=H.walletText()},wallet(){walletBox.textContent=H.walletText()},state:()=>state};
+    return {start(){if(RUN)return;RUN=true;fit();warmShaders();walletBox.textContent=H.walletText();clock.getDelta();RAF=RAF25(animate)},stop(){RUN=false;if(RAF)cancelAnimationFrame(RAF);RAF=0},reset(){resetDrum();walletBox.textContent=H.walletText()},wallet(){walletBox.textContent=H.walletText()},state:()=>state};
   };
 
   let fh=null;
@@ -13230,7 +13247,7 @@ function animate() {
       const J=S.job;S.st='cards';aw.classList.remove('on');try{A.S.tap()}catch(e){}if(f3)try{f3.stop()}catch(e){}try{await fhFin(J)}catch(e){console.error(e);try{kbusy=false;updCtl()}catch(x){}}reset();updSD();if(f3)try{f3.reset();if(el.classList.contains('on'))f3.start()}catch(e){}};
     q('.fhbk').onclick=()=>{if(S.st!=='idle'&&S.st!=='draw')return;S.drag=0;reset();fhClose()};
     q('.fhlk .fhbx').onclick=()=>fhClose();
-    const loop=now=>{S.raf=0;if(!el.classList.contains('on'))return;if(f3on&&S.st!=='reveal'){S.raf=requestAnimationFrame(loop);return}const dt=Math.min(.05,(now-(S.lastNow||now))/1000);S.lastNow=now;const t=now/1000;updSD();
+    const loop=now=>{S.raf=0;if(!el.classList.contains('on'))return;if(f3on&&S.st!=='reveal'){S.raf=RAF25(loop);return}const dt=Math.min(.05,(now-(S.lastNow||now))/1000);S.lastNow=now;const t=now/1000;updSD();
       if(S.st==='idle'){S.vel+=(.75*S.dir-S.vel)*Math.min(1,dt*3);S.ang+=S.vel*dt}
       else if(S.st==='draw'){if(Math.abs(S.vel)>.6)S.chg+=dt;S.vel*=Math.pow(.25,dt);const pct=Math.min(1,Math.min(S.chg/1.15,S.tot/(Math.PI*1.9))),rd=S.chg>=1.15&&S.tot>=Math.PI*1.9;
         if(rd&&!S.chimed){S.chimed=1;SFX.ready();prompt('放開！','蓄力完成！放開手指讓瘋火倫暴走',true)}else if(!rd)prompt('繼續畫圈！火勢 '+Math.round(pct*100)+'%','外圈火焰燒滿一圈就能放開')}
@@ -13255,12 +13272,12 @@ function animate() {
       S.beads.forEach(b=>{const a=IMG.bead[b.k];ctx.drawImage(a[Math.floor(t*8)%a.length],Math.round(b.x-18),Math.round(b.y-18),36,36)});
       if(S.st==='reveal'&&S.job){actx.clearRect(0,0,172,172);const k=S.job.out[S.ri].bead,col=LBL[k][1],pu=1+Math.sin(t*5)*.08;[76,56,40].forEach((r,i)=>{actx.fillStyle=col;actx.globalAlpha=[.14,.24,.34][i];actx.beginPath();actx.arc(86,86,r*pu,0,Math.PI*2);actx.fill()});actx.globalAlpha=1;
         const a=IMG.bead[k];actx.drawImage(a[Math.floor(t*7)%a.length],38,38,96,96);if(k==='gold'||k==='silver'){const n=k==='gold'?6:3;for(let i=0;i<n;i++){const an=t*1.6+i/n*Math.PI*2;actx.drawImage(IMG.star[(i+Math.floor(t*6))%2],Math.round(86+Math.cos(an)*64-12),Math.round(86+Math.sin(an)*64-12),24,24)}}}
-      S.raf=requestAnimationFrame(loop)};
+      S.raf=RAF25(loop)};
     const try3d=()=>{if(f3)return;loadThree().then(T=>{if(f3)return;const host=document.createElement('div');host.className='fh3host';q('.fhph').insertBefore(host,aw);
       f3=fh3dMake(T,host,{canPay:n=>wal()>=(n===5?FH5:FH1),lackText:n=>(n===5?'五連抽':'單抽')+'要 '+(n===5?FH5:FH1)+' 星塵，你現在只有 '+wal()+'。',walletText:()=>'還有 '+wal()+' 星塵',
         prep:n=>{if(wal()<(n===5?FH5:FH1))return null;S.mode=n;return fhPrep(n)},award:job=>{S.job=job;openAw()},back:()=>fhClose()});
       f3on=true;el.classList.add('is3d');if(el.classList.contains('on'))f3.start()}).catch(e=>{console.warn('fh3d',e)})};
-    fh={el,S,try3d,f3:()=>f3,start:()=>{if(!S.raf){S.lastNow=0;S.raf=requestAnimationFrame(loop)}},reset,idleP,updSD,lock:()=>q('.fhlk').classList.toggle('on',!fhOpen())};return fh};
+    fh={el,S,try3d,f3:()=>f3,start:()=>{if(!S.raf){S.lastNow=0;S.raf=RAF25(loop)}},reset,idleP,updSD,lock:()=>q('.fhlk').classList.toggle('on',!fhOpen())};return fh};
   const fhClose=()=>{if(!fh)return;fh.el.classList.remove('on');try{const g=fh.f3();g&&g.stop()}catch(e){}try{A.S.tap()}catch(e){}};
   window.lunFhOpen25=()=>{let k=false;try{k=kbusy}catch(e){}if(k)return 'busy';const F=fhBuild();if(!F)return 'nodata';F.lock();F.reset();F.updSD();F.el.classList.add('on');try{F.try3d();const g=F.f3();if(g){g.reset();g.start()}}catch(e){}try{F.el._fit()}catch(e){}F.start();try{A.init()}catch(e){}return 'ok'};
   let fhIc=0;const fhIcon=()=>{if(fhIc)return;try{const rows=['...r....','...Fr...','..rFF...','..FfF.r.','.rFfFrF.','.FfyfFF.','rFfyyfFr','FfyYyfF.','FfyYYyfF','.FfyyfF.','..FFFF..'],P2={r:'#d6223c',F:'#ff6a28',f:'#ffa434',y:'#ffe66a',Y:'#fff6b8'},c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const x=c.getContext('2d');rows.forEach((r,y)=>{for(let i=0;i<r.length;i++){const ch=r[i];if(ch==='.'||!P2[ch])continue;x.fillStyle=P2[ch];x.fillRect(i,y,1,1)}});document.documentElement.style.setProperty('--fh25i','url('+c.toDataURL()+')');fhIc=1}catch(e){}};
