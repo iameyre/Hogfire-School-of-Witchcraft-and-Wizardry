@@ -11923,7 +11923,7 @@ body.thB #gwDet{background:#1a100cf0}
     const next=()=>{try{gwSnd('tap')}catch(e){}if(idx<N-1){idx++;setCard()}else finish(N>1?'sum':'done')};
     const tap=()=>{if(st==='wait')summon();else if(st==='shown')next()};
     cv.addEventListener('pointerdown',e=>{if(!run)return;ptr.down=true;ptr.x=ptr.sx=e.clientX;ptr.y=ptr.sy=e.clientY});
-    addEventListener('pointermove',e=>{if(!run||!ptr.down)return;const dx=e.clientX-ptr.x,dy=e.clientY-ptr.y;ptr.x=e.clientX;ptr.y=e.clientY;if(st==='shown'||st==='wait'){tY+=dx*.012;tX=Math.max(-.7,Math.min(.7,tX+dy*.01))}});
+    addEventListener('pointermove',e=>{if(!run||!ptr.down)return;const dx=e.clientX-ptr.x,dy=e.clientY-ptr.y;ptr.x=e.clientX;ptr.y=e.clientY;if(st==='shown'){tY+=dx*.012;tX=Math.max(-.7,Math.min(.7,tX+dy*.01))}});
     addEventListener('pointerup',e=>{if(!run||!ptr.down)return;ptr.down=false;if(Math.hypot(e.clientX-ptr.sx,e.clientY-ptr.sy)<14)tap()});
     sk.onclick=e=>{e.stopPropagation();try{gwSnd('tap')}catch(x){}finish('sum')};
     const loop=now=>{if(!run){raf=0;return}cam.lookAt(0,.35,0);raf=RAF25(loop);const dt=Math.min(.05,(now-(last||now))/1000);last=now;T+=dt;U.uTime.value=T;
