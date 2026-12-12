@@ -3127,12 +3127,14 @@ const rmShow=h=>{$('rmBody').innerHTML=h;rOpen('rmisc')};
 
 /* ---------- 存檔代碼 ---------- */
 const rcShow=first=>{const c=typeof sbCode!=='undefined'?sbCode:'';
-  rmShow(c?`<h3>存檔代碼</h3><div class="rcv" id="rcV">${c}</div><button class="rcbtn" id="rcCopy">複製代碼</button>${first?'<p>這是你專屬的存檔代碼，請現在就抄下來或截圖。</p>':''}<p>換手機、換瀏覽器、清除瀏覽器資料之後，在封面按「用存檔代碼找回存檔」，輸入這組代碼就能接著玩。</p><p>代碼等於你的存檔，請記好，不要給別人。之後也能在「更多 → 存檔代碼」再看一次。</p>`
+  rmShow(c?`<h3>存檔代碼</h3><div class="rcv" id="rcV">${c}</div><button class="rcbtn" id="rcCopy">複製代碼</button>${first?'<p>這是你專屬的存檔代碼，請現在就抄下來或截圖。</p>':''}<p>換手機、換瀏覽器、清除瀏覽器資料之後，在封面按「用存檔代碼找回存檔」，輸入這組代碼就能接著玩。</p><p>代碼等於你的存檔，請記好，不要給別人。之後也能在「更多 → 存檔代碼」再看一次。</p>${first?'':'<button class="rcbtn" id="rcGo2">用別的代碼找回存檔</button>'}`
    :`<h3>存檔代碼</h3><p>目前沒有連上雲端，所以還沒有代碼。請連上網路，重新打開遊戲再試。</p>`)};
-const rcEnter=()=>{rmShow(`<h3>找回存檔</h3><p>輸入你的 12 碼存檔代碼（有沒有橫線都可以）。</p><input id="rcIn" maxlength="14" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX"><button class="rcbtn" id="rcOk">找回</button><p id="rcMsg" class="gls"></p>`)};
+/* 雅雲 12/12：老玩家 6 小時內重開會自動跳過封面（rpg9 tryResume），按不到封面的「用存檔代碼找回存檔」→ 遊戲裡「更多 → 存檔代碼」也能找回 */
+const rcEnter=inGame=>{rmShow(`<h3>找回存檔</h3><p>輸入你的 12 碼存檔代碼（有沒有橫線都可以）。</p>${inGame?'<p>找回之後，這支手機會換成那組代碼的存檔。</p>':''}<input id="rcIn" maxlength="14" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX"><button class="rcbtn" id="rcOk">找回</button><p id="rcMsg" class="gls"></p>`)};
 window.lunCodeOpen=()=>rcShow(false);
 document.addEventListener('click',async e=>{
   if(e.target.closest('#cvCode')){A.init();rcEnter();return}
+  if(e.target.closest('#rcGo2')){rcEnter(true);return}
   if(e.target.closest('#rcCopy')){const c=sbCode;let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(x){}if(!ok){try{const r=document.createRange();r.selectNodeContents($('rcV'));const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}catch(x){}}
     $('rcCopy').textContent=ok?'已複製':'請長按上面的代碼複製';return}
   if(e.target.closest('#rcOk')){const raw=($('rcIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,''),m=$('rcMsg');if(raw.length!==12){m.textContent='代碼要 12 碼。';return}
