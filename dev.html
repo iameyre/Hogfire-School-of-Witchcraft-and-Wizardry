@@ -9009,6 +9009,8 @@ document.head.insertAdjacentHTML('beforeend',`<style id="go66v2">
 @keyframes en66{0%{transform:translateX(96px);opacity:0}100%{transform:none;opacity:1}}
 @keyframes eng66{0%{transform:translateX(96px);opacity:0}30%{opacity:var(--a,.4)}100%{transform:none;opacity:0}}
 body:has(#go66) #dvb60{z-index:2147483001}
+/* 雅雲 12/12：iPhone Safari 開場（點一下畫面繼續）時，底下的「倫生」封面頁會閃出來 → 開場還在就把封面整個藏起來、動畫先暫停；按啟程、開場拿掉後才出現 */
+body:has(#go66) #cover,body:has(#go66) #cover *{visibility:hidden!important;animation-play-state:paused!important}
 #go66 .pg2{display:none}
 #go66 .pg2.on{display:flex}
 #go66 .pg2 h1{animation:l66 1.4s ease .3s forwards}
