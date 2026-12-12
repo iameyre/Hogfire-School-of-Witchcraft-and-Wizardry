@@ -3106,6 +3106,8 @@ window.LUN_BADGES={"palette":{"O":"#2a1620","W":"#ffffff","B":"#b46a3e","b":"#e0
    大目標：依「玩了幾天」（p.gd，不重複日期）決定目前第幾個，不依日曆；落後（日曆天數 > 玩的天數）時獎勵加倍。
    生日：12/20 當天一定跳祝福；7 個大目標全部領完跳破關祝福。 */
 document.head.insertAdjacentHTML('beforeend',`<style>
+/* 雅雲 12/13：封面（z 50）比這個視窗（rpop z 40）高，封面上按「用存檔代碼找回存檔」「不是我」跳出來的視窗會被封面蓋住 → 封面還在時拉到封面上面 */
+body:has(#cover) #rmisc{z-index:61!important}
 #rmisc .rcb{position:relative;width:min(94vw,380px);max-height:92vh;max-height:96dvh;overflow-y:auto;padding:16px 14px 14px;text-align:center;border:1px solid rgba(255,213,106,.4);border-radius:10px;background:linear-gradient(180deg,#1a1020,#0c0810)}
 #rmisc h3{margin:0 0 6px;font:400 17px var(--A);letter-spacing:.4em;color:#fff;text-indent:.4em}
 #rmisc p{margin:6px 4px;font-size:13px;line-height:1.7;color:#cfd2d8;text-align:start}
@@ -3129,19 +3131,35 @@ const rcShow=first=>{const c=typeof sbCode!=='undefined'?sbCode:'';
   rmShow(c?`<h3>存檔代碼</h3><div class="rcv" id="rcV">${c}</div><button class="rcbtn" id="rcCopy">複製代碼</button>${first?'<p>這是你專屬的存檔代碼，請現在就抄下來或截圖。</p>':''}<p>換手機、換瀏覽器、清除瀏覽器資料之後，在封面按「用存檔代碼找回存檔」，輸入這組代碼就能接著玩。</p><p>代碼等於你的存檔，請記好，不要給別人。之後也能在「更多 → 存檔代碼」再看一次。</p>${first?'':'<button class="rcbtn" id="rcGo2">用別的代碼找回存檔</button>'}`
    :`<h3>存檔代碼</h3><p>目前沒有連上雲端，所以還沒有代碼。請連上網路，重新打開遊戲再試。</p>`)};
 /* 雅雲 12/12：老玩家 6 小時內重開會自動跳過封面（rpg9 tryResume），按不到封面的「用存檔代碼找回存檔」→ 遊戲裡「更多 → 存檔代碼」也能找回 */
-const rcEnter=inGame=>{rmShow(`<h3>找回存檔</h3><p>輸入你的 12 碼存檔代碼（有沒有橫線都可以）。</p>${inGame?'<p>找回之後，這支手機會換成那組代碼的存檔。</p>':''}<input id="rcIn" maxlength="14" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX"><button class="rcbtn" id="rcOk">找回</button><p id="rcMsg" class="gls"></p>`)};
+const rcEnter=inGame=>{const cc=(typeof sbCode!=='undefined'&&sbCode)||'';rmShow(`<h3>找回存檔</h3><p>輸入你的 12 碼存檔代碼（有沒有橫線都可以）。</p>${inGame?'<p>找回之後，這支手機會換成那組代碼的存檔。'+(cc?'現在這份存檔會留在目前的代碼（'+cc+'）裡，之後也能找回來。':'')+'</p>':''}<input id="rcIn" maxlength="14" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX"><button class="rcbtn" id="rcOk">找回</button><p id="rcMsg" class="gls"></p>`)};
 window.lunCodeOpen=()=>rcShow(false);
+/* ===== 雅雲 12/13（複審導覽轉來：朋友按「開新存檔」，序章後又拿到同一組代碼，不合理）：一組存檔代碼＝一份存檔 =====
+   原本「開新存檔」「不是我」只換角色，還是同一個雲端匿名帳號，所以代碼不變。
+   改成：開新存檔／不是我 → 先把目前進度存回雲端，換一個新的匿名帳號（新代碼），從空的存檔開始；舊代碼的存檔原封不動留在雲端，用代碼就能找回。
+   找回別的代碼也先換新帳號再找回（redeem_save 會刪掉「目前帳號」的另一筆存檔，換新帳號才不會把現在這份刪掉）；找回後只留那組代碼的角色，不再把手機上的角色混進去。 */
+const sbFresh=async()=>{const r=await fetch(SBU+'/auth/v1/signup',{method:'POST',headers:sbH(),body:'{}'});if(!r.ok)throw new Error('signup '+r.status);return sbKeep(await r.json())};
+const sbLeave=async()=>{try{clearTimeout(rT)}catch(e){}try{if(remote){rDirty=true;await rflush()}}catch(e){}remote=null;remoteP=null};
+window.lunNewSave=async()=>{await sbLeave();await sbFresh();DB={cur:null,players:{}};try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}sbCode='';try{localStorage.removeItem('lun-resume')}catch(e){}location.replace(location.href.split('#')[0].split('?')[0]+'?n='+Date.now())};
+const nsAsk=async()=>{try{A.init()}catch(e){}rmShow('<h3>開新存檔</h3><p style="text-align:center">讀取目前的存檔代碼……</p>');try{await ensureRemote()}catch(e){}const c=(typeof sbCode!=='undefined'&&sbCode)||'',nm=DB.cur||Object.keys(DB.players||{})[0]||'';
+ if(!c){rmShow('<h3>開新存檔</h3><p>目前沒有連上雲端，拿不到存檔代碼。</p><p>請連上網路、重新打開遊戲再試一次，不然原本的存檔之後可能找不回來。</p>');return}
+ rmShow('<h3>開新存檔</h3><p>開新存檔會拿到一組新的存檔代碼，從頭開始玩。</p><p>原本的存檔'+(nm?'（'+esc(nm)+'）':'')+'會留在這組代碼裡，請先記下來：</p><div class="rcv" id="rcV">'+c+'</div><button class="rcbtn" id="rcCopy">複製代碼</button><p>之後在封面按「用存檔代碼找回存檔」，輸入這組代碼，就能回到原本的存檔。</p><button class="rcbtn" id="nsGo">我記好了，開新存檔</button><button class="rcbtn" id="nsNo">先不要</button><p id="nsMsg" class="gls"></p>')};
+window.lunNewSaveAsk=nsAsk;
+/* 封面「不是我」：一樣問一次、換新代碼（capture 先攔下來，不讓原本只清掉名字的動作先跑） */
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#cvNot')){e.stopImmediatePropagation();e.preventDefault();nsAsk()}},true);
 document.addEventListener('click',async e=>{
   if(e.target.closest('#cvCode')){A.init();rcEnter();return}
   if(e.target.closest('#rcGo2')){rcEnter(true);return}
+  if(e.target.closest('#nsNo')){rClose('rmisc');return}
+  if(e.target.closest('#nsGo')){const b=$('nsGo'),m=$('nsMsg');b.disabled=true;m.textContent='開新存檔中……';try{await window.lunNewSave()}catch(x){m.textContent='連線失敗，請稍後再試。';b.disabled=false}return}
   if(e.target.closest('#rcCopy')){const c=sbCode;let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(x){}if(!ok){try{const r=document.createRange();r.selectNodeContents($('rcV'));const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}catch(x){}}
     $('rcCopy').textContent=ok?'已複製':'請長按上面的代碼複製';return}
   if(e.target.closest('#rcOk')){const raw=($('rcIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,''),m=$('rcMsg');if(raw.length!==12){m.textContent='代碼要 12 碼。';return}
     const c=raw.slice(0,4)+'-'+raw.slice(4,8)+'-'+raw.slice(8);m.textContent='尋找中……';$('rcOk').disabled=true;
-    try{const st=await sbRedeem(c);if(!st||!st.players){m.textContent='找不到這組代碼，請再確認一次。';$('rcOk').disabled=false;return}
-      const loc=DB;DB=JSON.parse(JSON.stringify(st));for(const k in loc.players)if(!DB.players[k])DB.players[k]=loc.players[k];try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(x){}
+    const oldS=(()=>{try{return localStorage.getItem(SBS)}catch(x){return null}})();const back=()=>{try{if(oldS)localStorage.setItem(SBS,oldS)}catch(x){}remoteP=null;try{ensureRemote()}catch(x){}};
+    try{await sbLeave();await sbFresh();const st=await sbRedeem(c);if(!st||!st.players){back();m.textContent='找不到這組代碼，請再確認一次。';$('rcOk').disabled=false;return}
+      DB=JSON.parse(JSON.stringify(st));try{localStorage.setItem(KEY,JSON.stringify(DB));localStorage.removeItem('lun-resume')}catch(x){}
       sbCode=c;m.textContent='找回成功，重新載入……';setTimeout(()=>location.reload(),700)}
-    catch(x){m.textContent='連線失敗，請稍後再試。';$('rcOk').disabled=false}}
+    catch(x){back();m.textContent='連線失敗，請稍後再試。';$('rcOk').disabled=false}}
 });
 
 /* ---------- 三天大目標 ---------- */
@@ -3318,6 +3336,92 @@ const CARE=[['play','陪牠玩','牠追著你的魔杖光點轉圈圈。'],['bru
 const careCd=k=>{const f=FX();return Math.max(0,((f.cd&&f.cd[k])||0)-Date.now())};
 const careHTML=()=>{const f=FX(),m=f.mood||0;return `<p style="text-align:center;margin:10px 0 2px"><b>照顧牠</b>　心情 ${m} / 100</p><div class="pbar"><u style="width:${m}%"></u></div><div class="pgrid">${CARE.map(([k,n])=>{const c=careCd(k);return '<button class="mb" data-pc="'+k+'"'+(c?' disabled':'')+'>'+n+'<small>'+(c?'休息 '+Math.ceil(c/1000)+' 秒':'免費')+'</small></button>'}).join('')}</div><p class="gls" style="text-align:center">心情滿了，牠會送你一份小禮物。</p>`};
 const careAct=k=>{const p=P(),f=FX(),c=CARE.find(x=>x[0]===k);if(!c||careCd(k))return;f.cd=f.cd||{};f.cd[k]=Date.now()+45000;f.mood=Math.min(100,(f.mood||0)+12);let msg=c[2];if(f.mood>=100){f.mood=0;p.shard=(p.shard||0)+20;msg='牠開心地叼來一枚閃閃發光的星塵！（+20 星塵）';try{updWallet&&updWallet()}catch(e){}}save();A.S&&A.S.pickup&&A.S.pickup();rToast(msg);petRender();setTimeout(()=>{try{if($('rpet').classList.contains('on'))petRender()}catch(e){}},45300)};
+
+/* ===== 雅雲 2026-12-13：守護神更多互動（凌晨 3 點起；DEV 直接有）=====
+   守護神頁多一區「一起做點什麼」：丟球給牠（按「接！」的時機）、幫牠拍照（拍立得，可以長按存到手機）、帶牠散步（隨機撿到東西或小事件）、說悄悄話（晚上會想睡）。
+   都會加心情（滿 100 一樣叼來 20 星塵）。存檔：p.fox.photo13（拍了幾張）、p.fox.walk13（散步幾次）。 */
+const PX13=[['ball','丟球給牠','接球小遊戲'],['photo','幫牠拍照','拍立得'],['walk','帶牠散步','說不定撿到東西'],['talk','說悄悄話','牠會回應你']];
+const pxOn=()=>!!(window.lunNew13&&window.lunNew13());
+const pxHTML=()=>pxOn()?`<p style="text-align:center;margin:14px 0 4px"><b>一起做點什麼</b></p><div class="pgrid" style="grid-template-columns:1fr 1fr">${PX13.map(([k,n,s])=>'<button class="mb" data-px="'+k+'">'+n+'<small>'+s+'</small></button>').join('')}</div>`:'';
+document.head.insertAdjacentHTML('beforeend','<style>#px13{position:fixed;inset:0;z-index:60;background:#0a0618f5;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px 12px;font-family:DotGothic16,sans-serif;color:#fff;overflow:auto}#px13.on{display:flex}#px13 h3{margin:0 0 8px;font:400 20px DotGothic16,sans-serif;letter-spacing:.15em;color:#ffe9a8}#px13 canvas{width:min(92vw,380px);aspect-ratio:190/120;image-rendering:pixelated;border:3px solid #3a2a5a;background:#140a2c}#px13 .st{min-height:3.4em;font-size:15px;line-height:1.7;text-align:center;white-space:pre-line;margin:8px 0;color:#f0e8ff}#px13 .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(92vw,380px)}#px13 .bt.one{grid-template-columns:1fr}#px13 button{min-height:50px;border:3px solid #ffe9a8;background:linear-gradient(180deg,#2a1650,#140a2c);color:#ffe9a8;font:400 16px DotGothic16,sans-serif;border-radius:0}#px13 button.ok{background:linear-gradient(180deg,#ff3a5a,#b3182f);color:#fff;border-color:#fff}#px13 .ph13{display:none;width:min(78vw,300px);image-rendering:pixelated;border:8px solid #f4f0e8;border-bottom-width:30px;box-shadow:0 6px 20px #000a;transform:rotate(-2deg);margin:4px 0}#px13 .hint{font-size:12px;color:#cfc4ee;margin-top:2px}</style>');
+document.body.insertAdjacentHTML('beforeend','<div id="px13"><h3 id="px13h"></h3><canvas id="px13c" width="190" height="120"></canvas><img class="ph13" id="px13i" alt="守護神的照片"><div class="st" id="px13s"></div><div class="bt" id="px13b"></div></div>');
+const pxc=$('px13c'),pg=pxc.getContext('2d');pg.imageSmoothingEnabled=false;
+let pxRaf=0,pxDraw=null;
+const pxLoop=t=>{if(!$('px13').classList.contains('on'))return;pg.clearRect(0,0,190,120);try{pxDraw&&pxDraw(t/1000,t)}catch(e){}pxRaf=requestAnimationFrame(pxLoop)};
+const pxOpen=(h,fn)=>{$('px13h').textContent=h;$('px13s').textContent='';$('px13b').innerHTML='';$('px13i').style.display='none';pxc.style.display='';pxDraw=fn;$('px13').classList.add('on');cancelAnimationFrame(pxRaf);pxRaf=requestAnimationFrame(pxLoop)};
+const pxClose=()=>{$('px13').classList.remove('on');cancelAnimationFrame(pxRaf);pxDraw=null;try{if($('rpet').classList.contains('on'))petRender()}catch(e){}};
+const pxSay=t=>{$('px13s').textContent=t};
+const pxBtns=list=>new Promise(res=>{const b=$('px13b');b.classList.toggle('one',list.length===1);b.innerHTML=list.map((x,i)=>'<button data-i="'+i+'"'+(x.ok?' class="ok"':'')+'>'+x.t+'</button>').join('');b.querySelectorAll('button').forEach(e=>e.onclick=()=>{b.innerHTML='';res(+e.dataset.i)})});
+const pxWait=ms=>new Promise(r=>setTimeout(r,ms));
+const pxT=(f,d,ty,v,w)=>{try{A.tone(f,d,ty||'square',v||.04,w||0)}catch(e){}};
+const PR13=(c,x,y,w,h)=>{pg.fillStyle=c;pg.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+const fxCv=document.createElement('canvas');
+const foxIm=(ms,kind,view)=>{const H=window.lunFoxH,f=FX();if(!H)return null;try{const j=H.PETJ&&H.PETJ(f.form);if(j){H.paintJ(fxCv,j,H.frameJ(j,kind||'idle',view||'front',ms),1);return fxCv}if(view==='side')H.paintFoxSide(fxCv,f.form,ms,1);else H.paintFox(fxCv,f.form,ms,1);return fxCv}catch(e){return null}};
+const putIm=(im,x,y,s,flip)=>{if(!im)return;const w=im.width*s,h=im.height*s;pg.save();if(flip){pg.translate(Math.round(x),0);pg.scale(-1,1);pg.drawImage(im,Math.round(-w/2),Math.round(y-h),w,h)}else pg.drawImage(im,Math.round(x-w/2),Math.round(y-h),w,h);pg.restore()};
+const lunIm=()=>{try{return window.lunSPlow?window.lunSPlow():null}catch(e){return null}};
+const fName=()=>{try{return FORMS[FX().form].name}catch(e){return '守護神'}};
+const addMood=n=>{const p=P(),f=FX();f.mood=Math.min(100,(f.mood||0)+n);let gift=false;if(f.mood>=100){f.mood=0;p.shard=(p.shard||0)+20;gift=true;try{updWallet&&updWallet()}catch(e){}}save();return gift};
+const moodTx=(n,gift)=>'\n心情 +'+n+(gift?'\n心情滿了！牠叼來一枚閃閃發光的星塵（+20 星塵）':'');
+const lawn=(t,night)=>{PR13(night?'#140a2c':'#3a5ac0',0,0,190,70);for(let i=0;i<14;i++)PR13('#ffffff',(i*37+t*4)%190,(i*13)%60,1,1);PR13('#2a4a3a',0,70,190,50);for(let i=0;i<19;i++)PR13(i%2?'#2f5240':'#2a4a3a',i*10,70,10,50);PR13('#3a2a4a',150,30,30,40);PR13('#ffe9a8',156,38,6,6);PR13('#ffe9a8',166,38,6,6)};
+/* ---- 丟球給牠 ---- */
+const pxBall=async()=>{let ball=null,jump=0,miss=0;
+ pxOpen('丟球給牠',(t,ms)=>{lawn(t,new Date().getHours()>=19||new Date().getHours()<6);const jh=jump>t?Math.sin((1-(jump-t)/.5)*Math.PI)*18:0;putIm(lunIm(),40,108,1.2);putIm(foxIm(ms,jump>t?'happy':'idle','front'),142,108-jh,2);
+  if(ball){const k=(t-ball.t0)/ball.d;const kk=Math.min(1,k);const x=52+(140-52)*kk,y=80-Math.sin(kk*Math.PI)*46+(k>1?(k-1)*90:0);if(k>=.7&&k<=.98){pg.strokeStyle='#ffe9a8';pg.lineWidth=1;pg.strokeRect(124,52,36,36)}PR13('#ff4a5a',x-3,y-3,6,6);PR13('#ffffff',x-2,y-2,2,2)}});
+ pxSay('拿出一顆紅色小球，'+fName()+'的眼睛馬上亮了。\n球飛到牠面前、出現金框的時候，按「接！」');
+ if(await pxBtns([{t:'開始丟',ok:1},{t:'先不要'}]))return pxClose();
+ let got=0;for(let i=0;i<3;i++){ball={t0:performance.now()/1000,d:1.3};pxSay('第 '+(i+1)+'／3 球！');pxT(520,.05);
+  const r=await Promise.race([pxBtns([{t:'接！',ok:1}]).then(()=>(performance.now()/1000-ball.t0)/ball.d),pxWait(1900).then(()=>-1)]);$('px13b').innerHTML='';
+  if(r>=.7&&r<=.98){got++;jump=performance.now()/1000+.5;ball=null;pxT(880,.08);pxT(1320,.1,'square',.04,.08);pxSay(['接到了！牠叼著球跑回來。','漂亮的一跳！','牠在空中轉了半圈才接住。'][i])}
+  else{pxT(200,.15,'sawtooth',.04);pxSay(r<0?'球掉在地上滾走了……牠追了過去。':r<.7?'太早了，牠跳起來咬到空氣。':'太晚了，球打到牠的頭。牠一臉無辜。')}
+  await pxWait(1300);ball=null}
+ const n=4+got*4,gift=addMood(n);pxSay('丟了三球，接到 '+got+' 球。\n'+(got===3?'牠把球叼回來放在你腳邊，尾巴搖個不停。':'牠喘著氣，看起來還想再玩。')+moodTx(n,gift));
+ const i=await pxBtns([{t:'再玩一次'},{t:'回守護神',ok:1}]);if(i===0)return pxBall();pxClose()};
+/* ---- 幫牠拍照（拍立得） ---- */
+const PH_BG=[['宿舍',['#2a1a3a','#3a2442'],'#5a3a28'],['黑湖邊',['#0a1430','#1a2a5a'],'#14203a'],['雪地',['#a8c0e0','#e8f0ff'],'#f4f8ff'],['星空下',['#05060f','#1a1a4a'],'#14141f']];
+const PH_TX=['今天的牠，毛特別蓬。','偷拍成功（牠其實知道）。','牠比了一個勝利手勢。……其實牠沒有手。','這張可以放進年鑑。','鏡頭一對準，牠就自動擺好姿勢。','天彭星看了說：構圖不錯。','牠打了一個大哈欠，剛好被拍到。','背景好看，主角更好看。'];
+const pxPhoto=async()=>{const f=FX();let flash=0;const bg=PH_BG[Math.floor(Math.random()*PH_BG.length)];const pose=Math.random()<.5?'happy':'idle';
+ const scene=(g2,t,ms)=>{const q=g2.createLinearGradient(0,0,0,120);q.addColorStop(0,bg[1][0]);q.addColorStop(1,bg[1][1]);g2.fillStyle=q;g2.fillRect(0,0,190,120);g2.fillStyle=bg[2];g2.fillRect(0,92,190,28);for(let i=0;i<10;i++){g2.fillStyle=i%2?'#ffffff':'#ffe9a8';g2.fillRect((i*41)%190,(i*17)%60+4,1,1)}};
+ pxOpen('幫牠拍照',(t,ms)=>{scene(pg,t,ms);putIm(foxIm(ms,pose,'front'),95,104,3);PR13('#ffffff66',20,14,1,8);PR13('#ffffff66',20,14,8,1);PR13('#ffffff66',170,14,1,8);PR13('#ffffff66',163,14,8,1);PR13('#ffffff66',20,98,1,8);PR13('#ffffff66',20,105,8,1);PR13('#ffffff66',170,98,1,8);PR13('#ffffff66',163,105,8,1);if(flash>t)PR13('rgba(255,255,255,'+((flash-t)/.35).toFixed(2)+')',0,0,190,120)});
+ pxSay('地點：'+bg[0]+'\n'+fName()+'看著鏡頭，等你按快門。');
+ if(await pxBtns([{t:'喀嚓！',ok:1},{t:'先不要'}]))return pxClose();
+ flash=performance.now()/1000+.35;pxT(1400,.03,'square',.05);pxT(900,.05,'square',.04,.04);await pxWait(450);
+ /* 做一張拍立得：畫面＋底下的字 */
+ const c=document.createElement('canvas');c.width=190*3;c.height=120*3;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.scale(3,3);scene(x,0,performance.now());{const im=foxIm(performance.now(),pose,'front');if(im){const s=3,w=im.width*s,h=im.height*s;x.drawImage(im,Math.round(95-w/2),Math.round(104-h),w,h)}}
+ x.setTransform(1,0,0,1,0,0);x.fillStyle='rgba(10,6,24,.55)';x.fillRect(0,c.height-46,c.width,46);x.fillStyle='#ffe9a8';x.font='26px DotGothic16,sans-serif';x.textAlign='center';const d=new Date();x.fillText(fName()+'・'+bg[0]+'・'+(d.getMonth()+1)+'/'+d.getDate(),c.width/2,c.height-14);
+ const img=$('px13i');img.src=c.toDataURL('image/png');img.style.display='block';pxc.style.display='none';
+ f.photo13=(f.photo13||0)+1;const gift=addMood(3);
+ pxSay(PH_TX[Math.floor(Math.random()*PH_TX.length)]+'\n這是你幫牠拍的第 '+f.photo13+' 張照片。\n（手機長按照片可以存起來）'+moodTx(3,gift));
+ const i=await pxBtns([{t:'再拍一張'},{t:'回守護神',ok:1}]);if(i===0)return pxPhoto();pxClose()};
+/* ---- 帶牠散步 ---- */
+const WALK_EV=[['star',25],['sun',10],['hot',10],['dog',10],['bfly',10],['lake',10],['shadow',10],['tower',10],['owl',5]];
+const pxWalk=async()=>{const f=FX();let x0=0,walking=true,ev=null,evT=0;
+ pxOpen('帶牠散步',(t,ms)=>{if(walking)x0=t*30;PR13('#1a1438',0,0,190,70);for(let i=0;i<16;i++)PR13('#ffffff',((i*37-x0*.2)%190+190)%190,(i*13)%60,1,1);
+  for(let i=0;i<6;i++){const tx=((i*60-x0*.6)%240+240)%240-30;PR13('#2a1a3a',tx,40,18,40);PR13('#3a2a4a',tx-6,30,30,16)}
+  PR13('#3a3050',0,88,190,32);for(let i=0;i<20;i++)PR13('#4a4060',((i*16-x0)%200+200)%200-8,96,8,2);
+  putIm(lunIm(),70,104,1.1);putIm(foxIm(ms,walking?'walk':'happy',walking?'side':'front'),112,104,1.6,false);
+  if(ev&&t-evT<2){for(let i=0;i<6;i++){const a=(t-evT)*2+i;PR13(ev==='star'?'#ffe9a8':ev==='hot'?'#ff6a4a':ev==='sun'?'#ffd36a':'#ff8ab0',112+Math.cos(a)*16,70+Math.sin(a)*8-(t-evT)*10,2,2)}}});
+ pxSay('你和'+fName()+'出門散步。\n今天天氣不錯。');await pxWait(2600);
+ let r=Math.random()*100,k='star';for(const [kk,w] of WALK_EV){if(r<w){k=kk;break}r-=w}
+ walking=false;ev=k;evT=performance.now()/1000;let tx='';const p=P();
+ if(k==='star'){const n=5+Math.floor(Math.random()*11);p.shard=(p.shard||0)+n;try{updWallet&&updWallet()}catch(e){}tx='牠在草叢裡翻出一小袋星塵！\n（星塵 +'+n+'）';pxT(1320,.1)}
+ else if(k==='sun'){p.foxFood=p.foxFood||{};p.foxFood.s=(p.foxFood.s||0)+1;tx='牠撿到一顆陽光果，叼回來給你。\n（陽光果 +1，收進零食袋）';pxT(1100,.08)}
+ else if(k==='hot'){p.foxFood=p.foxFood||{};p.foxFood.h=(p.foxFood.h||0)+1;tx='牠撿到一根辣椒……還想直接吃掉。\n（辣椒 +1，收進零食袋）';pxT(1100,.08)}
+ else tx={dog:'路上遇到海狗，兩個互相聞了聞，好像變成朋友了。',bfly:'一隻蝴蝶停在牠鼻子上，牠鬥雞眼看了好久。',lake:'走到黑湖邊，牠踩水踩得好開心，濺了你一身。',shadow:'牠追著自己的影子跑了三圈，最後坐下來喘氣。',tower:'走到天文塔下面，牠抬頭看星星，看得很認真。',owl:'一隻貓頭鷹飛下來，跟牠對看了十秒，誰都沒有眨眼。'}[k];
+ f.walk13=(f.walk13||0)+1;const gift=addMood(6);pxSay(tx+moodTx(6,gift));
+ const i=await pxBtns([{t:'再走一圈'},{t:'回家',ok:1}]);if(i===0)return pxWalk();pxClose()};
+/* ---- 說悄悄話 ---- */
+const TALK=[['今天辛苦了。',['牠把頭靠在你手上，好像在說：你也是。','牠用尾巴拍了拍你的背。']],['我最喜歡你了。',['牠的耳朵動了一下，假裝沒聽到，尾巴卻搖得好快。','牠把臉埋進你的袍子裡，不給你看。']],['你今天毛很蓬喔。',['牠得意地抬起下巴，讓你多看幾眼。','牠甩了甩身體，毛變得更蓬了。']],['要不要一起去抽卡？',['牠用爪子按住你的錢包，搖搖頭。','牠眼睛一亮，比你還期待。']],['雅雲今天有沒有罵我？',['牠想了一下，點點頭。','牠把頭轉開，假裝在看風景。']],['明天也要一起喔。',['牠伸出一隻爪子，放在你手心，像在打勾勾。','牠用鼻子碰了碰你的手。']],['你會不會想吃辣椒？',['牠的眼睛馬上變成兩顆小愛心。','牠打了一個噴嚏，噴出一點點火花。']],['偷偷告訴你一個秘密。',['牠把耳朵湊過來，聽得很認真。','牠聽完，鄭重地點了點頭。保證不說出去。']]];
+const pxTalk=async()=>{const h=new Date().getHours(),night=h>=23||h<6;let beat=0;
+ pxOpen('說悄悄話',(t,ms)=>{PR13(night?'#0a0818':'#1a1438',0,0,190,120);for(let i=0;i<12;i++)PR13('#ffffff',(i*37)%190,(i*23)%70,1,1);PR13('#2a1e4a',0,96,190,24);putIm(foxIm(ms,night?'idle':(beat>t?'happy':'idle'),'front'),95,108,3);
+  if(night){for(let i=0;i<3;i++){const k=((t*.5+i/3)%1);pg.globalAlpha=1-k;PR13('#cfc4ee',120+k*20+i*3,40-k*24,3,1);PR13('#cfc4ee',122+k*20+i*3,41-k*24,1,2);PR13('#cfc4ee',120+k*20+i*3,43-k*24,3,1);pg.globalAlpha=1}}
+  if(beat>t){for(let i=0;i<3;i++){const k=1-(beat-t)/1.4;PR13('#ff8ab0',70+i*24,50-k*20,3,2);PR13('#ff8ab0',71+i*24,52-k*20,1,1)}}});
+ if(night){pxSay('已經很晚了，'+fName()+'捲成一團，眼睛快要閉上。');const i=await pxBtns([{t:'小聲說晚安',ok:1},{t:'不吵牠了'}]);if(i===1)return pxClose();beat=performance.now()/1000+1.4;pxT(523,.2,'sine',.04);const gift=addMood(5);pxSay('「晚安。」\n牠的尾巴輕輕蓋住鼻子，睡著了。'+moodTx(5,gift));await pxBtns([{t:'回守護神',ok:1}]);return pxClose()}
+ const L=TALK.slice().sort(()=>Math.random()-.5).slice(0,3);pxSay('靠近'+fName()+'的耳朵，要說什麼？');
+ const i=await pxBtns(L.map(x=>({t:x[0]})).concat([{t:'算了，摸摸頭就好'}]));if(i===3){beat=performance.now()/1000+1.4;const gift=addMood(2);pxSay('你摸摸牠的頭，牠瞇起眼睛。'+moodTx(2,gift));}
+ else{const a=L[i][1][Math.floor(Math.random()*L[i][1].length)];beat=performance.now()/1000+1.4;pxT(784,.08,'sine',.04);const gift=addMood(3);pxSay('「'+L[i][0]+'」\n'+a+moodTx(3,gift))}
+ const j=await pxBtns([{t:'再說一句'},{t:'回守護神',ok:1}]);if(j===0)return pxTalk();pxClose()};
+const pxRun=k=>{if(!FX().hatched)return;try{A.S&&A.S.tap&&A.S.tap()}catch(e){}({ball:pxBall,photo:pxPhoto,walk:pxWalk,talk:pxTalk}[k]||(()=>{}))()};
+window.lunPetPlay=pxRun;/* DEV 用 */
 const petRender=()=>{const p=P(),f=FX();let h='';
   if(!f.has){h=`<p style="text-align:center">守護神還沒有出現。<br>牠會在之後的課程裡，找到你。</p>`}
   else if(!f.hatched){h=`<p style="text-align:center">牠還在蛋裡面，快要出來了。</p>`}
@@ -3326,7 +3430,7 @@ const petRender=()=>{const p=P(),f=FX();let h='';
     if(!evo){const bar=(l,v,m)=>`<p class="gls" style="margin:6px 0 2px">${l}　${Math.min(v,m)} / ${m}</p><div class="pbar"><u style="width:${Math.min(100,v/m*100)}%"></u></div>`;h+=`<p style="text-align:center;margin:4px 0"><b>進化 1 次</b>（小狐狸 → 九尾狐或地獄火鳳凰）</p><p class="gls">條件：餵食滿 12 次，而且下面其中一種食物吃到 6 個。吃最多的那一種決定牠長成什麼樣子。</p>${bar("餵食",t,12)}${bar("辣椒（地獄火鳳凰）",hot,6)}${bar("陽光果（九尾狐）",sun,6)}`}
     else h+=`<p style="text-align:center">已經進化完成（只會進化 1 次）。牠會跟在你旁邊。</p>`;
     h+=`<div class="pgrid">${FOODS.map(([k,n,c])=>{const b=(P().foxFood&&P().foxFood[k])||0;return `<button class="mb" data-pf="${k}">${n}<small>${b?'零食袋 '+b+' 個':c+' 星塵'}</small></button>`}).join('')}<p class="gls" style="text-align:center">斜角巷「甜點店」也買得到辣椒、陽光果，買了放零食袋，餵的時候先用零食袋的。</p></div>
-    ${careHTML()}`}
+    ${careHTML()}${pxHTML()}`}
   $('rpetB').innerHTML=h};
 const petAct=a=>{const p=P(),f=FX();
   if(a==='egg'&&!f.has){f.has=1;f.eggK=p.kills||0;save();A.S&&A.S.pickup&&A.S.pickup();rToast('拿到小狐狸蛋！出門打 10 隻怪就會孵化。')}
@@ -3336,7 +3440,7 @@ const feed=k=>{const p=P(),f=FX(),fd=FOODS.find(x=>x[0]===k);if(!fd)return;const
   if(bag)p.foxFood[k]--;else p.shard-=fd[2];f.fed++;f.hot+=fd[3];f.sun+=fd[4];f.snow=(f.snow||0)+(fd[5]||0);f.moon=(f.moon||0)+(fd[6]||0);let ev=false;
   {const C=[['fire',f.hot],['sun',f.sun]].sort((a,b)=>b[1]-a[1]);if(f.form==='kit'&&f.fed>=12&&C[0][1]>=6){f.form=C[0][0];ev=true}}
   save();A.S&&A.S.pickup&&A.S.pickup();rToast(ev?`進化了！變成${FORMS[f.form].name}。`:'吃得很開心。');try{updWallet&&updWallet()}catch(e){}petRender()};
-$('rpet').addEventListener('click',e=>{const a=e.target.closest('button[data-pa]');if(a){petAct(a.dataset.pa);return}const cc=e.target.closest('button[data-pc]');if(cc&&FX().hatched){careAct(cc.dataset.pc);return}const b=e.target.closest('button[data-pf]');if(b&&FX().hatched)feed(b.dataset.pf)});
+$('rpet').addEventListener('click',e=>{{const px=e.target.closest('button[data-px]');if(px&&FX().hatched){pxRun(px.dataset.px);return}}const a=e.target.closest('button[data-pa]');if(a){petAct(a.dataset.pa);return}const cc=e.target.closest('button[data-pc]');if(cc&&FX().hatched){careAct(cc.dataset.pc);return}const b=e.target.closest('button[data-pf]');if(b&&FX().hatched)feed(b.dataset.pf)});
 window.lunPetOpen=()=>{if(!P())return;petRender();rOpen('rpet')};
 let petRaf=0;const petLoop=t=>{try{const on=$('rpet').classList.contains('on');const c=$('rpetC'),f=FX();
   if(on&&c){if(f.hatched){if(window.lunFoxPaintP)window.lunFoxPaintP(c,f.form,t);else paintFox(c,f.form,t,7)}else if(f.has)paintEgg(c,t,eggReady());else{c.width=182;c.height=182}}
@@ -3892,6 +3996,21 @@ if(w&&w.parentNode)w.parentNode.appendChild(mk('cv18tip','建議打開聲音・�
 // 提示放進選單視窗底部（視窗內容會被 renderWho 重畫，所以掛在視窗外層之後用 CSS 定位）
 const tip=cv.querySelector('.cv18tip');if(tip){tip.style.cssText='position:absolute;left:0;right:0;bottom:calc(var(--sb) + 2px);margin:0;font-size:10px'}
 })();
+/* ===== 雅雲 12/13（複審導覽轉來）：同一組存檔代碼裡有好幾個角色時，封面直接列出名字讓玩家點 =====
+   朋友按過舊版「開新存檔」之後，封面變成新角色的名字，原本的「本倫」要按「不是我」再自己打名字才進得去。
+   現在封面選單裡多一區角色名字（最多 6 個），點名字就直接用那個角色進遊戲（雅雲確認「要加」）。沒有目前角色時放在名字輸入框上面；只有一個角色時跟原本一樣。 */
+(()=>{
+document.head.insertAdjacentHTML('beforeend','<style>#cover .cv-who .cv13ch{margin:4px 0 2px;padding:6px 0 2px;border-top:1px dashed #ffffff24}#cover .cv-who .cv13ch small{display:block;font-size:12px;color:#cfc4ee;letter-spacing:.1em;margin:0 0 2px}#cover .cv-who .cv13ch button{font-size:16px;color:#ffe9a8}#cover .cv-who .cv13ch button::before{content:"▸ ";color:#ffd0dc}</style>');
+setInterval(()=>{try{const w=document.getElementById('who');if(!w||!document.getElementById('cover')||w.querySelector('.cv13ch'))return;
+ const ns=Object.keys((DB&&DB.players)||{}).filter(n=>n!==DB.cur).slice(0,6);if(!ns.length)return;
+ const box=document.createElement('div');box.className='cv13ch';box.innerHTML='<small>'+(DB.cur&&DB.players[DB.cur]?'這組存檔代碼裡的其他角色（點名字直接進去）':'這組存檔代碼裡的角色（點名字直接進去）')+'</small>'+ns.map(n=>'<button type="button" class="lbtn" data-ch13="'+esc(n)+'">'+esc(n)+'</button>').join('');
+ if(!(DB.cur&&DB.players[DB.cur])){box.style.cssText='margin:0 0 8px;padding:0 0 6px;border-top:0;border-bottom:1px dashed #ffffff24';w.prepend(box);return}const ref=document.getElementById('cvNot')||document.getElementById('cvCode');if(ref)ref.before(box);else w.appendChild(box)}catch(e){}},400);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#cover [data-ch13]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();const n=b.dataset.ch13;if(!DB.players||!DB.players[n])return;try{A.init();A.S&&A.S.tap&&A.S.tap()}catch(x){}DB.cur=n;try{save()}catch(x){}try{renderWho()}catch(x){}setTimeout(()=>{const g=document.getElementById('cvGo');if(g&&!g.disabled)g.click()},60)},true);
+})();
+/* ===== 雅雲 12/13（複審導覽轉來，雅雲「要修」）：封面顯示時，不要出現任何遊戲內的視窗或橫幅 =====
+   沒註冊的角色在封面會先跳「新生任務」、剛過序章重開時封面上疊著「序章 完成！」→ 封面還在時這些先藏起來（狀態保留），
+   按「開始冒險」或點角色名字、封面拿掉進到主畫面後才出現。序章還沒演完就重開時，序章演到一半（body.pro51）是原本的設計：深色底蓋住封面、直接接著演序章，所以序章中不套用這條。封面自己的視窗（找回存檔、不是我＝#rmisc）不受影響。 */
+document.head.insertAdjacentHTML('beforeend','<style id="cv13hide">body:not(.pro51):has(#cover) :is(#if62,#rhog,#rw28,#gd55,#tp55,#bs55,#cd51,#tt67,#ch67,#rl35,#tr70,#cc69,#bk69,#ri66,#eb68,#sp20,#sc28,.rpop:not(#rmisc)){visibility:hidden!important;pointer-events:none!important}</style>');
 
 window.lunShopLabel=window.lunShopLabel||(n=>n==='巫師商場'?'火格華茲福利社':n);/* 雅雲 12/03：巫師商場改名「火格華茲福利社」——存檔與程式裡的 key 不動，只換畫面上看到的名字 */
 /* ===== v19.2 斜角巷：俯視地圖（2026-11-26 雲指定第 1 章場景；11/27 雲回饋後改版）=====
@@ -5239,7 +5358,7 @@ document.head.insertAdjacentHTML('beforeend',`<style id="pt27css">
 #pt27 .ptt b{flex:1;text-align:center;font-weight:400;font-size:19px;letter-spacing:.3em;color:#ffe9a8;text-shadow:0 2px 0 #000}
 #pt27 .ptt button{height:44px;min-width:48px;border:2px solid #ffe9a8;background:#140a2cd9;color:#ffe9a8;font-size:15px;letter-spacing:.1em;padding:0 10px}
 #pt27 .ptt button svg{width:20px;height:20px;display:block;margin:auto}
-#pt27 .ptg{width:100%;max-width:440px;flex:0 0 auto;padding:6px 14px;font-size:14px;line-height:1.5;letter-spacing:.06em;color:#cfe6ff;background:#140a2c;border-top:2px solid #ffffff22;border-bottom:2px solid #ffffff22;min-height:46px;display:flex;align-items:center}
+#pt27 .ptl13{width:100%;max-width:440px;flex:0 0 auto;padding:5px 14px;font-size:13px;line-height:1.5;color:#ffe9a8;background:#0e0820;border-bottom:2px solid #ffffff22;cursor:pointer;text-align:left}.ptl13 b{font-weight:400;color:#fff}.ptl13 small{display:block;font-size:11px;color:#cfc4ee}.ptg{width:100%;max-width:440px;flex:0 0 auto;padding:6px 14px;font-size:14px;line-height:1.5;letter-spacing:.06em;color:#cfe6ff;background:#140a2c;border-top:2px solid #ffffff22;border-bottom:2px solid #ffffff22;min-height:46px;display:flex;align-items:center}
 #pt27 canvas#ptC{image-rendering:pixelated;display:block;flex:0 0 auto}
 #pt27 .pts{width:100%;max-width:440px;flex:0 0 auto;display:flex;justify-content:center;align-items:center;gap:10px;padding:8px 10px}
 #pt27 .pts .sl{width:62px;height:62px;border:3px solid #ffe9a8;background:#140a2c;display:flex;align-items:center;justify-content:center;padding:0}
@@ -5296,7 +5415,7 @@ document.head.insertAdjacentHTML('beforeend',`<style id="pt27css">
 </style>`);
 const root=document.createElement('div');root.id='pt27';
 root.innerHTML=`<div class="ptt"><button id="ptX" aria-label="離開"><svg viewBox="0 0 20 20"><path d="M3 3L17 17M17 3L3 17" stroke="#ffe9a8" stroke-width="2.6" fill="none"/></svg></button><b id="ptTi">魔藥課</b><button id="ptB">配方簿</button></div>
-<div class="ptg" id="ptG"></div><canvas id="ptC" width="128" height="80"></canvas>
+<div class="ptg" id="ptG"></div><div class="ptl13" id="ptLast" style="display:none"></div><canvas id="ptC" width="128" height="80"></canvas>
 <div class="pts"><button class="sl" data-s="0"></button><button class="sl" data-s="1"></button><button class="sl" data-s="2"></button><button class="go" id="ptGo" disabled>攪拌</button></div>
 <div class="ptu" id="ptU"><span>放錯了？點鍋上方的材料就能取消</span><button id="ptClr">全部取消</button></div>
 <div class="pti" id="ptI"></div>
@@ -5380,18 +5499,25 @@ const mix=a=>{let r=0,gg=0,b=0;a.forEach(i=>{const n=parseInt(ING[i].c.slice(1),
 const banAsk=c=>new Promise(res=>{if(c.noBan){try{rToast('這三樣會做出禁藥，已經幫你倒掉了')}catch(e){}return res(false)}let w=$$('ptBanW');if(!w){root.insertAdjacentHTML('beforeend','<div class="ptr" id="ptBanW"><h3>鍋子冒出紫煙……</h3><p>這三樣材料湊在一起，<br>好像會做出「禁藥」。<br>做禁藥有機會被抓進阿茲卡班，<br>被關過就當不成「賢者」。</p><button id="ptW1">倒掉，不做了</button><button class="w2" id="ptW2">以後都自動倒掉禁藥</button><button class="w3" id="ptW3">照做（我知道風險）</button></div>');w=$$('ptBanW')}
  sfx(90,.6,'sawtooth',.04);w.classList.add('on');const fin=v=>{w.classList.remove('on');res(v)};$$('ptW1').onclick=()=>fin(false);$$('ptW2').onclick=()=>{c.noBan=1;sv();fin(false)};$$('ptW3').onclick=()=>fin(true)});
 const showRes=(h,p,cb)=>{$$('ptRh').textContent=h;$$('ptRp').textContent=p;$$('ptR').classList.add('on');$$('ptRb').onclick=()=>{$$('ptR').classList.remove('on');cb&&cb()}};
-const brew=async()=>{if(slots.length<3||brewing||busy)return;brewing=true;renderSlots();const c=ch(),k=key(slots);let R=REC.find(r=>r.k===k);if(R&&R.ban&&!c.done)R=null;
+/* 雅雲 12/13：調藥要有「上一鍋放了什麼」的紀錄，不然記不住 → 每一鍋都記（做出來的、奇怪的泥、倒掉的禁藥），
+   畫面上目標下面顯示上一鍋，點一下可以放回同樣的材料；配方簿最上面列最近 10 鍋。存在 p.ch4.log13。 */
+const ingTx=a=>{const m={},o=[];a.forEach(i=>{if(!m[i])o.push(i);m[i]=(m[i]||0)+1});return o.map(i=>ING[i].n+(m[i]>1?' ×'+m[i]:'')).join('＋')};
+const resTx=r=>r==='fail'?'奇怪的泥':r==='dump'?'倒掉了（會變禁藥）':((REC.find(x=>x.id===r)||{}).n||r);
+const showLast=()=>{const e=$('ptLast');if(!e)return;const L=(ch().log13||[])[0];if(!L){e.style.display='none';return}e.style.display='';e.innerHTML='上一鍋：'+ingTx(L.k)+'　→　<b>'+resTx(L.r)+'</b><small>點這裡，放回同樣的材料</small>'};
+const logB=(c,a,r)=>{c.log13=c.log13||[];c.log13.unshift({k:a.slice(),r,t:Date.now()});c.log13=c.log13.slice(0,10);sv();showLast()};
+$('ptLast').addEventListener('click',()=>{if(busy||brewing)return;const L=(ch().log13||[])[0];if(!L)return;slots=L.k.slice(0,3);sfx(660,.06,'sine',.04);boil=.3;renderSlots()});
+const brew=async()=>{if(slots.length<3||brewing||busy)return;brewing=true;renderSlots();const c=ch(),k=key(slots);const used13=slots.slice();let R=REC.find(r=>r.k===k);if(R&&R.ban&&!c.done)R=null;
  /* 雅雲 12/03 18:30：配方簿還沒解開也可能湊到禁藥——下鍋前先冒紫煙問一次；選「以後都自動倒掉」就不會再誤做（配方簿最下面可以改回來） */
- if(R&&R.ban){const ok=await banAsk(c);if(!ok){slots=[];brewing=false;renderSlots();setGoal();return}}
+ if(R&&R.ban){const ok=await banAsk(c);if(!ok){logB(c,used13,'dump');slots=[];brewing=false;renderSlots();setGoal();return}}
  liquid=mix(slots);boil=1;for(let i=0;i<6;i++)sfx(200+i*60,.12,'triangle',.04,i*.15);
  await new Promise(r=>setTimeout(r,1500));flashT=.8;
  slots=[];brewing=false;renderSlots();
- if(R){const first=!c.rec[R.id];c.rec[R.id]=(c.rec[R.id]||0)+1;const q=pot();if(c.done||R.ban)q[R.id]=(q[R.id]||0)+1;sv();liquid=R.c;sfx(784,.12,'sine',.05);sfx(1047,.15,'sine',.05,.1);sfx(1568,.3,'sine',.05,.2);
+ if(R){const first=!c.rec[R.id];c.rec[R.id]=(c.rec[R.id]||0)+1;logB(c,used13,R.id);const q=pot();if(c.done||R.ban)q[R.id]=(q[R.id]||0)+1;sv();liquid=R.c;sfx(784,.12,'sine',.05);sfx(1047,.15,'sine',.05,.1);sfx(1568,.3,'sine',.05,.2);
   const caught=R.ban&&Math.random()<RISK[where];
   showRes((first?'第一次做出：':'做出了：')+R.n,R.d+(first?'　（已記進配方簿）':'')+(c.done||R.ban?'　持有 ×'+(q[R.id]||0):''),()=>{if(caught)return window.lunAzFilm?window.lunAzFilm(azkaban,'brew'):azkaban();afterBrew(R)})}
- else{sfx(160,.3,'sawtooth',.05);sfx(120,.3,'sawtooth',.05,.15);liquid='#4a4a3a';c.fail=(c.fail||0)+1;sv();showRes('奇怪的泥',FAIL[Math.floor(Math.random()*FAIL.length)],async()=>{if(c.fail%3===0){const nr=REC.find(r=>!r.ban&&!c.rec[r.id]);const hint=nr?nr.n+'：'+nr.k.split(',').map(i=>ING[i].n).join('、'):'';await talk([['g','連續失敗三次了。別氣餒，我給你一個提示。'],['g',nr?('試試看這一種——'+hint+'。'):'配方簿裡的空格，可以先看看。']])}if(Math.random()<.3){await talk([['a','（嚼）這個……意外地不難吃。'],['g','鄧布嚕多校長，請把實驗品吐出來。'],['a','……不好意嚕。']])}})}
+ else{sfx(160,.3,'sawtooth',.05);sfx(120,.3,'sawtooth',.05,.15);liquid='#4a4a3a';c.fail=(c.fail||0)+1;logB(c,used13,'fail');sv();showRes('奇怪的泥',FAIL[Math.floor(Math.random()*FAIL.length)],async()=>{if(c.fail%3===0){const nr=REC.find(r=>!r.ban&&!c.rec[r.id]);const hint=nr?nr.n+'：'+nr.k.split(',').map(i=>ING[i].n).join('、'):'';await talk([['g','連續失敗三次了。別氣餒，我給你一個提示。'],['g',nr?('試試看這一種——'+hint+'。'):'配方簿裡的空格，可以先看看。']])}if(Math.random()<.3){await talk([['a','（嚼）這個……意外地不難吃。'],['g','鄧布嚕多校長，請把實驗品吐出來。'],['a','……不好意嚕。']])}})}
  setGoal()};
-const setGoal=()=>{$$('ptG').textContent=goalTx()};
+const setGoal=()=>{$('ptG').textContent=goalTx();try{showLast()}catch(e){}};
 const afterBrew=async R=>{const c=ch();
  if(c.stage===0&&R.id==='sleep'){c.stage=1;sv();setGoal();await talk(L2)}
  else if(c.stage===1&&R.id==='wake'){c.stage=3;sv();setGoal();await talk(L4)}
@@ -5399,8 +5525,10 @@ const afterBrew=async R=>{const c=ch();
  if(c.stage>=3&&!c.done&&nRec()>=REQ){await talk(END);c.done=1;c.mountPending=0;giftPots();try{window.lunSedanGrant&&window.lunSedanGrant()}catch(e){}sv();setGoal();showReward()}};
 $$('ptGo').onclick=brew;
 /* ---------- 配方簿與通關畫面 ---------- */
-const showBook=()=>{const c=ch(),q=pot();const bk=$$('ptBk');
- bk.innerHTML='<h3>配方簿　'+nRec()+' / '+REC.length+'</h3>'+REC.map(R=>{const have=c.rec[R.id];return have?`<div class="li">${(window.lunItemImg&&window.lunItemImg(R.id))||'<i style="background:'+R.c+'"></i>'}<div><b>${R.n}${q[R.id]?'　×'+q[R.id]:''}</b>${R.d}</div></div>`:`<div class="li no"><i></i><div><b>？？？${R.ban?'（禁藥）':''}</b>${R.ban&&REC.filter(x=>x.ban).indexOf(R)<(c.hint||0)?'紙條：'+R.h:'還沒做出來'}</div></div>`}).join('')+'<button id="ptBx">關閉</button>';
+/* 雅雲 12/13 bug：配方簿裡已經調過的藥水，要寫出怎麼調（材料＋數量） */
+const recTx=R=>{const m={};R.k.split(',').forEach(i=>m[i]=(m[i]||0)+1);return Object.keys(m).map(i=>ING[i].n+(m[i]>1?' ×'+m[i]:'')).join('＋')};
+const showBook=()=>{const c=ch(),q=pot();const bk=$('ptBk');
+ bk.innerHTML='<h3>配方簿　'+nRec()+' / '+REC.length+'</h3>'+((c.log13||[]).length?'<div style="margin:0 0 10px;padding:8px 10px;border:1px dashed #ffe9a866;font-size:12px;line-height:1.7;color:#cfc4ee;text-align:left"><b style="display:block;color:#ffe9a8;font-weight:400;font-size:13px">最近調過的（最多 10 鍋）</b>'+c.log13.map((L,i)=>(i+1)+'. '+ingTx(L.k)+'　→　'+resTx(L.r)).join('<br>')+'</div>':'')+REC.map(R=>{const have=c.rec[R.id];return have?`<div class="li">${(window.lunItemImg&&window.lunItemImg(R.id))||'<i style="background:'+R.c+'"></i>'}<div><b>${R.n}${q[R.id]?'　×'+q[R.id]:''}</b>${R.d}<small style="display:block;margin-top:3px;color:#ffe9a8;font-size:12px;line-height:1.5">配方：${recTx(R)}</small></div></div>`:`<div class="li no"><i></i><div><b>？？？${R.ban?'（禁藥）':''}</b>${R.ban&&REC.filter(x=>x.ban).indexOf(R)<(c.hint||0)?'紙條：'+R.h:'還沒做出來'}</div></div>`}).join('')+'<button id="ptBx">關閉</button>';
  bk.classList.add('on');$$('ptBx').onclick=()=>bk.classList.remove('on');
  {const bx=$$('ptBx');if(bx&&c.done&&!$$('ptBan')){bx.insertAdjacentHTML('beforebegin','<button id="ptBan" style="margin-bottom:8px;background:#2a1a40;color:#ffe9a8;border-color:#ffe9a8;font-size:14px;letter-spacing:.06em"></button>');const b=$$('ptBan');const lb=()=>{b.textContent=c.noBan?'禁藥配方：自動倒掉（點一下改成先問我）':'禁藥配方：下鍋前先問我（點一下改成自動倒掉）'};lb();b.onclick=()=>{c.noBan=c.noBan?0:1;sv();lb()}}}};
 $$('ptB').onclick=()=>{if(!busy&&!brewing)showBook()};
@@ -6428,6 +6556,227 @@ const JOYMAX=30;
  const J=S.shop_items_16;if(J)Object.keys(SHOP).forEach(k=>add(k,J[k]));
  const X=S.shop_lux_items;if(X&&X.items)add('精品館',X.items);
  Object.assign(FOOD,{sw_pudding:8,sw_cookie:8,sw_soda:6})})();
+/* ===== 雅雲 2026-12-13：斜角巷 7 家店每家多 20 款（凌晨 3 點起上架，DEV 直接有）；全部買過 → 成就（稱號）「富貴倫家」 =====
+   新商品都是收藏品（不能穿，不會換掉身上的魔杖、衣服）；藥店有 4 瓶新藥水會進藥水袋（戰鬥可用）；甜點店的新甜點是買來吃（加開心值）。
+   買過的東西記在 p.buy13（吃掉、用掉的也算買過）。精品館（VIP）不算在富貴倫家裡。 */
+const ON13=!!window.LUN_ALL||Date.now()>=Date.parse('2026-12-13T03:00:00+08:00');
+const RICH_SHOPS=['巫師商場','魔杖店','書店','雜貨鋪','郵局','藥店','甜點店'];
+{const dk=(h,k)=>{k=k||.7;const n=parseInt(h.slice(1,7),16);return '#'+[(n>>16)&255,(n>>8)&255,n&255].map(v=>Math.min(255,Math.round(v*k)).toString(16).padStart(2,'0')).join('')};
+ const S={
+  gem:(a,b)=>[[5,3,6,2,b],[3,5,10,2,a],[4,7,8,2,a],[5,9,6,2,dk(a)],[6,11,4,2,dk(a)],[7,13,2,1,dk(a)],[6,5,2,2,'#ffffff99']],
+  ring:(a,b)=>[[6,1,4,1,'#fff'],[5,2,6,3,b],[4,6,8,2,a],[3,8,2,4,a],[11,8,2,4,a],[4,12,8,2,a]],
+  necklace:(a,b)=>[[2,2,2,5,a],[12,2,2,5,a],[3,7,2,2,a],[11,7,2,2,a],[5,9,2,2,a],[9,9,2,2,a],[6,10,4,4,b],[7,11,1,1,'#fff']],
+  bottle:(a,b)=>[[6,1,4,2,b],[7,3,2,2,b],[4,5,8,9,a],[5,6,2,4,'#ffffff88'],[4,13,8,1,dk(a)]],
+  mirror:(a,b)=>[[4,1,8,10,b],[5,2,6,8,a],[6,3,2,4,'#ffffff99'],[7,11,2,3,b],[5,14,6,1,dk(b)]],
+  scarf:(a,b)=>[[2,3,12,4,a],[2,5,12,1,b],[9,7,4,7,a],[9,10,4,1,b],[9,14,1,2,b],[11,14,1,2,b]],
+  glasses:(a,b)=>[[1,6,6,5,a],[9,6,6,5,a],[2,7,4,3,b],[10,7,4,3,b],[7,7,2,1,a],[0,6,1,2,a],[15,6,1,2,a],[3,7,1,1,'#ffffff99'],[11,7,1,1,'#ffffff99']],
+  bow:(a,b)=>[[1,4,5,8,a],[10,4,5,8,a],[6,6,4,4,b],[2,5,2,2,'#ffffff66'],[5,11,2,4,a],[9,11,2,4,a]],
+  box:(a,b)=>[[2,5,12,9,a],[1,4,14,3,dk(a,.85)],[7,4,2,10,b],[1,5,14,1,b],[5,1,3,3,b],[8,1,3,3,b]],
+  broom:(a,b)=>[[11,0,2,3,a],[10,3,2,3,a],[9,6,2,3,a],[5,9,7,3,b],[4,12,8,3,b],[5,14,1,2,dk(b)],[8,14,1,2,dk(b)],[11,14,1,2,dk(b)]],
+  bag:(a,b)=>[[5,2,6,2,dk(a)],[4,3,1,3,dk(a)],[11,3,1,3,dk(a)],[2,5,12,9,a],[2,5,12,2,dk(a)],[7,8,2,2,b]],
+  star:(a,b)=>[[7,1,2,3,a],[1,6,14,3,a],[4,4,8,8,a],[3,11,3,3,a],[10,11,3,3,a],[7,6,2,2,b]],
+  clock:(a,b)=>[[6,0,4,2,a],[3,2,10,12,a],[2,4,12,8,a],[4,3,8,10,b],[3,5,10,6,b],[7,5,2,4,'#222'],[8,8,3,1,'#222']],
+  umbrella:(a,b)=>[[4,2,8,1,a],[2,3,12,2,a],[1,5,14,3,a],[4,5,2,3,b],[10,5,2,3,b],[7,8,2,6,'#6a4a2a'],[5,13,3,2,'#6a4a2a']],
+  seal:(a,b)=>[[4,3,8,10,a],[3,4,10,8,a],[5,5,6,6,dk(a)],[7,6,2,4,b],[6,7,4,2,b]],
+  balloon:(a,b)=>[[4,1,8,9,a],[3,3,10,5,a],[5,2,2,3,'#ffffff88'],[7,10,2,1,dk(a)],[8,11,1,4,b]],
+  crown:(a,b)=>[[2,3,2,3,a],[7,2,2,4,a],[12,3,2,3,a],[2,6,12,7,a],[2,12,12,2,dk(a)],[4,8,2,2,b],[7,8,2,2,'#4ad0ff'],[10,8,2,2,b]],
+  wand:(a,b)=>wandI(a,b,1),
+  vial:(a,b)=>[[7,1,2,2,'#c8a060'],[6,3,4,11,'#ddffff'],[6,7,4,7,a],[7,4,1,8,'#ffffff88']],
+  wandbox:(a,b)=>[[1,5,14,6,a],[1,5,14,1,b],[1,10,14,1,b],[3,7,10,1,'#e8d8b0'],[12,6,1,3,'#ffe9a8']],
+  crystal:(a,b)=>[[7,1,2,2,b],[5,3,6,8,a],[6,11,4,3,a],[7,14,2,1,a],[6,4,2,5,'#ffffff99']],
+  book:(a,b)=>bookI(a,b),
+  bookmark:(a,b)=>[[5,1,6,13,a],[5,14,2,1,a],[9,14,2,1,a],[6,3,4,1,b],[6,5,4,1,b],[7,8,2,2,b]],
+  map:(a,b)=>[[1,3,4,11,a],[5,2,5,11,dk(a,.88)],[10,3,5,11,a],[3,6,8,1,b],[8,7,1,4,b],[11,9,2,2,'#e0102e']],
+  scroll:(a,b)=>[[2,2,12,3,dk(a)],[3,4,10,9,a],[2,12,12,3,dk(a)],[5,6,6,1,b],[5,8,5,1,b],[5,10,6,1,b]],
+  lantern:(a,b)=>[[6,0,4,2,'#3a3a48'],[4,2,8,2,'#3a3a48'],[4,4,8,8,a],[5,5,6,6,b],[4,12,8,2,'#3a3a48'],[7,6,2,3,'#fff']],
+  cup:(a,b)=>[[3,4,9,10,a],[12,6,2,1,a],[13,6,1,5,a],[12,10,2,1,a],[4,4,7,2,b],[5,8,3,3,'#ffffff66']],
+  key:(a,b)=>[[2,3,6,6,a],[4,5,2,2,'#1a1028'],[8,5,7,2,a],[12,7,2,3,a],[9,7,1,2,a],[3,4,1,1,b]],
+  rope:(a,b)=>[[3,3,10,10,a],[5,5,6,6,dk(a)],[6,6,4,4,a],[7,7,2,2,dk(a)],[12,11,3,2,a],[14,12,2,3,b]],
+  scope:(a,b)=>[[1,9,4,4,b],[4,7,5,5,a],[8,5,5,5,a],[12,3,3,5,b],[5,8,2,1,'#ffffff88']],
+  plant:(a,b)=>[[4,10,8,5,b],[5,10,6,1,dk(b)],[7,5,2,5,'#3a7a2a'],[4,3,4,3,a],[8,2,4,3,a],[6,1,3,2,a]],
+  dice:(a,b)=>[[3,3,10,10,a],[4,4,8,8,dk(a,.92)],[5,5,2,2,b],[9,5,2,2,b],[7,7,2,2,b],[5,9,2,2,b],[9,9,2,2,b]],
+  stamp:(a,b)=>[[2,2,12,12,a],[3,3,10,10,b],[5,5,6,6,a],[7,6,2,4,'#ffffff88']],
+  card:(a,b)=>[[1,3,14,10,a],[2,4,7,8,b],[10,5,4,1,dk(a)],[10,7,4,1,dk(a)],[10,9,4,1,dk(a)],[12,4,2,2,'#e0102e']],
+  parcel:(a,b)=>[[2,4,12,10,a],[2,4,12,2,dk(a)],[7,4,2,10,b],[2,8,12,1,b],[10,10,3,2,'#fff']],
+  env:(a,b)=>[[1,4,14,10,a],[1,4,2,2,dk(a)],[3,6,2,2,dk(a)],[5,8,2,1,dk(a)],[13,4,2,2,dk(a)],[11,6,2,2,dk(a)],[9,8,2,1,dk(a)],[7,8,2,2,b]],
+  hat:(a,b)=>[[7,0,2,2,a],[6,2,4,3,a],[5,5,6,3,a],[1,8,14,3,dk(a)],[5,7,6,1,b]],
+  owl:(a,b)=>[[4,2,2,2,a],[10,2,2,2,a],[4,4,8,9,a],[5,6,2,3,'#fff'],[9,6,2,3,'#fff'],[6,7,1,1,'#222'],[10,7,1,1,'#222'],[7,9,2,2,b],[5,13,2,2,dk(a)],[9,13,2,2,dk(a)]],
+  leaf:(a,b)=>[[7,1,2,2,a],[5,3,6,3,a],[4,6,8,3,a],[5,9,6,2,a],[7,11,2,4,b],[7,4,1,7,dk(a)]],
+  mush:(a,b)=>[[3,3,10,4,a],[2,5,12,3,a],[5,4,2,2,'#fff'],[9,5,2,2,'#fff'],[6,8,4,6,b],[5,14,6,1,dk(b)]],
+  cauldron:(a,b)=>[[2,5,12,2,dk(a,.8)],[3,7,10,6,a],[4,13,2,2,a],[10,13,2,2,a],[4,4,8,2,b],[6,2,2,2,b],[9,1,2,2,b]],
+  flask:(a,b)=>[[7,0,2,2,'#c8a060'],[7,2,2,3,'#ddffff'],[4,4,8,1,'#ddffff'],[3,5,10,9,a],[5,6,2,3,'#ffffff88'],[3,12,10,2,dk(a)],[10,7,2,2,b]],
+  cake:(a,b)=>[[2,7,12,7,a],[2,7,12,2,b],[2,11,12,1,b],[7,3,2,4,'#fff3e0'],[7,2,2,1,'#ffb04a'],[4,6,2,1,'#e0102e']],
+  cookie:(a,b)=>[[3,3,10,10,a],[2,5,12,6,a],[5,5,2,2,b],[9,6,2,2,b],[6,9,2,2,b],[10,10,1,1,b]],
+  donut:(a,b)=>[[3,3,10,10,a],[2,5,12,6,a],[3,3,10,5,b],[6,6,4,4,'#1a1028']],
+  macaron:(a,b)=>[[3,4,10,3,a],[2,6,12,1,a],[3,7,10,2,b],[2,9,12,1,a],[3,10,10,3,a],[5,5,2,1,'#ffffff88']],
+  cupcake:(a,b)=>[[4,2,8,3,a],[3,4,10,3,a],[7,1,2,1,'#e0102e'],[4,7,8,7,b],[5,8,1,5,dk(b)],[8,8,1,5,dk(b)]],
+  lolly:(a,b)=>[[3,1,10,10,a],[5,3,6,6,b],[7,5,2,2,a],[7,11,2,5,'#f4f0e8']],
+  pudding:(a,b)=>[[5,2,6,2,b],[4,4,8,4,a],[3,8,10,4,a],[2,12,12,2,'#f4f0e8'],[5,5,2,2,'#ffffff66']],
+  cone:(a,b)=>coneI(a,b)};
+ /* [名字, 價錢, 說明, 圖, 主色, 配色, 特別（pot:藥水袋 / food:開心值）] */
+ const N13={
+ '巫師商場':[
+  ['水晶髮夾',25,'夾上去，頭髮會自己變整齊。','gem','#ff8ab0','#ffd0e0'],
+  ['月光項鍊',45,'晚上會發出淡淡的銀光。','necklace','#c8d0e0','#a8d8ff'],
+  ['會眨眼的戒指',60,'戴久了，它會對你眨眼。','ring','#ffd36a','#ff5a8a'],
+  ['倫敦霧香水',55,'噴一下，周圍起一點點霧，很有氣質。','bottle','#c8b8e0','#ffd36a'],
+  ['魔法小手鏡',30,'照的時候會小聲說：今天也很好看。','mirror','#a8d8ff','#c08a4a'],
+  ['星空圍巾',40,'織進了一小片夜空。','scarf','#2a3a8a','#ffe9a8'],
+  ['圓框眼鏡',35,'戴上去，看什麼都很有學問。','glasses','#3a2a30','#cfe8ff'],
+  ['蝴蝶結胸針',22,'一隻永遠不會飛走的蝴蝶結。','bow','#b3182f','#ffd36a'],
+  ['魔法禮物盒',50,'打開是空的，關上又滿了。','box','#7a4ac0','#ffd36a'],
+  ['迷你掃帚吊飾',18,'掛在包包上，偶爾會自己晃起來。','broom','#8a5a2a','#e0b060'],
+  ['稜彩小錢包',28,'換個角度看，顏色就不一樣。','bag','#ff8ab0','#7ad0ff'],
+  ['雅雲同款墨鏡',66,'戴上就會很不高興為你服務。','glasses','#1a1028','#5a4a6a'],
+  ['星星耳環',32,'一閃一閃，跟天上的是同一批。','star','#ffe27a','#ffffff'],
+  ['會唱歌的音樂盒',80,'打開會唱生日快樂歌，只唱給倫聽。','box','#c08a4a','#ffe9a8'],
+  ['金色懷錶',120,'走得比貓頭鷹還準。','clock','#e0b84a','#fff3d0'],
+  ['粉紅泡泡傘',38,'下雨的時候，雨滴會變成泡泡。','umbrella','#ff9ad0','#ffffff'],
+  ['斜角巷紀念徽章',15,'背面刻著：我來過斜角巷。','seal','#e0b84a','#fff3d0'],
+  ['魔法彩妝盤',48,'每一格顏色都有名字，例如「心動粉」。','box','#ffb0d8','#ffffff'],
+  ['會飄的氣球',12,'綁在手腕上，人也會輕一點點。','balloon','#ff5a8a','#ffffff'],
+  ['鑽石皇冠（鎮店之寶）',300,'放在展示櫃裡就閃到整間店。富貴倫家必備。','crown','#ffd36a','#ff5a8a']],
+ '魔杖店':[
+  ['櫻花木魔杖',45,'揮一下會飄下兩片花瓣。','wand','#ffb0d8','#ffffff'],
+  ['冰晶魔杖',60,'摸起來涼涼的，夏天很好用。','wand','#a8e0ff','#ffffff'],
+  ['龍鱗魔杖',110,'杖身有一片一片的鱗，會微微發燙。','wand','#c8401a','#ffd36a'],
+  ['星塵魔杖',85,'杖尖一直掉星塵，要記得掃地。','wand','#4a3a8a','#ffe27a'],
+  ['黑檀木魔杖',70,'很安靜的一支，只在晚上發亮。','wand','#2a1a1a','#a89cff'],
+  ['獨角獸毛魔杖',130,'很溫柔，連施咒都會先說請。','wand','#f4f0ff','#ffb0e8'],
+  ['竹節魔杖',35,'一節一節的，揮起來有點清脆。','wand','#a8a050','#fff3a0'],
+  ['糖果魔杖',25,'揮一下會掉出一顆糖。','wand','#ff6a8a','#ffffff'],
+  ['彩虹魔杖',95,'每次施咒顏色都不一樣。','wand','#7a5ac0','#7ad0ff'],
+  ['練習用軟魔杖',12,'軟軟的，揮到人也不會痛。','wand','#c8b090','#ffe9a8'],
+  ['魔杖保養油',15,'擦完魔杖會亮晶晶，咒語也比較順。','vial','#e0b060','#fff3d0'],
+  ['魔杖收納盒',28,'絲絨內襯，魔杖睡在裡面很安穩。','wandbox','#6a3a8a','#ffd36a'],
+  ['皮革杖套',40,'掛在腰上，拔杖的時候很帥。','wandbox','#8a5a2a','#e0b060'],
+  ['備用杖尖',10,'杖尖磨禿了可以換。','crystal','#c58cff','#ffffff'],
+  ['魔杖擦拭布',8,'一塊很軟的布，擦完會有星星。','scarf','#c58cff','#f1dcff'],
+  ['雙頭魔杖',88,'兩頭都能施法，但常常打到自己。','wand','#5a3a2a','#ff8a4a'],
+  ['雷擊木魔杖',100,'被雷打過的樹做的，靠近會有點靜電。','wand','#3a3a5a','#ffe27a'],
+  ['月桂木魔杖',55,'聞起來香香的，適合考試前握著。','wand','#8a7a3a','#ffe9a8'],
+  ['倫倫特製魔杖',150,'杖芯是一根倫的頭髮。（倫：什麼時候拔的？）','wand','#b3182f','#ffe9a8'],
+  ['傳說中的老魔杖複製品',260,'只是複製品。但老闆說：氣勢是真的。','wand','#4a3a2a','#ffffff']],
+ '書店':[
+  ['《一天學會飛天掃帚》',25,'第一頁寫著：先學會跌倒。','book','#c8401a','#e0684a'],
+  ['《魔藥學：從入門到炸鍋》',30,'封面有一點焦掉。','book','#3a6a8a','#5a8aaa'],
+  ['《奇獸飼育手冊》',35,'書裡有一頁被咬掉一角。','book','#8a5a2a','#b07a3a'],
+  ['《占卜學：今天也是好運》',28,'每一頁都寫著「今天也是好運」。','book','#6a3a8a','#9a6ac0'],
+  ['《變形學：把茶杯變成烏龜》',40,'練習用的茶杯另外賣。','book','#2a5aa0','#4a7ac8'],
+  ['《星象圖鑑》',45,'晚上翻開，書裡的星星會亮。','book','#1a1a4a','#4a4a8a'],
+  ['《咒語發音大全》',32,'附註：「啊哇呾喀呾啦」不要念出來。','book','#8a2a4a','#b04a6a'],
+  ['《雅雲語錄：很不高興為你服務》',66,'第一頁寫著：買了就不能退。','book','#b3182f','#ff5a6a'],
+  ['《黑湖生物觀察筆記》',38,'有一頁畫著一隻很大的觸手。','book','#1a4a5a','#3a6a7a'],
+  ['《魔法料理 100 道》',42,'第 37 道是倫凍。','book','#c08a3a','#e0b060'],
+  ['《如何跟貓頭鷹當朋友》',20,'重點：要帶零食。','book','#a0785a','#c8a07a'],
+  ['《倫敦鐵橋垮下來：魔法建築史》',50,'看完會很想去修橋。','book','#5a5a6a','#8a8a9a'],
+  ['魔法書籤',8,'夾在哪一頁，下次就自動翻到那一頁。','bookmark','#7ad0ff','#ffffff'],
+  ['會自己捲起來的地圖',55,'攤開的時候要壓著，不然會跑掉。','map','#e8d8b0','#8a5a2a'],
+  ['古老羊皮卷',70,'上面的字一直在換，像在跟你聊天。','scroll','#e8d0a0','#8a5a2a'],
+  ['《時間管理大巫師》',18,'作者說：先打工，再抽卡。','book','#4a6a4a','#6a8a6a'],
+  ['空白日記本',15,'寫什麼都不會被偷看。……大概。','book','#3a2a30','#6a4a52'],
+  ['《火格華茲校史》（精裝）',90,'很重，可以拿來壓泡麵。','book','#4a1a1a','#e0b84a'],
+  ['《給倫的一百封信》（限量）',120,'封面燙金，裡面每一頁都不一樣。','book','#ff5a8a','#ffd36a'],
+  ['《魔法界百科全書》全套',280,'疊起來比倫還高。','book','#2a1a4a','#ffd36a']],
+ '雜貨鋪':[
+  ['小提燈',25,'走夜路的時候，它會自己變亮。','lantern','#ffe9a8','#ffd36a'],
+  ['魔法雨傘',30,'只擋雨，不擋陽光。','umbrella','#4a6ad0','#ffffff'],
+  ['會叫人起床的鬧鐘',35,'響的時候會喊你的名字。','clock','#e0102e','#fff3e0'],
+  ['星星馬克杯',18,'倒熱水進去，杯子上的星星會亮。','cup','#2a3a8a','#ffe27a'],
+  ['萬用鑰匙',45,'能開所有的門，除了雅雲的房門。','key','#e0b84a','#fff3d0'],
+  ['魔法繩索',20,'需要的時候會自己打結。','rope','#c8a060','#8a5a2a'],
+  ['打掃用飛天掃帚',60,'不能騎，只會自己掃地。','broom','#6a4a2a','#d8b060'],
+  ['保溫瓶',22,'熱的放進去，十年後還是熱的。','bottle','#4a8ab0','#e8f0ff'],
+  ['野餐籃',38,'打開永遠有一塊三明治。','bag','#c8a060','#e0102e'],
+  ['收納箱',28,'東西放進去會自己排整齊。','box','#8a5a2a','#c8a060'],
+  ['防水斗篷',50,'下大雨也不會濕，連心情都不會。','scarf','#3a3a5a','#8a8aaa'],
+  ['一袋彈珠',12,'倒出來會自己排成笑臉。','bag','#7ad0ff','#ff8ab0'],
+  ['會發光的石頭',15,'撿到的時候它在對你眨眼。','crystal','#d0f0ff','#ffffff'],
+  ['縫紉工具組',26,'針會自己穿線。','box','#ff8ab0','#ffffff'],
+  ['望遠鏡',70,'可以看到很遠的地方，包括昨天。','scope','#c08a4a','#3a3a48'],
+  ['指南針',40,'指的不是北邊，是你最想去的地方。','clock','#c8a060','#e0102e'],
+  ['魔法燈泡',33,'想到好點子的時候會自己亮。','lantern','#fff3b0','#ffffff'],
+  ['小盆栽',18,'每天跟它說早安，它會長快一點。','plant','#7ad07a','#c8603a'],
+  ['幸運骰子',16,'擲出來永遠是 6。……偶爾是 1。','dice','#fff3e0','#e0102e'],
+  ['什麼都裝得下的布袋',200,'裡面比外面大很多，富貴倫家的標準配備。','bag','#6a3a8a','#ffd36a']],
+ '郵局':[
+  ['星星郵票',6,'貼上去，信會飛快一點。','stamp','#ffe9a8','#2a3a8a'],
+  ['貓頭鷹明信片',10,'背面的貓頭鷹會對收信的人揮手。','card','#fff3e0','#a0785a'],
+  ['火漆封蠟',15,'蓋上去會冒一點點煙。','seal','#b3182f','#ffd36a'],
+  ['小包裹',20,'裡面裝什麼？寄到才知道。','parcel','#c8a060','#e0102e'],
+  ['加急信封',12,'紅色的，貓頭鷹看到會飛比較快。','env','#ff6a6a','#ffd36a'],
+  ['生日卡片',18,'打開會放煙火。','card','#ffd0e0','#ff5a8a'],
+  ['情書信紙',16,'寫好會自己摺成愛心。','env','#ffb0d8','#ff5a8a'],
+  ['斜角巷風景明信片組',25,'一套八張，每家店一張。','card','#e8f0ff','#7a4ac0'],
+  ['郵差帽',35,'戴上去，貓頭鷹會向你敬禮。','hat','#2a3a6a','#ffd36a'],
+  ['貓頭鷹飼料',14,'一小袋，貓頭鷹最愛的口味。','bag','#c8a060','#6a4a2a'],
+  ['金色郵票（限量）',80,'全世界只印了一百張。','stamp','#ffd36a','#b3182f'],
+  ['收信箱模型',40,'迷你版的斜角巷郵筒。','box','#b3182f','#ffe9a8'],
+  ['包裹膠帶',8,'撕下來的聲音特別好聽。','rope','#e0b060','#c8a060'],
+  ['會說話的信',30,'打開會用寄件人的聲音念出來。','env','#fff3e0','#7a4ac0'],
+  ['國際郵票冊',55,'收了世界各地魔法學校的郵票。','book','#2a5a4a','#e0b84a'],
+  ['貓頭鷹棲架',60,'貓頭鷹站上去會發出滿意的咕咕聲。','broom','#8a5a2a','#c8a060'],
+  ['郵局紀念徽章',22,'上面是一隻戴郵差帽的貓頭鷹。','seal','#e8c890','#6a4a2a'],
+  ['時光信封',45,'寫給一年後的自己，到時候才打得開。','env','#7a4ac0','#ffe27a'],
+  ['雪花信紙',12,'寫字的時候，紙上會下小雪。','env','#e8f4ff','#a8d0ff'],
+  ['超大貓頭鷹玩偶',150,'比倫還大隻，抱起來很暖。','owl','#a0785a','#ffb04a']],
+ '藥店':[
+  ['超級好運藥水',45,'戰鬥中可以使用，效果跟好運藥水一樣，只是瓶子比較漂亮。買了放進藥水袋。','flask','#fff06a','#ffffff',{pot:'luck'}],
+  ['特濃提神藥水',40,'戰鬥中可以使用，效果跟提神藥水一樣。買了放進藥水袋。','flask','#ff6a4a','#ffffff',{pot:'wake'}],
+  ['深眠藥水',40,'戰鬥中可以使用，效果跟安眠藥水一樣。買了放進藥水袋。','flask','#7a8cff','#ffffff',{pot:'sleep'}],
+  ['獅心勇氣藥水',50,'戰鬥中可以使用，效果跟勇氣藥水一樣。買了放進藥水袋。','flask','#ff9a3a','#ffffff',{pot:'brave'}],
+  ['月光草',12,'晚上會發出淡淡的藍光。','leaf','#9ad0ff','#5a7aa0'],
+  ['曼德拉草（安靜版）',30,'不會尖叫，只會小聲碎念。','plant','#8a7a3a','#8a5a2a'],
+  ['火焰蘑菇',18,'很辣，別直接吃。','mush','#e0383a','#fff3e0'],
+  ['星星水晶',25,'磨成粉可以讓藥水亮晶晶。','crystal','#ffe27a','#ffffff'],
+  ['迷你大釜',60,'可以煮一人份的藥水。','cauldron','#3a3a48','#9a6ae0'],
+  ['研磨缽',22,'磨的時候會哼歌。','cauldron','#8a8a9a','#c8c8d8'],
+  ['魔藥量杯',15,'刻度會自己對準。','vial','#c8e8ff','#ffffff'],
+  ['獨角獸的眼淚（一滴）',90,'很珍貴，是牠看完感人電影流的。','vial','#f0f0ff','#ffb0e8'],
+  ['龍血（人工）',70,'老闆保證：沒有龍受傷。','flask','#b3182f','#ff6a6a'],
+  ['會冒泡的玻璃瓶',20,'什麼都沒裝，還是一直冒泡。','flask','#a8e8ff','#ffffff'],
+  ['薄荷精油',16,'聞一下，整個人醒過來。','vial','#8affc8','#ffffff'],
+  ['笑笑藥水',35,'收藏用。喝一口會笑三分鐘，停不下來。','flask','#ffe27a','#ff8ab0'],
+  ['變聲藥水',33,'收藏用。喝了聲音會變得跟鼠內普一樣。','flask','#9a6ae0','#ffffff'],
+  ['隱形藥水（空瓶）',50,'老闆說裡面有東西，只是你看不到。','flask','#e8f0ff','#ffffff'],
+  ['藥草禮盒',55,'八種藥草，一次收集。','box','#5a8a5a','#ffe9a8'],
+  ['金色福氣藥水',180,'收藏用。喝不喝都會變有錢，富貴倫家限定。','flask','#ffd36a','#fff3d0']],
+ '甜點店':[
+  ['草莓蛋糕',15,'上面的草莓會對你微笑。','cake','#fff3e0','#ff8ab0',{food:10}],
+  ['巧克力餅乾',8,'剛出爐，還在冒煙。','cookie','#c08a4a','#5a3a20',{food:6}],
+  ['彩虹甜甜圈',12,'每咬一口顏色都不一樣。','donut','#e0a050','#ff8ad0',{food:8}],
+  ['馬卡龍',10,'粉紅色的，咬下去沙沙的。','macaron','#ff9ad0','#fff0fa',{food:7}],
+  ['杯子蛋糕',12,'奶油上插著一根小魔杖。','cupcake','#fff0fa','#c08a4a',{food:8}],
+  ['棒棒糖',6,'舔一口，舌頭會變色。','lolly','#ff6a8a','#ffffff',{food:5}],
+  ['焦糖布丁',10,'搖一搖會跳舞。','pudding','#ffd890','#8a4a1a',{food:8}],
+  ['跳跳糖',6,'在嘴巴裡跳舞。','bag','#7ad0ff','#ff8ab0',{food:5}],
+  ['南瓜派',14,'秋天的味道。','cake','#e0802a','#c08a4a',{food:9}],
+  ['熱可可（外帶）',9,'上面漂著一顆棉花糖。','cup','#8a5a3a','#fff3e0',{food:6}],
+  ['星星軟糖',8,'一顆一顆都是星星的形狀。','star','#ffe27a','#ff8ab0',{food:6}],
+  ['雲朵棉花糖',10,'吃起來像咬了一口雲。','balloon','#ffe0f0','#ffffff',{food:7}],
+  ['蜂蜜鬆餅',16,'淋了滿滿的蜂蜜。','cake','#e0b060','#ffd36a',{food:10}],
+  ['紅豆牛奶冰',18,'夏天限定，冬天也有賣。','cone','#c86a6a','#fff3e0',{food:11}],
+  ['倫凍蛋糕',25,'倫凍做成的蛋糕，會閃彩虹光。','cake','#c0a8ff','#7ad0ff',{food:15}],
+  ['巧克力蛙',12,'會跳。要抓緊。','cookie','#5a3a20','#8a5a3a',{food:8}],
+  ['會說話的幸運餅乾',10,'打開的籤紙寫：今天適合打工。','cookie','#e0b060','#fff3e0',{food:6}],
+  ['冰淇淋聖代',22,'三球加滿滿的配料。','cone','#ff8ab0','#ffe27a',{food:13}],
+  ['雅雲最愛的布丁',30,'雅雲：「那是我的。」','pudding','#fff3b0','#8a4a1a',{food:18}],
+  ['五層蛋糕塔',150,'舞會那座的縮小版，還是很大。','cake','#fff3e0','#ffd36a',{food:40}]]};
+ if(ON13)RICH_SHOPS.forEach((shop,si)=>{(N13[shop]||[]).forEach((x,i)=>{const id='n13'+si+'_'+String(i+1).padStart(2,'0');const [n,p,d,sh,a,b,ex]=x;
+  IT[id]={n,p,slot:'hand',d};if(ex&&ex.pot)IT[id].pot=ex.pot;else{NW.add(id);if(ex&&ex.food)FOOD[id]=ex.food}
+  try{IC[id]=(S[sh]||S.box)(a,b)}catch(e){IC[id]=S.box(a,b)}(SHOP[shop]=SHOP[shop]||[]).push(id)})})}
+const b13=()=>{const p=P();return (p&&p.buy13)||{}};
+const richIds=()=>RICH_SHOPS.reduce((a,s)=>a.concat(SHOP[s]||[]),[]);
+const richHave=id=>(items()[id]||0)>0||!!b13()[id];
+const richN=()=>richIds().filter(richHave).length;
+window.lunRich13=()=>{const L=richIds();return ON13&&L.length>0&&L.every(richHave)};
+const richLater=shop=>{const t0=Date.now();const iv=setInterval(()=>{const r=document.getElementById('rprint');if(Date.now()-t0>800&&(!r||!r.classList.contains('on'))||Date.now()-t0>90000){clearInterval(iv);
+  openP('<h3>解鎖成就</h3><div class="co" style="text-align:center;font-size:15px;line-height:1.9"><b style="color:#ffd56a;font-size:24px;letter-spacing:.3em">富貴倫家</b><br>斜角巷七家店、'+richIds().length+' 樣東西，全部都買過了。<br>走在斜角巷，每家老闆都會起立鞠躬。<br><small>稱號「富貴倫家」已經記進學籍・稱號。</small></div><button class="cl" id="rich13X">太好了</button>');
+  try{A.tone(784,.12,'sine',.05);A.tone(988,.12,'sine',.05,.12);A.tone(1319,.3,'sine',.05,.24)}catch(e){}
+  g('rich13X').onclick=()=>shopList(shop)}},300)};
+window.lunShopPreview=(s,i)=>preview(s,i);/* DEV */
+window.lunRich13Dev=()=>{const p=P();p.buy13=p.buy13||{};const L=richIds();L.slice(0,-1).forEach(id=>p.buy13[id]=1);delete p.rich13;p.titles=(p.titles||[]).filter(t=>t!=='富貴倫家');p.shard=(p.shard||0)+1000;sv();const last=L[L.length-1];return [RICH_SHOPS.find(x=>(SHOP[x]||[]).includes(last)),last,L.length]};
+const richCheck=shop=>{const p=P();if(!p||p.rich13||!window.lunRich13())return;p.rich13=Date.now();sv();richLater(shop)};
 const QUEST32={'巫師商場':['ribbon'],'書店':['bkC'],'雜貨鋪':['cam'],'藥店':['pWake']};const ROTN=8;
 /* 輪流上架：每次進店換一批；比較少出現的優先上（機率平均）；任務要用的東西還沒買就一定有；魔杖店一定有一支魔杖 */
 const rot=shop=>{const all=SHOP[shop]||[];if(all.length<=ROTN)return all;const p=P(),v=window.__shopVisit69||0;p.rot69=p.rot69||{};const R0=p.rot69[shop];if(R0&&R0.v===v&&R0.L.every(id=>all.includes(id)))return R0.L;
@@ -6516,15 +6865,15 @@ const openP=h=>{B().innerHTML=h;g('sp32').classList.add('on');B().querySelectorA
 /* ---------- 買東西／預覽／穿戴 ---------- */
 const owned=id=>(items()[id]||0)>0;
 const shopList=shop=>{const L=rot(shop);const lux=shop==='精品館';const bn=lux&&window.lunSceneURL?window.lunSceneURL('shop_lux',2):'';
- openP((bn?'<div style="height:150px;margin:-14px -14px 10px;background:url('+bn+') center 18%/cover no-repeat;image-rendering:pixelated;border-bottom:3px solid #ffe9a8"></div>':'')+'<h3>'+(lux?window.lunLuxName():(window.lunShopLabel?window.lunShopLabel(shop):shop))+'</h3><div class="sd69"><i>✦</i>持有星塵<b>'+coin()+'</b></div><div class="co">'+(lux?'VIP 專賣，只有這 '+L.length+' 樣。':'今天架上有 '+L.length+' 樣，每次進來都會換一批。')+'點商品可以預覽（物品本體＋穿在倫身上）。</div>'+L.map(id=>{const t=IT[id];return '<button class="it" data-b="'+id+'"><i data-ic="'+id+'"></i><span>'+t.n+(owned(id)?'　<i>持有 ×'+items()[id]+'</i>':'')+(wear()[t.slot]===id?'　<i>穿著</i>':'')+'</span><b>'+t.p+'</b></button>'}).join('')+'<p class="tp">買東西會留下魔法收據，到主畫面的「幸運魔法籤」開籤。</p><button class="cl" id="spX">關閉</button>');
+ openP((bn?'<div style="height:150px;margin:-14px -14px 10px;background:url('+bn+') center 18%/cover no-repeat;image-rendering:pixelated;border-bottom:3px solid #ffe9a8"></div>':'')+'<h3>'+(lux?window.lunLuxName():(window.lunShopLabel?window.lunShopLabel(shop):shop))+'</h3><div class="sd69"><i>✦</i>持有星塵<b>'+coin()+'</b></div><div class="co">'+(lux?'VIP 專賣，只有這 '+L.length+' 樣。':'今天架上有 '+L.length+' 樣，每次進來都會換一批。'+(ON13&&RICH_SHOPS.includes(shop)?'<br>斜角巷收藏 '+richN()+'／'+richIds().length+(P().rich13?'，已解鎖成就「富貴倫家」。':'，全部買過解鎖成就「富貴倫家」。'):''))+'點商品可以預覽（物品本體＋穿在倫身上）。</div>'+L.map(id=>{const t=IT[id];return '<button class="it" data-b="'+id+'"><i data-ic="'+id+'"></i><span>'+t.n+(owned(id)?'　<i>持有 ×'+items()[id]+'</i>':(b13()[id]?'　<i>買過</i>':''))+(wear()[t.slot]===id?'　<i>穿著</i>':'')+'</span><b>'+t.p+'</b></button>'}).join('')+'<p class="tp">買東西會留下魔法收據，到主畫面的「幸運魔法籤」開籤。</p><button class="cl" id="spX">關閉</button>');
  g('spX').onclick=closeP;B().onclick=e=>{const b=e.target.closest('[data-b]');if(b)preview(shop,b.dataset.b)}};
 const preview=(shop,id)=>{const t=IT[id],isW=!t.pot&&!t.fox&&!NW.has(id);
- openP('<h3>'+t.n+'</h3><div class="co">'+t.d+'　（'+(t.fox?(t.fox==='w'||t.fox==='m'?'狐狸零食：收進零食袋，到主畫面「狐狸小屋」餵牠':'守護神零食：收進零食袋，到主畫面「守護神」餵牠')+'（目前有 '+((P().foxFood&&P().foxFood[t.fox])||0)+' 個）':t.pot?'藥水':FOOD[id]?'冰淇淋：吃掉會增加開心值（+'+FOOD[id]+'，目前 '+joy()+'／'+JOYMAX+'）':NW.has(id)?'收藏品，放在背包裡':'穿戴位置：'+SLOTN[t.slot])+'）<div class="sd69"><i>✦</i>持有<b>'+coin()+'</b>價錢<b>'+t.p+'</b>'+(coin()>=t.p?'買了剩<b>'+(coin()-t.p)+'</b>':'<em>還差 '+(t.p-coin())+'</em>')+'</div>'+(t.pot?'　目前藥水袋裡有 '+((P().pot&&P().pot[t.pot])||0)+' 瓶。':'')+'</div><div class="pv"><div><canvas id="pvI" width="96" height="96"></canvas>物品本體</div>'+(isW?'<div><canvas id="pvC" width="96" height="96"></canvas>穿在倫身上</div>':'')+'</div><div class="row2"><button class="bt pri" id="pvBuy">'+(FOOD[id]?'買來吃（'+t.p+'）':'買（'+t.p+'）')+'</button>'+(isW?'<button class="bt" id="pvWear"></button>':'')+'</div><button class="cl" id="pvBk">回商品</button>');
+ openP('<h3>'+t.n+'</h3><div class="co">'+t.d+'　（'+(t.fox?(t.fox==='w'||t.fox==='m'?'狐狸零食：收進零食袋，到主畫面「狐狸小屋」餵牠':'守護神零食：收進零食袋，到主畫面「守護神」餵牠')+'（目前有 '+((P().foxFood&&P().foxFood[t.fox])||0)+' 個）':t.pot?'藥水':FOOD[id]?(/冰淇淋|聖代|冰$|甜筒|倫凍（/.test(t.n)?'冰淇淋':'甜點')+'：吃掉會增加開心值（+'+FOOD[id]+'，目前 '+joy()+'／'+JOYMAX+'）':NW.has(id)?'收藏品，放在背包裡':'穿戴位置：'+SLOTN[t.slot])+'）<div class="sd69"><i>✦</i>持有<b>'+coin()+'</b>價錢<b>'+t.p+'</b>'+(coin()>=t.p?'買了剩<b>'+(coin()-t.p)+'</b>':'<em>還差 '+(t.p-coin())+'</em>')+'</div>'+(t.pot?'　目前藥水袋裡有 '+((P().pot&&P().pot[t.pot])||0)+' 瓶。':'')+'</div><div class="pv"><div><canvas id="pvI" width="96" height="96"></canvas>物品本體</div>'+(isW?'<div><canvas id="pvC" width="96" height="96"></canvas>穿在倫身上</div>':'')+'</div><div class="row2"><button class="bt pri" id="pvBuy">'+(FOOD[id]?'買來吃（'+t.p+'）':'買（'+t.p+'）')+'</button>'+(isW?'<button class="bt" id="pvWear"></button>':'')+'</div><button class="cl" id="pvBk">回商品</button>');
  const ic=g('pvI').getContext('2d');ic.imageSmoothingEnabled=false;ic.drawImage(icon(id),8,8,80,80);
  const draw=()=>{if(!g('pvC'))return;const W=Object.assign({},wear());W[t.slot]=id;if(t.pot){delete W[t.slot];W.hand=id}charCv(g('pvC'),96,W)};draw();
  const upW=()=>{const b=g('pvWear');if(b)b.textContent=wear()[t.slot]===id?'脫下':owned(id)?'穿上':'（買了才能穿）'};upW();
  g('pvBk').onclick=()=>shopList(shop);
- g('pvBuy').onclick=()=>{if(coin()<t.p){toast('星塵不夠');return}const p=P();p.shard-=t.p;if(shop==='巫師商場'||shop==='精品館'){p.mallSpent69=(p.mallSpent69||0)+t.p;if(!p.vip69&&p.mallSpent69>=VIP_T){p.vip69=Date.now();vipLater()}}if(t.fox){p.foxFood=p.foxFood||{};p.foxFood[t.fox]=(p.foxFood[t.fox]||0)+1;sv();try{window.__shop69=shop,rInvoice([[t.n,t.p]],t.p)}catch(e){}toast('收進零食袋：'+t.n+'<br>（到「'+(t.fox==='w'||t.fox==='m'?'狐狸小屋':'守護神')+'」餵牠）');preview(shop,id);return}if(FOOD[id]){const ev=addJoy(FOOD[id]);sv();try{A.tone(880,.08,'square',.04);A.tone(1320,.1,'square',.04,.07)}catch(e){}try{window.__shop69=shop,rInvoice([[t.n,t.p]],t.p)}catch(e){console.error(e)}if(ev){openP('<h3>突發魔法事件</h3><div class="co" style="font-size:15px;line-height:1.8"><b style="color:#ffe9a8">'+ev[0]+'</b><br>'+ev[1]+'<br><b>獲得 '+ev[2]+' 星塵</b></div><button class="cl" id="evX">收下</button>');g('evX').onclick=()=>shopList(shop)}else{try{window.lunJoyFx&&window.lunJoyFx(FOOD[id],joy(),JOYMAX)}catch(e){}toast('開心值 +'+FOOD[id]+'（現在 '+joy()+'／'+JOYMAX+'）');preview(shop,id)}return}if(t.pot){p.pot=p.pot||{};p.pot[t.pot]=(p.pot[t.pot]||0)+1}else items()[id]=(items()[id]||0)+1;sv();try{updWallet&&updWallet()}catch(e){}try{A.tone(880,.08,'square',.04);A.tone(1320,.1,'square',.04,.07)}catch(e){}
+ g('pvBuy').onclick=()=>{if(coin()<t.p){toast('星塵不夠');return}const p=P();p.shard-=t.p;if(ON13){(p.buy13=p.buy13||{})[id]=1;setTimeout(()=>richCheck(shop),60)}if(shop==='巫師商場'||shop==='精品館'){p.mallSpent69=(p.mallSpent69||0)+t.p;if(!p.vip69&&p.mallSpent69>=VIP_T){p.vip69=Date.now();vipLater()}}if(t.fox){p.foxFood=p.foxFood||{};p.foxFood[t.fox]=(p.foxFood[t.fox]||0)+1;sv();try{window.__shop69=shop,rInvoice([[t.n,t.p]],t.p)}catch(e){}toast('收進零食袋：'+t.n+'<br>（到「'+(t.fox==='w'||t.fox==='m'?'狐狸小屋':'守護神')+'」餵牠）');preview(shop,id);return}if(FOOD[id]){const ev=addJoy(FOOD[id]);sv();try{A.tone(880,.08,'square',.04);A.tone(1320,.1,'square',.04,.07)}catch(e){}try{window.__shop69=shop,rInvoice([[t.n,t.p]],t.p)}catch(e){console.error(e)}if(ev){openP('<h3>突發魔法事件</h3><div class="co" style="font-size:15px;line-height:1.8"><b style="color:#ffe9a8">'+ev[0]+'</b><br>'+ev[1]+'<br><b>獲得 '+ev[2]+' 星塵</b></div><button class="cl" id="evX">收下</button>');g('evX').onclick=()=>shopList(shop)}else{try{window.lunJoyFx&&window.lunJoyFx(FOOD[id],joy(),JOYMAX)}catch(e){}toast('開心值 +'+FOOD[id]+'（現在 '+joy()+'／'+JOYMAX+'）');preview(shop,id)}return}if(t.pot){p.pot=p.pot||{};p.pot[t.pot]=(p.pot[t.pot]||0)+1}else items()[id]=(items()[id]||0)+1;sv();try{updWallet&&updWallet()}catch(e){}try{A.tone(880,.08,'square',.04);A.tone(1320,.1,'square',.04,.07)}catch(e){}
   try{window.__shop69=shop,rInvoice([[t.n,t.p]],t.p)}catch(e){console.error(e)}preview(shop,id)};
  const pw=g('pvWear');if(pw)pw.onclick=()=>{if(!owned(id)){toast('先買下來才能穿');return}const W=wear();if(W[t.slot]===id)delete W[t.slot];else W[t.slot]=id;sv();upW();draw()}};
 /* ---------- VIP 精品館（雅雲 12/03）---------- */
@@ -8166,22 +8515,22 @@ const BASE=['e01','e02','e10','e03'];
 const EVR=id=>setTimeout(()=>window.lunEvRun(id),900);
 /* 雅雲 12/04：DEV 只放這一輪要測的 3 項（舊的按鈕清掉，舊版在 _備份_劇情_1204_0940/rpg60.js） */
 const brPrep=seen=>{devEv(['e01']);try{const p=P();p.alleyV={};(seen||[]).forEach(n=>p.alleyV[n]=1);delete p.alAll69;if(p.starPaid)delete p.starPaid['第 1 章'];const r=rm();if(r.use==='broom')r.use='';sv0()}catch(e){}EVR('e02')};
+/* 雅雲 12/13：DEV 只放這一輪要測的打工（舊的按鈕在 _備份_劇情_1213/rpg60.js） */
+const JOB=f=>{try{const p=P();p.work66='';sv0()}catch(e){}return Promise.resolve(f()).then(()=>{try{rHome()}catch(e){}})};
 const BT=[
- ['1 光倫1121：8 家店逛完＋回宿舍','從第一章斜角巷重新開始（掃帚收回、逛店紀錄清空）。①還沒逛完時，「回宿舍」是淡的，按了會說 8 家店都要逛過一次；②逛完第 8 家，斜角巷上方說「八家店都逛過了！」「回宿舍休息一下吧。」，這時不會跳出拿掃帚；③按「回宿舍」回到主畫面，才跳出「第一章 完成！斜角巷 8 家店都逛過了／獲得坐騎：光倫1121」；④按「太好了」之後才跳「完成：星塵 +50」，不會蓋住按鈕；⑤暗巷那句台詞改成「別讓教授們知道」（暗巷台詞三段隨機，不一定抽到）。',()=>brPrep([])],
- ['1b 光倫1121 快速版：已逛 7 家，只差暗巷','同 1，但先把另外 7 家設成逛過，省得一家一家聊。去「暗巷」聊完出來：斜角巷說「八家店都逛過了！」；按「回宿舍」才跳出光倫1121；按「太好了」後才跳星塵 +50。',()=>brPrep((window.lunAlleyShops||[]).map(x=>x.name).filter(n=>n!=='暗巷'))],
- ['2 章節：出發前提醒去考晉階','位階設成「引靈者」、第 2 章森林已通關，所以現在可以考「聚魔學徒」，會直接打開「章節」。①最上面有金框「晉階考核開放了：你可以考「聚魔學徒」了」和「去考晉階」鈕；②點「← 現在」那章，鄧布嚕多校長會先攔下來（標題「出發前」），有「先去考晉階」「先繼續劇情」；③選「先去考晉階」會打開學籍・稱號；④再打開章節點同一章，就不會再攔（每一階只攔一次）。',()=>{devEv(BASE.concat(['e11']),{e03:2});const p=P();if(!p.card)p.card={no:'1220',ts:Date.now(),sig:''};p.rankIdx=0;p.examTip66='聚魔學徒';delete p.exNag69;try{window.lunRankSync&&window.lunRankSync()}catch(e){}sv0();setTimeout(()=>{try{window.lunChaptersOpen()}catch(e){console.error(e)}},900)}],
- ['4 終極坐騎：優雅許願雲','直接拿到並騎上「優雅許願雲」（紫色稜彩星光版）。①主畫面：你坐在雲上，點人物可以轉向，正面／左／右／背面四個方向都有，雲輕輕上下浮、燭火搖、紫色星光閃；②換位階外觀或整套造型後，雲上的人也跟著換；③更衣間的坐騎裡有「優雅許願雲」（移動速度 ×1.7）；④去斜角巷騎著走，四個方向都對。正式遊戲是終極試煉通關拿到，獎勵卡會寫「終極坐騎「優雅許願雲」」。',()=>{window.lunWishGrant&&window.lunWishGrant(1);try{rHome()}catch(e){}}],
- ['5 第一次結局：學期回顧（互動）','把結局紀錄清空，直接播結局短片；短片播完會接「命運之書・學期回顧」（像 Spotify 年度回顧）。每一頁點畫面往下，點左邊三分之一回上一頁。要看：①猜你最常走哪條路（四選一，答完出現長條圖）；②認識的倫物：點照片一張張翻走；③點「撕下收據」看學期總帳；④三張卡點開翻面；⑤長按紅色蠟封打開結局；⑥最後一張分享卡可以「存成圖片」。右上「跳過」可以直接離開。',()=>{const p=P();p.endings={};delete p.endFilm;delete p.wrap71;sv0();setTimeout(()=>window.lunEndFilm(()=>home()),300)}],
- ['5b 只看學期回顧（不播短片）','直接打開學期回顧，用現在這個存檔的資料。之後在「章節」最上面的結局圖鑑也有「重看學期回顧」。',()=>window.lunWrapSemester(()=>home())],
- ['6 五個結局全看過：全結局回顧（短版）','把五個結局都設成看過，直接打開短版回顧：五張結局卡點開翻面、從第一個結局到最後一個幾天、最後一張分享卡。正式遊戲是第五個結局短片播完時自動出現；章節的結局圖鑑會多一顆「重看全結局回顧」。',()=>{const p=P();const t=Date.now();p.endings={sage:t-4*864e5,dark:t-3*864e5,bond:t-2*864e5,collect:t-864e5,normal:t};p.endFilm=1;sv0();window.lunWrapAll(()=>home())}],
- ['3 VIP 燙金特效（放慢）','福利社累積消費先設成 290。進福利社買一樣 10 星塵以上的東西 → 收據收掉後跳「恭喜成為 VIP！」。①福利社對話框右上角的小 VIP 卡：金光大約 5～6 秒才慢慢掃過一次，光暈也比較慢；②再按「買東西」選雅雲私房金庫買一樣：燙金收據上的流光也變慢了。',()=>{const p=P();p.shard=(p.shard||0)+1500;p.mallSpent69=290;delete p.vip69;sv0();al('巫師商場')}]
- ,['7 歡迎頁：殘影換頁＋背景推進','重播全新存檔第一個看到的歡迎畫面。要看：①四句「地球好無聊／沒有龍、沒有巫師、沒有精靈、／沒有半獸人、沒有魔法／對吧......?」一句一句浮出來，唸完下面才出現「點一下畫面繼續」；②點一下：整段字往左滑走，後面拖著紫、藍、粉三層殘影，接著「現在，讓我帶妳進入一個魔法世界。」從右邊帶著殘影滑進來；③同時背景星空開始慢慢往前推進：星星從畫面中間往外散開、越靠近越大，中間微微亮起來；④再點一下出現「準備好進入魔法世界了嗎？」＋啟程，背景一直推進；按啟程進星際穿梭。',()=>window.lunGo66()]
- ,['8 瘋火倫 3D 搖獎機','位階設成共鳴巫師、星塵補到 1000，直接打開 3D 瘋火倫，下一抽必出金珠。①在雅雲的臉旁邊按住畫圈，順時針或逆時針都可以：背後的星陣環和下方的蓄力條會一格一格亮起來，雅雲慢慢閉眼變成「> <」；②往回轉會倒扣，雅雲變成「-_-」還流一滴冷汗；沒蓄滿就放手，會像發條一樣慢慢退回去；③蓄滿放開：狂轉、爆開、珠子掉進盤子彈跳，接亮珠面板（還沒亮的顯示「?」）；④點進翻卡是 3D 召喚，標題「瘋火共鳴」，每張點一下才換下一張，手指按住拖曳可以轉卡看燙金；⑤五連看完接「這次的 5 張」總覽。價格：單抽 30、五連 150（保底 SR）。這張說明卡會蓋住上方按鈕，看完按右上「－」收到右下角。',()=>window.lunFhDev25(true)]
- ,['8b 星願噴泉 3D 翻卡','星塵補到 1000，直接打開星願噴泉。請先選「單抽」或「五連抽」，再按下面的「抽獎」。①光柱升起，出現「點一下畫面，翻出卡片」，點一下卡片從光柱轉出來、拉近；②翻開後手指按住拖曳，可以 360 度轉卡看卡面的燙金掃光；③每張點一下才換下一張，五連看完接「這次的 5 張」總覽；④不想一張一張看，按「全部跳過」直接到總覽；⑤抽到 SSR 以上，召喚前會先出現「後面有特別的光……點一下召喚」。',()=>{const p=window.lunP();if(p&&(+p.wallet||0)<1000){p.wallet=1000;try{save()}catch(e){}}home();setTimeout(()=>{try{window.lunGachaOpen()}catch(e){try{rToast('星願噴泉打不開：'+e.message)}catch(y){}}},400)}]
- ,['9 全員到齊：湯姆瑞英、佛達魔登場','直接播第十一章演完、回到主畫面後的樣子。①「解鎖新倫物！」點一下翻開檔案，再點一下看人物登場：卡片淡出、背景變暗、聚光燈由上往下照下來、人物先是黑影再浮上來被燈照亮，最後才出現名字；②點一下變成卡片，換下一位；③兩位看完打開倫物關係圖，先停在整張圖，再滑到兩人身上；④拉遠回整張圖、停一下，才跳「全員到齊！」。（測試存檔會設成只剩這兩位沒認識，可以重複按。）',()=>{const p=window.lunP();if(!p)return;p.rel=p.rel||{};const N=window.lunRelNodes||{};for(const k in N){if(k!=='tom'&&k!=='vol'&&!p.rel[k])p.rel[k]=Date.now()}delete p.rel.tom;delete p.rel.vol;delete p.relAll69;try{window.lunRelQClear()}catch(e){}try{save()}catch(e){}home();setTimeout(()=>{window.lunRelMeet('tom');window.lunRelMeet('vol')},600)}]
- ,['10 第十一章實玩：劇情中不跳全員到齊','第一到第十章直接設成完成，只剩湯姆瑞英、佛達魔沒認識，第十一章也改回還沒玩過，然後直接從第十一章開頭開始，請照平常一樣玩。①湯姆瑞英、佛達魔在日記裡出場說話時，畫面不會跳任何解鎖，也不會跳「全員到齊」；②整章演完回到主畫面，才依序出現「解鎖新倫物！」→倫物關係圖拉遠→「全員到齊！」。（前面章節是快轉的，選項都先選第一個。）',async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));const p=window.lunP();if(!p)return;const M=window.lunMain68||[];const CD=window.lunChoiceData||{};p.ch67=p.ch67||{};for(let i=0;i<=11&&i<M.length;i++){if(CD[M[i]]&&p.ch67[M[i]]==null)p.ch67[M[i]]=0}
-  for(let i=1;i<11&&i<M.length;i++){if(!window.lunEvDone68(M[i])){window.lunFastDone68(M[i]);await w(200);for(let j=0;j<6;j++){const b=document.querySelector('#ch67.on .op button');if(!b)break;b.click();await w(250)}}}
-  p.broomShown=1;p.rel=p.rel||{};const N=window.lunRelNodes||{};for(const k in N){if(k!=='tom'&&k!=='vol'&&!p.rel[k])p.rel[k]=Date.now()}delete p.rel.tom;delete p.rel.vol;delete p.relAll69;try{window.lunRelQClear()}catch(e){}try{save()}catch(e){}p.ch7={};if(p.ev68)delete p.ev68.e18;if(p.seen68)delete p.seen68.e18;try{save()}catch(e){}devReset();await w(900);home();await w(900);try{window.lunDev28.enter(7)}catch(e){try{rToast('第十一章打不開：'+e.message)}catch(y){}}}]
+ ['1 打工賺星塵：6 種任選','直接打開「今天要去哪裡打工？」（DEV 版不用等凌晨 3 點、也沒有每個整點一次的限制）。①按鈕有 8 顆、兩欄排滿：藥店收銀台、甜點店冰淇淋、郵局分信，加上新的魔法寵物店、斜角巷茶館、飛天掃帚球場，還有「隨便挑一個」「今天不去了」；②上面寫「薪水 90 星塵，全對多 30，還可能有小費！」；③隨便玩一種，下班時薪水是 90，全對再多 30（以前是 30、多 10），右上角星塵跟著變多；④大約每 3 次會有 1 次「★ 今天有小費！」多 20～60 星塵。',()=>JOB(()=>window.lunMG64.pickJob())],
+ ['2 新打工：魔法寵物店','芳教授的寵物店，一班照顧 5 隻（從 8 隻裡隨機）。①籠子裡的小動物會動：火龍打噴嚏噴火花、毛球毛炸開、狐狸甩尾巴、貓頭鷹睜大眼……；②看下面寫的狀況，從「餵點心／梳梳毛／唱搖籃曲／給冰塊」選一個；③選錯會說「好像更不開心了」，可以再選；④選對牠會開心地跳、冒出愛心；⑤下班看一次就做對幾隻、薪水。',()=>JOB(()=>window.lunMG64.petWork())],
+ ['3 新打工：斜角巷茶館','記憶小遊戲，一班 4 位客人（2、3、3、4 杯）。①客人點單時，頭上有泡泡顯示飲料顏色，上方倒數「記住順序… 3、2、1」；②倒數完點單被風吹走，要憑記憶一杯一杯按；③按對的飲料會一杯一杯排在櫃檯上；④按錯客人會「再說一次」，重新倒數；⑤最後一位是鄧布嚕多，倫會誇她大美女。',()=>JOB(()=>window.lunMG64.teaWork())],
+ ['4 新打工：飛天掃帚球場','反應小遊戲，一共 8 球。①天彭星在旁邊拍照，球從中間飛出去（往左、上、下、右），文字不會告訴你方向，要看球；②2 秒內按一樣的箭頭，按對畫面亮一下、倫撲過去；③太慢會說「球飛走了」，按錯說「撲錯邊了」；④最後一球是金色的、有拖尾。',()=>JOB(()=>window.lunMG64.ballWork())],
+ ['5 守護神：一起做點什麼（4 種新互動）','守護神先設成已孵化，直接打開守護神頁。①最下面多一區「一起做點什麼」，四顆兩欄：丟球給牠、幫牠拍照、帶牠散步、說悄悄話；②丟球：球飛到牠面前出現金框時按「接！」，接到牠會跳起來；③拍照：按「喀嚓！」畫面閃白，出現一張拍立得（底下寫名字・地點・日期），手機長按可以存；④散步：走一段路後隨機撿到星塵、陽光果、辣椒，或遇到小事件；⑤悄悄話：選一句話，牠用動作回你；晚上 11 點到早上 6 點變成「小聲說晚安」；⑥每種都會加心情。',()=>{const p=P();p.fox=p.fox||{};const f=p.fox;f.has=1;f.hatched=1;f.form=f.form||'kit';sv0();window.lunPetOpen&&window.lunPetOpen()}],
+ ['6 斜角巷新商品＋成就「富貴倫家」','星塵補 1000，把斜角巷七家店的東西設成「只差最後一樣沒買」，直接打開最後那一樣的商品頁。①按「買」：收據印完、收掉之後跳出「解鎖成就　富貴倫家」大卡；②右上會跳「獲得稱號：富貴倫家」（傳說）；③回商品列表，最上面寫「斜角巷收藏 252／252，已解鎖成就「富貴倫家」」；④順便逛其他店：每家多 20 款新東西，有自己的小圖；甜點店新甜點是買來吃（加開心值），藥店前 4 瓶進藥水袋，其他都是收藏品（不能穿）。',()=>{const [s,id]=window.lunRich13Dev();window.lunShopPreview(s,id)}],
+ ['7 配方簿＋上一鍋紀錄','先把安眠、提神、好運三種設成調過，打開魔藥課再打開配方簿。①調過的藥水名字下面多一行金色小字「配方：月光草＋螢火蟲粉＋冰晶花」（重複的材料寫 ×2），沒調過的還是「？？？」；②關掉配方簿隨便調一鍋：目標下面多一條「上一鍋：○＋○＋○ → 結果」（奇怪的泥、倒掉的禁藥也記）；③點那一條，同樣的三樣材料會放回鍋子；④再打開配方簿，最上面有「最近調過的（最多 10 鍋）」。',()=>{const p=P();p.ch4=p.ch4||{};Object.assign(p.ch4,{intro:1,stage:3,done:1});p.ch4.rec=Object.assign(p.ch4.rec||{},{sleep:1,wake:1,luck:1});sv0();window.lunPotionOpen&&window.lunPotionOpen();setTimeout(()=>{const b=document.getElementById('ptB');b&&b.click()},1800)}],
+ ['8 斜角巷彩蛋獵人（bug 修正）','把 16 個彩蛋都設成看過、但先拿掉「斜角巷彩蛋獵人」稱號（模擬你朋友的情況）。①1 秒內跳出「斜角巷 16 個彩蛋全部找到了！獲得稱號：斜角巷彩蛋獵人」；②更衣間的包子頭旗袍可以換了；③進斜角巷任何一家店，店名下面寫「這家店的小秘密 2／2（找齊了）」。',()=>{const p=P();p.eggs69={};(window.lunEggList?window.lunEggList():[]).forEach(([k,e])=>p.eggs69[e.id]=Date.now());p.titles=(p.titles||[]).filter(t=>t!=='斜角巷彩蛋獵人');sv0();home()}],
+ ['9 設定裡的存檔代碼','直接打開右上 ⚙ 設定。①「存檔」那一區最上面有虛線框：我的存檔代碼 XXXX-XXXX-XXXX；②按「複製存檔代碼」→ 按鈕變成「已複製：代碼」，貼到記事本確認是同一組；③下面還是原本的「開新存檔」。',()=>window.lunSettingsOpen&&window.lunSettingsOpen()],
+ ['10 狐狸小屋：玩毛線球、梳梳毛','先讓白狐住進小屋（親密度 3），直接打開狐狸小屋。①白狐下面原本兩顆（摸摸牠、餵雪花糖），現在四顆兩欄，多了「玩毛線球」「梳梳毛」；②按了白狐會跳一下，下面跳一句話，親密度 +1；③親密度到 5 會叼來禮物。',()=>{const p=P();p.foxFriends=p.foxFriends||{};p.foxFriends.white=Object.assign({got:Date.now()},p.foxFriends.white||{},{met:1,love:3});sv0();window.lunFoxHouse&&window.lunFoxHouse()}],
+ ['11 阿茲卡班 5 次：新成就','把入獄次數設成 5 次、先拿掉這個稱號，回主畫面。要看：3 秒內右上跳「獲得稱號：阿茲卡班榮譽住戶」（傳說，金色字），說明是獄卒準備專屬拖鞋那段；學籍・稱號頁也看得到。',()=>{const p=P();p.ch4=p.ch4||{rec:{}};p.ch4.az=Math.max(5,p.ch4.az||0);p.titles=(p.titles||[]).filter(t=>t!=='阿茲卡班榮譽住戶');sv0();home()}],
+ ['12 這一次一定有小費','下一次下班一定出現小費，用來看那段字：薪水那行下面多一行「★ 今天有小費！星塵 +20～60」，再下一行是誰給的小費（客人、老闆、貓頭鷹……）。會打開「今天要去哪裡打工？」，選哪個都可以。',()=>{window.__tip64=1;return JOB(()=>window.lunMG64.pickJob())}]
+
 ];
 const L=G('dv60');{const h=document.createElement('div');h.style.cssText='font:400 12px DotGothic16,sans-serif;color:#cfc4ee;padding:6px 8px;line-height:1.6;letter-spacing:.05em';h.textContent='這一輪要測的：按一顆，畫面上方會留一張卡，寫著你應該看到什麼。測完按卡片的 ✕。想從頭正常玩，按「⓪ 重新開始」。';L.appendChild(h)}
 document.head.insertAdjacentHTML('beforeend','<style>#dvb60{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 6px);transform:translateX(-50%);z-index:100000;width:min(94vw,420px);background:#1b0f3af2;border:2px solid #ffd56a;color:#efe9ff;font:400 13px DotGothic16,sans-serif;line-height:1.6;padding:8px 34px 8px 10px;box-shadow:0 4px 16px #000a;pointer-events:none}#dvb60 b{color:#ffd56a;font-weight:400;display:block}#dvb60 button{pointer-events:auto;position:absolute;right:4px;top:4px;width:26px;height:26px;border:1px solid #ffd56a;background:#2a1d55;color:#ffd56a;font:inherit;cursor:pointer}#dvb60 button.mn{right:34px}#dvb60.mini{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:auto;right:8px;transform:none;width:auto;max-width:62vw;padding:5px 10px;pointer-events:auto;cursor:pointer}#dvb60.mini .tx,#dvb60.mini button{display:none}#dvb60.mini b{font-size:12px}#dvb60.mini b::after{content:\'（點這裡看說明）\';color:#cfc4ee}body.dvfx #dv60t{left:calc(50% - 46px);bottom:auto;top:calc(env(safe-area-inset-top,0px) + 4px);min-width:40px;min-height:24px;font-size:11px;padding:0 4px;opacity:.8}body.dvfx #dvb60.mini{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 4px);right:auto;left:calc(50% - 2px);max-width:none;padding:3px 7px;opacity:.85}body.dvfx #dvb60.mini b{font-size:0}body.dvfx #dvb60.mini b::after{content:\'說明\';font-size:11px;color:#ffd56a}body.dvl #dv60t{left:6px}body.dvl #dvb60.mini{left:52px}</style>');
@@ -8447,7 +8796,7 @@ let raf=0;
 const open=()=>{const ff=FF(),ks=Object.keys(F).filter(k=>ff[k]);const P_=window.lunPanel;if(!P_)return;
  let h='<h3>狐狸小屋</h3><div class="co">學校後山收留走失狐狸的小屋。<br>牠們不是你的守護神：不會跟你走、也不會進化。<br>常常來照顧，親密度到 5／10／20 會送你禮物。</div>';
  if(!ks.length)h+='<div class="co" style="text-align:center">（小屋還空空的。<br>好像有什麼，會在某個時候住進來……）</div>';
- ks.forEach(k=>{const f=ff[k],bag=(P().foxFood&&P().foxFood[F[k].food])||0;h+='<div style="border:2px solid '+F[k].col+';padding:8px;margin:8px 0;background:#140a2c;text-align:center"><b style="color:'+F[k].col+'">'+F[k].n+'</b>　<small>住在'+F[k].home+'・親密度 '+(f.love||0)+'</small><br><canvas id="fh63'+k+'" width="120" height="120" style="width:120px;image-rendering:pixelated"></canvas><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><button class="cl" style="margin:0" data-fh="pet" data-k="'+k+'">摸摸牠</button><button class="cl" style="margin:0" data-fh="feed" data-k="'+k+'">餵'+F[k].foodN+'<small>'+(bag?'零食袋 '+bag+' 個':'20 星塵')+'</small></button></div></div>'});
+ ks.forEach(k=>{const f=ff[k],bag=(P().foxFood&&P().foxFood[F[k].food])||0;h+='<div style="border:2px solid '+F[k].col+';padding:8px;margin:8px 0;background:#140a2c;text-align:center"><b style="color:'+F[k].col+'">'+F[k].n+'</b>　<small>住在'+F[k].home+'・親密度 '+(f.love||0)+'</small><br><canvas id="fh63'+k+'" width="120" height="120" style="width:120px;image-rendering:pixelated"></canvas><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><button class="cl" style="margin:0" data-fh="pet" data-k="'+k+'">摸摸牠</button><button class="cl" style="margin:0" data-fh="feed" data-k="'+k+'">餵'+F[k].foodN+'<small>'+(bag?'零食袋 '+bag+' 個':'20 星塵')+'</small></button>'+(window.lunNew13&&window.lunNew13()?'<button class="cl" style="margin:0" data-fh="yarn" data-k="'+k+'">玩毛線球</button><button class="cl" style="margin:0" data-fh="brush" data-k="'+k+'">梳梳毛</button>':'')+'</div></div>'});
  h+='<div class="co" style="text-align:center;font-size:12px">斜角巷「甜點店」買得到雪花糖、月光莓。</div><button class="cl" id="fh63x">關閉</button>';
  P_.open(h);cancelAnimationFrame(raf);
  const loop=t=>{let any=false;ks.forEach(k=>{const c=G('fh63'+k);if(!c)return;any=true;const g=c.getContext('2d');g.clearRect(0,0,120,120);const hp=(window.__fh63h||{})[k];const el=hp?(t-hp.t)/1000:9;let dy=0;if(el<1.6){dy=-Math.abs(Math.sin(el*9))*10*(1-el/1.6)}{const an=(J(k)&&J(k).anim)||{},hk=hp&&hp.kind==='feed'?(an.happy?'happy':'walk'):(an.pet?'pet':'idle');const use=el<2.2;if(use&&(an.happy||an.pet))dy=hk==='happy'?0:dy;paint(g,k,frameOf(k,use?hk:'idle',use&&hk==='walk'?'side':'front',t),0,dy+4,5)}if(el<1.8){for(let i=0;i<5;i++){const a=el*1.2+i*.35;const y=70-a*40,x=20+i*20+Math.sin(a*6+i)*6;if(y>0){g.globalAlpha=Math.max(0,1-el/1.8);g.fillStyle=hp.kind==='feed'?'#ffd56a':'#ff8ab0';g.font='16px sans-serif';g.fillText(hp.kind==='feed'?'✦':'♥︎',x,y)}}g.globalAlpha=1}});if(any)raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
@@ -8456,6 +8805,8 @@ const open=()=>{const ff=FF(),ks=Object.keys(F).filter(k=>ff[k]);const P_=window
   if(!f.met){f.met=1;try{save()}catch(e){}cancelAnimationFrame(raf);P_.close();await film(k);open();return}
   const gift=(before,after)=>{[[5,'星塵 +20',()=>{p.wallet=(p.wallet||0)+20}],[10,'稱號「狐狸之友」',()=>{window.lunTitle&&window.lunTitle('狐狸之友')}],[20,'星塵 +50',()=>{p.wallet=(p.wallet||0)+50}]].forEach(([v,t,fn])=>{if(before<v&&after>=v){fn();try{save()}catch(e){}setTimeout(()=>{try{rToast(F[k].n+'叼來一份禮物！<br>獲得：'+t)}catch(e){}},1700)}})};
   window.__fh63h=window.__fh63h||{};
+  /* 雅雲 12/13：狐狸小屋多兩種互動（玩毛線球、梳梳毛），各加親密度 1 */
+  if(b.dataset.fh==='yarn'||b.dataset.fh==='brush'){const b0=f.love||0;f.love=b0+1;gift(b0,f.love);try{save()}catch(e){}window.__fh63h[k]={t:performance.now(),kind:b.dataset.fh==='yarn'?'feed':'pet'};const YL=b.dataset.fh==='yarn'?['把毛線球撥得滿屋子跑，最後整隻纏在毛線裡。','抱著毛線球翻了一圈，假裝自己是一顆球。','把毛線球叼過來，放在你腳邊，等你再丟一次。']:['梳完毛，整隻蓬成一朵雲。','舒服到翻肚，還用腳踢了兩下。','梳下來的毛，可以織一條小圍巾了。'];try{A.tone(b.dataset.fh==='yarn'?660:880,.06,'square',.03)}catch(x){}try{rToast(F[k].n+YL[Math.floor(Math.random()*YL.length)]+'<br>♥︎ 親密度 '+f.love)}catch(e){}const sm=b.closest('div').parentNode.querySelector('small');if(sm)sm.textContent='住在'+F[k].home+'・親密度 '+f.love;return}
   if(b.dataset.fh==='pet'){const b0=f.love||0;f.love=b0+1;gift(b0,f.love);try{save()}catch(e){}window.__fh63h[k]={t:performance.now(),kind:'pet'};try{rToast(F[k].n+'瞇起眼睛，很舒服。<br>♥︎ 親密度 '+f.love)}catch(e){}const sm=b.closest('div').parentNode.querySelector('small');if(sm)sm.textContent='住在'+F[k].home+'・親密度 '+f.love;return}
   const fk=F[k].food;p.foxFood=p.foxFood||{};if(p.foxFood[fk]>0)p.foxFood[fk]--;else{if((p.shard||0)<20){try{rToast('星塵不夠。')}catch(e){}return}p.shard-=20}
   {const b0=f.love||0;f.love=b0+2;gift(b0,f.love)}try{save()}catch(e){}window.__fh63h[k]={t:performance.now(),kind:'feed'};try{rToast(F[k].n+'開心地吃掉了'+F[k].foodN+'！<br>♥︎♥︎ 親密度 '+f.love)}catch(e){}const sm=b.closest('div').parentNode.querySelector('small');if(sm)sm.textContent='住在'+F[k].home+'・親密度 '+f.love;const bg=(P().foxFood&&P().foxFood[fk])||0;b.innerHTML='餵'+F[k].foodN+'<small>'+(bg?'零食袋 '+bg+' 個':'20 星塵')+'</small>'})};
@@ -8549,9 +8900,9 @@ const shopWork=async(o)=>{const free=!!(o&&o.free);let earned=0,miss=0;const CL=
   await wait(500);{const rp=G('rprint');if(rp)rp.style.setProperty('z-index','400','important')}let printed=false;try{window.__rcptJob={cust:cn};window.__shop69='藥店打工';rInvoice([[pt[0],pt[1]]],pt[1]);printed=true}catch(e){console.error('shop rInvoice',e)}
   if(printed){await wait(400);for(let k=0;k<240&&document.querySelector('#rprint.on');k++)await wait(250)}{const rp=G('rprint');if(rp)rp.style.removeProperty('z-index')}
   if(ck==='mom'||ck==='dad'){say(ck==='mom'?'（文英付錢的時候，\n手指上有一點黑色的墨水……\n像日記的墨水。）':'（金達轉身離開時，\n影子好像是一件黑斗篷的形狀……）');await nxt()}}
- if(free){try{window.lunJob67&&window.lunJob67('shop',miss)}catch(e){}const pay=30+(miss?0:10);const p=P();p.wallet=(p.wallet||0)+pay;p.work66=(window.lunWorkKey&&window.lunWorkKey())||'';sv();try{updWallet&&updWallet()}catch(e){}
-  say('打工結束！\n賣出 '+CL.length+' 瓶藥水，營業額 '+earned+' 星塵。\n薪水：星塵 +'+pay+(miss?'':'（全部拿對，多 10）')+'。\n雅雲：「……下個整點幾點到？」');
-  await btns([{t:'下班',ok:1}]);G('mg64').classList.remove('big');closeMG();return pay}
+ if(free){const r=jobPay(miss,0,'shop');
+  say('打工結束！\n賣出 '+CL.length+' 瓶藥水，營業額 '+earned+' 星塵。\n'+payTx(r,'全部拿對')+'\n雅雲：「……下個整點幾點到？」');
+  await btns([{t:'下班',ok:1}]);G('mg64').classList.remove('big');closeMG();return r.pay}
  const p=P();p.wallet=(p.wallet||0)+30;sv();
  say('打工結束！\n賣出 '+CUST.length+' 瓶藥水，營業額 '+earned+' 星塵。\n雅雲給倫打工薪水：星塵 +30。\n雅雲：「下次不要再來了。……明天幾點到？」');
  await btns([{t:'下班',ok:1}]);G('mg64').classList.remove('big');closeMG()};
@@ -8579,7 +8930,16 @@ const vegFilm=()=>new Promise(res=>{if(!window.lunPlayFilm)return res();const cv
    郵局・貓頭鷹分信：看信封寫的，把信投進對的學院信箱（有的只寫提示）。
    打工賺星塵的磚先問「今天去哪裡打工？」。薪水 30，全對多 10，每個整點一次（p.work66）。 */
 const RK=(c,x,y,w,h)=>{g.fillStyle=c;CanvasRenderingContext2D.prototype.fillRect.call(g,Math.round(x),Math.round(y),Math.round(w),Math.round(h))};/* 新背景模式也要畫出來的東西（冰淇淋、信） */
-const jobPay=(miss,txt,kind)=>{try{window.lunJob67&&window.lunJob67(kind||'job',miss)}catch(e){}const pay=30+(miss?0:10);const p=P();p.wallet=(p.wallet||0)+pay;p.work66=(window.lunWorkKey&&window.lunWorkKey())||'';sv();try{updWallet&&updWallet()}catch(e){}return pay};
+/* 雅雲 2026-12-13：凌晨 3 點起「打工賺星塵」薪水 ×3（30→90，全對多 10→30），而且大約每 3 次有 1 次小費（+20～60）；
+   新增 3 種打工：魔法寵物店、斜角巷茶館、飛天掃帚球場。3 點以前正式版還是舊的；DEV（LUN_ALL）直接是新的。
+   家長日（劇情裡的藥店打工）還是固定 30，不在這裡。 */
+const T1213=Date.parse('2026-12-13T03:00:00+08:00');
+const NEW13=()=>!!window.LUN_ALL||Date.now()>=T1213;window.lunNew13=NEW13;/* rpg66：3 點起打工沒有冷卻 */
+const TIPS=['客人走的時候，在櫃檯留了一小袋星塵。','老闆今天心情好，多塞了一把星塵給你。','一隻貓頭鷹飛過，丟下一包星塵：「咕，辛苦了。」','地上撿到一小袋發光的星塵，失主說：「送你吧！」'];
+const jobPay=(miss,txt,kind)=>{try{window.lunJob67&&window.lunJob67(kind||'job',miss)}catch(e){}const nw=NEW13();const base=nw?90:30,bon=nw?30:10;const pay=base+(miss?0:bon);let tip=0,tipTx='';
+ if(nw&&(window.__tip64||Math.random()<0.35)){tip=10*(2+Math.floor(Math.random()*5));tipTx=TIPS[Math.floor(Math.random()*TIPS.length)]}window.__tip64=0;
+ const p=P();p.wallet=(p.wallet||0)+pay+tip;p.work66=(window.lunWorkKey&&window.lunWorkKey())||'';sv();try{updWallet&&updWallet()}catch(e){}return {pay,tip,tipTx,bon,all:!miss}};
+const payTx=(r,allTx)=>'薪水：星塵 +'+r.pay+(r.all?'（'+allTx+'，多 '+r.bon+'）':'')+'。'+(r.tip?'\n★ 今天有小費！星塵 +'+r.tip+'\n'+r.tipTx:'');
 const FLV=[['草莓','#ff8ab0','#c85a80'],['香草','#fff3c0','#d8c890'],['巧克力','#8a5a3a','#5a3a20'],['葡萄','#b98aff','#7a5ac0']];
 const iceWork=async()=>{let miss=0,earned=0;let stack=[],cust=null;G('mg64').classList.add('big');
  const draw=t=>{R_('#3a2040',0,0,190,120);for(let i=0;i<19;i++)R_(i%2?'#4a2a50':'#552f5c',i*10,0,10,78);R_('#6a3a3a',0,78,190,8);R_('#3a2020',0,86,190,34);
@@ -8594,8 +8954,8 @@ const iceWork=async()=>{let miss=0,earned=0;let stack=[],cust=null;G('mg64').cla
   while(stack.length<n){say('第 '+(stack.length+1)+' 球要什麼口味？\n客人要：'+ordTx);const i=await btns(FLV.map(f=>({t:f[0]})));
    if(i===ord[stack.length]){stack.push(i);tone(660+stack.length*120,.06)}else{miss++;tone(200,.12,'sawtooth',.03);say(cn+'：「不是這個口味……」\n（冰淇淋掉下來了，重新疊）');stack=[];await nxt()}}
   earned+=n*10;tone(1320,.1,'square',.04);say(cn+'：「好漂亮！謝謝！」\n（賣出一支 '+n+' 球冰淇淋，'+n*10+' 星塵）');await nxt()}
- const pay=jobPay(miss,0,"ice");say('打工結束！\n營業額 '+earned+' 星塵。\n薪水：星塵 +'+pay+(miss?'':'（全部疊對，多 10）')+'。');
- await btns([{t:'下班',ok:1}]);G('mg64').classList.remove('big');closeMG();return pay};
+ const r=jobPay(miss,0,"ice");say('打工結束！\n營業額 '+earned+' 星塵。\n'+payTx(r,'全部疊對'));
+ await btns([{t:'下班',ok:1}]);G('mg64').classList.remove('big');closeMG();return r.pay};
 const HS=[['葛來倫多','#b3182f'],['赫倫帕夫','#e0b84a'],['雷倫克勞','#2a4ab0'],['史萊哲倫','#4a7a8a']];
 const LETTERS=[['寄到：葛來倫多塔 3 樓',0],['寄到：雷倫克勞塔頂',2],['寄到：赫倫帕夫地窖旁',1],['寄到：史萊哲倫地牢',3],['給：最勇敢的那個學院',0],['給：最聰明的那個學院',2],['給：最溫和、最會照顧人的學院',1],['給：最有野心的那個學院',3],['信封上畫了一隻獅子',0],['信封上畫了一隻老鷹',2],['信封上畫了一隻獾',1],['信封上畫了一條蛇',3]];
 const postWork=async()=>{let miss=0,fly=-1,flyT=0;G('mg64').classList.add('big');
@@ -8608,12 +8968,98 @@ const postWork=async()=>{let miss=0,fly=-1,flyT=0;G('mg64').classList.add('big')
  const pool=LETTERS.slice().sort(()=>Math.random()-.5).slice(0,6);let ok=0;
  for(let i=0;i<pool.length;i++){const [tx,ans]=pool[i];say('第 '+(i+1)+' 封：'+tx);const k=await btns(HS.map(h=>({t:h[0]})));fly=k;flyT=performance.now()/1000;tone(880,.05);await wait(850);fly=-1;
   if(k===ans){ok++;tone(1320,.08)}else{miss++;tone(200,.12,'sawtooth',.03);say('海狗：「……這封寄錯了，是「'+HS[ans][0]+'」的。」');await nxt()}}
- const pay=jobPay(miss,0,"post");say('分信結束！\n'+pool.length+' 封分對 '+ok+' 封。\n薪水：星塵 +'+pay+(miss?'':'（全部分對，多 10）')+'。\n海狗：「明天也來好不好。」');
- await btns([{t:'下班',ok:1}]);G('mg64').classList.remove('big');closeMG();return pay};
+ const r=jobPay(miss,0,"post");say('分信結束！\n'+pool.length+' 封分對 '+ok+' 封。\n'+payTx(r,'全部分對')+'\n海狗：「明天也來好不好。」');
+ await btns([{t:'下班',ok:1}]);G('mg64').classList.remove('big');closeMG();return r.pay};
+/* ========== 雅雲 2026-12-13：再多 3 種打工 ==========
+   魔法寵物店：看小動物怎麼了，選對照顧方式（跟藥店拿藥一樣，選錯再選）。
+   斜角巷茶館：客人點單只講一次，記住順序端飲料（跟冰淇淋一樣一杯一杯，但點單會被風吹走）。
+   飛天掃帚球場：看球往哪邊飛，2 秒內按一樣的箭頭（跟舞會一樣，但只看球、不寫箭頭）。 */
+const CARE=['餵點心','梳梳毛','唱搖籃曲','給冰塊'];
+const CARE_OK=['$吃完點心，滿足地打了一個嗝。','$的毛梳順了，亮晶晶的。','$聽著搖籃曲，慢慢睡著了。','$抱著冰塊，舒服地瞇起眼睛。'];
+/* [名字, 狀況, 正解(CARE), 身體色, 深色, 樣子] */
+const PETS=[['迷你火龍','一直打噴嚏，噴出小火花，\n籠子邊邊都快燒焦了。',3,'#e0503a','#8a2a1a','drg'],
+ ['蓬蓬毛球','毛整個炸開，\n滾來滾去卡在籠子角落。',1,'#ff9ad0','#c05a90','ball'],
+ ['小狐狸','一直繞圈圈咬自己的尾巴，\n肚子咕嚕咕嚕叫。',0,'#ff9a3a','#b0601a','fox'],
+ ['貓頭鷹寶寶','大白天眼睛睜得好大，\n一直咕咕叫，就是睡不著。',2,'#b08a5a','#6a4a2a','owl'],
+ ['月光兔','耳朵垂下來，\n毛打結成一團一團的。',1,'#e8e8ff','#9a9ac8','bun'],
+ ['跳跳蟾蜍','呱呱呱停不下來，\n越叫越大聲，吵到隔壁的貓頭鷹。',2,'#6ac04a','#3a7a2a','toad'],
+ ['雪花貂','熱到趴在地上吐舌頭，\n鼻子紅通通的。',3,'#f4f8ff','#a8b8d0','fer'],
+ ['貪吃小妖精','抱著空碗一直敲籠子，\n叮叮咚咚。',0,'#a8d07a','#5a7a3a','gob']];
+const drawPet=(k,x,y,t,hp)=>{const [,,,c,d,s]=PETS[k];y+=Math.round(hp?-Math.abs(Math.sin(t*9))*4:Math.sin(t*3));const E=(ex,ey)=>{RK('#1a1028',ex,ey,2,2);RK('#ffffff',ex,ey,1,1)};
+ if(s==='drg'){RK(d,x-10,y-11,18,10);RK(c,x-9,y-12,16,9);RK(c,x+4,y-18,9,8);E(x+9,y-16);RK(d,x-14,y-8,5,3);RK('#ffd56a',x-6,y-16,3,4);RK('#ffd56a',x-1,y-16,3,4);if(!hp&&Math.sin(t*5)>.5){RK('#ffd56a',x+14,y-16,2,2);RK('#ff6a2a',x+16,y-17,3,3)}}
+ else if(s==='ball'){const w=hp?18:22+Math.round(Math.sin(t*8)*2);RK(d,x-w/2,y-w,w,w);RK(c,x-w/2+1,y-w+1,w-2,w-2);if(!hp)for(let i=0;i<6;i++)RK(c,x-w/2-2+(i*5)%w,y-w-2+(i%2)*(w+2),2,2);E(x-4,y-w/2-1);E(x+2,y-w/2-1)}
+ else if(s==='fox'){RK(c,x-9,y-9,14,9);RK(c,x+2,y-15,8,7);RK(c,x+2,y-18,2,3);RK(c,x+7,y-18,2,3);E(x+6,y-13);RK('#fff3e0',x+8,y-10,2,2);const a=hp?0:Math.sin(t*6)*3;RK(c,x-14,y-10+a,6,4);RK('#fff3e0',x-15,y-10+a,2,3)}
+ else if(s==='owl'){RK(d,x-8,y-17,16,17);RK(c,x-7,y-16,14,15);RK('#fff3e0',x-6,y-14,5,5);RK('#fff3e0',x+1,y-14,5,5);if(hp){RK('#1a1028',x-5,y-12,3,1);RK('#1a1028',x+2,y-12,3,1)}else{RK('#1a1028',x-4,y-13,2,2);RK('#1a1028',x+3,y-13,2,2)}RK('#ffb02a',x-1,y-9,2,2);RK(d,x-6,y-19,2,3);RK(d,x+4,y-19,2,3)}
+ else if(s==='bun'){RK(c,x-8,y-10,16,10);RK(c,x-5,y-15,10,6);const e=hp?-8:-3;RK(c,x-4,y-15+e,2,-e+1);RK(c,x+2,y-15+e,2,-e+1);E(x-3,y-13);E(x+2,y-13);if(!hp){RK(d,x-6,y-6,3,3);RK(d,x+3,y-8,3,3)}}
+ else if(s==='toad'){RK(d,x-10,y-9,20,9);RK(c,x-9,y-10,18,8);RK(c,x-7,y-13,5,4);RK(c,x+2,y-13,5,4);E(x-6,y-12);E(x+3,y-12);if(!hp&&Math.sin(t*8)>0)RK('#ffb0d0',x-3,y-6,6,4)}
+ else if(s==='fer'){RK(d,x-12,y-7,22,7);RK(c,x-11,y-8,20,6);RK(c,x+6,y-12,7,6);E(x+10,y-11);RK(hp?'#ffb0d0':'#ff4a4a',x+12,y-9,2,2);if(!hp)RK('#ff8ab0',x+11,y-6,2,3);RK(c,x-16,y-7,5,3)}
+ else{RK(d,x-7,y-14,14,14);RK(c,x-6,y-13,12,12);RK(c,x-10,y-12,4,3);RK(c,x+6,y-12,4,3);E(x-4,y-10);E(x+2,y-10);RK('#1a1028',x-2,y-5,4,1);if(!hp){RK('#c8c8d8',x+8,y-6,7,4);RK('#8a8a9a',x+9,y-5,5,2)}}};
+const petWork=async()=>{let miss=0,cur=-1,hp=0;G('mg64').classList.add('big');
+ const draw=t=>{R_('#2a1a30',0,0,190,120);for(let i=0;i<19;i++)R_(i%2?'#33203a':'#3a2442',i*10,0,10,80);R_('#5a3a28',0,36,190,4);
+  for(let i=0;i<5;i++){R_('#8a7a9a',8+i*38,14,22,22);R_('#1a1028',10+i*38,16,18,18);R_(['#ff9ad0','#ffb02a','#7ad0ff','#a8d07a','#e8e8ff'][i],15+i*38,26+Math.round(Math.sin(t*2+i)),7,6);for(let j=0;j<4;j++)R_('#8a7a9a',12+i*38+j*5,16,1,18)}
+  R_('#6a3a3a',0,80,190,6);R_('#3a2020',0,86,190,34);put(spr('lun'),24,104,1.1);put(spr('fang'),170,104,1.1,true);
+  RK('#c8b8e0',72,46,70,48);RK('#1a1028',74,48,66,44);const h=hp>t;if(cur>=0)drawPet(cur,107,90,t,h);for(let j=0;j<7;j++)RK('#c8b8e0',76+j*10,48,1,44);
+  if(h)for(let i=0;i<4;i++){const k=((t*.8+i/4)%1);RK('#ff6aa0',90+i*9,66-k*22,3,2);RK('#ff6aa0',91+i*9,68-k*22,1,1)}};
+ openMG('打工：魔法寵物店',draw);
+ say('芳教授：「今天寵物店交給你顧。\n看看小傢伙們怎麼了，選對照顧方式。」');await nxt();
+ const L=PETS.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,5);let ok=0;
+ for(let n=0;n<L.length;n++){cur=L[n];const [nm,sym,ans]=PETS[cur];say('第 '+(n+1)+'／'+L.length+' 隻：'+nm+'\n'+sym);
+  let i=await btns(CARE.map(x=>({t:x})));let first=true;
+  while(i!==ans){miss++;first=false;tone(200,.12,'sawtooth',.03);say(nm+'好像更不開心了……\n再看一次：'+sym.replace(/\n/g,''));i=await btns(CARE.map(x=>({t:x})))}
+  if(first)ok++;hp=performance.now()/1000+1.8;tone(880,.08);tone(1320,.1,'square',.04);say(CARE_OK[ans].replace('$',nm));await nxt()}
+ cur=-1;const r=jobPay(miss,0,'pet');say('下班囉！\n照顧了 '+L.length+' 隻，一次就做對 '+ok+' 隻。\n'+payTx(r,'全部一次做對')+'\n芳教授：「牠們都很喜歡你，明天也來？」');
+ await btns([{t:'下班',ok:1}]);G('mg64').classList.remove('big');closeMG();return r.pay};
+const DRK=[['南瓜汁','#ff9a3a'],['熱可可','#8a5a3a'],['蜂蜜奶茶','#e8c088'],['星星汽水','#7ad0ff'],['薄荷茶','#8aff9a'],['莓果冰沙','#ff6aa0']];
+const TEAC=[['gwiz','路過的巫師',2,''],['gwitch','趕報告的女巫',3,''],['dog','海狗',3,'海狗：「嗷！我要外帶給大家喝！」'],['alu','鄧布嚕多',4,'倫：「校長今天也是大美女。」\n鄧布嚕多：「嘴巴這麼甜，飲料要多加糖嚕。」']];
+const teaWork=async()=>{let miss=0,cust=null,cups=[],ord=null,showO=false,earned=0;G('mg64').classList.add('big');
+ const cup=(x,y,c)=>{RK('#f4f0e8',x,y,8,9);RK(c,x+1,y+1,6,4);RK('#f4f0e8',x+8,y+2,2,4)};
+ const draw=t=>{R_('#2a1a14',0,0,190,120);for(let i=0;i<19;i++)R_(i%2?'#3a2418':'#442a1c',i*10,0,10,78);
+  R_('#140a08',8,8,64,40);R_('#2a3a2a',10,10,60,36);DRK.forEach((d,i)=>{R_(d[1],14+(i%3)*19,15+Math.floor(i/3)*16,6,6);R_('#e8f0d0',21+(i%3)*19,17+Math.floor(i/3)*16,8,1)});
+  for(let i=0;i<3;i++){const k=((t*.3+i/3)%1);R_('rgba(255,255,255,'+(.25-k*.25)+')',112+i*6,30-k*16,3,3)}
+  R_('#6a3a2a',0,78,190,8);R_('#3a2014',0,86,190,34);put(spr('lun'),34,86,1.1);if(cust)put(spr(cust),162,92,1.2,true);
+  cups.forEach((c,i)=>cup(58+i*14,68,DRK[c][1]));
+  if(showO&&ord){const w=ord.length*12+8;RK('#ffffff',150-w,30,w,16);RK('#ffffff',150-6,46,4,4);ord.forEach((c,i)=>{RK(DRK[c][1],154-w+i*12,34,8,8)})}};
+ openMG('打工：斜角巷茶館',draw);
+ say('茶館老闆：「客人點單只講一次，\n要記住順序，一杯一杯端出去喔。」');await nxt();
+ for(let c=0;c<TEAC.length;c++){const [ck,cn,n,after]=TEAC[c];cust=ck;cups=[];ord=Array.from({length:n},()=>Math.floor(Math.random()*DRK.length));
+  const tx=ord.map(i=>DRK[i][0]).join('→');
+  const show=async(ms)=>{showO=true;say(cn+'：「我要 '+n+' 杯：\n'+tx+'。」');for(let k=3;k>=1;k--){G('mg64p').textContent='記住順序… '+k;await wait(ms/3)}G('mg64p').textContent='';showO=false;say('（一陣風把點單吹走了！）')};
+  await show(2400+n*600);await wait(500);
+  while(cups.length<n){say('（點單被風吹走了！）\n第 '+(cups.length+1)+' 杯是什麼？');const i=await btns(DRK.map(d=>({t:d[0]})));
+   if(i===ord[cups.length]){cups.push(i);tone(660+cups.length*120,.06)}else{miss++;tone(200,.12,'sawtooth',.03);cups=[];say(cn+'：「不是這個啦……我再說一次喔。」');await wait(900);await show(1500+n*400);await wait(400)}}
+  earned+=n*15;tone(1320,.1,'square',.04);say(cn+'：「就是這個！謝謝！」\n（端出 '+n+' 杯，'+n*15+' 星塵）');await nxt();if(after){say(after);await nxt()}}
+ cust=null;cups=[];const r=jobPay(miss,0,'tea');say('打烊囉！\n營業額 '+earned+' 星塵。\n'+payTx(r,'一杯都沒端錯'));
+ await btns([{t:'下班',ok:1}]);G('mg64').classList.remove('big');closeMG();return r.pay};
+const ballWork=async()=>{let miss=0,ok=0,ball=null,lx=95,fl=0;G('mg64').classList.add('big');
+ const D4=['←','↑','↓','→'],DV=[[-1,0],[0,-1],[0,1],[1,0]];
+ const draw=t=>{R_('#3a6ac0',0,0,190,62);R_('#5a8ad8',0,44,190,18);for(let i=0;i<5;i++)R_('#ffffff',((i*43+t*8)%210)-10,8+(i%3)*9,14,3);
+  for(let i=0;i<10;i++)R_(i%2?'#348034':'#3a8a3a',i*19,62,19,58);
+  [42,95,148].forEach((x,i)=>{const y=6+(i%2)*6;RK('#ffd56a',x-1,y+12,2,44);RK('#ffd56a',x-7,y,14,2);RK('#ffd56a',x-7,y+11,14,2);RK('#ffd56a',x-7,y,2,13);RK('#ffd56a',x+5,y,2,13)});
+  put(spr('peng'),174,110,1,true);put(spr('lun'),lx,112,1.2);
+  if(ball){const k=Math.min(1,(t-ball.t0)/ball.d),[dx,dy]=DV[ball.dir];const bx=95+dx*82*k,by=76+dy*(dy<0?62:40)*k-(dy===0?Math.sin(k*Math.PI)*16:0);
+   for(let j=1;j<4;j++){const kk=Math.max(0,k-j*.06);RK(ball.gold?'#ffe9a866':'#ffffff55',95+dx*82*kk-1,76+dy*(dy<0?62:40)*kk-(dy===0?Math.sin(kk*Math.PI)*16:0)-1,3,3)}
+   RK(ball.gold?'#ffd56a':'#c84a2a',bx-3,by-3,7,7);RK('#ffffffaa',bx-2,by-2,2,2);if(ball.gold){RK('#ffffff',bx-7,by-1,3,1);RK('#ffffff',bx+5,by-1,3,1)}}
+  if(fl>t)R_('rgba(255,233,168,'+((fl-t)*.8).toFixed(2)+')',0,0,190,120)};
+ openMG('打工：飛天掃帚球場',draw);
+ say('天彭星：「球隊在練習，\n飛出場外的球就交給你撿！」');await nxt();
+ say('【怎麼玩】\n球從中間飛出去，看它往哪邊飛，\n2 秒內按一樣的箭頭（← ↑ ↓ →）。\n一共 8 球，最後一球是金色的。');await btns([{t:'開始撿球',ok:1}]);await wait(300);
+ G('mg64b').classList.add('pad');
+ for(let n=0;n<8;n++){const dir=Math.floor(Math.random()*4);ball={dir,t0:performance.now()/1000,d:1.9,gold:n===7};
+  say('第 '+(n+1)+'／8 球'+(n===7?'（金色的！）':'')+'：看球往哪邊飛！');
+  const i=await Promise.race([btns(D4.map(d=>({t:'<span class="arw">'+d+'</span>'}))),wait(2000).then(()=>-1)]);G('mg64b').innerHTML='';
+  if(i===dir){ok++;tone(660+ok*60,.08);fl=performance.now()/1000+.35;lx=95+DV[dir][0]*40;say(n===7?'接到金色的球了！':'接到了！')}else{miss++;tone(200,.15,'sawtooth',.04);say(i<0?'太慢了，球飛走了……':'撲錯邊了……')}
+  ball=null;await wait(650);lx=95}
+ G('mg64b').classList.remove('pad');
+ const r=jobPay(miss,0,'ball');say('練習結束！\n8 球接到 '+ok+' 球。\n'+payTx(r,'一球都沒漏')+'\n天彭星：「剛剛那一撲我拍下來了，放年鑑！」');
+ await btns([{t:'下班',ok:1}]);G('mg64').classList.remove('big');closeMG();return r.pay};
 const pickJob=async()=>{openMG('打工賺星塵',t=>{R_('#1a1030',0,0,190,120);for(let i=0;i<20;i++)R_('#ffffff',(i*37+t*6)%190,(i*23)%80,1,1);R_('#2a1a40',0,90,190,30);put(spr('lun'),95,104,1.2)});
+ if(NEW13()){/* 雅雲 2026-12-13：6 種打工＋隨便挑一個（8 顆，兩欄排滿不落單） */
+  const J=[['藥店收銀台',()=>shopWork({free:true})],['甜點店冰淇淋',iceWork],['郵局分信',postWork],['魔法寵物店',petWork],['斜角巷茶館',teaWork],['飛天掃帚球場',ballWork]];
+  say('今天要去哪裡打工？\n薪水 90 星塵，全對多 30，還可能有小費！\n想打幾次就打幾次。');const i=await btns(J.map(j=>({t:j[0]})).concat([{t:'隨便挑一個'},{t:'今天不去了'}]));closeMG();
+  if(i<J.length)return J[i][1]();if(i===J.length)return J[Math.floor(Math.random()*J.length)][1]();return 0}
  say('今天要去哪裡打工？');const i=await btns([{t:'藥店收銀台'},{t:'甜點店冰淇淋'},{t:'郵局分信'},{t:'今天不去了'}]);closeMG();
  if(i===0)return shopWork({free:true});if(i===1)return iceWork();if(i===2)return postWork();return 0};
-window.lunMG64={hide,dance,shopWork,darkUntil3,learnVeg,vegFilm,iceWork,postWork,pickJob};
+window.lunMG64={hide,dance,shopWork,darkUntil3,learnVeg,vegFilm,iceWork,postWork,pickJob,petWork,teaWork,ballWork};
 /* ---------- 戰鬥場地 ---------- */
 addArea({id:'yund1',n:'深夜的火格華茲福利社',L:[11,12],m:['ghost'],boss:'knight',bn:'噬倫雅雲',veg:1,sky:['#140a20','#3a1a3a'],gr:'#2a1a2a',gd:'#140a14',bimg:()=>spr('yund')});
 addArea({id:'yund2',n:'深夜的火格華茲福利社',L:[12,13],m:['ghost'],boss:'knight',bn:'噬倫雅雲・第二型態',veg:1,sky:['#1a0614','#4a1a2a'],gr:'#2a1a2a',gd:'#140a14',bimg:()=>(window.lunYd2Img&&window.lunYd2Img())||spr('yund'),eat:1});
@@ -8908,12 +9354,12 @@ window.lunCardProgress=()=>{const now=Date.now();if(now-cc.t<4000)return cc;cc.t
 window.lunReplayOK=()=>{if(window.__replay66)return true;if(!allStory())return false;const c=window.lunCardProgress();return c.tot>0&&c.have>=c.tot};
 window.lunReplayNote=()=>{if(!allStory())return '';if(window.lunReplayOK())return '<p style="margin:0 0 10px;color:#8aff9a;font-size:14px;text-align:center;line-height:1.7">全部解完了！<br>已完成的章節可以點進去回顧劇情。</p>';const c=window.lunCardProgress();return '<p style="margin:0 0 10px;color:#ffe9a8;font-size:14px;text-align:center;line-height:1.7">劇情全部通關了！<br>魔法卡冊收集 '+c.have+'／'+c.tot+'，收集完就能回顧劇情。<br>星塵不夠？主畫面「打工賺星塵」。</p>'};
 window.lunWorkKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+'-'+d.getHours()};
-try{const T=window.lunTIPS&&window.lunTIPS();if(T)T.work=['打工賺星塵','劇情都通關了！\n卡還沒抽完的話，可以來藥店打工賺*星塵*。\n每個整點可以打一次。']}catch(e){}
+try{const T=window.lunTIPS&&window.lunTIPS();if(T)T.work=['打工賺星塵','劇情都通關了！\n卡還沒抽完的話，可以來斜角巷打工賺*星塵*。\n想打幾次就打幾次。']}catch(e){}
 const tile=()=>{const hm=document.querySelector('.hm33');if(!hm)return;let b=hm.querySelector('[data-r="work"]');if(!b){b=document.createElement('button');b.type='button';b.dataset.r='work';b.style.setProperty('--c','#8aff9a');b.textContent='打工賺星塵';hm.appendChild(b)}
  const show=allStory();b.style.display=show?'':'none'};
 setInterval(()=>{try{tile()}catch(e){}},700);
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('.hm33 [data-r="work"]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();const p=P();if(!p)return;if(document.querySelector('#if62.on,#mg64.on')){return}
- if(p.work66===window.lunWorkKey()&&!window.LUN_ALL){try{rToast('這個整點已經打過工了。<br>下個整點再來吧。')}catch(x){}return}
+ if(p.work66===window.lunWorkKey()&&!window.LUN_ALL&&!(window.lunNew13&&window.lunNew13())){/* 雅雲 12/13：凌晨 3 點起打工沒有冷卻，可以一直打 */try{rToast('這個整點已經打過工了。<br>下個整點再來吧。')}catch(x){}return}
  try{window.lunKeepAway&&window.lunKeepAway()}catch(x){}try{await window.lunMG64.pickJob()}catch(x){console.error(x)}try{rHome()}catch(x){}},true);
 })();
 
@@ -9468,9 +9914,14 @@ window.lunRelTitle=(c,n,tot)=>{const j=J();if(!j||!j.title)return false;const T=
 (()=>{const C={};const J=()=>window.LUN_SCENES&&window.LUN_SCENES.go_button;
 const url=(k,rows)=>{if(C[k])return C[k];const j=J();const c=document.createElement('canvas');c.width=rows[0].length*2;c.height=rows.length*2;const g=c.getContext('2d');rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const col=j.palette[r[x]];if(r[x]!=='.'&&col){g.fillStyle=col;g.fillRect(x*2,y*2,2,2)}}});return C[k]=c.toDataURL()};
 document.head.insertAdjacentHTML('beforeend','<style>#go66 #go66b.gb66{width:240px!important;min-width:0!important;height:72px!important;min-height:0!important;border:0!important;box-shadow:none!important;background-color:transparent!important;background-size:100% 100%!important;background-repeat:no-repeat!important;image-rendering:pixelated;color:#ffe9a8!important;text-shadow:0 2px 0 #2a1620,0 0 10px #ffd56a88;padding-left:.4em}</style>');
-window.lunGoBtn=b=>{const j=J();if(!j||!b)return;b.classList.add('gb66');const n=url('n',j.normal),d=url('d',j.down||j.normal),G=(j.glow||[]).map((f,i)=>url('g'+i,f));b.style.backgroundImage='url('+n+')';let down=false;
- b.addEventListener('pointerdown',()=>{down=true;b.style.backgroundImage='url('+d+')'});b.addEventListener('pointerup',()=>{down=false;b.style.backgroundImage='url('+n+')'});
- if(G.length){let i=0;const iv=setInterval(()=>{if(!b.isConnected){clearInterval(iv);return}if(down)return;i=(i+1)%(G.length*4);b.style.backgroundImage='url('+(i<G.length?G[i]:n)+')'},180)}};
+window.lunGoBtn=b=>{const j=J();if(!j||!b)return;b.classList.add('gb66');
+ /* 雅雲 12/13：iPhone 16 Pro Safari 會閃 → 原本每 180ms 換一張背景圖（每次都要重新解碼），改成所有格子先拼成一張長條圖，只移動位置、不換圖 */
+ const fr=[j.normal,j.down||j.normal].concat(j.glow||[]);const w=Math.max(...fr.map(r=>r[0].length))*2,h=Math.max(...fr.map(r=>r.length))*2;const c=document.createElement('canvas');c.width=w*fr.length;c.height=h;const g=c.getContext('2d');
+ fr.forEach((rows,k)=>rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const col=j.palette[r[x]];if(r[x]!=='.'&&col){g.fillStyle=col;g.fillRect(k*w+x*2,y*2,2,2)}}}));
+ const N=fr.length;b.style.setProperty('background-image','url('+c.toDataURL()+')','important');b.style.setProperty('background-size',(N*100)+'% 100%','important');
+ const show=k=>b.style.setProperty('background-position',(N>1?k/(N-1)*100:0)+'% 0','important');show(0);let down=false;
+ b.addEventListener('pointerdown',()=>{down=true;show(1)});const up=()=>{down=false;show(0)};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);
+ const GN=N-2;if(GN>0){let i=0;const iv=setInterval(()=>{if(!b.isConnected){clearInterval(iv);return}if(down)return;i=(i+1)%(GN*4);show(i<GN?2+i:0)},180)}};
 })();
 /* ===== 雅雲 2026-12-01：多結局（決定頁選定版）＋生日彩蛋＋結局圖鑑 =====
    五個結局：賢者・下一任校長／黑暗・魔法界的最終頭目／羈絆・永遠不散場的慶生會／收藏・大收藏家博物館／一般・平安順利畢業啦。
@@ -9670,11 +10121,16 @@ document.head.insertAdjacentHTML('beforeend','<style id="hbN66">'+css+'</style>'
 setInterval(()=>{const b=document.getElementById('hb66');if(b&&!b.classList.contains('hbN'))b.classList.add('hbN')},400);
 })();
 
+/* ===== 雅雲 2026-12-13：設定（⚙）裡直接看到自己的存檔代碼，一按就複製 ===== */
+setInterval(()=>{try{const t=document.querySelector('.th66'),nw=document.getElementById('nw66');if(!t||!nw||document.getElementById('cd66'))return;
+ const c=(typeof sbCode!=='undefined'&&sbCode)||'';
+ nw.insertAdjacentHTML('beforebegin','<div id="cd66" style="margin:6px 0 10px;padding:10px 8px;border:1px dashed currentColor;text-align:center"><small style="display:block;font-size:12px;opacity:.85">我的存檔代碼（換手機、換瀏覽器時，在封面按「用存檔代碼找回存檔」輸入）</small>'+(c?'<b id="cd66v" style="display:block;font:700 22px monospace;letter-spacing:.12em;margin:8px 0;user-select:all;-webkit-user-select:all">'+c+'</b><button type="button" class="opt" id="cd66c" style="justify-content:center;text-align:center"><span>複製存檔代碼</span></button>':'<b style="display:block;margin:8px 0;font-size:14px">目前沒有連上雲端，還沒有代碼。<br>連上網路後重新打開遊戲再看一次。</b>')+'</div>');
+ const b=document.getElementById('cd66c');if(b)b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(e){}if(!ok){try{const ta=document.createElement('textarea');ta.value=c;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,99);ok=document.execCommand('copy');ta.remove()}catch(e){}}
+  b.querySelector('span').textContent=ok?'已複製：'+c:'請長按上面的代碼複製';try{A.tone(1320,.06,'square',.03)}catch(e){}setTimeout(()=>{try{b.querySelector('span').textContent='複製存檔代碼'}catch(e){}},2500)}}catch(e){}},600);
 /* ===== 雅雲 2026-12-01 晚（驗收 #4）：設定裡可以「開新存檔」 ===== */
 setInterval(()=>{try{const t=document.querySelector('.th66');if(!t||document.getElementById('nw66'))return;
- t.insertAdjacentHTML('beforeend','<div class="co" style="margin-top:14px">存檔</div><button type="button" class="opt" id="nw66"><span>開新存檔（換個名字從頭玩）<small>目前的存檔會留著，之後在封面輸入原本的名字就能回來</small></span></button>');
- const b=document.getElementById('nw66');let arm=0;b.onclick=()=>{if(!arm){arm=1;b.querySelector('span').firstChild.textContent='再按一次，確定開新存檔';setTimeout(()=>{arm=0;try{b.querySelector('span').firstChild.textContent='開新存檔（換個名字從頭玩）'}catch(e){}},4000);return}
-  try{if(typeof DB!=='undefined'&&DB){DB.cur=null;save()}}catch(e){}b.disabled=true;setTimeout(()=>{try{location.replace(location.href.split('#')[0])}catch(e){location.reload()}},250)}}catch(e){}},600);
+ t.insertAdjacentHTML('beforeend','<div class="co" style="margin-top:14px">存檔</div><button type="button" class="opt" id="nw66"><span>開新存檔（拿一組新的存檔代碼，從頭玩）<small>目前的存檔會留在現在的代碼裡，之後在封面按「用存檔代碼找回存檔」就能回來</small></span></button>');
+ const b=document.getElementById('nw66');b.onclick=()=>{/* 雅雲 12/13：開新存檔＝換一組新的存檔代碼（rpg8 lunNewSaveAsk 先顯示舊代碼、可以複製） */try{window.lunPanel.close()}catch(e){}window.lunNewSaveAsk&&window.lunNewSaveAsk()}}catch(e){}},600);
 
 /* ===== 雅雲 2026-12-01 晚（驗收 #13）：選項框小一點，不要蓋住人物的臉 ===== */
 document.head.insertAdjacentHTML('beforeend',`<style id="ch67sm">
@@ -9689,6 +10145,19 @@ document.head.insertAdjacentHTML('beforeend','<style id="nsc66">html:has(#rhome.
 
 /* ===== 雅雲 2026-12-02：滑太快還是會拖到整頁 → 主畫面本身不捲，只有下面按鈕區（.rhbody）自己捲，捲到底也不會帶動外面 ===== */
 document.head.insertAdjacentHTML('beforeend','<style id="nsc66b">#rhome{overflow:hidden!important;display:flex!important;flex-direction:column;overscroll-behavior:none}#rhome>*{flex:0 0 auto}#rhome>.rhbody{flex:1 1 auto!important;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}#rhome>div:first-child{position:relative!important;top:auto!important}#rhome #hb66{position:relative!important;top:auto!important}html,body{overscroll-behavior:none}</style>');
+
+/* ===== 雅雲 2026-12-13：iPhone 16 Pro Safari「點一下畫面繼續」和一些地方會閃 =====
+   1) 一明一暗的提示字固定在自己的圖層（will-change），最亮停在 .95，不在「有圖層／沒圖層」之間切換；
+   2) 對話框右下角的下一頁箭頭、封面「開始冒險」的 ▶、封面星星：從一亮一滅（steps）改成柔和的一明一暗；
+   3) 封面新聞框拿掉毛玻璃（iPhone 上毛玻璃疊在動畫上面最容易閃）。
+   這段樣式一直保持在最後面，後來才插進來的樣式蓋不掉它。 */
+(()=>{const css='@keyframes tap66{0%,100%{opacity:.4}50%{opacity:.95}}@keyframes nx13{0%,100%{opacity:.45}50%{opacity:.95}}'+
+ '#ch67 .tap,#if62n,#mg64 .tap64,.tap66.on,#ch67 .fb{will-change:opacity;-webkit-backface-visibility:hidden;backface-visibility:hidden}'+
+ '#shop21 .shnx,#dk22 .dknx,#fr26 .fdn,#pt27 .fdn,#sc28 .scx,#rhogB .nx,#az61d i,#cover .cv-who #cvGo::before{animation:nx13 1.4s ease-in-out infinite!important;will-change:opacity;-webkit-backface-visibility:hidden;backface-visibility:hidden}'+
+ '#cover .cv18s i{animation-timing-function:ease-in-out!important;will-change:opacity}'+
+ '#cover .cv-news{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(12,6,8,.92)!important}';
+ document.head.insertAdjacentHTML('beforeend','<style id="fl13">'+css+'</style>');
+ setInterval(()=>{const st=document.getElementById('fl13');if(st&&st.nextElementSibling)document.head.appendChild(st)},1000)})();
 
 /* ===== rpg67：多結局（雅雲 2026-12-01 在決定頁選定）=====
    · 劇情選項 10 題（沒有對錯，只是走向不同）：window.lunChoice('c01'…'c10') → Promise。選過的不再問（p.ch67）。
@@ -9842,6 +10311,8 @@ const T67=[
  ['魔藥圖鑑百科','稀有','鍋子還沒炸就已經集滿半本，食堂地下室正式向你致敬。',p=>Object.keys((p.ch4&&p.ch4.rec)||{}).length>=8],
  ['星願噴泉乾爹','傳說','星塵灑得像不用錢，噴泉水池都在喊你老闆。',p=>((p.st&&p.st.pulls)||0)>=20||Object.keys(p.col||{}).length>=10],
  ['博覽群書的魔法蟲','普通','書店貓頭鷹感動落淚：終於不是買《如何假裝讀完一本書》的人了。',p=>Object.keys(p.books57||{}).length>=3],
+ ['阿茲卡班榮譽住戶','傳說','進出阿茲卡班 5 次。獄卒幫你準備了專屬拖鞋，牢房門口掛著你的名牌，催狂魔看到你都會點頭打招呼。',p=>((p.ch4&&p.ch4.az)||0)>=5],/* 雅雲 12/13：關進阿茲卡班 5 次（含）的新成就 */
+ ['富貴倫家','傳說','斜角巷七家店、每一樣東西都買過了。走在斜角巷，每家老闆都會起立鞠躬。',p=>!!p.rich13],/* 雅雲 12/13 */
  ['命運改寫者','傳說','一條命不夠玩，乾脆把整本《命運之書》都刷成自己的形狀！',p=>Object.keys(p.endings||{}).length>=2]];
 window.lunTitles67=T67;
 const RC={'普通':'#cfc4ee','稀有':'#9ad8ff','傳說':'#ffd56a'};
@@ -10502,6 +10973,11 @@ L.forEach(gp=>{const mem=Object.keys(ND).filter(k=>{const q=ND[k];return q&&q[0]
   return [sc.duration||4,(sc.subtitle||[]).join('\n'),(t,u)=>{const cv=G('if62c');if(!cv)return;const g=cv.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(bgc,0,0);const tt=u*(sc.duration||4);act.forEach(({a,fr})=>{const [x,y]=at(a.path,tt);const im=fr[Math.floor(t*4)%fr.length];if(im)g.drawImage(im,Math.round(x),Math.round(y))})}]};
  const play=(e,n)=>{const J=EJ();if(!window.lunPlayFilm)return;const S=e.scenes.map(sc=>scene(e,sc,J));const p=P1();if(p){p.eggs69=p.eggs69||{};p.eggs69[e.id]=Date.now();sv1()}
   window.lunPlayFilm(S,()=>{try{const cv=G('if62c');if(cv&&cv.__egg2){cv.width=180;cv.height=120;cv.__egg2=0}}catch(x){}try{const p2=P1();const all=Object.keys(J).filter(k=>Array.isArray(J[k])).reduce((a,k)=>a.concat(J[k].map(x=>x.id)),[]);if(p2&&all.every(id=>p2.eggs69&&p2.eggs69[id])&&!(p2.titles||[]).includes('斜角巷彩蛋獵人'))window.lunTitle&&window.lunTitle('斜角巷彩蛋獵人')}catch(x){}})};
+ /* 雅雲 12/13 bug：朋友說斜角巷彩蛋都看過了，還是拿不到「斜角巷彩蛋獵人」。原本只在短片播完才檢查（短片沒播完就關掉、或剛好有別的短片在播就漏掉）→ 平常每秒也檢查；店裡店名下面寫「這家店的小秘密 1／2」，看得出哪一家還沒找到 */
+ const allSeen=p=>{const J=EJ();if(!J||!p)return false;const L=Object.keys(J).filter(k=>Array.isArray(J[k])).reduce((a,k)=>a.concat(J[k].map(x=>x.id)),[]);return L.length>0&&L.every(id=>p.eggs69&&p.eggs69[id])};
+ window.lunEggAll=()=>allSeen(P1());
+ setInterval(()=>{try{const p=P1();if(p&&allSeen(p)&&!(p.titles||[]).includes('斜角巷彩蛋獵人')&&!document.querySelector('#if62.on')){window.lunTitle&&window.lunTitle('斜角巷彩蛋獵人');try{rToast('斜角巷 16 個彩蛋全部找到了！<br>獲得稱號：斜角巷彩蛋獵人<br>更衣間有一套新造型可以換了。')}catch(x){}}}catch(x){}
+  try{const c0=cur();if(!c0)return;let t=c0.r.querySelector('.egn69');if(!t){t=document.createElement('div');t.className='egn69';t.style.cssText='position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:calc(var(--st,0px) + 54px);z-index:3;font:400 12px DotGothic16,sans-serif;color:#ffe9a8;background:#140a2ccc;border:1px solid #ffe9a866;padding:3px 10px;pointer-events:none;letter-spacing:.06em';c0.r.appendChild(t)}const p=P1();const n=c0.L.filter(e=>p&&p.eggs69&&p.eggs69[e.id]).length;const tx='這家店的小秘密 '+n+'／'+c0.L.length+(n>=c0.L.length?'（找齊了）':'');if(t.textContent!==tx)t.textContent=tx}catch(x){}},1000);
  window.lunEggList=()=>{const J=EJ();const L=[];if(J)Object.keys(J).forEach(k=>{if(Array.isArray(J[k]))J[k].forEach(e=>L.push([k,e]))});return L};window.lunEggPlay=i=>{const L=window.lunEggList();const it=L[((i%L.length)+L.length)%L.length];if(!it)return '';play(it[1]);return it[0]+'・'+it[1].name};
  document.addEventListener('click',ev=>{const c0=cur();if(!c0)return;if(document.querySelector('#if62.on,#sp32.on,#rprint.on'))return;const tg=ev.target;if(tg.closest&&tg.closest('button,#shBox,.shgo,.shx'))return;
   const r=c0.bg.getBoundingClientRect(),sc=Math.max(r.width/144,r.height/256),ox=r.left+(r.width-144*sc)/2,oy=r.top+(r.height-256*sc)/2;const sx=(ev.clientX-ox)/sc,sy=(ev.clientY-oy)/sc;
@@ -10725,7 +11201,7 @@ const RULE={
  princess_halfup:{how:'通關第 9 章「雪夜舞會」',ok:()=>D28(10)},
  twin_buns:{how:'用 300 星塵換',cost:300},
  winter_beret:{how:'用 600 星塵換',cost:600},
- qipao_bun:{how:'找齊斜角巷所有彩蛋（拿到「斜角巷彩蛋獵人」稱號）',ok:()=>{const p=P1();return !!(p&&(p.titles||[]).includes('斜角巷彩蛋獵人'))}},
+ qipao_bun:{how:'找齊斜角巷所有彩蛋（拿到「斜角巷彩蛋獵人」稱號）',ok:()=>{const p=P1();return !!(p&&((p.titles||[]).includes('斜角巷彩蛋獵人')||(window.lunEggAll&&window.lunEggAll())))}},
  stargaze_yukata:{how:'看過任何一個結局',ok:()=>{const p=P1();return !!(p&&((p.endings&&Object.keys(p.endings).length)||p.endFilm))}}
 };
 const own=id=>{const p=P1();if(!p)return false;p.styleOwn69=p.styleOwn69||{};if(p.styleOwn69[id])return true;const r=RULE[id];if(r&&r.ok&&r.ok()){p.styleOwn69[id]=Date.now();sv1();return true}return false};
@@ -10959,6 +11435,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
    抽卡頁左上角「‹ 回主畫面」：呼叫 rHome()。主畫面（#s-main.rh）時自動藏起來，抽卡中（kbusy）按了 rHome 自己會擋。
    注意：rpg34（劇情）沒有「打算離開主畫面」旗標時 450ms 後會自動 rHome()；劇情對話在 rpg34 提供 window.lunKeepAway，這裡開抽卡頁前會先呼叫。
+   1213a：雅雲 iPhone 16 Pro Safari 回報「點一下畫面」等地方會閃：3D 召喚提示字、抽卡紅點改柔和明暗（ease-in-out、最亮 .95、will-change／backface-visibility）；瘋火倫金珠提示框不再 steps(2) 硬閃；抽卡說明／十連／合成遮罩拿掉 backdrop-filter 毛玻璃（底色本來就是深色半透明）。
    1207e：雅雲 12/07「轉完掉珠子很卡、版面很奇怪」：珠子改成開機時先做好、shader 先暖好（爆開不再當場編譯）；爆開物理改固定小步長；鏡頭依螢幕寬度拉遠，轉鼓整台放得進手機；爆開時中柱一起藏起來，珠子落在接珠盤上；瘋火倫／3D 翻卡開著時，被蓋住的背景動畫（主畫面噴泉、寵物等）改成每 0.25 秒才動一次。
    1207b：雅雲 12/07：星願噴泉翻卡換成 Antigravity 的 3D 點陣抽卡（three-preview-1206b.html 第 1 分頁）：一張一張 3D 召喚、點一下才換下一張、可 360° 拖曳；多抽看完接原本「這次的 N 張」總覽。瘋火倫亮珠面板之後也走這個 3D 翻卡。Three.js 載不到就照舊 2D。
    1207a：雅雲 12/07：瘋火倫換成 Antigravity 的 3D 點陣搖獎機（three-fenghuolun-1206c.html，Three.js 0.160 從 CDN 載入；載不到就用原本 2D）。價格、機率、亮珠面板、翻卡照舊。
@@ -11014,6 +11491,9 @@ const RAF25=window.__RAF25;
 #lunGBack:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
 #s-main.rh #lunGBack{display:none}
 #s-main:not(.rh) #kctl{font-family:${PX}}
+body .kinfo.on,body .kten.on,body .kmake.on{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body .nh span::before{animation:blinkR25 1.2s ease-in-out infinite!important;will-change:opacity;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+@keyframes blinkR25{0%,100%{opacity:.95}50%{opacity:.25}}
 #s-main:not(.rh) #kmode{gap:10px}
 #s-main:not(.rh) .kmb{border-radius:0!important;border:2px solid #ffe9a8!important;background:#1d0f3a!important;color:#ffe9a8!important;font:400 16px ${PX}!important;letter-spacing:.15em;box-shadow:3px 3px 0 #000!important;opacity:.62}
 #s-main:not(.rh) .kmb small{font:400 11px ${PX}!important;color:#c9b8ff!important;letter-spacing:.08em}
@@ -11850,7 +12330,7 @@ body.thB #gwDet{background:#1a100cf0}
       '#g325 .g3bot{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}'+
       '#g325 .g3inf{width:min(86%,340px);box-sizing:border-box;padding:8px 12px;text-align:center;background:#1b1138ee;border:2px solid #f0d78c;box-shadow:0 0 0 2px #090414;font-size:12px;line-height:1.6;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}'+
       '#g325 .g3inf.on{opacity:1;transform:none}#g325 .g3inf b{display:block;font-weight:400;font-size:15px;color:#f0d78c}#g325 .g3inf em{font-style:normal;color:#ff6d8a;margin-left:6px}#g325 .g3inf small{display:block;color:#d8ccf4;font-size:12px}'+
-      '#g325 .g3ht{font-size:13px;color:#f0d78c;text-shadow:1px 1px 0 #090414;animation:g3bl 1.6s steps(2) infinite}@keyframes g3bl{50%{opacity:.55}}'+
+      '#g325 .g3ht{font-size:13px;color:#f0d78c;text-shadow:1px 1px 0 #090414;animation:g3bl 1.6s ease-in-out infinite;will-change:opacity;-webkit-backface-visibility:hidden;backface-visibility:hidden}@keyframes g3bl{0%,100%{opacity:.95}50%{opacity:.55}}'+
       '#g325 .g3row{display:flex;gap:8px;pointer-events:auto}#g325 .g3row button{font:inherit;font-size:13px;color:#f7f3e8;background:#2a1a52;border:2px solid #9a6be8;box-shadow:0 0 0 2px #090414;padding:6px 14px;cursor:pointer}#g325 .g3row button:active{transform:translateY(1px)}'+
       '#g325.fh{background:#12060c}#g325.fh .g3tt{background:#2a0a16e6}';
     document.head.insertAdjacentHTML('beforeend','<style id="g325css">'+css+'</style>');
@@ -12145,7 +12625,7 @@ body.thB #end25 small{color:#9e5c14}body.thB #end25 .gl{border-color:#8a5a2a;col
   let T3P=null;const loadThree=()=>{if(window.__no3d25)return Promise.reject(new Error('no3d'));return T3P||(T3P=import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').catch(e=>{T3P=null;throw e}))};window.__loadThree25=loadThree;
   /* ===== 1207a：瘋火倫 3D 點陣搖獎機（Antigravity three-fenghuolun-1206c.html，雅雲 12/07 定案）=====
      由 scratchpad/mk_fh3d.js 自動轉換：CSS／DOM 放進 shadow DOM（不會跟遊戲的 class 撞名）；扣星塵、抽卡、亮珠面板、翻卡都走瘋火倫原本的 fhPrep／openAw／fhFin。 */
-  const FH3D_CSS="\n  :host {\n    --bg: #0c071a;\n    --panel: #150e2b;\n    --panel-hi: #221742;\n    --gold: #e8cb84;\n    --gold-hi: #fff0bd;\n    --crimson: #c81d3d;\n    --crimson-dk: #520919;\n    --ink: #f6f1e6;\n    --px: \"DotGothic16\", monospace;\n    --st: 10px;\n    --sb: 12px;\n  }\n  * {\n    box-sizing: border-box;\n    -webkit-tap-highlight-color: transparent;\n    user-select: none;\n    -webkit-user-select: none;\n    font-family: var(--px);\n  }\n  :host {\n    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;\n    background: var(--bg); color: var(--ink);\n    touch-action: none;\n    image-rendering: pixelated;\n  }\n  #gl {\n    position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1;\n  }\n\n  .topwrap {\n    position: absolute; left: 0; right: 0; top: 0; z-index: 10;\n    max-width: 460px; margin: 0 auto;\n    padding: calc(var(--st) + 6px) 12px 0;\n    display: flex; flex-direction: column; align-items: center; gap: 8px;\n    pointer-events: none;\n  }\n  .toprow {\n    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;\n    pointer-events: auto;\n  }\n  .pxbox {\n    background: rgba(21, 14, 43, 0.94);\n    border: 2px solid var(--gold);\n    box-shadow: 0 3px 0 #070412;\n    padding: 5px 10px; font-size: 12px; color: var(--gold-hi);\n    letter-spacing: 0.08em; text-decoration: none; cursor: pointer;\n  }\n  .titleblock { text-align: center; }\n  .titleblock h1 {\n    margin: 0; font-size: 24px; font-weight: 400; letter-spacing: 0.24em;\n    color: var(--gold-hi); text-shadow: 2px 2px 0 #090414, 0 0 14px rgba(200,29,61,0.55);\n  }\n  .titleblock p {\n    margin: 2px 0 0; font-size: 11px; letter-spacing: 0.14em; color: #c7b8e6;\n  }\n  .modes {\n    width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;\n    pointer-events: auto;\n  }\n  .modebtn {\n    background: rgba(21, 14, 43, 0.92);\n    border: 2px solid #483775; color: #b9abd9;\n    box-shadow: 0 3px 0 #070412;\n    padding: 7px 6px; cursor: pointer; text-align: center;\n  }\n  .modebtn b { display: block; font-size: 14px; font-weight: 400; letter-spacing: 0.14em; }\n  .modebtn small { display: block; font-size: 10px; opacity: 0.85; margin-top: 2px; }\n  .modebtn.on {\n    background: linear-gradient(180deg, #c81d3d, #7a0f25);\n    border-color: var(--gold-hi); color: #fff;\n    box-shadow: 0 3px 0 var(--crimson-dk);\n  }\n\n  .bottomwrap {\n    position: absolute; left: 0; right: 0; bottom: var(--sb); z-index: 10;\n    max-width: 440px; margin: 0 auto; padding: 0 14px;\n    display: flex; flex-direction: column; align-items: center; gap: 7px;\n    pointer-events: none;\n  }\n  .promptbox {\n    width: 100%; text-align: center;\n    background: rgba(21, 14, 43, 0.95);\n    border: 2px solid var(--gold);\n    box-shadow: 0 4px 0 #070412;\n    padding: 8px 12px 7px; font-size: 14px; letter-spacing: 0.14em; color: #fff;\n    text-shadow: 2px 2px 0 #090414;\n    display: flex; flex-direction: column; gap: 6px;\n  }\n  .promptbox.hot {\n    background: linear-gradient(180deg, #8a132c, #4a0a1a);\n    border-color: var(--gold-hi);\n  }\n  .promptbox.flash {\n    background: var(--gold-hi); color: #1a0914; text-shadow: none; border-color: #fff;\n    animation: blinkBox 0.35s steps(2) infinite;\n  }\n  @keyframes blinkBox { 50% { background: #c81d3d; color: #fff; } }\n\n  /* Pixel RPG segmented progress bar inside prompt box */\n  .pxbar-wrap {\n    width: 100%; height: 10px;\n    background: #0c071a; border: 2px solid rgba(232,203,132,0.65);\n    padding: 1px; display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px;\n  }\n  .pxbar-seg {\n    background: #221742; height: 100%;\n    transition: background 0.08s;\n  }\n  .pxbar-seg.on { background: #c81d3d; }\n  .pxbar-seg.gold { background: #e8cb84; }\n  .pxbar-seg.hi { background: #fff0bd; }\n\n  .subhint {\n    font-size: 11px; letter-spacing: 0.1em; color: #b9abd9;\n    text-shadow: 1px 1px 0 #070412; text-align: center;\n  }\n  .ctrlrow {\n    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;\n    pointer-events: auto;\n  }\n  .actbtn {\n    background: var(--panel-hi); color: #f6f1e6; border: 2px solid var(--gold);\n    box-shadow: 0 3px 0 #070412; padding: 7px 14px; font-size: 12px;\n    letter-spacing: 0.1em; cursor: pointer;\n  }\n  .actbtn:active { transform: translateY(2px); }\n  .actbtn.red {\n    background: linear-gradient(180deg, #c81d3d, #7a0f25);\n    border-color: var(--gold-hi);\n  }\n\n  .award {\n    position: absolute; inset: 0; z-index: 20;\n    background: rgba(12, 7, 26, 0.86);\n    display: none; flex-direction: column; align-items: center; justify-content: center;\n    padding: 20px; gap: 12px;\n  }\n  .award.on { display: flex; }\n  .awardcard {\n    width: min(88%, 330px);\n    background: #150e2b; border: 3px solid var(--gold);\n    box-shadow: 0 6px 0 #070412, inset 0 0 0 2px #34245e;\n    padding: 20px 16px; text-align: center;\n    display: flex; flex-direction: column; align-items: center; gap: 10px;\n  }\n  .beadstage {\n    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;\n    margin: 6px 0;\n  }\n  .beadicon {\n    width: 44px; height: 44px; border: 2px solid #0c071a;\n    display: grid; place-items: center; font-size: 11px;\n    box-shadow: inset -4px -4px 0 rgba(0,0,0,0.35), inset 4px 4px 0 rgba(255,255,255,0.45);\n  }\n  .beadicon.big { width: 72px; height: 72px; font-size: 15px; border-color: #fff; }\n  .bead-gold { background: #e8cb84; color: #1b0c12; }\n  .bead-silver { background: #c5d4ec; color: #150e2b; }\n  .bead-red { background: #c81d3d; color: #fff; }\n  .bead-white { background: #f6f1e6; color: #150e2b; }\n  .awardtitle { font-size: 22px; letter-spacing: 0.16em; color: var(--gold-hi); text-shadow: 2px 2px 0 #090414; }\n  .awarddesc { font-size: 13px; color: #dcd2f2; letter-spacing: 0.08em; line-height: 1.6; }\n\n:host{position:absolute;inset:0;display:block;overflow:hidden}\n",FH3D_HTML="\n<canvas id=\"gl\"></canvas>\n\n<div class=\"topwrap\">\n  <div class=\"toprow\">\n    <button class=\"pxbox\" id=\"backBtn\" type=\"button\">＜ 回星願噴泉</button>\n    <div class=\"pxbox\" id=\"walletBox\">還有 0 星塵</div>\n  </div>\n  <div class=\"titleblock\">\n    <h1>瘋火倫</h1>\n    <p>進階抽卡・好卡比較多</p>\n  </div>\n  <div class=\"modes\">\n    <button class=\"modebtn on\" id=\"mSingle\"><b>單抽</b><small>1 張・30 星塵</small></button>\n    <button class=\"modebtn\" id=\"mFive\"><b>五連抽</b><small>5 張・150 星塵・保底 SR</small></button>\n  </div>\n</div>\n\n<div class=\"bottomwrap\">\n  <div class=\"promptbox\" id=\"promptBox\">\n    <span id=\"promptLabel\">在瘋火倫上畫圈</span>\n    <div class=\"pxbar-wrap\" id=\"pxBar\"></div>\n  </div>\n  <div class=\"subhint\" id=\"subHint\">順時針或逆時針畫圈，背後星陣進度環滿格即引爆！</div>\n  \n</div>\n\n<div class=\"award\" id=\"awardModal\">\n  <div class=\"awardcard\">\n    <div style=\"font-size:11px;color:#e8cb84;letter-spacing:0.18em\">瘋火倫開獎結果</div>\n    <div class=\"beadstage\" id=\"beadStage\"></div>\n    <div class=\"awardtitle\" id=\"awardTitle\">金珠・SSR</div>\n    <div class=\"awarddesc\" id=\"awardDesc\">最高大獎！點一下進入翻卡</div>\n    <div class=\"ctrlrow\" style=\"margin-top:6px\">\n      <button class=\"actbtn red\" id=\"toCardBtn\">點一下進入翻卡</button>\n      <button class=\"actbtn\" id=\"againBtn\">再抽一次</button>\n    </div>\n  </div>\n</div>\n\n";
+  const FH3D_CSS="\n  :host {\n    --bg: #0c071a;\n    --panel: #150e2b;\n    --panel-hi: #221742;\n    --gold: #e8cb84;\n    --gold-hi: #fff0bd;\n    --crimson: #c81d3d;\n    --crimson-dk: #520919;\n    --ink: #f6f1e6;\n    --px: \"DotGothic16\", monospace;\n    --st: 10px;\n    --sb: 12px;\n  }\n  * {\n    box-sizing: border-box;\n    -webkit-tap-highlight-color: transparent;\n    user-select: none;\n    -webkit-user-select: none;\n    font-family: var(--px);\n  }\n  :host {\n    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;\n    background: var(--bg); color: var(--ink);\n    touch-action: none;\n    image-rendering: pixelated;\n  }\n  #gl {\n    position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1;\n  }\n\n  .topwrap {\n    position: absolute; left: 0; right: 0; top: 0; z-index: 10;\n    max-width: 460px; margin: 0 auto;\n    padding: calc(var(--st) + 6px) 12px 0;\n    display: flex; flex-direction: column; align-items: center; gap: 8px;\n    pointer-events: none;\n  }\n  .toprow {\n    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;\n    pointer-events: auto;\n  }\n  .pxbox {\n    background: rgba(21, 14, 43, 0.94);\n    border: 2px solid var(--gold);\n    box-shadow: 0 3px 0 #070412;\n    padding: 5px 10px; font-size: 12px; color: var(--gold-hi);\n    letter-spacing: 0.08em; text-decoration: none; cursor: pointer;\n  }\n  .titleblock { text-align: center; }\n  .titleblock h1 {\n    margin: 0; font-size: 24px; font-weight: 400; letter-spacing: 0.24em;\n    color: var(--gold-hi); text-shadow: 2px 2px 0 #090414, 0 0 14px rgba(200,29,61,0.55);\n  }\n  .titleblock p {\n    margin: 2px 0 0; font-size: 11px; letter-spacing: 0.14em; color: #c7b8e6;\n  }\n  .modes {\n    width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;\n    pointer-events: auto;\n  }\n  .modebtn {\n    background: rgba(21, 14, 43, 0.92);\n    border: 2px solid #483775; color: #b9abd9;\n    box-shadow: 0 3px 0 #070412;\n    padding: 7px 6px; cursor: pointer; text-align: center;\n  }\n  .modebtn b { display: block; font-size: 14px; font-weight: 400; letter-spacing: 0.14em; }\n  .modebtn small { display: block; font-size: 10px; opacity: 0.85; margin-top: 2px; }\n  .modebtn.on {\n    background: linear-gradient(180deg, #c81d3d, #7a0f25);\n    border-color: var(--gold-hi); color: #fff;\n    box-shadow: 0 3px 0 var(--crimson-dk);\n  }\n\n  .bottomwrap {\n    position: absolute; left: 0; right: 0; bottom: var(--sb); z-index: 10;\n    max-width: 440px; margin: 0 auto; padding: 0 14px;\n    display: flex; flex-direction: column; align-items: center; gap: 7px;\n    pointer-events: none;\n  }\n  .promptbox {\n    width: 100%; text-align: center;\n    background: rgba(21, 14, 43, 0.95);\n    border: 2px solid var(--gold);\n    box-shadow: 0 4px 0 #070412;\n    padding: 8px 12px 7px; font-size: 14px; letter-spacing: 0.14em; color: #fff;\n    text-shadow: 2px 2px 0 #090414;\n    display: flex; flex-direction: column; gap: 6px;\n  }\n  .promptbox.hot {\n    background: linear-gradient(180deg, #8a132c, #4a0a1a);\n    border-color: var(--gold-hi);\n  }\n  .promptbox.flash {\n    background: var(--gold-hi); color: #1a0914; text-shadow: none; border-color: #fff;\n    animation: blinkBox 0.8s ease-in-out infinite; will-change: background-color;\n  }\n  @keyframes blinkBox { 50% { background: #c81d3d; color: #fff; } }\n\n  /* Pixel RPG segmented progress bar inside prompt box */\n  .pxbar-wrap {\n    width: 100%; height: 10px;\n    background: #0c071a; border: 2px solid rgba(232,203,132,0.65);\n    padding: 1px; display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px;\n  }\n  .pxbar-seg {\n    background: #221742; height: 100%;\n    transition: background 0.08s;\n  }\n  .pxbar-seg.on { background: #c81d3d; }\n  .pxbar-seg.gold { background: #e8cb84; }\n  .pxbar-seg.hi { background: #fff0bd; }\n\n  .subhint {\n    font-size: 11px; letter-spacing: 0.1em; color: #b9abd9;\n    text-shadow: 1px 1px 0 #070412; text-align: center;\n  }\n  .ctrlrow {\n    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;\n    pointer-events: auto;\n  }\n  .actbtn {\n    background: var(--panel-hi); color: #f6f1e6; border: 2px solid var(--gold);\n    box-shadow: 0 3px 0 #070412; padding: 7px 14px; font-size: 12px;\n    letter-spacing: 0.1em; cursor: pointer;\n  }\n  .actbtn:active { transform: translateY(2px); }\n  .actbtn.red {\n    background: linear-gradient(180deg, #c81d3d, #7a0f25);\n    border-color: var(--gold-hi);\n  }\n\n  .award {\n    position: absolute; inset: 0; z-index: 20;\n    background: rgba(12, 7, 26, 0.86);\n    display: none; flex-direction: column; align-items: center; justify-content: center;\n    padding: 20px; gap: 12px;\n  }\n  .award.on { display: flex; }\n  .awardcard {\n    width: min(88%, 330px);\n    background: #150e2b; border: 3px solid var(--gold);\n    box-shadow: 0 6px 0 #070412, inset 0 0 0 2px #34245e;\n    padding: 20px 16px; text-align: center;\n    display: flex; flex-direction: column; align-items: center; gap: 10px;\n  }\n  .beadstage {\n    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;\n    margin: 6px 0;\n  }\n  .beadicon {\n    width: 44px; height: 44px; border: 2px solid #0c071a;\n    display: grid; place-items: center; font-size: 11px;\n    box-shadow: inset -4px -4px 0 rgba(0,0,0,0.35), inset 4px 4px 0 rgba(255,255,255,0.45);\n  }\n  .beadicon.big { width: 72px; height: 72px; font-size: 15px; border-color: #fff; }\n  .bead-gold { background: #e8cb84; color: #1b0c12; }\n  .bead-silver { background: #c5d4ec; color: #150e2b; }\n  .bead-red { background: #c81d3d; color: #fff; }\n  .bead-white { background: #f6f1e6; color: #150e2b; }\n  .awardtitle { font-size: 22px; letter-spacing: 0.16em; color: var(--gold-hi); text-shadow: 2px 2px 0 #090414; }\n  .awarddesc { font-size: 13px; color: #dcd2f2; letter-spacing: 0.08em; line-height: 1.6; }\n\n:host{position:absolute;inset:0;display:block;overflow:hidden}\n",FH3D_HTML="\n<canvas id=\"gl\"></canvas>\n\n<div class=\"topwrap\">\n  <div class=\"toprow\">\n    <button class=\"pxbox\" id=\"backBtn\" type=\"button\">＜ 回星願噴泉</button>\n    <div class=\"pxbox\" id=\"walletBox\">還有 0 星塵</div>\n  </div>\n  <div class=\"titleblock\">\n    <h1>瘋火倫</h1>\n    <p>進階抽卡・好卡比較多</p>\n  </div>\n  <div class=\"modes\">\n    <button class=\"modebtn on\" id=\"mSingle\"><b>單抽</b><small>1 張・30 星塵</small></button>\n    <button class=\"modebtn\" id=\"mFive\"><b>五連抽</b><small>5 張・150 星塵・保底 SR</small></button>\n  </div>\n</div>\n\n<div class=\"bottomwrap\">\n  <div class=\"promptbox\" id=\"promptBox\">\n    <span id=\"promptLabel\">在瘋火倫上畫圈</span>\n    <div class=\"pxbar-wrap\" id=\"pxBar\"></div>\n  </div>\n  <div class=\"subhint\" id=\"subHint\">順時針或逆時針畫圈，背後星陣進度環滿格即引爆！</div>\n  \n</div>\n\n<div class=\"award\" id=\"awardModal\">\n  <div class=\"awardcard\">\n    <div style=\"font-size:11px;color:#e8cb84;letter-spacing:0.18em\">瘋火倫開獎結果</div>\n    <div class=\"beadstage\" id=\"beadStage\"></div>\n    <div class=\"awardtitle\" id=\"awardTitle\">金珠・SSR</div>\n    <div class=\"awarddesc\" id=\"awardDesc\">最高大獎！點一下進入翻卡</div>\n    <div class=\"ctrlrow\" style=\"margin-top:6px\">\n      <button class=\"actbtn red\" id=\"toCardBtn\">點一下進入翻卡</button>\n      <button class=\"actbtn\" id=\"againBtn\">再抽一次</button>\n    </div>\n  </div>\n</div>\n\n";
   const fh3dMake=(THREE,host,H)=>{const root=host.attachShadow({mode:'open'});root.innerHTML='<style>'+FH3D_CSS+'</style>'+FH3D_HTML;
     const document={getElementById:id=>root.getElementById(id),createElement:t=>window.document.createElement(t)};
     const HW=()=>host.clientWidth||390,HH=()=>host.clientHeight||844;let RUN=false,RAF=0,curJob=null;
