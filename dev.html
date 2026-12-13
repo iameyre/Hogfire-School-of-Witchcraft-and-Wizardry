@@ -11620,6 +11620,7 @@ window.lunAdvDev=o=>{const a=st();if(o)Object.assign(a,o);sv();return JSON.strin
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
    抽卡頁左上角「‹ 回主畫面」：呼叫 rHome()。主畫面（#s-main.rh）時自動藏起來，抽卡中（kbusy）按了 rHome 自己會擋。
    注意：rpg34（劇情）沒有「打算離開主畫面」旗標時 450ms 後會自動 rHome()；劇情對話在 rpg34 提供 window.lunKeepAway，這裡開抽卡頁前會先呼叫。
+   1213k：瘋火倫 3D 版的模式鈕在 shadow DOM，進度小字找不到位置而停在標題上 → 也到 shadow DOM 找 .modes；找不到位置就先不顯示（不壓標題）。
    1213j：冬日傳說／霓彩星靈的台詞不做玩家名字替換（「小雪倫」被換成「小雪雅雲」）。
    1213h：抽卡舊彈窗（kinfo 說明頁、ktask、krep、kset、kend…）與卡位 #kcap 字體統一 DotGothic16（雅雲：有些字不是點陣字）。
    1213g：雅雲定案：冬日傳說卡 8 張（傳說卡等級，出傳說時一半下一道光、一半沒收過的冬日卡；進度 噴泉 n／12、瘋火倫 n／13）＋全新最高階「霓彩星靈」MYTHIC 3 張
@@ -11721,7 +11722,7 @@ const RAF25=window.__RAF25;
          const mt=mythTot(),mg=mt-mythLeft().length;
          html=(got>=tot?'傳說卡全部收齊':!nx?'傳說卡 <b>'+got+'／'+tot+'</b><small>第 6 抽起可能出火</small>':'傳說卡 <b>'+got+'／'+tot+'</b><small>最多再 '+Math.max(1,LEG_PITY-(+s.n||0))+' 抽</small>')
            +(mt?'<small class="my">'+(mg>=mt?'霓彩星靈全部收齊':'霓彩星靈 <b>'+mg+'／'+mt+'</b>')+'</small>':'')}
-       if(html!==last){last=html;el.innerHTML=html}el.classList.toggle('on',!!html);el.classList.toggle('fh',fh);{let tp='';if(fh&&html){const b=[...document.querySelectorAll('#fh25 button')].find(x=>x.offsetParent&&/單抽/.test(x.textContent));if(b){const rb=b.getBoundingClientRect();if(rb.bottom>0)tp=Math.round(rb.bottom+8)+'px'}}if(el.style.top!==tp)el.style.top=tp}if(html){const r=el.getBoundingClientRect();if(r.height)ly=r.top+r.height/2}}catch(e){}};
+       if(html!==last){last=html;el.innerHTML=html}el.classList.toggle('on',!!html);el.classList.toggle('fh',fh);{let tp='';if(fh&&html){/* 1213k：3D 瘋火倫的單抽／五連抽在 shadow DOM（.modes）裡，2D 的在 #fh25 裡；兩種都找 */let b=null;for(const h of document.querySelectorAll('#fh25 *')){if(h.shadowRoot){const m=h.shadowRoot.querySelector('.modes');if(m&&m.getBoundingClientRect().height){b=m;break}}}if(!b)b=[...document.querySelectorAll('#fh25 button')].find(x=>x.offsetParent&&/單抽/.test(x.textContent));if(b){const rb=b.getBoundingClientRect();if(rb.bottom>0&&rb.height)tp=Math.round(rb.bottom+8)+'px'}if(!tp){el.classList.remove('on');html=''}}if(el.style.top!==tp)el.style.top=tp}if(html){const r=el.getBoundingClientRect();if(r.height)ly=r.top+r.height/2}}catch(e){}};
    setInterval(tick,400)}
   window.__sp25=(n=20000)=>{const c={};for(let i=0;i<n;i++){const r=roll("early");c[r]=(c[r]||0)+1}return {sky:LANDR.sky.SP,land:curLand,c}};
   const PX='DotGothic16,var(--A),sans-serif';
