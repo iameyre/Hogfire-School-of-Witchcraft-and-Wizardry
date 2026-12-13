@@ -1218,10 +1218,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* 玩家資料 */
 const KEY='lunsheng-main';let DB={cur:null,players:{}};
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.players)DB=d}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}rsave()};
+const save=()=>{DB.svT=Math.max(Date.now(),(+DB.svT||0)+1);try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}rsave()};
 let remote=null,rDirty=false,rBusy=false,rT=null,bT=null;
 const rsave=()=>{if(!remote)return;rDirty=true;clearTimeout(rT);rT=setTimeout(rflush,900)};
 const rflush=async()=>{if(!remote||rBusy||!rDirty)return;rBusy=true;rDirty=false;try{await remote.ref.set(JSON.parse(JSON.stringify(DB)))}catch(e){if(!e||(e.code!=='unavailable'&&e.code!=='resource_exhausted'))remote=null}rBusy=false;if(rDirty)rflush()};
+/* 1213 切到背景或關頁時，馬上把還沒上傳的進度送雲端（不等 0.9 秒） */
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&rDirty){clearTimeout(rT);rflush()}});addEventListener('pagehide',()=>{if(rDirty){clearTimeout(rT);rflush()}});
 const SCORE={N:0,R:1,SR:2,SP:2.5,SSR:3,CHAMP:3.5,IDOL:4,GOLD:4,ORNG:4.5,SSSR:5,ULT:5};
 const entry=(n,p)=>({name:n,job:p.job||'',fr:!!p.friend,spent:(p.st&&p.st.spent)||0,pulls:(p.st&&p.st.pulls)||0,score:(p.st&&p.st.score)||0,dex:Object.keys(p.dex||{}).length,t:Date.now()});
 const pushBoard=()=>{};
@@ -1241,7 +1243,7 @@ const sbAdapter=async()=>{const s=await sbSess();
   sbInfo='已登入匿名帳號';return{uid:s.uid,ref}};
 const sbRedeem=async c=>{const t=(await sbSess()).at;const r=await fetch(SBU+'/rest/v1/rpc/redeem_save',{method:'POST',headers:sbH(t),body:JSON.stringify({c})});if(!r.ok)throw new Error('rpc '+r.status);return await r.json()};
 const initRemote=async()=>{try{const cl=window.claude;let db=null,uid,ref,sb=false;if(!cl||!cl.use){const a=await sbAdapter();uid=a.uid;ref=a.ref;sb=true}else{const [d0,u]=await Promise.all([cl.use('db'),cl.use('user')]);if(!d0||!u)return;db=d0;uid=await u.id();if(!uid)return;ref=db.doc('data/users/'+uid+'/state')}const s=await ref.get();
-  if(s.exists){const d=s.data();if(d&&d.players&&Object.keys(d.players).length){const loc=DB;DB=JSON.parse(JSON.stringify(d));for(const k in loc.players)if(!DB.players[k])DB.players[k]=loc.players[k];try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}}
+  if(s.exists){const d=s.data();/* 1213 比較本機和雲端哪份新（svT＝最後存檔時間），本機比較新就用本機、再蓋回雲端 */const lt=+DB.svT||0,ct=(d&&+d.svT)||0,ln=!!(DB.players&&Object.keys(DB.players).length);window.lunSyncPick='local';if(d&&d.players&&Object.keys(d.players).length&&!(ln&&lt>ct)){window.lunSyncPick='cloud';const loc=DB;DB=JSON.parse(JSON.stringify(d));for(const k in loc.players)if(!DB.players[k])DB.players[k]=loc.players[k];try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}}
   remote={db,uid,ref,board:!sb};await ref.set(JSON.parse(JSON.stringify(DB)))}catch(e){remote=null;if(typeof sbInfo!=='undefined')sbInfo='連線失敗：'+(e&&e.message||e)}};
 let remoteP=null;const ensureRemote=()=>remoteP||(remoteP=Promise.race([initRemote(),new Promise(r=>setTimeout(r,5000))]));
 const newPlayer=(o={})=>{const w=(o.stats?startW(o.stats,o.job):10)*10;return{v8:1,v9:1,exp:0,lv:1,pd:[],star25:1,shard:0,tal:{c:1},buff:{},land:'',wallet:w,pool:0,log:[{t:Date.now(),x:'開戶禮',d:w}],dex:{},col:{},days:[],tasks:{},seen:false,job:o.job||'',stats:o.stats||null,st:{spent:0,pulls:0,score:0}}};
