@@ -11619,6 +11619,7 @@ window.lunAdvDev=o=>{const a=st();if(o)Object.assign(a,o);sv();return JSON.strin
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
    抽卡頁左上角「‹ 回主畫面」：呼叫 rHome()。主畫面（#s-main.rh）時自動藏起來，抽卡中（kbusy）按了 rHome 自己會擋。
    注意：rpg34（劇情）沒有「打算離開主畫面」旗標時 450ms 後會自動 rHome()；劇情對話在 rpg34 提供 window.lunKeepAway，這裡開抽卡頁前會先呼叫。
+   1213j：冬日傳說／霓彩星靈的台詞不做玩家名字替換（「小雪倫」被換成「小雪雅雲」）。
    1213h：抽卡舊彈窗（kinfo 說明頁、ktask、krep、kset、kend…）與卡位 #kcap 字體統一 DotGothic16（雅雲：有些字不是點陣字）。
    1213g：雅雲定案：冬日傳說卡 8 張（傳說卡等級，出傳說時一半下一道光、一半沒收過的冬日卡；進度 噴泉 n／12、瘋火倫 n／13）＋全新最高階「霓彩星靈」MYTHIC 3 張
           （噴泉每抽 0.1%、瘋火倫 0.2%，兩池共用 200 抽保底，跟傳說 80 抽分開算；收齊不再出）。卡面用 JSON 點陣，霓彩星靈平時循環待機＋光效、點一下播招牌動作。
@@ -12276,7 +12277,8 @@ body:has(#kten.on) #fo25w,body:has(#kdet.on) #fo25w,body:has(#ktopup.on) #fo25w,
      特殊卡（SSR 以上、結局之卡）排到最後壓軸，輪到時自動召喚翻面。結局之卡正面用 end_cards 卡面＋lunEndsInfo 卡名。
      素材：window.LUN_SCENES.gacha_wrapped（build_story_dev.js 正規式已收）；沒有素材時退回舊的翻牌流程。 */
   /* 1203c：卡片說明的主角「倫」→玩家名字（劇情 lunPN）；「每個倫、別倫、還是倫」是「人」的雙關，保留 */
-  window.lunPNCard=t=>{try{if(!window.lunPN||typeof t!=='string')return t;const K=['每個倫','別倫','還是倫'];const h=[];const s=t.replace(new RegExp(K.join('|'),'g'),m=>{h.push(m);return '\u0003'+(h.length-1)+'\u0004'});return window.lunPN(s).replace(/\u0003(\d+)\u0004/g,(_,i)=>h[+i])}catch(e){return t}};
+  const NOPN25=new Set();/* 1213j：冬日傳說／霓彩星靈的卡名台詞照 JSON 原文，不把「倫」換成玩家名字（雪倫） */
+  window.lunPNCard=t=>{try{if(!window.lunPN||typeof t!=='string'||NOPN25.has(t))return t;const K=['每個倫','別倫','還是倫'];const h=[];const s=t.replace(new RegExp(K.join('|'),'g'),m=>{h.push(m);return '\u0003'+(h.length-1)+'\u0004'});return window.lunPN(s).replace(/\u0003(\d+)\u0004/g,(_,i)=>h[+i])}catch(e){return t}};
   const GWD=()=>{try{return (window.LUN_SCENES||{}).gacha_wrapped||null}catch(e){return null}};
   const ECD=()=>{try{return (window.LUN_SCENES||{}).end_cards||null}catch(e){return null}};
   /* 1203e：卡背（gacha_card_backs）＋節慶卡（limited_cards，SSR，不限期，每個秘境都抽得到） */
@@ -12298,8 +12300,8 @@ body:has(#kten.on) #fo25w,body:has(#kdet.on) #fo25w,body:has(#ktopup.on) #fo25w,
   const GMY=()=>{try{return (window.LUN_SCENES||{}).mythic_nine_tail_cards||null}catch(e){return null}};
   try{NM.ORNG='REBIRTH';if(MINI&&MINI.ORNG==='MYTHIC')MINI.ORNG='REBIRTH'}catch(e){}/* 橙光「倫回」原本標 MYTHIC，跟霓彩星靈撞名 → 改 REBIRTH */
   let wmOn=false;const wmAdd=()=>{if(wmOn)return;const W=GWN(),M=GMY();if((!W&&!M)||!pool.GOLD||!pool.ULT)return;wmOn=true;
-    if(W&&W.cards)for(const k in W.cards){if(pool.GOLD.some(c=>c.win25===k))continue;const d=W.cards[k],t=String(d.title||k);pool.GOLD.push({n:t,g:t.slice(0,1),k:(d.lines||[]).slice(0,3),f:'LEGEND ・ '+(d.ribbon||'冬日傳說'),win25:k,l:'leg25'})}
-    if(M&&M.cards)for(const k in M.cards){if(pool.ULT.some(c=>c.myth25===k))continue;const d=M.cards[k],t=String(d.title||k);pool.ULT.push({n:t,g:t.slice(0,1),k:(d.lines||[]).slice(0,3),f:'MYTHIC ・ 霓彩星靈',myth25:k,l:'leg25'})}};
+    if(W&&W.cards)for(const k in W.cards){if(pool.GOLD.some(c=>c.win25===k))continue;const d=W.cards[k],t=String(d.title||k);(d.lines||[]).forEach(x=>NOPN25.add(String(x)));NOPN25.add(t);pool.GOLD.push({n:t,g:t.slice(0,1),k:(d.lines||[]).slice(0,3),f:'LEGEND ・ '+(d.ribbon||'冬日傳說'),win25:k,l:'leg25'})}
+    if(M&&M.cards)for(const k in M.cards){if(pool.ULT.some(c=>c.myth25===k))continue;const d=M.cards[k],t=String(d.title||k);(d.lines||[]).forEach(x=>NOPN25.add(String(x)));NOPN25.add(t);pool.ULT.push({n:t,g:t.slice(0,1),k:(d.lines||[]).slice(0,3),f:'MYTHIC ・ 霓彩星靈',myth25:k,l:'leg25'})}};
   try{wmAdd()}catch(e){}
   const lab25=o=>o&&o.c&&o.c.myth25?'霓彩星靈':o&&o.c&&o.c.win25?'冬日傳說':(NM[o.rar]||o.rar);
   const hasArt25=c=>!!(c&&(c.win25||c.myth25));
