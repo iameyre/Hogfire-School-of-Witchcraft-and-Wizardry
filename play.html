@@ -8536,7 +8536,7 @@ const BT=[
  ['10 狐狸小屋：玩毛線球、梳梳毛','先讓白狐住進小屋（親密度 3），直接打開狐狸小屋。①白狐下面原本兩顆（摸摸牠、餵雪花糖），現在四顆兩欄，多了「玩毛線球」「梳梳毛」；②按了白狐會跳一下，下面跳一句話，親密度 +1；③親密度到 5 會叼來禮物。',()=>{const p=P();p.foxFriends=p.foxFriends||{};p.foxFriends.white=Object.assign({got:Date.now()},p.foxFriends.white||{},{met:1,love:3});sv0();window.lunFoxHouse&&window.lunFoxHouse()}],
  ['11 阿茲卡班 5 次：新成就','把入獄次數設成 5 次、先拿掉這個稱號，回主畫面。要看：3 秒內右上跳「獲得稱號：阿茲卡班榮譽住戶」（傳說，金色字），說明是獄卒準備專屬拖鞋那段；學籍・稱號頁也看得到。',()=>{const p=P();p.ch4=p.ch4||{rec:{}};p.ch4.az=Math.max(5,p.ch4.az||0);p.titles=(p.titles||[]).filter(t=>t!=='阿茲卡班榮譽住戶');sv0();home()}],
  ['12 這一次一定有小費','下一次下班一定出現小費。會打開「今天要去哪裡打工？」，選哪個都可以。玩完按「下班，領薪水單」：薪水單上會多一行紅字「小費（熟客／老闆／一隻貓頭鷹／路過的失主）✦ 20～60」，單子右邊夾一枚會閃的小金幣，合計也會算進去。',()=>{window.__tip64=1;return JOB(()=>window.lunMG64.pickJob())}],
- ['13 魔藥課進階版（Antigravity 3D）','魔藥課設成已通過，打開魔藥課。①上面「配方簿」旁邊多一顆「進階」；②按下去選配方（8 種，牆上訂單那一種有金框）；③進到 3D 工作台：選 4 種材料（金框是提示）→ 磨粉、切片 → 下鍋 → 按住風箱顧火候 → 畫圈攪拌 → 舀湯倒到金色刻度線 → 塞瓶塞 → 貼標籤 → 一到三顆星；④品質揭曉下面多一行「獲得 ✦ 星塵」，前四種還會寫「放進藥水袋」；⑤符合訂單會寫訂單完成；⑥按「收下藥水並再調一鍋」回到選配方，按左上「回主畫面」直接回魔藥課。',()=>{const p=P();p.ch4=p.ch4||{rec:{}};Object.assign(p.ch4,{intro:1,stage:3,done:1});p.ch4.rec=p.ch4.rec||{};sv0();window.lunPotionOpen&&window.lunPotionOpen()}],
+ ['13 魔藥課進階版（Antigravity 3D）','魔藥課設成已通過，打開魔藥課。①上面「配方簿」旁邊多一顆「進階」；②按下去選配方（8 種，牆上訂單那一種有金框）；③進到 3D 工作台（雅雲 12/13 要簡化）：按「照配方放好」（或自己點 4 種，金框是提示）→ 按「下鍋」，材料自己一個個掉進鍋（不用再磨粉、切片、一個個丟）→ 按住風箱顧火候 → 攪拌只要一個方向 2 圈 → 直接按住倒藥到金色刻度線（不用舀）→ 倒完直接揭曉一到三顆星（不用塞瓶塞、貼標籤）；④品質揭曉下面多一行「獲得 ✦ 星塵」，前四種還會寫「放進藥水袋」；⑤符合訂單會寫訂單完成；⑥按「收下藥水並再調一鍋」回到選配方，按左上「回主畫面」直接回魔藥課。',()=>{const p=P();p.ch4=p.ch4||{rec:{}};Object.assign(p.ch4,{intro:1,stage:3,done:1});p.ch4.rec=p.ch4.rec||{};sv0();window.lunPotionOpen&&window.lunPotionOpen()}],
  ['14 幸運魔法籤中籤 3D（Antigravity）','先做 5 張上個整點的魔法收據（會中特別獎、頭獎、二獎、普獎，另一張沒中），直接打開幸運魔法籤。按「全部開籤」：①收據摺成紙貓頭鷹飛進籤筒（點畫面繼續）；②按住搖籤筒，符文亮滿出現「放開！」；③籤一支一支跳出來，最好的最後；④點中籤的籤，卷軸攤開對號碼，從最後一碼一個一個亮；⑤特別獎煙火拼出「倫」；⑥總結卡按「收下」回到幸運魔法籤，下面寫中了幾張、星塵多少，右上星塵已經加上去。每一步都要點才往下，不會自己跳。',()=>window.lunLuckDev&&window.lunLuckDev()],
  ['15 星靈契語閣：15 隻魔寵、星靈蛋揭曉','已經把結緣紀錄清空、回到主畫面。①點主畫面「狐狸小屋」旁邊的「星靈契語閣」（第一次會先跳說明）；②進去：15 隻都是會微微晃動的「神祕星靈蛋」，只看得到名字，稱號寫「尚未結緣」、介紹和「最喜歡」是問號；點蛋只會晃一下；③下面小圖一排 15 顆，可以左右滑，左右箭頭換的時候選到的那顆會捲到中間；名字有 5 隻狐狸＋10 隻新的（月影占星貓、棉花糖星兔、星羽書卷鴞、紫晶寶石龍、霓光星水母、漿果星刺蝟、可可甜心小貓熊、極光皇冠企鵝、星霧靈角鹿、微光許願雲）；④挑一隻按「締結星靈契約」→ 蛋發光、碎開（6 格），魔寵跳出來說話，下面寫「點一下畫面繼續」，點了才跳結緣卡；⑤收下後那隻變成彩色，可以換角度、走路、開心；其他還是蛋；⑥再按一次會說今天已經結緣過；想連續試別隻按第 17 顆。',()=>{const p=P();p.fox=p.fox||{};Object.assign(p.fox,{has:1,hatched:1});p.fox.form=p.fox.form||'kit';p.ch3=p.ch3||{};p.ch3.done=p.ch3.done||1;p.pet13={own:{},day:'',with:''};if(p.tip55)delete p.tip55.sanc;sv0();try{rHome()}catch(e){}}],
  ['16 魔法薪水單：6 家店直接看','不用玩小遊戲，直接印一張薪水單來看（不會加星塵）。每按一次換下一家店：藥店→甜點店→郵局→寵物店→茶館→球場，「全對＋小費」和「沒全對、沒小費」輪流出現。要看：①上面左邊是你現在的星塵、右邊「累計打工 N 次」；②點畫面：印表機一行一行吐出薪水單（喀喀聲），員工是你的名字，金額數字從 0 跳上去；③抬頭下面小字「魔法薪水單」看得清楚，沒被框線壓住（寵物店、茶館、球場特別看）；④再點：老闆蓋店章「啪」，全對再蓋金色「全勤之星」；有小費時右邊夾一枚會閃的金幣；累計滿 10 次右上角多一顆星；⑤按「收下」：薪水單摺起來變星塵飛上去，數字往上跳，然後自己關掉。每一步都要點才會走。',()=>{const J=['pharmacy','dessert','post','pet','tea','ball'],S_=['藥店','甜點店','郵局','寵物店','茶館','球場'];const k=(window.__dv16=(window.__dv16||0)+1)-1;const j=J[k%6],full=(k%2===0)!==(Math.floor(k/6)%2===1);const p=P();window.lunPayslipOpen&&window.lunPayslipOpen({job:j,score:full?'全部做對（DEV）':'做對一半（DEV）',base:90,bonus:full?30:0,tip:full?40:0,tipFrom:'熟客',count:full?22:7,dust0:(p&&p.wallet)||0});try{rToast('DEV：'+S_[k%6]+(full?'（全對＋小費）':'（沒全對、沒小費）'))}catch(e){}}],
@@ -11457,6 +11457,17 @@ const G=id=>document.getElementById(id);
 const sv=()=>{try{save()}catch(e){}};
 const toast=t=>{try{rToast(t)}catch(e){}};
 const IFR=window.LUN_IFR13||{};
+/* 1213 雅雲「你怎麼有些字體不是點陣字體 你全部尋過一輪」：整個遊戲的字一律點陣字 DotGothic16（原本有 Cactus 襯線字、Cinzel 英文字、黑體）。
+   魔法收據／發票那幾塊本來就是 Cubic11 點陣字，維持不動。iframe（IFR13 互動頁）在 ifOpen 時另外注入同一套字型，canvas 上的字也換成點陣字。 */
+document.head.insertAdjacentHTML('beforeend','<style id="px13css">:root{--A:"DotGothic16","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--D:"DotGothic16","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--P:"DotGothic16","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}'+
+ 'body,body *:not(svg):not(svg *){font-family:"DotGothic16","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif!important}'+
+ '#rprint,#rprint *,#rpP,#rpP *,#rinv,#rinv *{font-family:"Cubic11","DotGothic16",sans-serif!important}</style>');
+const PX13=html=>{const inj='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">'+
+  '<style id="px13">html,body,body *:not(svg):not(svg *){font-family:"DotGothic16","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif!important}</style>'+
+  '<script>(function(){try{var P=CanvasRenderingContext2D.prototype,d=Object.getOwnPropertyDescriptor(P,"font");Object.defineProperty(P,"font",{configurable:true,get:function(){return d.get.call(this)},'+
+  'set:function(v){try{v=String(v).replace(/(\\d+(?:\\.\\d+)?px(?:\\/\\S+)?)\\s+.*$/,"$1 \\"DotGothic16\\", \\"Noto Sans TC\\", sans-serif")}catch(e){}d.set.call(this,v)}})}catch(e){}})()</'+'script>';
+ const m=/<head[^>]*>/i.exec(html);return m?html.slice(0,m.index+m[0].length)+inj+html.slice(m.index+m[0].length):inj+html};
+window.__px13=PX13;
 document.head.insertAdjacentHTML('beforeend','<style id="if13css">'+
  '#if13{position:fixed;inset:0;z-index:2147482400;background:#05030a;display:none}#if13.on{display:block}'+
  '#if13 iframe{position:absolute;left:50%;top:env(safe-area-inset-top,0px);width:100%;max-width:480px;height:calc(100% - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));transform:translateX(-50%);border:0;background:#05030a;display:block}'+
@@ -11472,7 +11483,7 @@ document.head.insertAdjacentHTML('beforeend','<style id="if13css">'+
 const ifClose=()=>{const o=G('if13');if(!o)return;o.classList.remove('on');setTimeout(()=>{if(!o.classList.contains('on'))o.innerHTML=''},60)};
 const ifOpen=(key,setup)=>{const html=IFR[key];if(!html){toast('這個功能的素材還沒放進來。');return false}let o=G('if13');if(!o){o=document.createElement('div');o.id='if13';document.body.appendChild(o)}o.innerHTML='';
  const f=document.createElement('iframe');f.title=key;o.appendChild(f);o.classList.add('on');
- f.onload=()=>{try{setup(f.contentWindow,f)}catch(e){console.error('if13',e);ifClose()}};f.srcdoc=html;return true};
+ f.onload=()=>{const go=()=>{if(go.d)return;go.d=1;try{setup(f.contentWindow,f)}catch(e){console.error('if13',e);ifClose()}};try{const fd=f.contentDocument.fonts;fd.load('16px "DotGothic16"','倫生火格華茲星塵').then(go,go);setTimeout(go,1500)}catch(e){go()}};f.srcdoc=PX13(html);return true};
 window.lunIf13Close=ifClose;
 /* 雅雲 12/13：打工下班的「魔法薪水單」（Antigravity payslip_A）。rpg64 offWork 呼叫；按「收下」、星塵飛完才關掉、回傳 true。
    d={job,score,base,bonus,tip,tipFrom,count,dust0}；員工名字用玩家自己的名字（DB.cur）。上方星塵從入帳前的數字跳到入帳後。 */
@@ -11483,16 +11494,35 @@ window.lunPayslipOpen=d=>new Promise(res=>{let fin=false;const end=v=>{if(fin)re
  if(!ok)res(false)});
 
 /* ---------------- 魔藥課進階版 ---------------- */
+/* 1213 雅雲「魔藥課進階有點太麻煩 你簡化一點」：
+   選材料多一顆「照配方放好」→ 按「下鍋」材料自己一個個下鍋（拿掉磨粉／切片／拔除 4 個小遊戲、4 次丟入）→ 控火 → 攪拌（一個方向 2 圈）→ 直接倒藥（不用舀）→ 倒完直接揭曉（不用塞瓶塞、貼標籤）。
+   評分還是看 控火、攪拌、倒藥 三步（材料處理一律算好）。 */
+const SIMP13=`(function(){if(window.__simp13)return;window.__simp13=1;
+window.enterSelectPhase=function(){G.phase='select';cabinetUI.style.display='block';
+ promptBox.textContent='配方材料：'+G.recipe.ings.map(function(id){return ASSET.ingredients[id].name}).join('＋');renderCabinet();
+ setActionButtons([
+  {label:'清空重選',cls:'sec',onClick:function(){G.selected=[];renderCabinet()}},
+  {label:'照配方放好',cls:'sec',onClick:function(){try{ensureAudio()}catch(e){}G.selected=[];renderCabinet();G.recipe.ings.forEach(function(id,i){setTimeout(function(){if(G.phase!=='select'||G.selected.length>=4)return;G.selected.push(id);try{SFX.pull()}catch(e){}G.flyers.push({ingId:id,t:0,sx:46,sy:340,ex:265+G.selected.length*18,ey:416});renderCabinet();if(G.selected.length===4)setLzx('nod','材料齊了，按「下鍋」。')},i*170)})}},
+  {label:'下鍋',cls:'gold',onClick:function(){if(G.selected.length<4){popBadge('還要選滿 4 種材料！','#5a1828');return}cabinetUI.style.display='none';G.prepScores=[2,2,2,2];G.steps.grind=true;drop13()}}])};
+function drop13(){G.phase='drop';G.dropIdx=0;setLzx('stand','材料一個一個下鍋……');promptBox.textContent='材料下鍋中……';setActionButtons([]);
+ var k=function(){if(G.phase!=='drop')return;try{SFX.drop()}catch(e){}G.splashT=.55;G.dropIdx++;if(G.dropIdx>=4){setTimeout(function(){if(G.phase!=='drop')return;setLzx('nod','湯色開始融合了，接著控火。');enterHeatPhase()},450)}else setTimeout(k,420)};setTimeout(k,300)}
+window.enterScoopPhase=function(){G.scooped=true;enterPourPhase()};
+window.finishPour=function(){if(G.phase!=='pour'||G.waitingTap)return;G.pourHeld=false;G.pourTilt=0;var txt='不錯！';
+ if(G.bottleFill>=.72&&G.bottleFill<=.88&&!G.spilled){G.steps.pour=true;txt='完美！剛好停在金色刻度線！';popBadge('完美倒藥！','#b3182f');setLzx('nod','刻度分毫不差。')}
+ else if(G.spilled||G.bottleFill>.88){G.steps.pour=false;G.spilled=true;txt='倒太多溢出來了！桌上冒出小煙……';popBadge('有點勉強（溢出）','#5a1828');setLzx('glasses','倒太滿了，理智一點。')}
+ else{G.steps.pour=false;txt='瓶子還空了一截，有點勉強。';popBadge('有點勉強（太少）','#5a1828');setLzx('stand','差了一點點。')}
+ setWaitTap(txt,'揭曉魔藥品質',function(){G.corkDone=true;G.corkY=0;G.labelDone=true;G.labelY=0;enterRevealPhase()})};
+})();`;
 /* 4 種材料的進階配方（材料編號跟魔藥課一樣：0 月光草 1 螢火蟲粉 2 龍鱗屑 3 獨角獸毛 4 蘑菇傘 5 蛇蛻皮 6 冰晶花 7 火星砂）；stir 正數順時針、負數逆時針 */
 const ADV=[
- {id:'a_luck',name:'進階好運藥水',color:'#fff06a',soup:'luck_gold',ings:[1,3,3,7],stir:[3,-1],pot:'luck'},
- {id:'a_sleep',name:'進階安眠藥水',color:'#68d8ff',soup:'ice_blue',ings:[0,1,6,6],stir:[2,-2],pot:'sleep'},
- {id:'a_wake',name:'進階提神藥水',color:'#ff5a4a',soup:'flame_red',ings:[1,4,7,7],stir:[4],pot:'wake'},
- {id:'a_brave',name:'進階勇氣藥水',color:'#ffa040',soup:'amber_orange',ings:[2,2,3,7],stir:[3,1],pot:'brave'},
- {id:'a_moon',name:'星夜月光藥水',color:'#68d8ff',soup:'ice_blue',ings:[0,1,4,6],stir:[-2,2]},
- {id:'a_friend',name:'友情加倍藥水',color:'#ff7aa8',soup:'rose_pink',ings:[1,3,3,5],stir:[1,1,1]},
- {id:'a_rainbow',name:'彩虹倫凍藥水',color:'#a46cff',soup:'star_violet',ings:[0,3,6,7],stir:[-1,2]},
- {id:'a_bday',name:'生日快樂藥水',color:'#ff7aa8',soup:'rose_pink',ings:[3,3,6,7],stir:[1,2,-3]}];
+ {id:'a_luck',name:'進階好運藥水',color:'#fff06a',soup:'luck_gold',ings:[1,3,3,7],stir:[2],pot:'luck'},
+ {id:'a_sleep',name:'進階安眠藥水',color:'#68d8ff',soup:'ice_blue',ings:[0,1,6,6],stir:[-2],pot:'sleep'},
+ {id:'a_wake',name:'進階提神藥水',color:'#ff5a4a',soup:'flame_red',ings:[1,4,7,7],stir:[2],pot:'wake'},
+ {id:'a_brave',name:'進階勇氣藥水',color:'#ffa040',soup:'amber_orange',ings:[2,2,3,7],stir:[2],pot:'brave'},
+ {id:'a_moon',name:'星夜月光藥水',color:'#68d8ff',soup:'ice_blue',ings:[0,1,4,6],stir:[-2]},
+ {id:'a_friend',name:'友情加倍藥水',color:'#ff7aa8',soup:'rose_pink',ings:[1,3,3,5],stir:[2]},
+ {id:'a_rainbow',name:'彩虹倫凍藥水',color:'#a46cff',soup:'star_violet',ings:[0,3,6,7],stir:[-2]},
+ {id:'a_bday',name:'生日快樂藥水',color:'#ff7aa8',soup:'rose_pink',ings:[3,3,6,7],stir:[2]}];
 const ADVPOT={luck:'好運藥水',sleep:'安眠藥水',wake:'提神藥水',brave:'勇氣藥水'};
 const QR={1:10,2:25,3:50},QN={1:'普通',2:'優良',3:'完美'};
 const star=q=>'★'.repeat(q)+'☆'.repeat(3-q);
@@ -11500,7 +11530,7 @@ const st=()=>{const p=P();p.ch4=p.ch4||{rec:{}};const a=p.ch4.adv13=p.ch4.adv13|
 const newOrd=a=>{const L=ADV.filter(x=>!a.ord||x.id!==a.ord.id);const R=L[Math.floor(Math.random()*L.length)];const minQ=Math.random()<.35?3:2;a.ord={id:R.id,minQ,r:minQ===3?120:60}};
 const ordTx=a=>{const R=ADV.find(x=>x.id===a.ord.id)||ADV[0];return '訂單：'+(a.ord.minQ===3?'完美':'優良以上')+'的'+R.name+'（✦ +'+a.ord.r+'）'};
 const pickAdv=()=>{if(!P())return;const a=st();if(!a.ord)newOrd(a);sv();let o=G('adv13');if(!o){o=document.createElement('div');o.id='adv13';document.body.appendChild(o)}
- o.innerHTML='<div class="bx"><h3>進階調配</h3><div class="co">四種材料、處理、火候、攪拌、倒藥，每一步都做得好就是完美（三顆星）。<br>普通 ✦10・優良 ✦25・完美 ✦50。前四種做好會放進藥水袋，幾顆星就幾瓶，戰鬥可以用。<br><b>'+ordTx(a)+'</b></div><div class="ls">'+
+ o.innerHTML='<div class="bx"><h3>進階調配</h3><div class="co">選四種材料（可以按「照配方放好」）→ 控火 → 攪拌 → 倒藥，三步都做得好就是完美（三顆星）。<br>普通 ✦10・優良 ✦25・完美 ✦50。前四種做好會放進藥水袋，幾顆星就幾瓶，戰鬥可以用。<br><b>'+ordTx(a)+'</b></div><div class="ls">'+
   ADV.map((R,i)=>'<button type="button" class="rc'+(a.ord.id===R.id?' od':'')+'" data-adv="'+i+'"><i style="background:'+R.color+'"></i><span>'+R.name+'<small>'+(a.ord.id===R.id?'牆上有訂單・':'')+(a.best[R.id]?'最佳 '+star(a.best[R.id]):'還沒做過')+'</small></span></button>').join('')+
   '</div><div class="co" style="margin:10px 0 0;font-size:12px;text-align:center">做了 '+(a.n||0)+' 瓶・完成訂單 '+(a.ordN||0)+' 張</div><button type="button" class="cl" id="adv13x">回魔藥課</button></div>';
  o.classList.add('on');o.querySelectorAll('[data-adv]').forEach(b=>b.onclick=()=>{try{A.init();A.S&&A.S.tap&&A.S.tap()}catch(e){}o.classList.remove('on');brewAdv(ADV[+b.dataset.adv])});G('adv13x').onclick=()=>o.classList.remove('on')};
@@ -11515,10 +11545,11 @@ const brewAdv=R=>ifOpen('potion',w=>{
   if(a.ord&&a.ord.id===R.id&&q>=a.ord.minQ){hit=true;w.__lunOrderR=a.ord.r;gain+=a.ord.r;a.ordN=(a.ordN||0)+1;newOrd(a)}
   p.wallet=(p.wallet||0)+gain;sv();try{updWallet&&updWallet()}catch(e){}
   if(w.__G)w.__G.dust=p.wallet-(hit?w.__lunOrderR:0);const dt=d.getElementById('dustTxt');if(dt)dt.textContent='✦ '+p.wallet+' 星塵';
-  setTimeout(()=>{try{const e=d.getElementById('revDetail');if(e)e.textContent+='\n獲得 ✦ '+QR[q]+' 星塵'+(R.pot?'，'+ADVPOT[R.pot]+' ×'+q+' 放進藥水袋':'')+'。'}catch(x){}},0);
+  setTimeout(()=>{try{const e=d.getElementById('revDetail');if(e)e.textContent=e.textContent.replace(/處理：[^｜|\s]+/,'材料：備齊');if(e)e.textContent+='\n獲得 ✦ '+QR[q]+' 星塵'+(R.pot?'，'+ADVPOT[R.pot]+' ×'+q+' 放進藥水袋':'')+'。'}catch(x){}},0);
   return hit};
  if(w.__G){w.__G.dust=p.wallet||0;w.__G.rackBottles=(a.rack||[]).slice(-3).map(x=>{const r=ADV.find(y=>y.id===x.id)||ADV[0];return {name:r.name,color:r.color,q:x.q}})}
  const dt=d.getElementById('dustTxt');if(dt)dt.textContent='✦ '+(p.wallet||0)+' 星塵';
+ try{w.eval(SIMP13)}catch(e){console.warn('simp13',e)}
  w.lunBrewAdv({name:R.name,color:R.color,soupKey:R.soup,ings:R.ings.slice(),stir:R.stir.slice(),forbidden:false},res=>{if(res&&!res.ok){const a=st();a.fail=(a.fail||0)+1;sv()}});
  const ot=d.getElementById('orderTag');if(ot)ot.textContent=ordTx(st())});
 window.lunPotionAdv=pickAdv;
@@ -11588,6 +11619,7 @@ window.lunAdvDev=o=>{const a=st();if(o)Object.assign(a,o);sv();return JSON.strin
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
    抽卡頁左上角「‹ 回主畫面」：呼叫 rHome()。主畫面（#s-main.rh）時自動藏起來，抽卡中（kbusy）按了 rHome 自己會擋。
    注意：rpg34（劇情）沒有「打算離開主畫面」旗標時 450ms 後會自動 rHome()；劇情對話在 rpg34 提供 window.lunKeepAway，這裡開抽卡頁前會先呼叫。
+   1213h：抽卡舊彈窗（kinfo 說明頁、ktask、krep、kset、kend…）與卡位 #kcap 字體統一 DotGothic16（雅雲：有些字不是點陣字）。
    1213g：雅雲定案：冬日傳說卡 8 張（傳說卡等級，出傳說時一半下一道光、一半沒收過的冬日卡；進度 噴泉 n／12、瘋火倫 n／13）＋全新最高階「霓彩星靈」MYTHIC 3 張
           （噴泉每抽 0.1%、瘋火倫 0.2%，兩池共用 200 抽保底，跟傳說 80 抽分開算；收齊不再出）。卡面用 JSON 點陣，霓彩星靈平時循環待機＋光效、點一下播招牌動作。
           橙光「倫回」標籤 MYTHIC→REBIRTH（避免撞名）。DEV：window.__gwMyth25() 下一抽必出霓彩星靈；__mythSim25() 模擬。
@@ -11708,6 +11740,8 @@ const RAF25=window.__RAF25;
 body .kinfo.on,body .kten.on,body .kmake.on{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 body .nh span::before{animation:blinkR25 1.2s ease-in-out infinite!important;will-change:opacity;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 @keyframes blinkR25{0%,100%{opacity:.95}50%{opacity:.25}}
+/* 1213h：雅雲「有些字體不是點陣字體」→ 抽卡的舊彈窗（說明、任務、檢舉、設定、結束…）和卡位說明一律點陣字（原本 Cinzel／Cactus 襯線） */
+:is(#kmake,#kult,#ktask,#ktopup,#kten,#kdet,#kinfo,#krep,#kchar,#kthe,#kget,#ksty,#kset,#kend,#kcap,#kdcap),:is(#kmake,#kult,#ktask,#ktopup,#kten,#kdet,#kinfo,#krep,#kchar,#kthe,#kget,#ksty,#kset,#kend,#kcap,#kdcap) *:not(canvas){font-family:DotGothic16,sans-serif!important;font-style:normal}
 #s-main:not(.rh) #kmode{gap:10px}
 #s-main:not(.rh) .kmb{border-radius:0!important;border:2px solid #ffe9a8!important;background:#1d0f3a!important;color:#ffe9a8!important;font:400 16px ${PX}!important;letter-spacing:.15em;box-shadow:3px 3px 0 #000!important;opacity:.62}
 #s-main:not(.rh) .kmb small{font:400 11px ${PX}!important;color:#c9b8ff!important;letter-spacing:.08em}
@@ -12855,8 +12889,9 @@ body.thB #end25 small{color:#9e5c14}body.thB #end25 .gl{border-color:#8a5a2a;col
   const RORD=['SSSR','ULT','ORNG','GOLD','IDOL','CHAMP','SSR','SR','SP','R','N'];
   const bookRender=()=>{const p=P()||{},dex=p.dex||{};const keys=[...RORD.filter(k=>pool[k]),...Object.keys(pool).filter(k=>!RORD.includes(k))];
     try{wmAdd()}catch(e){}const LEG=['SSSR','ULT','ORNG','GOLD','IDOL','CHAMP'];const groups=[['霓彩星靈',['ULT'],c=>!!c.myth25],['傳說卡',keys.filter(k=>LEG.includes(k)),c=>!c.myth25],...keys.filter(k=>!LEG.includes(k)).map(k=>[NM[k]||k,[k]])];
-    let have=0,tot=0,h='';groups.forEach(([title,ks,flt])=>{let n=0,m=0,cells='';ks.forEach(r=>{const L=pool[r]||[];L.forEach((c,i)=>{if(flt&&!flt(c))return;const own=!!dex[c.n];if(own)n++;m++;
-      cells+=miniHTML(r,c,i,!own,own?c.n:(c.myth25?'霓彩星靈':c.win25?'冬日傳說':NM[r]||r),false).replace('<b>'+esc(c.g)+'</b>',own&&hasArt25(c)?artCv25(c,false)+'<b>'+esc(c.g)+'</b>':'<b>'+esc(c.g)+'</b>').replace('<button class="kmini ','<button type="button" data-k="'+r+'|'+i+'"'+(c.l==='fh'&&!c.fest25?' data-fh="1"':'')+' class="kmini '+(own?'up ':''))})});
+    /* 1213i：傳說卡照收集順序排：紫→金→橙→彩光、冬日傳說、火、其他 */const lrk=(r,c)=>{const k=LT.findIndex(x=>x.r===r);if(k>=0&&c===pool[r][0])return k;if(c.win25)return 10;if(r==='SSSR')return 30;return 20};
+    let have=0,tot=0,h='';groups.forEach(([title,ks,flt])=>{let n=0,m=0,cells='';const its=[];ks.forEach(r=>(pool[r]||[]).forEach((c,i)=>{if(!flt||flt(c))its.push([r,c,i])}));if(title==='傳說卡')its.sort((a,b)=>lrk(a[0],a[1])-lrk(b[0],b[1]));its.forEach(([r,c,i])=>{{const own=!!dex[c.n];if(own)n++;m++;
+      cells+=miniHTML(r,c,i,!own,own?c.n:(c.myth25?'霓彩星靈':c.win25?'冬日傳說':NM[r]||r),false).replace('<b>'+esc(c.g)+'</b>',own&&hasArt25(c)?artCv25(c,false)+'<b>'+esc(c.g)+'</b>':'<b>'+esc(c.g)+'</b>').replace('<button class="kmini ','<button type="button" data-k="'+r+'|'+i+'"'+(c.l==='fh'&&!c.fest25?' data-fh="1"':'')+' class="kmini '+(own?'up ':''))}});
       if(!m)return;have+=n;tot+=m;h+='<h4>'+title+' <small>'+n+'／'+m+'</small></h4><div class="cbg">'+cells+'</div>'});
     $('cb25s').innerHTML=h;$('cb25n').innerHTML='已收集 '+have+'／'+tot+' 張<br><span class="fhl"><i class="fh25i"></i>＝只有「瘋火倫」抽得到・其他在星願噴泉</span>';$('cb25b').style.width=(tot?have/tot*100:0)+'%'};
   const bookOpen=()=>{let o=$('cb25');if(!o){document.body.insertAdjacentHTML('beforeend','<div id="cb25"><div class="cbh"><b>魔法卡冊</b><button class="cbx" type="button" aria-label="關閉">✕</button></div><div class="cbn" id="cb25n"></div><div class="cbbar"><i id="cb25b"></i></div><div class="cbs" id="cb25s"></div></div><div id="cb25d"></div>');o=$('cb25');
