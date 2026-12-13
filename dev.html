@@ -8542,7 +8542,7 @@ const BT=[
  ['15 星靈契語閣：15 隻魔寵、星靈蛋揭曉','已經把結緣紀錄清空、回到主畫面。①點主畫面「狐狸小屋」旁邊的「星靈契語閣」（第一次會先跳說明）；②進去：15 隻都是會微微晃動的「神祕星靈蛋」，只看得到名字，稱號寫「尚未結緣」、介紹和「最喜歡」是問號；點蛋只會晃一下；③下面小圖一排 15 顆，可以左右滑，左右箭頭換的時候選到的那顆會捲到中間；名字有 5 隻狐狸＋10 隻新的（月影占星貓、棉花糖星兔、星羽書卷鴞、紫晶寶石龍、霓光星水母、漿果星刺蝟、可可甜心小貓熊、極光皇冠企鵝、星霧靈角鹿、微光許願雲）；④挑一隻按「締結星靈契約」→ 蛋發光、碎開（6 格），魔寵跳出來說話，下面寫「點一下畫面繼續」，點了才跳結緣卡；⑤收下後那隻變成彩色，可以換角度、走路、開心；其他還是蛋；⑥再按一次會說今天已經結緣過；想連續試別隻按第 17 顆。',()=>{const p=P();p.fox=p.fox||{};Object.assign(p.fox,{has:1,hatched:1});p.fox.form=p.fox.form||'kit';p.ch3=p.ch3||{};p.ch3.done=p.ch3.done||1;p.pet13={own:{},day:'',with:''};if(p.tip55)delete p.tip55.sanc;sv0();try{rHome()}catch(e){}}],
  ['16 魔法薪水單：6 家店直接看','不用玩小遊戲，直接印一張薪水單來看（不會加星塵）。每按一次換下一家店：藥店→甜點店→郵局→寵物店→茶館→球場，「全對＋小費」和「沒全對、沒小費」輪流出現。要看：①上面左邊是你現在的星塵、右邊「累計打工 N 次」；②點畫面：印表機一行一行吐出薪水單（喀喀聲），員工是你的名字，金額數字從 0 跳上去；③抬頭下面小字「魔法薪水單」看得清楚，沒被框線壓住（寵物店、茶館、球場特別看）；④再點：老闆蓋店章「啪」，全對再蓋金色「全勤之星」；有小費時右邊夾一枚會閃的金幣；累計滿 10 次右上角多一顆星；⑤按「收下」：薪水單摺起來變星塵飛上去，數字往上跳，然後自己關掉。每一步都要點才會走。',()=>{const J=['pharmacy','dessert','post','pet','tea','ball'],S_=['藥店','甜點店','郵局','寵物店','茶館','球場'];const k=(window.__dv16=(window.__dv16||0)+1)-1;const j=J[k%6],full=(k%2===0)!==(Math.floor(k/6)%2===1);const p=P();window.lunPayslipOpen&&window.lunPayslipOpen({job:j,score:full?'全部做對（DEV）':'做對一半（DEV）',base:90,bonus:full?30:0,tip:full?40:0,tipFrom:'熟客',count:full?22:7,dust0:(p&&p.wallet)||0});try{rToast('DEV：'+S_[k%6]+(full?'（全對＋小費）':'（沒全對、沒小費）'))}catch(e){}}],
  ['17 星靈契語閣：今天的次數清掉','已經結緣過的都留著，只把「今天已經結緣」清掉，直接打開星靈契語閣，可以馬上再跟另一隻結緣、再看一次蛋碎開的揭曉。',()=>{const p=P();p.fox=p.fox||{};Object.assign(p.fox,{has:1,hatched:1});p.ch3=p.ch3||{};p.ch3.done=p.ch3.done||1;p.pet13=p.pet13||{own:{},with:''};p.pet13.day='';sv0();window.lunSanctuaryOpen&&window.lunSanctuaryOpen()}],
- ['18 傳說卡：下一抽必出','按了以後去星願噴泉抽一次，要出現下一道光（紫→金→橙→彩光）的傳說卡，3D 翻卡是最高級演出。會直接打開星願噴泉（星塵不到 100 會補到 100），下面跳一行「DEV：下一抽必出「○光」傳說卡」告訴你這次會出哪一道。要看：①按「單抽」再按「抽獎」（五連、十連也可以）；②3D 翻卡時那一張有最高級演出（光柱），翻出來是下一道光的傳說卡：紫光「SUPER 倫 IDOL」→ 金光「美倫美奐」→ 橙光 → 彩光；③翻完回抽卡頁，卡片下面寫「NEW 收進倫寶閣」；④再按一次這顆再抽，出的是再下一道；⑤改去瘋火倫抽也一樣必出，瘋火倫累計抽到第 6 次以後，出的會是只有一張的「火」。每按一次只保證下一張；四道光都收齊後按了不會再出（會跳提示）。注意：抽卡頁上方的「傳說卡 N／4」進度列目前是藏起來的，看不到是正常的',()=>{const p=P();if((+p.wallet||0)<100)p.wallet=100;sv0();window.__gwLeg25&&window.__gwLeg25();let st=null;try{st=window.__legStat25&&window.__legStat25()}catch(e){}const W={IDOL:'紫光',GOLD:'金光',ORNG:'橙光',ULT:'彩光',SSSR:'火'};window.lunGachaOpen&&window.lunGachaOpen();try{rToast(st&&typeof st==='object'?(st.next?'DEV：下一抽必出「'+W[st.next]+'」傳說卡（瘋火倫：'+(W[st.nextFh]||'已收齊')+'）':'DEV：四道光都收齊了，噴泉不會再出傳說卡'):'DEV：下一抽必出傳說卡')}catch(e){}}],
+ ['18 傳說卡：下一抽必出','按了以後去星願噴泉抽一次，要出現下一道光（紫→金→橙→彩光）的傳說卡，3D 翻卡是最高級演出。會直接打開星願噴泉（星塵不到 100 會補到 100），下面跳一行「DEV：下一抽必出「○光」傳說卡」告訴你這次會出哪一道。要看：①畫面上方正中間有兩行小字「傳說卡 N／4」「最多再 N 抽」；②按「單抽」再按「抽獎」（五連、十連也可以），3D 翻卡時那一張有最高級演出（光柱），翻出來是下一道光的傳說卡：紫光「SUPER 倫 IDOL」→ 金光「美倫美奐」→ 橙光 → 彩光；③3D 翻卡時上方小字會藏起來，不會疊到標題；④翻完回抽卡頁，卡片下面寫「NEW 收進倫寶閣」，上方小字傳說卡數字 +1、「最多再 50 抽」重新算；⑤改去瘋火倫抽也一樣必出，瘋火倫的小字算 5 張（含火），累計抽到第 6 次以後，出的會是只有一張的「火」。每按一次只保證下一張；四道光都收齊後按了不會再出（會跳提示）',()=>{const p=P();if((+p.wallet||0)<100)p.wallet=100;sv0();window.__gwLeg25&&window.__gwLeg25();let st=null;try{st=window.__legStat25&&window.__legStat25()}catch(e){}const W={IDOL:'紫光',GOLD:'金光',ORNG:'橙光',ULT:'彩光',SSSR:'火'};window.lunGachaOpen&&window.lunGachaOpen();try{rToast(st&&typeof st==='object'?(st.next?'DEV：下一抽必出「'+W[st.next]+'」傳說卡（瘋火倫：'+(W[st.nextFh]||'已收齊')+'）':'DEV：四道光都收齊了，噴泉不會再出傳說卡'):'DEV：下一抽必出傳說卡')}catch(e){}}],
 
 ];
 const L=G('dv60');{const h=document.createElement('div');h.style.cssText='font:400 12px DotGothic16,sans-serif;color:#cfc4ee;padding:6px 8px;line-height:1.6;letter-spacing:.05em';h.textContent='這一輪要測的：按一顆，畫面上方會留一張卡，寫著你應該看到什麼。測完按卡片的 ✕。想從頭正常玩，按「⓪ 重新開始」。';L.appendChild(h)}
@@ -11588,6 +11588,8 @@ window.lunAdvDev=o=>{const a=st();if(o)Object.assign(a,o);sv();return JSON.strin
    window.lunGachaOpen()：從主畫面打開抽卡頁（劇情對話的「星願噴泉」磚呼叫），回傳 'ok'／'busy'
    抽卡頁左上角「‹ 回主畫面」：呼叫 rHome()。主畫面（#s-main.rh）時自動藏起來，抽卡中（kbusy）按了 rHome 自己會擋。
    注意：rpg34（劇情）沒有「打算離開主畫面」旗標時 450ms 後會自動 rHome()；劇情對話在 rpg34 提供 window.lunKeepAway，這裡開抽卡頁前會先呼叫。
+   1213c：雅雲 12/13「要顯示」傳說卡進度：抽卡頁上方正中間一塊兩行小字（#leg25b）「傳說卡 1／4」「最多再 45 抽」。星願噴泉算 4 道光，瘋火倫算 5 張（含火）。
+     舊的 #kquest 特別任務條照 11/27 維持隱藏。3D 翻卡、總覽、說明窗、劇情彈窗蓋在上面時自動藏起來（看畫面中間上方最上層是不是抽卡頁）。每 0.4 秒更新一次，不動存檔。
    1213b：雅雲 12/13「朋友說抽不到傳說卡」：火格華茲的抽卡（星願噴泉 doW／doFive、瘋火倫 fhPick）都直接 pick('normal')，沒走主檔 decide()，紫金橙彩光和火從 12/03 起抽不到。
      改成：星願噴泉每張約 1% 出光（紫→金→橙→彩光依序，各一次）；瘋火倫每張約 2%，瘋火倫累計第 6 抽起可出火（只一次），火拿過或還不能出就給下一道光。
      兩邊共用 50 抽保底（存檔 p.leg25={n,fh}，舊存檔沒有＝0）；全部收齊就不再出、保底也停。已收集看 col()[r] 或 dex，不會重給。DEV：window.__gwLeg25() 下一張必出。
@@ -11649,6 +11651,18 @@ const RAF25=window.__RAF25;
   window.__legSim25=(n=20000,fh=false,keep=false)=>{let cnt=0,run=0,mx=0,fhc=0,own=0;const c={};for(let i=0;i<n;i++){if(fh)fhc++;run++;const can=keep||own<4||(fh&&fhc>=LEG_FHMIN&&own<5);if(!can)continue;
       if(run>=LEG_PITY||Math.random()<(fh?LEG_FH:LEG_P)){cnt++;mx=Math.max(mx,run);c[run>=LEG_PITY?'pity':'luck']=(c[run>=LEG_PITY?'pity':'luck']||0)+1;run=0;if(!keep)own++}}
     return {pulls:n,legend:cnt,rate:(cnt/n*100).toFixed(2)+'%',avgGap:(n/cnt).toFixed(1),maxGap:mx,by:c}};
+
+  /* 1213c：傳說卡進度小字（見檔頭） */
+  {const st=document.createElement('style');st.textContent='#leg25b{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 26px);transform:translateX(-50%);z-index:8750;display:none;pointer-events:none;text-align:center;font:11px/1.35 DotGothic16,sans-serif;letter-spacing:.06em;color:#f0d78c;background:rgba(12,6,24,.78);border:1px solid rgba(240,215,140,.55);padding:2px 8px;white-space:nowrap}#leg25b.on{display:block}#leg25b b{color:#fff;font-weight:normal}#leg25b small{display:block;font-size:10px;color:#d9cfe8}';document.head.appendChild(st);
+   const el=document.createElement('div');el.id='leg25b';(document.body||document.documentElement).appendChild(el);let last='',ly=43;
+   const on=id=>{const e=document.getElementById(id);return !!(e&&e.classList.contains('on'))};
+   const tick=()=>{try{const p=P(),m=document.getElementById('s-main');const fh=on('fh25');
+       const fo=!!(m&&m.classList.contains('g25')&&m.classList.contains('on')&&!m.classList.contains('rh'));
+       const cover=on('g325')||on('gw25')||on('kten')||on('kdet')||!!document.querySelector('.kinfo.on,.kmake.on');
+       const top=(()=>{try{const h=document.elementFromPoint(innerWidth/2,ly);return !!(h&&h.closest&&(h.closest('#s-main')||h.closest('#fh25')))}catch(e){return true}})();let html='';if(p&&(fh||fo)&&!cover&&top){const s=legSt(),lt=LT.filter(l=>legOwn(l.r)).length,tot=fh?5:4,got=lt+(fh&&legOwn('SSSR')?1:0);const nx=legPick(fh);
+         html=got>=tot?'傳說卡全部收齊':!nx?'傳說卡 <b>'+got+'／'+tot+'</b><small>瘋火倫第 6 抽起可能出火</small>':'傳說卡 <b>'+got+'／'+tot+'</b><small>最多再 '+Math.max(1,LEG_PITY-(+s.n||0))+' 抽</small>'}
+       if(html!==last){last=html;el.innerHTML=html}el.classList.toggle('on',!!html);if(html){const r=el.getBoundingClientRect();if(r.height)ly=r.top+r.height/2}}catch(e){}};
+   setInterval(tick,400)}
   window.__sp25=(n=20000)=>{const c={};for(let i=0;i<n;i++){const r=roll("early");c[r]=(c[r]||0)+1}return {sky:LANDR.sky.SP,land:curLand,c}};
   const PX='DotGothic16,var(--A),sans-serif';
   const css=document.createElement('style');css.id='fo25css';
